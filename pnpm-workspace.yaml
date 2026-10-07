@@ -1,6 +1,6 @@
 packages:
   - .
 allowBuilds:
-  playwright-chromium: set this to true or false
+  playwright-chromium: true
 overrides:
   "@comark/markdown-it>markdown-it": 14.3.2
