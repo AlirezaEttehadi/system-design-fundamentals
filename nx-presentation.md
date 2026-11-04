@@ -99,7 +99,7 @@ As projects and domains multiply, tooling configurations need **intentional fine
 
 ::right::
 
-<div class="nx-panel-sky h-full flex flex-col justify-center">
+<div v-click class="nx-panel-sky h-full flex flex-col justify-center">
   <div class="text-sm muted mb-3">Core message</div>
   <div class="text-xl font-semibold leading-snug">
     Great tools like Nx need
@@ -121,21 +121,21 @@ layout: default
 # What is Nx?
 
 <div class="grid grid-cols-3 gap-4 mt-8">
-  <div class="nx-panel">
+  <div v-click class="nx-panel">
     <div class="nx-num mb-2">01</div>
     <div class="font-semibold text-lg mb-2">Smart build system</div>
     <p class="muted text-sm leading-snug m-0">
       Framework-agnostic, enterprise-grade orchestration for monorepos of any size.
     </p>
   </div>
-  <div class="nx-panel">
+  <div v-click class="nx-panel">
     <div class="nx-num mb-2">02</div>
     <div class="font-semibold text-lg mb-2">Static analysis</div>
     <p class="muted text-sm leading-snug m-0">
       Deep understanding of codebase relations — who depends on whom, and why it matters.
     </p>
   </div>
-  <div class="nx-panel">
+  <div v-click class="nx-panel">
     <div class="nx-num mb-2">03</div>
     <div class="font-semibold text-lg mb-2">Three pillars</div>
     <p class="muted text-sm leading-snug m-0">
@@ -144,7 +144,7 @@ layout: default
   </div>
 </div>
 
-<div class="nx-panel-indigo mt-5 text-sm leading-relaxed">
+<div v-click class="nx-panel-indigo mt-5 text-sm leading-relaxed">
   Nx is not only a task runner — it is a system for making large workspaces <span class="nx-indigo font-semibold">fast, understandable, and safe to change</span>.
 </div>
 
@@ -168,14 +168,14 @@ layout: default
         Nx computes a Directed Acyclic Graph of projects and their dependencies from the workspace itself.
       </p>
     </div>
-    <div class="nx-panel">
+    <div v-click class="nx-panel">
       <div class="font-semibold text-lg mb-2">Visual topology</div>
       <p class="muted text-sm m-0 leading-snug">
         Explore the full workspace with <code>nx graph</code> — see connections before you ship changes.
       </p>
     </div>
   </div>
-  <div class="nx-panel-sky flex flex-col justify-center">
+  <div v-click class="nx-panel-sky flex flex-col justify-center">
     <div class="text-sm muted mb-3">Why it matters</div>
     <div class="text-xl font-semibold leading-snug">
       The project graph is the foundation of
@@ -211,7 +211,7 @@ layout: default
       nx affected -t lint,test,build
     </div>
   </div>
-  <div class="nx-panel-emerald h-full">
+  <div v-click class="nx-panel-emerald h-full">
     <div class="nx-badge mb-4" style="background: rgba(52,211,153,0.12); border-color: rgba(52,211,153,0.28); color: #34d399;">
       Computation Caching
     </div>
@@ -239,22 +239,22 @@ layout: default
 # Enterprise Features — Beyond Just Build
 
 <div class="grid grid-cols-2 gap-4 mt-8">
-  <div class="nx-panel">
+  <div v-click class="nx-panel">
     <div class="nx-num mb-2">Boundaries</div>
     <div class="font-semibold mb-1">Module Boundary Enforcement</div>
     <p class="muted text-sm m-0">Lint rules that protect architectural layers at commit time.</p>
   </div>
-  <div class="nx-panel">
+  <div v-click class="nx-panel">
     <div class="nx-num mb-2">Migrate</div>
     <div class="font-semibold mb-1">Automated Codemods & Upgrades</div>
     <p class="muted text-sm m-0"><code>nx migrate</code> keeps the workspace current with guided updates.</p>
   </div>
-  <div class="nx-panel">
+  <div v-click class="nx-panel">
     <div class="nx-num mb-2">Generators</div>
     <div class="font-semibold mb-1">Custom Workspace Generators</div>
     <p class="muted text-sm m-0">Codify how new packages are born — consistently, every time.</p>
   </div>
-  <div class="nx-panel">
+  <div v-click class="nx-panel">
     <div class="nx-num mb-2">Release</div>
     <div class="font-semibold mb-1">Automated Releases & SemVer</div>
     <p class="muted text-sm m-0"><code>nx release</code> for versioning, changelogs, and publish workflows.</p>
@@ -299,7 +299,7 @@ layout: default
       so they never appeared as first-class nodes in the workspace graph.
     </p>
   </div>
-  <div class="nx-panel-sky">
+  <div v-click class="nx-panel-sky">
     <div class="text-sm muted mb-2">Consequence</div>
     <div class="font-semibold text-lg mb-3">Incomplete impact analysis</div>
     <p class="muted text-sm m-0 leading-snug">
@@ -329,7 +329,7 @@ layout: default
   </p>
 </div>
 
-<div class="nx-panel-indigo mt-5">
+<div v-click class="nx-panel-indigo mt-5">
   <div class="text-sm muted mb-2">Opportunity</div>
   <div class="text-lg font-semibold leading-snug">
     A unified taxonomy turns the CLI into something developers can guess —
@@ -358,7 +358,7 @@ layout: default
       The graph stayed correct — but architecture intent was not machine-enforced.
     </p>
   </div>
-  <div class="nx-panel-emerald">
+  <div v-click class="nx-panel-emerald">
     <div class="text-sm muted mb-2">Opportunity</div>
     <div class="font-semibold text-lg mb-3">Layered architecture</div>
     <p class="muted text-sm m-0 leading-snug">
@@ -388,14 +388,14 @@ layout: default
       <p class="muted text-sm m-0">New packages started from an existing folder, then hand-cleaned.</p>
     </div>
   </div>
-  <div class="nx-panel flex gap-4 items-start">
+  <div v-click class="nx-panel flex gap-4 items-start">
     <span class="nx-num mt-1">02</span>
     <div>
       <div class="font-semibold">Error-prone path updates</div>
       <p class="muted text-sm m-0">TypeScript path aliases and project configs needed careful, manual edits.</p>
     </div>
   </div>
-  <div class="nx-panel-sky flex gap-4 items-start">
+  <div v-click class="nx-panel-sky flex gap-4 items-start">
     <span class="nx-num mt-1">→</span>
     <div>
       <div class="font-semibold">Opportunity: templating & automation</div>
@@ -417,31 +417,31 @@ layout: default
 # The Roadmap
 
 <div class="grid grid-cols-5 gap-3 mt-10">
-  <div class="nx-timeline-step">
+  <div v-click class="nx-timeline-step">
     <div class="nx-panel h-full">
       <div class="nx-num mb-2">01</div>
       <div class="font-semibold text-sm leading-snug">Project Discovery & <code>project.json</code> Onboarding</div>
     </div>
   </div>
-  <div class="nx-timeline-step">
+  <div v-click class="nx-timeline-step">
     <div class="nx-panel h-full">
       <div class="nx-num mb-2">02</div>
       <div class="font-semibold text-sm leading-snug">Unified Naming Conventions</div>
     </div>
   </div>
-  <div class="nx-timeline-step">
+  <div v-click class="nx-timeline-step">
     <div class="nx-panel h-full">
       <div class="nx-num mb-2">03</div>
       <div class="font-semibold text-sm leading-snug">Strategic Tagging<br><code>scope</code> & <code>type</code></div>
     </div>
   </div>
-  <div class="nx-timeline-step">
+  <div v-click class="nx-timeline-step">
     <div class="nx-panel h-full">
       <div class="nx-num mb-2">04</div>
       <div class="font-semibold text-sm leading-snug">Strict Module Boundaries</div>
     </div>
   </div>
-  <div class="nx-timeline-step">
+  <div v-click class="nx-timeline-step">
     <div class="nx-panel h-full">
       <div class="nx-num mb-2">05</div>
       <div class="font-semibold text-sm leading-snug">Automated Scaffolding Scripts</div>
@@ -470,7 +470,7 @@ layout: default
       lint, test, build, and more — visible to the Nx engine.
     </p>
   </div>
-  <div class="nx-panel">
+  <div v-click class="nx-panel">
     <div class="nx-badge mb-3">Step 2</div>
     <div class="font-semibold text-lg mb-2">Predictable naming</div>
     <p class="muted text-sm m-0 leading-snug">
@@ -479,7 +479,7 @@ layout: default
   </div>
 </div>
 
-<div class="nx-panel-emerald mt-5">
+<div v-click class="nx-panel-emerald mt-5">
   <div class="text-sm muted mb-1">Result</div>
   <div class="text-lg font-semibold">
     100% visibility for <code>nx affected</code> · intuitive CLI commands
@@ -510,12 +510,12 @@ layout: default
         <span class="nx-badge">util</span>
       </div>
     </div>
-    <div class="nx-panel">
+    <div v-click class="nx-panel">
       <div class="font-mono text-sm nx-indigo mb-2">scope:*</div>
       <p class="muted text-sm m-0">Domain boundaries that keep ownership and dependency direction clear.</p>
     </div>
   </div>
-  <div class="nx-panel-sky h-full flex flex-col justify-center">
+  <div v-click class="nx-panel-sky h-full flex flex-col justify-center">
     <div class="font-semibold text-lg mb-3">@nx/enforce-module-boundaries</div>
     <p class="muted text-sm leading-snug m-0">
       Illegal imports fail in the IDE and at lint time —
@@ -548,12 +548,12 @@ layout: default
 </div>
 
 <div class="grid grid-cols-2 gap-5 mt-5">
-  <div class="nx-panel">
+  <div v-click class="nx-panel">
     <div class="text-sm muted mb-2">Before</div>
     <div class="text-2xl font-semibold">~10 minutes</div>
     <p class="muted text-sm m-0 mt-1">Manual copy, clean, wire, hope</p>
   </div>
-  <div class="nx-panel-emerald">
+  <div v-click class="nx-panel-emerald">
     <div class="text-sm muted mb-2">After</div>
     <div class="text-2xl font-semibold nx-emerald">~2 seconds</div>
     <p class="muted text-sm m-0 mt-1">Standardized, tagged, ready to use</p>
@@ -581,22 +581,22 @@ layout: default
     </tr>
   </thead>
   <tbody>
-    <tr>
+    <tr v-click>
       <td class="font-semibold">Impact Analysis</td>
       <td class="nx-compare-before">Unpredictable triggers</td>
       <td class="nx-compare-after">100% accurate <code>nx affected</code></td>
     </tr>
-    <tr>
+    <tr v-click>
       <td class="font-semibold">Pipeline Speed</td>
       <td class="nx-compare-before">Redundant task executions</td>
       <td class="nx-compare-after">Optimized runs + robust caching</td>
     </tr>
-    <tr>
+    <tr v-click>
       <td class="font-semibold">Architecture</td>
       <td class="nx-compare-before">Tangled dependencies</td>
       <td class="nx-compare-after">Clear, layered, lint-enforced boundaries</td>
     </tr>
-    <tr>
+    <tr v-click>
       <td class="font-semibold">DX</td>
       <td class="nx-compare-before">Manual copying & config edits</td>
       <td class="nx-compare-after">One-command automated scaffolding</td>
@@ -618,21 +618,21 @@ class: text-left
 # Key takeaways
 
 <div class="mt-6 space-y-3 max-w-195">
-  <div class="nx-panel flex gap-4 items-start">
+  <div v-click class="nx-panel flex gap-4 items-start">
     <span class="nx-num">1</span>
     <span>Tooling needs intentional architecture to deliver its true ROI.</span>
   </div>
-  <div class="nx-panel flex gap-4 items-start">
+  <div v-click class="nx-panel flex gap-4 items-start">
     <span class="nx-num">2</span>
     <span>Codify architectural rules into the linter — not tribal knowledge.</span>
   </div>
-  <div class="nx-panel flex gap-4 items-start">
+  <div v-click class="nx-panel flex gap-4 items-start">
     <span class="nx-num">3</span>
     <span>Make the standardized path the easiest path for developers.</span>
   </div>
 </div>
 
-<div class="mt-8 text-xl font-semibold nx-accent">
+<div v-click class="mt-8 text-xl font-semibold nx-accent">
   Open floor — questions & shared experiences welcome.
 </div>
 
