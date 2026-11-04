@@ -21,7 +21,7 @@ presenter: true
 record: dev
 twoslash: false
 wakeLock: true
-duration: 35min
+duration: 40min
 timer: countdown
 defaults:
   layout: default
@@ -45,6 +45,7 @@ class: text-left
 </div>
 
 <div class="mt-12 flex gap-8 text-sm muted">
+  <div>Why Monorepo · Why Nx</div>
   <div>Project Graph</div>
   <div>Affected & Caching</div>
   <div>Boundaries · Generators</div>
@@ -52,6 +53,203 @@ class: text-left
 
 <!--
 Open by framing this as a maturity story: we already adopted Nx; now we unlock the enterprise mechanics that match how the codebase and team have grown.
+-->
+
+---
+layout: default
+---
+
+<div class="nx-kicker">Start with why</div>
+
+# Why a monorepo?
+
+<div class="mt-3 text-lg muted leading-snug">
+  One repository, many projects — sharing code, tooling, and visibility.
+</div>
+
+<div class="grid grid-cols-2 gap-3 mt-5">
+  <div v-click class="nx-panel">
+    <div class="font-semibold mb-1"><span class="nx-accent">Atomic changes</span> · one PR, every consumer</div>
+    <p class="muted text-sm m-0 leading-snug">Update a library and all of its consumers together — no chains of version bumps.</p>
+  </div>
+  <div v-click class="nx-panel">
+    <div class="font-semibold mb-1"><span class="nx-accent">Code sharing</span> · no publishing</div>
+    <p class="muted text-sm m-0 leading-snug">UI kits, API clients, and types are imported directly — no internal npm release cycle.</p>
+  </div>
+  <div v-click class="nx-panel">
+    <div class="font-semibold mb-1"><span class="nx-accent">Consistency</span> · one toolchain</div>
+    <p class="muted text-sm m-0 leading-snug">Shared lint, test, TypeScript, and CI configuration — the same conventions everywhere.</p>
+  </div>
+  <div v-click class="nx-panel">
+    <div class="font-semibold mb-1"><span class="nx-accent">Visibility</span> · safe refactors</div>
+    <p class="muted text-sm m-0 leading-snug">See every consumer before changing an API; cross-project refactors land in a single pass.</p>
+  </div>
+</div>
+
+<div v-click class="nx-panel-sky mt-3 text-sm">
+  A monorepo is <span class="nx-accent font-semibold">not a monolith</span> — projects stay independently buildable, testable, and deployable.
+</div>
+
+<!--
+Set the baseline before talking about tools. The value is co-location plus shared standards — not one giant app.
+-->
+
+---
+layout: default
+---
+
+<div class="nx-kicker">Start with why</div>
+
+# When should we choose a monorepo?
+
+<div class="grid grid-cols-2 gap-5 mt-6">
+  <div v-click class="nx-panel-emerald">
+    <div class="font-semibold text-lg mb-3 nx-emerald">A strong fit when…</div>
+    <ul class="text-sm space-y-2 m-0">
+      <li>Several apps share code — UI kits, API clients, domain types</li>
+      <li>Changes regularly span more than one project</li>
+      <li>One organization wants shared standards and a single toolchain</li>
+      <li>CI should answer “what does this change affect?” in one place</li>
+    </ul>
+  </div>
+  <div v-click class="nx-panel">
+    <div class="font-semibold text-lg mb-3">Think twice when…</div>
+    <ul class="text-sm space-y-2 m-0">
+      <li>Projects are unrelated and share little or no code</li>
+      <li>Strict access isolation is required per codebase</li>
+      <li>Stacks and release cadences have no meaningful overlap</li>
+      <li>There is no plan to invest in build tooling as it grows</li>
+    </ul>
+  </div>
+</div>
+
+<div v-click class="nx-panel-indigo mt-5 text-lg font-semibold leading-snug">
+  Choosing a monorepo is choosing to co-locate —
+  <span class="nx-indigo">the build system is what lets it scale.</span>
+</div>
+
+<!--
+The last “think twice” bullet is the bridge: without a smart build system, a growing monorepo gets slower with every project.
+-->
+
+---
+layout: default
+---
+
+<div class="nx-kicker">The tooling landscape</div>
+
+# Workspaces vs Turborepo vs Nx
+
+<div class="mt-2 text-sm muted">All three build on npm / pnpm / yarn workspaces for installing and linking packages.</div>
+
+<table class="nx-table mt-4">
+  <thead>
+    <tr>
+      <th>Capability</th>
+      <th>Plain workspaces</th>
+      <th>Turborepo</th>
+      <th>Nx</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr v-click>
+      <td class="font-semibold">Task orchestration</td>
+      <td class="nx-compare-before">Basic (<code>pnpm -r</code>)</td>
+      <td>Task pipelines</td>
+      <td class="nx-compare-after">Task graph + parallelism</td>
+    </tr>
+    <tr v-click>
+      <td class="font-semibold">Local & remote caching</td>
+      <td class="nx-compare-before">—</td>
+      <td>Yes</td>
+      <td class="nx-compare-after">Yes</td>
+    </tr>
+    <tr v-click>
+      <td class="font-semibold">Changed-only runs</td>
+      <td class="nx-compare-before">pnpm filters only</td>
+      <td><code>--affected</code></td>
+      <td class="nx-compare-after"><code>nx affected</code></td>
+    </tr>
+    <tr v-click>
+      <td class="font-semibold">Dependency graph source</td>
+      <td class="nx-compare-before"><code>package.json</code></td>
+      <td><code>package.json</code></td>
+      <td class="nx-compare-after"><code>package.json</code> + source imports</td>
+    </tr>
+    <tr v-click>
+      <td class="font-semibold">Module boundaries</td>
+      <td class="nx-compare-before">—</td>
+      <td>Newer, package-level</td>
+      <td class="nx-compare-after">Tags + lint rule in the IDE</td>
+    </tr>
+    <tr v-click>
+      <td class="font-semibold">Code generators</td>
+      <td class="nx-compare-before">—</td>
+      <td>Basic (<code>turbo gen</code>)</td>
+      <td class="nx-compare-after">Generators + plugins</td>
+    </tr>
+    <tr v-click>
+      <td class="font-semibold">Automated upgrades</td>
+      <td class="nx-compare-before">—</td>
+      <td>Turbo config codemods</td>
+      <td class="nx-compare-after"><code>nx migrate</code> across frameworks</td>
+    </tr>
+  </tbody>
+</table>
+
+<!--
+Be fair: each tool is right for some repos. Walk row by row — the gap widens as we move from speed (caching) to architecture (boundaries, generators, migrations).
+-->
+
+---
+layout: default
+---
+
+<div class="nx-kicker">Our choice</div>
+
+# Why Nx for this repository?
+
+<div class="grid grid-cols-3 gap-4 mt-6">
+  <div v-click class="nx-panel">
+    <div class="nx-num mb-2">01</div>
+    <div class="font-semibold text-lg mb-2">Sees our real dependencies</div>
+    <p class="muted text-sm leading-snug m-0">
+      Our libraries are wired through <code>tsconfig.base.json</code> path aliases. Nx reads source imports, so affected runs and caching follow the actual code.
+    </p>
+  </div>
+  <div v-click class="nx-panel">
+    <div class="nx-num mb-2">02</div>
+    <div class="font-semibold text-lg mb-2">Architecture as policy</div>
+    <p class="muted text-sm leading-snug m-0">
+      Tags plus <code>@nx/enforce-module-boundaries</code> turn layering rules into lint errors developers see before committing.
+    </p>
+  </div>
+  <div v-click class="nx-panel">
+    <div class="nx-num mb-2">03</div>
+    <div class="font-semibold text-lg mb-2">Evolution built in</div>
+    <p class="muted text-sm leading-snug m-0">
+      Generators standardize new libraries, <code>nx migrate</code> handles upgrades with codemods, and <code>nx release</code> covers versioning.
+    </p>
+  </div>
+</div>
+
+<div v-click class="grid grid-cols-2 gap-4 mt-5 text-sm">
+  <div class="nx-panel">
+    <span class="font-semibold">Turborepo</span>
+    <span class="muted"> — a lean, excellent task runner for package-based JavaScript repos.</span>
+  </div>
+  <div class="nx-panel">
+    <span class="font-semibold">Plain workspaces</span>
+    <span class="muted"> — enough for a handful of packages without heavy CI needs.</span>
+  </div>
+</div>
+
+<div v-click class="mt-5 text-lg font-semibold nx-accent">
+  We needed graph accuracy, guardrails, and automation in one tool.
+</div>
+
+<!--
+Close the “why” section: Nx was already the right choice — the rest of the talk is about using what it offers.
 -->
 
 ---
