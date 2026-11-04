@@ -7,7 +7,7 @@ info: |
 highlighter: shiki
 colorSchema: dark
 transition: fade
-clickAnimation: fade,up
+clickAnimation: fade-in,up
 lineNumbers: false
 drawings:
   persist: false
@@ -62,20 +62,20 @@ layout: default
 
 # What happens when a Monorepo naturally scales?
 
-<div class="mt-8 space-y-3" v-clicks>
-  <div class="nx-panel flex items-center gap-4 text-lg">
+<div class="mt-8 space-y-3">
+  <div v-click class="nx-panel flex items-center gap-4 text-lg">
     <span class="text-2xl">⏳</span>
     <span>Longer CI pipeline waiting times</span>
   </div>
-  <div class="nx-panel flex items-center gap-4 text-lg">
+  <div v-click class="nx-panel flex items-center gap-4 text-lg">
     <span class="text-2xl">🔍</span>
     <span>Difficulty tracking hidden inter-module dependencies</span>
   </div>
-  <div class="nx-panel flex items-center gap-4 text-lg">
+  <div v-click class="nx-panel flex items-center gap-4 text-lg">
     <span class="text-2xl">📁</span>
     <span>Friction and overhead in manually setting up new packages</span>
   </div>
-  <div class="nx-panel flex items-center gap-4 text-lg">
+  <div v-click class="nx-panel flex items-center gap-4 text-lg">
     <span class="text-2xl">⚙️</span>
     <span>Re-running redundant tasks for untouched areas</span>
   </div>
