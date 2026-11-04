@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "slidev --open --port 3030 --remote",
     "build": "slidev build",
-    "export": "slidev export"
+    "export": "slidev export",
+    "dev:nx": "slidev nx-presentation.md --open --port 3031 --remote",
+    "build:nx": "slidev build nx-presentation.md --out dist-nx",
+    "export:nx": "slidev export nx-presentation.md"
   },
   "dependencies": {
     "@slidev/cli": "^53.0.0",

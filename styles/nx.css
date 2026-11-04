@@ -1,0 +1,160 @@
+/* Nx presentation accents — additive; does not alter the Caches deck look. */
+
+:root {
+  --nx-accent: #7dd3fc;
+  --nx-accent-dim: rgba(125, 211, 252, 0.14);
+  --nx-indigo: #818cf8;
+  --nx-indigo-dim: rgba(129, 140, 248, 0.14);
+  --nx-emerald: #34d399;
+  --nx-emerald-dim: rgba(52, 211, 153, 0.12);
+  --nx-line: #334155;
+}
+
+.nx-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--nx-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.nx-accent {
+  color: var(--nx-accent);
+}
+
+.nx-indigo {
+  color: var(--nx-indigo);
+}
+
+.nx-emerald {
+  color: var(--nx-emerald);
+}
+
+.nx-panel {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.92));
+  border: 1px solid var(--nx-line);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+}
+
+.nx-panel-sky {
+  background: var(--nx-accent-dim);
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+}
+
+.nx-panel-indigo {
+  background: var(--nx-indigo-dim);
+  border: 1px solid rgba(129, 140, 248, 0.32);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+}
+
+.nx-panel-emerald {
+  background: var(--nx-emerald-dim);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+}
+
+.nx-num {
+  font-family: var(--slidev-font-mono);
+  color: var(--nx-accent);
+  font-size: 0.9rem;
+}
+
+.nx-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: rgba(125, 211, 252, 0.12);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  color: var(--nx-accent);
+}
+
+.nx-timeline-step {
+  position: relative;
+  padding-top: 1.4rem;
+}
+
+.nx-timeline-step::before {
+  content: '';
+  position: absolute;
+  top: 0.35rem;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(125, 211, 252, 0.55), rgba(129, 140, 248, 0.35));
+}
+
+.nx-timeline-step::after {
+  content: '';
+  position: absolute;
+  top: 0.15rem;
+  left: 0;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 99px;
+  background: var(--nx-accent);
+  box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.2);
+}
+
+.nx-compare-before {
+  color: #94a3b8;
+}
+
+.nx-compare-after {
+  color: var(--nx-emerald);
+}
+
+.nx-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.92rem;
+}
+
+.nx-table th {
+  text-align: left;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--nx-line);
+}
+
+.nx-table td {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.65);
+  vertical-align: top;
+}
+
+.nx-table tr:last-child td {
+  border-bottom: none;
+}
+
+.nx-hero-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.7rem;
+  background: linear-gradient(135deg, rgba(125, 211, 252, 0.25), rgba(129, 140, 248, 0.2));
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  color: var(--nx-accent);
+  font-family: var(--slidev-font-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.04em;
+}
