@@ -8,7 +8,10 @@
     "export": "slidev export",
     "dev:nx": "slidev nx-presentation.md --open --port 3031 --remote",
     "build:nx": "slidev build nx-presentation.md --out dist-nx",
-    "export:nx": "slidev export nx-presentation.md"
+    "export:nx": "slidev export nx-presentation.md",
+    "dev:scale": "slidev scalability.md --open --port 3032 --remote",
+    "build:scale": "slidev build scalability.md --out dist-scale",
+    "export:scale": "slidev export scalability.md"
   },
   "dependencies": {
     "@slidev/cli": "^53.0.0",

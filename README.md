@@ -28,6 +28,18 @@ Put **presenter view on your laptop** and **the audience view on the projector**
 
 Keep **hits/misses**, **strategies**, **invalidation**, and **stampede**. Compress eviction and CDN from the overview.
 
+## Scalability deck (Persian-narrated video)
+
+`scalability.md` is a separate 24-slide deck: English on-slide text, Persian presenter notes on every slide.
+
+```bash
+pnpm dev:scale     # http://localhost:3032 (notes: press p)
+pnpm build:scale   # static build into dist-scale/
+pnpm export:scale  # PDF/PNG export
+```
+
+Diagrams use the shared `ScGlyph` / `ScArrow` SVG components (`components/`) and styles scoped to `.sc` in `styles/scalability.css`. Set `section: Name` in a slide's frontmatter to show a section marker in the footer.
+
 ## Export a PDF later
 
 ```bash

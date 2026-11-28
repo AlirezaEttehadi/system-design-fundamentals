@@ -1,0 +1,406 @@
+/* Scalability deck — additive, every rule is scoped to `.sc` (set via `class: sc` per slide). */
+
+.sc {
+  --sc-user: #7dd3fc;
+  --sc-lb: #5eead4;
+  --sc-app: #a5b4fc;
+  --sc-db: #f4c14a;
+  --sc-cache: #fb7185;
+  --sc-queue: #d8b4fe;
+  --sc-worker: #34d399;
+  --sc-storage: #fb923c;
+  --sc-bad: #f87171;
+  --sc-good: #34d399;
+  --sc-line: #2a3f5c;
+  --sc-ink: #eaf0f8;
+  --sc-muted: #93a6bd;
+  padding-top: 2rem !important;
+  padding-bottom: 3rem !important;
+}
+
+/* Keep the header at the top and vertically centre the diagram/body below it. */
+.sc.default {
+  display: flex;
+  flex-direction: column;
+}
+
+.sc.default > .sc-kicker,
+.sc.default > .sc-chip {
+  align-self: flex-start;
+}
+
+.sc.default > :is(.sc-kicker, h1, .sc-lead) + :not(.sc-kicker):not(h1):not(.sc-lead) {
+  margin-top: auto;
+}
+
+.sc.default > :last-child {
+  margin-bottom: auto;
+}
+
+.sc h1 {
+  font-size: 2.35rem;
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+}
+
+.sc .sc-kicker {
+  display: inline-block;
+  color: var(--cache-gold);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.sc .sc-lead {
+  font-size: 1.3rem;
+  line-height: 1.3;
+  color: var(--sc-muted);
+  margin: 0 0 0.6rem;
+}
+
+.sc .sc-lead b {
+  color: var(--sc-ink);
+  font-weight: 600;
+}
+
+.sc .sc-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sc .sc-svg text {
+  font-family: inherit;
+}
+
+.sc .sc-mono {
+  font-family: var(--slidev-font-mono, monospace) !important;
+}
+
+/* ---------- Chips & cards ---------- */
+
+.sc .sc-chips {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.sc .sc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--sc-line);
+  background: rgba(21, 35, 56, 0.9);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--sc-ink);
+  white-space: nowrap;
+}
+
+.sc .sc-chip.sc-step {
+  border-radius: 12px;
+}
+
+.sc .sc-chip .n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 99px;
+  background: var(--cache-gold);
+  color: #0a141f;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.sc .sc-chip.bad {
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(248, 113, 113, 0.12);
+  color: #fecaca;
+}
+
+.sc .sc-chip.good {
+  border-color: rgba(52, 211, 153, 0.5);
+  background: rgba(52, 211, 153, 0.12);
+  color: #a7f3d0;
+}
+
+.sc .sc-chip.gold {
+  border-color: rgba(244, 193, 74, 0.5);
+  background: rgba(244, 193, 74, 0.12);
+  color: #fde68a;
+}
+
+.sc .sc-chip.teal {
+  border-color: rgba(94, 234, 212, 0.45);
+  background: rgba(94, 234, 212, 0.1);
+  color: #99f6e4;
+}
+
+.sc .sc-card {
+  background: linear-gradient(180deg, rgba(21, 35, 56, 0.92), rgba(16, 27, 43, 0.92));
+  border: 1px solid var(--sc-line);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+}
+
+.sc .sc-card.bad {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(248, 113, 113, 0.08);
+}
+
+.sc .sc-card.good {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(52, 211, 153, 0.08);
+}
+
+.sc .sc-card-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--sc-ink);
+}
+
+.sc .sc-card-sub {
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--sc-muted);
+  margin-top: 0.3rem;
+}
+
+.sc .sc-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.sc .sc-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+
+.sc .sc-center {
+  text-align: center;
+}
+
+/* ---------- Tables ---------- */
+
+.sc .sc-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 1.15rem;
+}
+
+.sc .sc-table th {
+  text-align: left;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+  padding: 0.5rem 0.9rem;
+  border-bottom: 1px solid var(--sc-line);
+}
+
+.sc .sc-table td {
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid rgba(42, 63, 92, 0.6);
+  line-height: 1.2;
+  color: var(--sc-ink);
+}
+
+.sc .sc-table td:first-child {
+  font-weight: 700;
+  color: var(--sc-muted);
+  width: 26%;
+}
+
+.sc .sc-table tr:last-child td {
+  border-bottom: none;
+}
+
+.sc .sc-table th.up,
+.sc .sc-table td.up {
+  color: var(--sc-app);
+}
+
+.sc .sc-table th.out,
+.sc .sc-table td.out {
+  color: var(--sc-lb);
+}
+
+/* ---------- Meter (slide 7) ---------- */
+
+.sc .sc-meter {
+  display: flex;
+  gap: 6px;
+  margin-top: 0.9rem;
+}
+
+.sc .sc-meter span {
+  flex: 1;
+  height: 14px;
+  border-radius: 4px;
+  background: rgba(147, 166, 189, 0.18);
+}
+
+.sc .sc-meter.lv1 span:nth-child(-n + 1) {
+  background: var(--sc-good);
+}
+
+.sc .sc-meter.lv2 span:nth-child(-n + 2) {
+  background: var(--cache-gold);
+}
+
+.sc .sc-meter.lv3 span:nth-child(-n + 3) {
+  background: var(--sc-bad);
+}
+
+/* ---------- Pros/cons list ---------- */
+
+.sc .sc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.sc .sc-list {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+.sc .sc-list .item {
+  padding: 0.6rem 0.9rem 0.6rem 2.4rem !important;
+  position: relative;
+  border-radius: 12px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.15;
+  background: rgba(7, 16, 24, 0.55);
+}
+
+.sc .sc-list .item::before {
+  content: '' !important;
+  position: absolute;
+  left: 0.9rem !important;
+  top: 50% !important;
+  width: 0.8rem !important;
+  height: 0.8rem !important;
+  margin-top: -0.4rem;
+  border-radius: 99px;
+}
+
+.sc .sc-list.pros .item::before {
+  background: var(--sc-good) !important;
+}
+
+.sc .sc-list.cons .item::before {
+  background: var(--sc-bad) !important;
+}
+
+/* ---------- Symptom rows (slide 4) ---------- */
+
+.sc .sc-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  background: rgba(248, 113, 113, 0.08);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.sc .sc-row .dot {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 99px;
+  background: var(--sc-bad);
+  flex: none;
+}
+
+.sc .sc-gauge {
+  margin-left: auto;
+  width: 5.5rem;
+  height: 0.7rem;
+  border-radius: 99px;
+  background: rgba(147, 166, 189, 0.2);
+  overflow: hidden;
+}
+
+.sc .sc-gauge i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--sc-bad);
+}
+
+/* ---------- Big numbers ---------- */
+
+.sc .sc-big {
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--sc-ink);
+}
+
+.sc .sc-big small {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--sc-muted);
+  margin-left: 0.3rem;
+}
+
+/* ---------- Cover ---------- */
+
+.sc.cover h1 {
+  font-size: 4.6rem;
+  line-height: 1;
+}
+
+.sc .sc-in {
+  animation: sc-in 0.5s ease backwards;
+  animation-delay: var(--d, 0s);
+}
+
+@media print {
+  .sc .sc-in {
+    animation: none;
+  }
+}
+
+@keyframes sc-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Footer section marker ---------- */
+
+.deck-footer .sec {
+  margin-left: 0.8rem;
+  padding-left: 0.8rem;
+  border-left: 1px solid #2a3f5c;
+  color: #93a6bd;
+}
+
+/* ---------- Presenter notes: render each paragraph in its own direction ---------- */
+
+.slidev-note p,
+.slidev-note li {
+  unicode-bidi: plaintext;
+  text-align: start;
+  line-height: 1.9;
+}
