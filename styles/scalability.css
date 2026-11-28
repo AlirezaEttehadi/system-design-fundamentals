@@ -398,9 +398,14 @@
 
 /* ---------- Presenter notes: render each paragraph in its own direction ---------- */
 
-.slidev-note p,
-.slidev-note li {
-  unicode-bidi: plaintext;
-  text-align: start;
+/* Persian notes mix English terms. Pin the base direction to RTL so a
+   sentence that starts with an English word still reads right to left.
+   Scoped to dir="rtl" so the English notes in the other decks are untouched. */
+.slidev-note [dir='rtl'],
+.slidev-note [dir='rtl'] p,
+.slidev-note [dir='rtl'] li {
+  direction: rtl;
+  unicode-bidi: isolate;
+  text-align: right;
   line-height: 1.9;
 }
