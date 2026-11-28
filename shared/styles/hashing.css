@@ -1,0 +1,160 @@
+/* Consistent Hashing deck — additive, every rule is scoped to `.sc`. */
+
+/* Server chips: one colour per server, reused by every diagram and table. */
+.sc .srv {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.4rem;
+  padding: 0.08rem 0.55rem;
+  border-radius: 8px;
+  border: 1.5px solid currentColor;
+  font-family: var(--slidev-font-mono, monospace);
+  font-weight: 800;
+  font-size: 0.95em;
+  line-height: 1.3;
+  background: rgba(7, 16, 24, 0.55);
+}
+
+.sc .srv.s0 { color: #7dd3fc; }
+.sc .srv.s1 { color: #5eead4; }
+.sc .srv.s2 { color: #f4c14a; }
+.sc .srv.s3 { color: #d8b4fe; }
+.sc .srv.s4 { color: #fb923c; }
+.sc .srv.s5 { color: #34d399; }
+.sc .srv.gone { color: #f87171; border-style: dashed; }
+
+.sc .keyc {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(234, 240, 248, 0.1);
+  border: 1px solid rgba(234, 240, 248, 0.3);
+  font-family: var(--slidev-font-mono, monospace);
+  font-weight: 700;
+  color: var(--sc-ink);
+  font-size: 0.95em;
+}
+
+/* Tables where the first column is data, not a muted label. */
+.sc .sc-table.flat td:first-child {
+  width: auto;
+  color: var(--sc-ink);
+}
+
+.sc .sc-table.flat td,
+.sc .sc-table.flat th {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+  white-space: nowrap;
+}
+
+.sc .sc-table .moved td {
+  background: rgba(248, 113, 113, 0.09);
+}
+
+.sc .sc-table .added td {
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.sc .sc-table .arrow {
+  color: #6d829b;
+  padding: 0 0.3rem;
+}
+
+.sc .sc-table .mono,
+.sc .mono {
+  font-family: var(--slidev-font-mono, monospace);
+}
+
+.sc .formula {
+  font-family: var(--slidev-font-mono, monospace);
+  font-weight: 700;
+  color: var(--sc-ink);
+  letter-spacing: -0.01em;
+}
+
+.sc .flow-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sc .steps {
+  list-style: none;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.sc .steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.28rem 0.7rem !important;
+  border-radius: 10px;
+  background: rgba(7, 16, 24, 0.55);
+  border: 1px solid rgba(42, 63, 92, 0.8);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--sc-ink);
+}
+
+.sc .steps li::before {
+  display: none !important;
+}
+
+.sc .steps li .n {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 99px;
+  background: var(--cache-gold);
+  color: #0a141f;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.sc .bar-row {
+  display: grid;
+  grid-template-columns: 2.9rem 1fr 3rem;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sc .bar-track {
+  height: 0.95rem;
+  border-radius: 99px;
+  background: rgba(147, 166, 189, 0.14);
+  overflow: hidden;
+}
+
+.sc .bar-track i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+}
+
+/* Cache/partition bins (modulo slides). */
+.sc .bin {
+  border-radius: 12px;
+  border: 1px solid var(--sc-line);
+  background: rgba(16, 27, 43, 0.9);
+  padding: 0.45rem 0.4rem 0.5rem;
+  min-height: 7.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sc .bin .keyc {
+  min-width: 2.3rem;
+  justify-content: center;
+}

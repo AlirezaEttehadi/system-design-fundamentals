@@ -5,7 +5,7 @@ Slide decks for the System Design course, built with [Slidev](https://sli.dev/).
 ## Structure
 
 - `sessions/` — one deck per session, zero-padded to 3 digits so 100+ sessions stay in order (e.g. `sessions/003-scalability.md` or `sessions/003-scalability/slides.md`).
-- `shared/` — shared theme, styles (`styles/index.css`, `styles/scalability.css`), diagram components (`ScGlyph`, `ScArrow`), footer (`global-bottom.vue`), and Slidev/Vite setup loaded automatically for every session.
+- `shared/` — shared theme, styles (`styles/index.css`, `styles/scalability.css`, `styles/hashing.css`), diagram components (`ScGlyph`, `ScArrow`, and the hash-ring set `ScRing`, `ScRingArc`, `ScRingNode`), footer (`global-bottom.vue`), and Slidev/Vite setup loaded automatically for every session.
 
 ## Commands
 
