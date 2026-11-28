@@ -1,6 +1,5 @@
 packages:
   - .
-allowBuilds:
-  playwright-chromium: set this to true or false
+  - shared
 overrides:
   "@comark/markdown-it>markdown-it": 14.3.2

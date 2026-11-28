@@ -1,48 +1,36 @@
-# Caches
+# System Design Course
 
-A [Slidev](https://sli.dev/) talk from the Caches working doc. Dark deck, presenter notes on every slide, 50-minute timer.
+Slide decks for the System Design course, built with [Slidev](https://sli.dev/).
 
-## Present today
+## Structure
 
-The server is already running if you just generated this. Otherwise:
+- `sessions/` — one deck per session, zero-padded to 3 digits so 100+ sessions stay in order (e.g. `sessions/003-scalability.md` or `sessions/003-scalability/slides.md`).
+- `shared/` — shared theme, styles (`styles/index.css`, `styles/scalability.css`), diagram components (`ScGlyph`, `ScArrow`), footer (`global-bottom.vue`), and Slidev/Vite setup loaded automatically for every session.
+
+## Commands
 
 ```bash
 pnpm install
-pnpm dev
+
+pnpm sessions              # list all sessions
+pnpm dev 003               # run session 003 (also accepts "3" or "scalability")
+pnpm build 003             # static build into dist/003-scalability/
 ```
 
-Then:
+While presenting:
 
-| What | URL / key |
+| Action | URL / key |
 | --- | --- |
 | Audience view | http://localhost:3030 |
-| **Presenter notes + timer** | press `p` or http://localhost:3030/presenter/ |
-| Overview / skip around | press `o` |
+| Presenter notes + timer | press `p` or http://localhost:3030/presenter/ |
+| Overview | press `o` |
 | Fullscreen | press `f` |
 | Next / previous | Space or arrow keys |
-| Phone remote | the `remote control` URL printed in the terminal |
 
-Put **presenter view on your laptop** and **the audience view on the projector**.
+## Adding a new session
 
-## If you are short on time
-
-Keep **hits/misses**, **strategies**, **invalidation**, and **stampede**. Compress eviction and CDN from the overview.
-
-## Scalability deck (Persian-narrated video)
-
-`scalability.md` is a separate 24-slide deck: English on-slide text, Persian presenter notes on every slide.
+Create a new file in `sessions/`, for example `sessions/004-load-balancing.md`, and run:
 
 ```bash
-pnpm dev:scale     # http://localhost:3032 (notes: press p)
-pnpm build:scale   # static build into dist-scale/
-pnpm export:scale  # PDF/PNG export
-```
-
-Diagrams use the shared `ScGlyph` / `ScArrow` SVG components (`components/`) and styles scoped to `.sc` in `styles/scalability.css`. Set `section: Name` in a slide's frontmatter to show a section marker in the footer.
-
-## Export a PDF later
-
-```bash
-pnpm add -D playwright-chromium
-pnpm export
+pnpm dev 004
 ```

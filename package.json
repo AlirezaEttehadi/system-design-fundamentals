@@ -1,19 +1,21 @@
 {
-  "name": "caches-slides",
+  "name": "system-design-course",
   "type": "module",
   "private": true,
+  "slidev": {
+    "addons": [
+      "@system-design/shared"
+    ]
+  },
   "scripts": {
-    "dev": "slidev --open --port 3030 --remote",
-    "build": "slidev build",
-    "export": "slidev export",
-    "dev:nx": "slidev nx-presentation.md --open --port 3031 --remote",
-    "build:nx": "slidev build nx-presentation.md --out dist-nx",
-    "dev:scale": "slidev scalability.md --open --port 3032 --remote",
-    "build:scale": "slidev build scalability.md --out dist-scale"
+    "dev": "node scripts/run-session.mjs dev",
+    "build": "node scripts/run-session.mjs build",
+    "sessions": "node scripts/run-session.mjs list"
   },
   "dependencies": {
     "@slidev/cli": "^53.0.0",
     "@slidev/theme-default": "latest",
+    "@system-design/shared": "workspace:*",
     "vue": "^3.5.33"
   }
 }

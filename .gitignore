@@ -3,5 +3,3 @@ node_modules
 dist
 *.local
 .slidev
-dist-nx
-dist-scale

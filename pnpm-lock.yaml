@@ -17,9 +17,14 @@ importers:
       '@slidev/theme-default':
         specifier: latest
         version: 0.25.0
+      '@system-design/shared':
+        specifier: workspace:*
+        version: link:shared
       vue:
         specifier: ^3.5.33
         version: 3.5.46(typescript@6.0.3)
+
+  shared: {}
 
 packages:
 
