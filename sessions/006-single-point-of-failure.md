@@ -52,7 +52,7 @@ A <b>SPOF</b> can be a component, dependency, process, or decision point.
 <g class="sc-in" style="--d:.1s">
 <circle cx="240" cy="170" r="72" fill="rgba(248,113,113,0.08)" stroke="rgba(248,113,113,0.45)" stroke-width="2" stroke-dasharray="6 6" />
 <rect x="195" y="70" width="90" height="24" rx="12" fill="rgba(248,113,113,0.2)" stroke="#f87171" stroke-width="1.5" />
-<text x="240" y="86" text-anchor="middle" fill="#fecaca" font-size="12" font-weight="800" letter-spacing="1.2">SPOF</text>
+<text x="240" y="86" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="800" letter-spacing="1.2">SPOF</text>
 </g>
 <g class="sc-in" style="--d:.25s">
 <ScGlyph kind="user" :x="70" :y="170" :scale="0.82" label="Users" :labelSize="14" />
@@ -65,7 +65,7 @@ A <b>SPOF</b> can be a component, dependency, process, or decision point.
 </g>
 <g class="sc-in" style="--d:.45s">
 <rect x="82" y="286" width="316" height="32" rx="10" fill="rgba(16,27,43,0.9)" stroke="#2a3f5c" stroke-width="1.5" />
-<text x="240" y="306" text-anchor="middle" fill="#93a6bd" font-size="12.5" font-weight="600">If this single node fails, healthy servers stay unreachable</text>
+<text x="240" y="306" text-anchor="middle" fill="#93a6bd" style="font-size: 12.5px" font-weight="600">If this single node fails, healthy servers stay unreachable</text>
 </g>
 </svg>
 </div>
@@ -102,52 +102,52 @@ section: Foundations
 <g v-click="1">
 <rect x="10" y="28" width="218" height="168" rx="16" fill="rgba(21,35,56,0.92)" stroke="#5eead4" stroke-width="2" />
 <circle cx="42" cy="60" r="16" fill="#5eead4" />
-<text x="42" y="65" text-anchor="middle" fill="#071018" font-size="14" font-weight="800">1</text>
-<text x="68" y="65" fill="#99f6e4" font-size="13" font-weight="700" letter-spacing="1">DEPENDENCY</text>
-<text x="28" y="106" fill="#eaf0f8" font-size="18" font-weight="700">A critical path</text>
-<text x="28" y="130" fill="#eaf0f8" font-size="18" font-weight="700">depends on it</text>
-<text x="28" y="164" fill="#93a6bd" font-size="13">Part of a core user flow</text>
-<text x="28" y="182" fill="#93a6bd" font-size="13">or essential operation</text>
+<text x="42" y="65" text-anchor="middle" fill="#071018" style="font-size: 14px" font-weight="800">1</text>
+<text x="68" y="65" fill="#99f6e4" style="font-size: 13px" font-weight="700" letter-spacing="1">DEPENDENCY</text>
+<text x="28" y="106" fill="#eaf0f8" style="font-size: 18px" font-weight="700">A critical path</text>
+<text x="28" y="130" fill="#eaf0f8" style="font-size: 18px" font-weight="700">depends on it</text>
+<text x="28" y="164" fill="#93a6bd" style="font-size: 13px">Part of a core user flow</text>
+<text x="28" y="182" fill="#93a6bd" style="font-size: 13px">or essential operation</text>
 </g>
 
 <!-- Plus 1->2 -->
 <g v-click="2">
 <circle cx="250" cy="112" r="14" fill="rgba(244,193,74,0.16)" stroke="#f4c14a" stroke-width="1.8" />
-<text x="250" y="117" text-anchor="middle" fill="#f4c14a" font-size="18" font-weight="800">+</text>
+<text x="250" y="117" text-anchor="middle" fill="#f4c14a" style="font-size: 18px" font-weight="800">+</text>
 
 <!-- Step 2 -->
 <rect x="272" y="28" width="218" height="168" rx="16" fill="rgba(21,35,56,0.92)" stroke="#f4c14a" stroke-width="2" />
 <circle cx="304" cy="60" r="16" fill="#f4c14a" />
-<text x="304" y="65" text-anchor="middle" fill="#071018" font-size="14" font-weight="800">2</text>
-<text x="330" y="65" fill="#fde68a" font-size="13" font-weight="700" letter-spacing="1">NO FALLBACK</text>
-<text x="290" y="106" fill="#eaf0f8" font-size="18" font-weight="700">No working</text>
-<text x="290" y="130" fill="#eaf0f8" font-size="18" font-weight="700">alternative</text>
-<text x="290" y="164" fill="#93a6bd" font-size="13">No failover, standby, or</text>
-<text x="290" y="182" fill="#93a6bd" font-size="13">degraded path takes over</text>
+<text x="304" y="65" text-anchor="middle" fill="#071018" style="font-size: 14px" font-weight="800">2</text>
+<text x="330" y="65" fill="#fde68a" style="font-size: 13px" font-weight="700" letter-spacing="1">NO FALLBACK</text>
+<text x="290" y="106" fill="#eaf0f8" style="font-size: 18px" font-weight="700">No working</text>
+<text x="290" y="130" fill="#eaf0f8" style="font-size: 18px" font-weight="700">alternative</text>
+<text x="290" y="164" fill="#93a6bd" style="font-size: 13px">No failover, standby, or</text>
+<text x="290" y="182" fill="#93a6bd" style="font-size: 13px">degraded path takes over</text>
 </g>
 
 <!-- Plus 2->3 -->
 <g v-click="3">
 <circle cx="512" cy="112" r="14" fill="rgba(244,193,74,0.16)" stroke="#f4c14a" stroke-width="1.8" />
-<text x="512" y="117" text-anchor="middle" fill="#f4c14a" font-size="18" font-weight="800">+</text>
+<text x="512" y="117" text-anchor="middle" fill="#f4c14a" style="font-size: 18px" font-weight="800">+</text>
 
 <!-- Step 3 -->
 <rect x="534" y="28" width="218" height="168" rx="16" fill="rgba(21,35,56,0.92)" stroke="#fb923c" stroke-width="2" />
 <circle cx="566" cy="60" r="16" fill="#fb923c" />
-<text x="566" y="65" text-anchor="middle" fill="#071018" font-size="14" font-weight="800">3</text>
-<text x="592" y="65" fill="#fed7aa" font-size="13" font-weight="700" letter-spacing="1">IMPACT</text>
-<text x="552" y="106" fill="#eaf0f8" font-size="18" font-weight="700">Unacceptable</text>
-<text x="552" y="130" fill="#eaf0f8" font-size="18" font-weight="700">impact</text>
-<text x="552" y="164" fill="#93a6bd" font-size="13">Outage or disruption</text>
-<text x="552" y="182" fill="#93a6bd" font-size="13">exceeds acceptable risk</text>
+<text x="566" y="65" text-anchor="middle" fill="#071018" style="font-size: 14px" font-weight="800">3</text>
+<text x="592" y="65" fill="#fed7aa" style="font-size: 13px" font-weight="700" letter-spacing="1">IMPACT</text>
+<text x="552" y="106" fill="#eaf0f8" style="font-size: 18px" font-weight="700">Unacceptable</text>
+<text x="552" y="130" fill="#eaf0f8" style="font-size: 18px" font-weight="700">impact</text>
+<text x="552" y="164" fill="#93a6bd" style="font-size: 13px">Outage or disruption</text>
+<text x="552" y="182" fill="#93a6bd" style="font-size: 13px">exceeds acceptable risk</text>
 </g>
 
 <!-- Arrow to SPOF -->
 <g v-click="4">
 <ScArrow :x1="756" :y1="112" :x2="800" :y2="112" color="#f87171" :width="3" />
 <rect x="804" y="54" width="106" height="116" rx="18" fill="rgba(248,113,113,0.18)" stroke="#f87171" stroke-width="3" />
-<text x="857" y="106" text-anchor="middle" fill="#fecaca" font-size="24" font-weight="800">SPOF</text>
-<text x="857" y="132" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="600">All 3 met</text>
+<text x="857" y="106" text-anchor="middle" fill="#fecaca" style="font-size: 24px" font-weight="800">SPOF</text>
+<text x="857" y="132" text-anchor="middle" fill="#fca5a5" style="font-size: 12px" font-weight="600">All 3 met</text>
 </g>
 </svg>
 
@@ -190,23 +190,23 @@ section: Foundations
 
 <!-- Load Balancer: Direct SPOF -->
 <rect x="194" y="72" width="128" height="120" rx="14" fill="rgba(248,113,113,0.09)" stroke="#f87171" stroke-width="2" stroke-dasharray="5 4" />
-<text x="258" y="90" text-anchor="middle" fill="#fecaca" font-size="11" font-weight="800" letter-spacing="1">DIRECT SPOF</text>
+<text x="258" y="90" text-anchor="middle" fill="#fecaca" style="font-size: 11px" font-weight="800" letter-spacing="1">DIRECT SPOF</text>
 <ScGlyph kind="lb" :x="258" :y="134" :scale="0.88" state="hot" label="Load Balancer" :labelSize="13" />
 
 <!-- App Servers: Conditional Redundancy -->
 <rect x="404" y="20" width="144" height="224" rx="14" fill="rgba(52,211,153,0.06)" stroke="#34d399" stroke-width="1.8" stroke-dasharray="5 4" />
-<text x="476" y="38" text-anchor="middle" fill="#a7f3d0" font-size="11" font-weight="800" letter-spacing="0.8">REDUNDANT?</text>
+<text x="476" y="38" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="800" letter-spacing="0.8">REDUNDANT?</text>
 <ScGlyph kind="app" :x="476" :y="88" :scale="0.78" label="App Server 1" :labelSize="12.5" />
 <ScGlyph kind="app" :x="476" :y="194" :scale="0.78" label="App Server 2" :labelSize="12.5" />
 
 <!-- Cache: Cascading Risk -->
 <rect x="646" y="16" width="198" height="106" rx="14" fill="rgba(244,193,74,0.08)" stroke="#f4c14a" stroke-width="2" stroke-dasharray="5 4" />
-<text x="745" y="34" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="800" letter-spacing="0.9">CASCADING RISK</text>
+<text x="745" y="34" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="800" letter-spacing="0.9">CASCADING RISK</text>
 <ScGlyph kind="cache" :x="745" :y="74" :scale="0.78" label="Cache" :labelSize="13" />
 
 <!-- Database: Direct SPOF -->
 <rect x="646" y="140" width="198" height="114" rx="14" fill="rgba(248,113,113,0.09)" stroke="#f87171" stroke-width="2" stroke-dasharray="5 4" />
-<text x="745" y="158" text-anchor="middle" fill="#fecaca" font-size="11" font-weight="800" letter-spacing="1">DIRECT SPOF</text>
+<text x="745" y="158" text-anchor="middle" fill="#fecaca" style="font-size: 11px" font-weight="800" letter-spacing="1">DIRECT SPOF</text>
 <ScGlyph kind="db" :x="745" :y="200" :scale="0.82" state="hot" label="Database" :labelSize="13" />
 
 <!-- Arrows -->
@@ -340,24 +340,24 @@ section: Taxonomy
 
 <!-- Quota / Policy Service -->
 <rect x="334" y="10" width="212" height="62" rx="12" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" stroke-width="1.8" />
-<text x="440" y="36" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="700">Central Quota / Policy Service</text>
-<text x="440" y="55" text-anchor="middle" fill="#cbd5e1" font-size="11.5">No fallback (may fail-closed)</text>
+<text x="440" y="36" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">Central Quota / Policy Service</text>
+<text x="440" y="55" text-anchor="middle" fill="#cbd5e1" style="font-size: 11.5px">No fallback (may fail-closed)</text>
 
 <!-- Model Serving -->
 <ScGlyph kind="app" :x="440" :y="138" :scale="0.82" label="Inference Service" :labelSize="12.5" />
 
 <!-- Shared Dependencies -->
 <rect x="630" y="10" width="276" height="58" rx="12" fill="rgba(248,113,113,0.09)" stroke="#f87171" stroke-width="1.8" />
-<text x="768" y="34" text-anchor="middle" fill="#fecaca" font-size="13" font-weight="700">Shared Vector Database</text>
-<text x="768" y="52" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Retrieval path blocks if unavailable</text>
+<text x="768" y="34" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="700">Shared Vector Database</text>
+<text x="768" y="52" text-anchor="middle" fill="#cbd5e1" style="font-size: 11.5px">Retrieval path blocks if unavailable</text>
 
 <rect x="630" y="82" width="276" height="58" rx="12" fill="rgba(248,113,113,0.09)" stroke="#f87171" stroke-width="1.8" />
-<text x="768" y="106" text-anchor="middle" fill="#fecaca" font-size="13" font-weight="700">Embedding / Feature Store</text>
-<text x="768" y="124" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Required at serving time</text>
+<text x="768" y="106" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="700">Embedding / Feature Store</text>
+<text x="768" y="124" text-anchor="middle" fill="#cbd5e1" style="font-size: 11.5px">Required at serving time</text>
 
 <rect x="630" y="154" width="276" height="58" rx="12" fill="rgba(248,113,113,0.09)" stroke="#f87171" stroke-width="1.8" />
-<text x="768" y="178" text-anchor="middle" fill="#fecaca" font-size="13" font-weight="700">Single Queue for Batch Inference</text>
-<text x="768" y="196" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Stalls asynchronous workloads</text>
+<text x="768" y="178" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="700">Single Queue for Batch Inference</text>
+<text x="768" y="196" text-anchor="middle" fill="#cbd5e1" style="font-size: 11.5px">Stalls asynchronous workloads</text>
 
 <!-- Arrows -->
 <ScArrow :x1="90" :y1="108" :x2="146" :y2="108" color="#5eead4" flow />
@@ -417,20 +417,20 @@ section: Identification
 <svg viewBox="0 0 920 148" class="sc-svg">
 <g v-click="1">
 <rect x="6" y="34" width="110" height="72" rx="12" fill="rgba(21,35,56,0.92)" stroke="#5eead4" stroke-width="1.8" />
-<text x="61" y="66" text-anchor="middle" fill="#eaf0f8" font-size="13.5" font-weight="700">DNS &amp;</text>
-<text x="61" y="84" text-anchor="middle" fill="#99f6e4" font-size="12.5" font-weight="600">Network Path</text>
+<text x="61" y="66" text-anchor="middle" fill="#eaf0f8" style="font-size: 13.5px" font-weight="700">DNS &amp;</text>
+<text x="61" y="84" text-anchor="middle" fill="#99f6e4" style="font-size: 12.5px" font-weight="600">Network Path</text>
 
 <ScArrow :x1="120" :y1="70" :x2="152" :y2="70" color="#5eead4" />
 
 <rect x="156" y="34" width="114" height="72" rx="12" fill="rgba(21,35,56,0.92)" stroke="#5eead4" stroke-width="1.8" />
-<text x="213" y="66" text-anchor="middle" fill="#eaf0f8" font-size="13.5" font-weight="700">Load</text>
-<text x="213" y="84" text-anchor="middle" fill="#99f6e4" font-size="12.5" font-weight="600">Balancer</text>
+<text x="213" y="66" text-anchor="middle" fill="#eaf0f8" style="font-size: 13.5px" font-weight="700">Load</text>
+<text x="213" y="84" text-anchor="middle" fill="#99f6e4" style="font-size: 12.5px" font-weight="600">Balancer</text>
 
 <ScArrow :x1="274" :y1="70" :x2="306" :y2="70" color="#a5b4fc" />
 
 <rect x="310" y="34" width="122" height="72" rx="12" fill="rgba(21,35,56,0.92)" stroke="#a5b4fc" stroke-width="1.8" />
-<text x="371" y="66" text-anchor="middle" fill="#eaf0f8" font-size="13.5" font-weight="700">Checkout</text>
-<text x="371" y="84" text-anchor="middle" fill="#c7d2fe" font-size="12.5" font-weight="600">Service</text>
+<text x="371" y="66" text-anchor="middle" fill="#eaf0f8" style="font-size: 13.5px" font-weight="700">Checkout</text>
+<text x="371" y="84" text-anchor="middle" fill="#c7d2fe" style="font-size: 12.5px" font-weight="600">Service</text>
 </g>
 
 <g v-click="2">
@@ -439,20 +439,20 @@ section: Identification
 <ScArrow :x1="436" :y1="88" :x2="486" :y2="108" color="#d8b4fe" />
 
 <rect x="490" y="6" width="180" height="40" rx="10" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" stroke-width="1.6" />
-<text x="580" y="31" text-anchor="middle" fill="#fde68a" font-size="12.5" font-weight="700">Database &amp; Queues</text>
+<text x="580" y="31" text-anchor="middle" fill="#fde68a" style="font-size: 12.5px" font-weight="700">Database &amp; Queues</text>
 
 <rect x="490" y="52" width="180" height="40" rx="10" fill="rgba(251,146,60,0.1)" stroke="#fb923c" stroke-width="1.6" />
-<text x="580" y="77" text-anchor="middle" fill="#fed7aa" font-size="12.5" font-weight="700">Secrets &amp; Control Plane</text>
+<text x="580" y="77" text-anchor="middle" fill="#fed7aa" style="font-size: 12.5px" font-weight="700">Secrets &amp; Control Plane</text>
 
 <rect x="490" y="98" width="180" height="40" rx="10" fill="rgba(216,180,254,0.1)" stroke="#d8b4fe" stroke-width="1.6" />
-<text x="580" y="123" text-anchor="middle" fill="#e9d5ff" font-size="12.5" font-weight="700">Third-Party APIs</text>
+<text x="580" y="123" text-anchor="middle" fill="#e9d5ff" style="font-size: 12.5px" font-weight="700">Third-Party APIs</text>
 
 <ScArrow :x1="674" :y1="70" :x2="718" :y2="70" color="#f87171" />
 
 <rect x="722" y="24" width="190" height="94" rx="14" fill="rgba(248,113,113,0.12)" stroke="#f87171" stroke-width="2" />
-<text x="817" y="56" text-anchor="middle" fill="#fecaca" font-size="12" font-weight="800" letter-spacing="0.8">THE KEY QUESTION</text>
-<text x="817" y="79" text-anchor="middle" fill="#eaf0f8" font-size="13.5" font-weight="700">If this dependency fails,</text>
-<text x="817" y="99" text-anchor="middle" fill="#eaf0f8" font-size="13.5" font-weight="700">what happens to this flow?</text>
+<text x="817" y="56" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="800" letter-spacing="0.8">THE KEY QUESTION</text>
+<text x="817" y="79" text-anchor="middle" fill="#eaf0f8" style="font-size: 13.5px" font-weight="700">If this dependency fails,</text>
+<text x="817" y="99" text-anchor="middle" fill="#eaf0f8" style="font-size: 13.5px" font-weight="700">what happens to this flow?</text>
 </g>
 </svg>
 
@@ -510,19 +510,19 @@ section: Identification
 <div class="text-sm mt-2" style="color: #e2e8f0">What is needed to <b>repair and recover</b> the system?</div>
 <svg viewBox="0 0 400 135" class="sc-svg mt-2">
 <rect x="10" y="18" width="112" height="50" rx="10" fill="rgba(248,113,113,0.16)" stroke="#f87171" stroke-width="1.8" />
-<text x="66" y="40" text-anchor="middle" fill="#fecaca" font-size="11.5" font-weight="700">Secrets Manager</text>
-<text x="66" y="56" text-anchor="middle" fill="#fca5a5" font-size="10.5">Needed on restart</text>
+<text x="66" y="40" text-anchor="middle" fill="#fecaca" style="font-size: 11.5px" font-weight="700">Secrets Manager</text>
+<text x="66" y="56" text-anchor="middle" fill="#fca5a5" style="font-size: 10.5px">Needed on restart</text>
 
 <rect x="142" y="18" width="116" height="50" rx="10" fill="rgba(248,113,113,0.16)" stroke="#f87171" stroke-width="1.8" />
-<text x="200" y="40" text-anchor="middle" fill="#fecaca" font-size="11.5" font-weight="700">Manual DB Failover</text>
-<text x="200" y="56" text-anchor="middle" fill="#fca5a5" font-size="10.5">Single operator</text>
+<text x="200" y="40" text-anchor="middle" fill="#fecaca" style="font-size: 11.5px" font-weight="700">Manual DB Failover</text>
+<text x="200" y="56" text-anchor="middle" fill="#fca5a5" style="font-size: 10.5px">Single operator</text>
 
 <rect x="278" y="18" width="112" height="50" rx="10" fill="rgba(248,113,113,0.16)" stroke="#f87171" stroke-width="1.8" />
-<text x="334" y="40" text-anchor="middle" fill="#fecaca" font-size="11.5" font-weight="700">DNS Failover</text>
-<text x="334" y="56" text-anchor="middle" fill="#fca5a5" font-size="10.5">&amp; Restore Perms</text>
+<text x="334" y="40" text-anchor="middle" fill="#fecaca" style="font-size: 11.5px" font-weight="700">DNS Failover</text>
+<text x="334" y="56" text-anchor="middle" fill="#fca5a5" style="font-size: 10.5px">&amp; Restore Perms</text>
 
 <rect x="44" y="92" width="312" height="32" rx="8" fill="rgba(7,16,24,0.65)" stroke="#f87171" stroke-width="1.2" />
-<text x="200" y="112" text-anchor="middle" fill="#fecaca" font-size="11.5" font-weight="600">Traffic may still flow while recovery is completely blocked</text>
+<text x="200" y="112" text-anchor="middle" fill="#fecaca" style="font-size: 11.5px" font-weight="600">Traffic may still flow while recovery is completely blocked</text>
 </svg>
 </div>
 </div>
@@ -571,9 +571,9 @@ section: Identification
 <ScArrow :x1="284" :y1="96" :x2="222" :y2="146" color="#f87171" :width="2.4" />
 
 <rect x="46" y="148" width="318" height="72" rx="14" fill="rgba(248,113,113,0.14)" stroke="#f87171" stroke-width="2.2" />
-<text x="205" y="176" text-anchor="middle" fill="#fecaca" font-size="13" font-weight="800">ONE SHARED FAILURE SOURCE</text>
-<text x="205" y="198" text-anchor="middle" fill="#e2e8f0" font-size="11.5">Same zone · DNS record · network path · control plane</text>
-<text x="205" y="213" text-anchor="middle" fill="#cbd5e1" font-size="11">Same DB · queue partition · account · backup location</text>
+<text x="205" y="176" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="800">ONE SHARED FAILURE SOURCE</text>
+<text x="205" y="198" text-anchor="middle" fill="#e2e8f0" style="font-size: 11.5px">Same zone · DNS record · network path · control plane</text>
+<text x="205" y="213" text-anchor="middle" fill="#cbd5e1" style="font-size: 11px">Same DB · queue partition · account · backup location</text>
 </svg>
 </div>
 
@@ -639,20 +639,20 @@ section: Verification
 <svg viewBox="0 0 415 225" class="sc-svg mt-2">
 <!-- Step 1: Start Small -->
 <rect x="12" y="138" width="185" height="78" rx="12" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-width="2" />
-<text x="26" y="160" fill="#a7f3d0" font-size="12" font-weight="800" letter-spacing="0.8">1. START SMALL</text>
-<text x="26" y="180" fill="#eaf0f8" font-size="11.5">• Kill one app instance</text>
-<text x="26" y="196" fill="#eaf0f8" font-size="11.5">• Disable a cache node</text>
-<text x="26" y="210" fill="#cbd5e1" font-size="11">• Block replica / rebalance</text>
+<text x="26" y="160" fill="#a7f3d0" style="font-size: 12px" font-weight="800" letter-spacing="0.8">1. START SMALL</text>
+<text x="26" y="180" fill="#eaf0f8" style="font-size: 11.5px">• Kill one app instance</text>
+<text x="26" y="196" fill="#eaf0f8" style="font-size: 11.5px">• Disable a cache node</text>
+<text x="26" y="210" fill="#cbd5e1" style="font-size: 11px">• Block replica / rebalance</text>
 
 <!-- Step 2: Broader Scenarios -->
 <g v-click="1">
 <ScArrow :x1="199" :y1="148" :x2="226" :y2="108" color="#f4c14a" :width="2.4" />
 <rect x="210" y="16" width="194" height="94" rx="12" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" stroke-width="2" />
-<text x="224" y="38" fill="#fde68a" font-size="12" font-weight="800" letter-spacing="0.8">2. BROADER FAILURES</text>
-<text x="224" y="58" fill="#eaf0f8" font-size="11.5">• Zone failure</text>
-<text x="224" y="74" fill="#eaf0f8" font-size="11.5">• DNS failure</text>
-<text x="224" y="90" fill="#eaf0f8" font-size="11.5">• Backup restore</text>
-<text x="224" y="105" fill="#eaf0f8" font-size="11.5">• Regional failover</text>
+<text x="224" y="38" fill="#fde68a" style="font-size: 12px" font-weight="800" letter-spacing="0.8">2. BROADER FAILURES</text>
+<text x="224" y="58" fill="#eaf0f8" style="font-size: 11.5px">• Zone failure</text>
+<text x="224" y="74" fill="#eaf0f8" style="font-size: 11.5px">• DNS failure</text>
+<text x="224" y="90" fill="#eaf0f8" style="font-size: 11.5px">• Backup restore</text>
+<text x="224" y="105" fill="#eaf0f8" style="font-size: 11.5px">• Regional failover</text>
 </g>
 </svg>
 </div>
@@ -773,7 +773,7 @@ section: Mitigation
 <svg viewBox="0 0 920 175" class="sc-svg mt-1">
 <!-- Replication group -->
 <rect x="8" y="8" width="548" height="158" rx="14" fill="rgba(21,35,56,0.75)" stroke="#2a3f5c" stroke-width="1.6" />
-<text x="24" y="30" fill="#5eead4" font-size="11.5" font-weight="800" letter-spacing="1">REPLICATION (AVAILABILITY &amp; READ SCALE)</text>
+<text x="24" y="30" fill="#5eead4" style="font-size: 11.5px" font-weight="800" letter-spacing="1">REPLICATION (AVAILABILITY &amp; READ SCALE)</text>
 <ScGlyph kind="db" :x="84" :y="92" :scale="0.76" label="Primary DB" :labelSize="12" />
 <ScGlyph kind="db" :x="290" :y="92" :scale="0.72" label="Sync / Async" sub="Replica" :labelSize="11.5" />
 <ScGlyph kind="db" :x="474" :y="92" :scale="0.72" label="Read Replica" sub="May lag" :labelSize="11.5" />
@@ -783,7 +783,7 @@ section: Mitigation
 <!-- Backup group -->
 <g v-click="2">
 <rect x="580" y="8" width="332" height="158" rx="14" fill="rgba(52,211,153,0.08)" stroke="#34d399" stroke-width="2" />
-<text x="596" y="30" fill="#a7f3d0" font-size="11.5" font-weight="800" letter-spacing="1">SEPARATE BACKUP &amp; RESTORE</text>
+<text x="596" y="30" fill="#a7f3d0" style="font-size: 11.5px" font-weight="800" letter-spacing="1">SEPARATE BACKUP &amp; RESTORE</text>
 <ScGlyph kind="storage" :x="668" :y="92" :scale="0.74" label="Isolated Backup" sub="Point-in-time" :labelSize="11.5" />
 <ScGlyph kind="db" :x="840" :y="92" :scale="0.72" label="Verified Restore" sub="Tested E2E" :labelSize="11.5" />
 <ScArrow :x1="698" :y1="92" :x2="810" :y2="92" color="#34d399" flow label="Restore test" :ly="-10" :labelSize="11" />
@@ -835,41 +835,41 @@ section: Mitigation
 <svg viewBox="0 0 920 205" class="sc-svg mt-2">
 <!-- Progression boxes -->
 <rect x="8" y="54" width="124" height="96" rx="14" fill="rgba(21,35,56,0.92)" stroke="#7dd3fc" stroke-width="1.8" />
-<text x="70" y="96" text-anchor="middle" fill="#eaf0f8" font-size="15" font-weight="700">Processes</text>
-<text x="70" y="118" text-anchor="middle" fill="#93a6bd" font-size="11.5">Smallest scope</text>
+<text x="70" y="96" text-anchor="middle" fill="#eaf0f8" style="font-size: 15px" font-weight="700">Processes</text>
+<text x="70" y="118" text-anchor="middle" fill="#93a6bd" style="font-size: 11.5px">Smallest scope</text>
 
 <ScArrow :x1="136" :y1="102" :x2="160" :y2="102" color="#5eead4" :head="8" />
 
 <rect x="164" y="54" width="120" height="96" rx="14" fill="rgba(21,35,56,0.92)" stroke="#5eead4" stroke-width="1.8" />
-<text x="224" y="96" text-anchor="middle" fill="#eaf0f8" font-size="15" font-weight="700">Hosts</text>
-<text x="224" y="118" text-anchor="middle" fill="#93a6bd" font-size="11.5">Machine isolation</text>
+<text x="224" y="96" text-anchor="middle" fill="#eaf0f8" style="font-size: 15px" font-weight="700">Hosts</text>
+<text x="224" y="118" text-anchor="middle" fill="#93a6bd" style="font-size: 11.5px">Machine isolation</text>
 
 <ScArrow :x1="288" :y1="102" :x2="312" :y2="102" color="#5eead4" :head="8" />
 
 <rect x="316" y="54" width="120" height="96" rx="14" fill="rgba(21,35,56,0.92)" stroke="#a5b4fc" stroke-width="1.8" />
-<text x="376" y="96" text-anchor="middle" fill="#eaf0f8" font-size="15" font-weight="700">Racks</text>
-<text x="376" y="118" text-anchor="middle" fill="#93a6bd" font-size="11.5">Power &amp; switch</text>
+<text x="376" y="96" text-anchor="middle" fill="#eaf0f8" style="font-size: 15px" font-weight="700">Racks</text>
+<text x="376" y="118" text-anchor="middle" fill="#93a6bd" style="font-size: 11.5px">Power &amp; switch</text>
 
 <ScArrow :x1="440" :y1="102" :x2="464" :y2="102" color="#34d399" :head="8" />
 
 <rect x="468" y="34" width="144" height="136" rx="16" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2.4" />
-<text x="540" y="60" text-anchor="middle" fill="#a7f3d0" font-size="10.5" font-weight="800" letter-spacing="0.8">FIRST BIG STEP</text>
-<text x="540" y="98" text-anchor="middle" fill="#eaf0f8" font-size="15.5" font-weight="700">Availability</text>
-<text x="540" y="118" text-anchor="middle" fill="#eaf0f8" font-size="15.5" font-weight="700">Zones</text>
-<text x="540" y="144" text-anchor="middle" fill="#a7f3d0" font-size="11">Multi-AZ baseline</text>
+<text x="540" y="60" text-anchor="middle" fill="#a7f3d0" style="font-size: 10.5px" font-weight="800" letter-spacing="0.8">FIRST BIG STEP</text>
+<text x="540" y="98" text-anchor="middle" fill="#eaf0f8" style="font-size: 15.5px" font-weight="700">Availability</text>
+<text x="540" y="118" text-anchor="middle" fill="#eaf0f8" style="font-size: 15.5px" font-weight="700">Zones</text>
+<text x="540" y="144" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px">Multi-AZ baseline</text>
 
 <ScArrow :x1="616" :y1="102" :x2="640" :y2="102" color="#f4c14a" :head="8" />
 
 <rect x="644" y="46" width="124" height="112" rx="14" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" stroke-width="2" />
-<text x="706" y="96" text-anchor="middle" fill="#eaf0f8" font-size="15" font-weight="700">Regions</text>
-<text x="706" y="118" text-anchor="middle" fill="#fde68a" font-size="11">Global / DR</text>
+<text x="706" y="96" text-anchor="middle" fill="#eaf0f8" style="font-size: 15px" font-weight="700">Regions</text>
+<text x="706" y="118" text-anchor="middle" fill="#fde68a" style="font-size: 11px">Global / DR</text>
 
 <ScArrow :x1="772" :y1="102" :x2="796" :y2="102" color="#fb923c" :head="8" />
 
 <rect x="800" y="46" width="112" height="112" rx="14" fill="rgba(251,146,60,0.1)" stroke="#fb923c" stroke-width="2" />
-<text x="856" y="92" text-anchor="middle" fill="#eaf0f8" font-size="14" font-weight="700">Cloud</text>
-<text x="856" y="112" text-anchor="middle" fill="#eaf0f8" font-size="14" font-weight="700">Accounts</text>
-<text x="856" y="132" text-anchor="middle" fill="#fed7aa" font-size="10.5">Blast radius</text>
+<text x="856" y="92" text-anchor="middle" fill="#eaf0f8" style="font-size: 14px" font-weight="700">Cloud</text>
+<text x="856" y="112" text-anchor="middle" fill="#eaf0f8" style="font-size: 14px" font-weight="700">Accounts</text>
+<text x="856" y="132" text-anchor="middle" fill="#fed7aa" style="font-size: 10.5px">Blast radius</text>
 </svg>
 
 <div class="sc-grid-3 mt-3" style="gap: 0.85rem">
@@ -921,18 +921,18 @@ section: Mitigation
 
 <!-- Core Transaction -->
 <rect x="308" y="20" width="106" height="62" rx="12" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="2" />
-<text x="361" y="48" text-anchor="middle" fill="#a7f3d0" font-size="12.5" font-weight="700">Core Txn</text>
-<text x="361" y="66" text-anchor="middle" fill="#eaf0f8" font-size="11">Healthy</text>
+<text x="361" y="48" text-anchor="middle" fill="#a7f3d0" style="font-size: 12.5px" font-weight="700">Core Txn</text>
+<text x="361" y="66" text-anchor="middle" fill="#eaf0f8" style="font-size: 11px">Healthy</text>
 
 <!-- Optional Service Failed -->
 <rect x="308" y="102" width="106" height="52" rx="12" fill="rgba(248,113,113,0.12)" stroke="#f87171" stroke-width="1.8" stroke-dasharray="5 4" />
-<text x="361" y="124" text-anchor="middle" fill="#fecaca" font-size="11.5" font-weight="700">Optional Svc</text>
-<text x="361" y="142" text-anchor="middle" fill="#fca5a5" font-size="10.5">Unavailable</text>
+<text x="361" y="124" text-anchor="middle" fill="#fecaca" style="font-size: 11.5px" font-weight="700">Optional Svc</text>
+<text x="361" y="142" text-anchor="middle" fill="#fca5a5" style="font-size: 10.5px">Unavailable</text>
 
 <!-- Explicit Fallback -->
 <rect x="308" y="174" width="106" height="56" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="2" />
-<text x="361" y="198" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">Fallback</text>
-<text x="361" y="216" text-anchor="middle" fill="#eaf0f8" font-size="10.5">Clearly labeled</text>
+<text x="361" y="198" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">Fallback</text>
+<text x="361" y="216" text-anchor="middle" fill="#eaf0f8" style="font-size: 10.5px">Clearly labeled</text>
 
 <ScArrow :x1="84" :y1="120" :x2="168" :y2="120" color="#5eead4" flow />
 <ScArrow :x1="228" :y1="104" :x2="304" :y2="54" color="#34d399" flow />
@@ -1013,15 +1013,15 @@ section: Mitigation
 
 <!-- Protection Boundary -->
 <rect x="266" y="16" width="320" height="124" rx="16" fill="rgba(94,234,212,0.08)" stroke="#5eead4" stroke-width="2.2" />
-<text x="426" y="40" text-anchor="middle" fill="#99f6e4" font-size="11.5" font-weight="800" letter-spacing="1">CONTAINMENT BOUNDARY</text>
+<text x="426" y="40" text-anchor="middle" fill="#99f6e4" style="font-size: 11.5px" font-weight="800" letter-spacing="1">CONTAINMENT BOUNDARY</text>
 <rect x="284" y="54" width="136" height="32" rx="8" fill="rgba(16,27,43,0.9)" stroke="#f4c14a" stroke-width="1.4" />
-<text x="352" y="75" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="700">Timeouts &amp; Retries</text>
+<text x="352" y="75" text-anchor="middle" fill="#fde68a" style="font-size: 11.5px" font-weight="700">Timeouts &amp; Retries</text>
 <rect x="432" y="54" width="136" height="32" rx="8" fill="rgba(16,27,43,0.9)" stroke="#f4c14a" stroke-width="1.4" />
-<text x="500" y="75" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="700">Circuit Breakers</text>
+<text x="500" y="75" text-anchor="middle" fill="#fde68a" style="font-size: 11.5px" font-weight="700">Circuit Breakers</text>
 <rect x="284" y="96" width="136" height="32" rx="8" fill="rgba(16,27,43,0.9)" stroke="#a5b4fc" stroke-width="1.4" />
-<text x="352" y="117" text-anchor="middle" fill="#c7d2fe" font-size="11.5" font-weight="700">Bulkheads &amp; Queues</text>
+<text x="352" y="117" text-anchor="middle" fill="#c7d2fe" style="font-size: 11.5px" font-weight="700">Bulkheads &amp; Queues</text>
 <rect x="432" y="96" width="136" height="32" rx="8" fill="rgba(16,27,43,0.9)" stroke="#34d399" stroke-width="1.4" />
-<text x="500" y="117" text-anchor="middle" fill="#a7f3d0" font-size="11.5" font-weight="700">Limits &amp; Idempotency</text>
+<text x="500" y="117" text-anchor="middle" fill="#a7f3d0" style="font-size: 11.5px" font-weight="700">Limits &amp; Idempotency</text>
 
 <!-- Failing Dependency -->
 <ScGlyph kind="db" :x="790" :y="78" :scale="0.82" state="hot" label="Slow / Failing" sub="Dependency" :labelSize="13" />
@@ -1077,32 +1077,32 @@ section: Operations
 <svg viewBox="0 0 920 150" class="sc-svg mt-1">
 <!-- Loop boxes -->
 <rect x="10" y="34" width="154" height="82" rx="14" fill="rgba(21,35,56,0.92)" stroke="#5eead4" stroke-width="2" />
-<text x="87" y="68" text-anchor="middle" fill="#99f6e4" font-size="13.5" font-weight="800">1. DETECT</text>
-<text x="87" y="90" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Signals &amp; Alerts</text>
+<text x="87" y="68" text-anchor="middle" fill="#99f6e4" style="font-size: 13.5px" font-weight="800">1. DETECT</text>
+<text x="87" y="90" text-anchor="middle" fill="#cbd5e1" style="font-size: 11.5px">Signals &amp; Alerts</text>
 
 <ScArrow :x1="168" :y1="75" :x2="196" :y2="75" color="#5eead4" :head="8" />
 
 <rect x="200" y="34" width="154" height="82" rx="14" fill="rgba(21,35,56,0.92)" stroke="#f4c14a" stroke-width="2" />
-<text x="277" y="68" text-anchor="middle" fill="#fde68a" font-size="13.5" font-weight="800">2. FAIL OVER</text>
-<text x="277" y="90" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Switch traffic safely</text>
+<text x="277" y="68" text-anchor="middle" fill="#fde68a" style="font-size: 13.5px" font-weight="800">2. FAIL OVER</text>
+<text x="277" y="90" text-anchor="middle" fill="#cbd5e1" style="font-size: 11.5px">Switch traffic safely</text>
 
 <ScArrow :x1="358" :y1="75" :x2="386" :y2="75" color="#f4c14a" :head="8" />
 
 <rect x="390" y="34" width="154" height="82" rx="14" fill="rgba(21,35,56,0.92)" stroke="#fb923c" stroke-width="2" />
-<text x="467" y="68" text-anchor="middle" fill="#fed7aa" font-size="13.5" font-weight="800">3. ROLL BACK</text>
-<text x="467" y="90" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Revert bad changes</text>
+<text x="467" y="68" text-anchor="middle" fill="#fed7aa" style="font-size: 13.5px" font-weight="800">3. ROLL BACK</text>
+<text x="467" y="90" text-anchor="middle" fill="#cbd5e1" style="font-size: 11.5px">Revert bad changes</text>
 
 <ScArrow :x1="548" :y1="75" :x2="576" :y2="75" color="#34d399" :head="8" />
 
 <rect x="580" y="34" width="154" height="82" rx="14" fill="rgba(21,35,56,0.92)" stroke="#34d399" stroke-width="2" />
-<text x="657" y="68" text-anchor="middle" fill="#a7f3d0" font-size="13.5" font-weight="800">4. VERIFY</text>
-<text x="657" y="90" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Confirm health</text>
+<text x="657" y="68" text-anchor="middle" fill="#a7f3d0" style="font-size: 13.5px" font-weight="800">4. VERIFY</text>
+<text x="657" y="90" text-anchor="middle" fill="#cbd5e1" style="font-size: 11.5px">Confirm health</text>
 
 <ScArrow :x1="738" :y1="75" :x2="766" :y2="75" color="#a5b4fc" :head="8" />
 
 <rect x="770" y="34" width="142" height="82" rx="14" fill="rgba(21,35,56,0.92)" stroke="#a5b4fc" stroke-width="2" />
-<text x="841" y="68" text-anchor="middle" fill="#c7d2fe" font-size="13" font-weight="800">5. COMMUNICATE</text>
-<text x="841" y="90" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Report impact</text>
+<text x="841" y="68" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="800">5. COMMUNICATE</text>
+<text x="841" y="90" text-anchor="middle" fill="#cbd5e1" style="font-size: 11.5px">Report impact</text>
 </svg>
 
 <div class="sc-grid-2 mt-2" style="gap: 0.85rem">

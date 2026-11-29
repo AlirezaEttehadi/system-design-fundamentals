@@ -57,28 +57,28 @@ class: sc text-left
 <svg viewBox="0 0 480 340" class="sc-svg">
 <g class="sc-in" style="--d:.1s">
 <rect x="14" y="42" width="182" height="220" rx="18" fill="rgba(16,27,43,0.9)" stroke="#5eead4" stroke-width="2" />
-<text x="105" y="70" text-anchor="middle" fill="#99f6e4" font-size="13" font-weight="800" letter-spacing="1.4">REGION A</text>
+<text x="105" y="70" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800" letter-spacing="1.4">REGION A</text>
 <ScGlyph kind="db" :x="105" :y="144" :scale="0.95" label="Store Replica A" :labelSize="14" />
 <rect x="44" y="216" width="122" height="28" rx="9" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="1.5" />
-<text x="105" y="234" text-anchor="middle" fill="#a7f3d0" font-size="12.5" font-weight="700">Healthy</text>
+<text x="105" y="234" text-anchor="middle" fill="#a7f3d0" style="font-size: 12.5px" font-weight="700">Healthy</text>
 </g>
 <g class="sc-in" style="--d:.2s">
 <rect x="284" y="42" width="182" height="220" rx="18" fill="rgba(16,27,43,0.9)" stroke="#7dd3fc" stroke-width="2" />
-<text x="375" y="70" text-anchor="middle" fill="#bae6fd" font-size="13" font-weight="800" letter-spacing="1.4">REGION B</text>
+<text x="375" y="70" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800" letter-spacing="1.4">REGION B</text>
 <ScGlyph kind="db" :x="375" :y="144" :scale="0.95" label="Store Replica B" :labelSize="14" />
 <rect x="314" y="216" width="122" height="28" rx="9" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="1.5" />
-<text x="375" y="234" text-anchor="middle" fill="#a7f3d0" font-size="12.5" font-weight="700">Healthy</text>
+<text x="375" y="234" text-anchor="middle" fill="#a7f3d0" style="font-size: 12.5px" font-weight="700">Healthy</text>
 </g>
 <g class="sc-in" style="--d:.4s">
 <line x1="202" y1="144" x2="278" y2="144" stroke="#f87171" stroke-width="3" stroke-dasharray="7 6" />
 <circle cx="240" cy="144" r="19" fill="#1a1118" stroke="#f87171" stroke-width="2.5" />
 <path d="M232 136 L248 152 M248 136 L232 152" stroke="#f87171" stroke-width="3" stroke-linecap="round" />
 <rect x="190" y="92" width="100" height="24" rx="12" fill="rgba(248,113,113,0.18)" stroke="#f87171" stroke-width="1.5" />
-<text x="240" y="108" text-anchor="middle" fill="#fecaca" font-size="11" font-weight="800" letter-spacing="1">PARTITION</text>
+<text x="240" y="108" text-anchor="middle" fill="#fecaca" style="font-size: 11px" font-weight="800" letter-spacing="1">PARTITION</text>
 </g>
 <g class="sc-in" style="--d:.6s">
 <rect x="32" y="284" width="416" height="34" rx="10" fill="rgba(21,35,56,0.92)" stroke="#2a3f5c" stroke-width="1.5" />
-<text x="240" y="305" text-anchor="middle" fill="#eaf0f8" font-size="13" font-weight="600">Online Store · Replicated across two regions</text>
+<text x="240" y="305" text-anchor="middle" fill="#eaf0f8" style="font-size: 13px" font-weight="600">Online Store · Replicated across two regions</text>
 </g>
 </svg>
 </div>
@@ -113,29 +113,29 @@ section: The Scenario
 <svg viewBox="0 0 920 265" class="sc-svg mt-1">
 <!-- Step 1: Both regions start at $50 -->
 <rect x="210" y="22" width="236" height="218" rx="18" fill="rgba(16,27,43,0.92)" stroke="#5eead4" stroke-width="2" />
-<text x="328" y="48" text-anchor="middle" fill="#99f6e4" font-size="13" font-weight="800" letter-spacing="1.4">REGION A · HEALTHY</text>
+<text x="328" y="48" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800" letter-spacing="1.4">REGION A · HEALTHY</text>
 <ScGlyph kind="db" :x="328" :y="112" :scale="0.88" label="Replica A" :labelSize="14" />
 
 <rect x="574" y="22" width="236" height="218" rx="18" fill="rgba(16,27,43,0.92)" stroke="#7dd3fc" stroke-width="2" />
-<text x="692" y="48" text-anchor="middle" fill="#bae6fd" font-size="13" font-weight="800" letter-spacing="1.4">REGION B · HEALTHY</text>
+<text x="692" y="48" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800" letter-spacing="1.4">REGION B · HEALTHY</text>
 <ScGlyph kind="db" :x="692" :y="112" :scale="0.88" label="Replica B" :labelSize="14" />
 
 <!-- Initial price badges -->
 <rect x="262" y="178" width="132" height="42" rx="11" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" stroke-width="1.8" />
-<text x="328" y="195" text-anchor="middle" fill="#93a6bd" font-size="10.5" font-weight="700" letter-spacing="1">PRODUCT PRICE</text>
-<text x="328" y="214" text-anchor="middle" fill="#eaf0f8" font-size="17" font-weight="800" class="sc-mono">$50</text>
+<text x="328" y="195" text-anchor="middle" fill="#93a6bd" style="font-size: 10.5px" font-weight="700" letter-spacing="1">PRODUCT PRICE</text>
+<text x="328" y="214" text-anchor="middle" fill="#eaf0f8" style="font-size: 17px" font-weight="800" class="sc-mono">$50</text>
 
 <rect x="626" y="178" width="132" height="42" rx="11" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" stroke-width="1.8" />
-<text x="692" y="195" text-anchor="middle" fill="#93a6bd" font-size="10.5" font-weight="700" letter-spacing="1">PRODUCT PRICE</text>
-<text x="692" y="214" text-anchor="middle" fill="#f4c14a" font-size="17" font-weight="800" class="sc-mono">$50</text>
+<text x="692" y="195" text-anchor="middle" fill="#93a6bd" style="font-size: 10.5px" font-weight="700" letter-spacing="1">PRODUCT PRICE</text>
+<text x="692" y="214" text-anchor="middle" fill="#f4c14a" style="font-size: 17px" font-weight="800" class="sc-mono">$50</text>
 
 <!-- Step 2: Admin updates Region A to $60 -->
 <g v-click="1">
 <ScGlyph kind="user" :x="56" :y="112" :scale="0.84" label="Admin" sub="updates price" :labelSize="13.5" />
 <ScArrow :x1="92" :y1="112" :x2="206" :y2="112" color="#34d399" :width="2.6" flow label="SET $60 · OK" :ly="-12" :labelSize="12.5" />
 <rect x="262" y="178" width="132" height="42" rx="11" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="2.2" />
-<text x="328" y="195" text-anchor="middle" fill="#a7f3d0" font-size="10.5" font-weight="700" letter-spacing="1">CONFIRMED</text>
-<text x="328" y="214" text-anchor="middle" fill="#eaf0f8" font-size="18" font-weight="800" class="sc-mono">$50 → $60</text>
+<text x="328" y="195" text-anchor="middle" fill="#a7f3d0" style="font-size: 10.5px" font-weight="700" letter-spacing="1">CONFIRMED</text>
+<text x="328" y="214" text-anchor="middle" fill="#eaf0f8" style="font-size: 18px" font-weight="800" class="sc-mono">$50 → $60</text>
 </g>
 
 <!-- Step 3: Link fails before replication reaches Region B -->
@@ -144,8 +144,8 @@ section: The Scenario
 <circle cx="510" cy="112" r="20" fill="#1a1118" stroke="#f87171" stroke-width="2.6" />
 <path d="M502 104 L518 120 M518 104 L502 120" stroke="#f87171" stroke-width="3" stroke-linecap="round" />
 <rect x="454" y="54" width="112" height="24" rx="12" fill="rgba(248,113,113,0.2)" stroke="#f87171" stroke-width="1.5" />
-<text x="510" y="70" text-anchor="middle" fill="#fecaca" font-size="11" font-weight="800" letter-spacing="1">LINK FAILS</text>
-<text x="510" y="152" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="700">Replication blocked</text>
+<text x="510" y="70" text-anchor="middle" fill="#fecaca" style="font-size: 11px" font-weight="800" letter-spacing="1">LINK FAILS</text>
+<text x="510" y="152" text-anchor="middle" fill="#fca5a5" style="font-size: 12px" font-weight="700">Replication blocked</text>
 </g>
 
 <!-- Step 4: Nearby customer can still reach Region B -->
@@ -189,19 +189,19 @@ section: The Scenario
 
 <svg viewBox="0 0 920 148" class="sc-svg mt-1">
 <rect x="20" y="16" width="210" height="114" rx="16" fill="rgba(16,27,43,0.92)" stroke="#5eead4" stroke-width="2" />
-<text x="125" y="42" text-anchor="middle" fill="#99f6e4" font-size="12.5" font-weight="800" letter-spacing="1.2">REGION A</text>
-<text x="125" y="76" text-anchor="middle" fill="#eaf0f8" font-size="24" font-weight="800" class="sc-mono">$60</text>
-<text x="125" y="106" text-anchor="middle" fill="#a7f3d0" font-size="12" font-weight="600">Latest confirmed price</text>
+<text x="125" y="42" text-anchor="middle" fill="#99f6e4" style="font-size: 12.5px" font-weight="800" letter-spacing="1.2">REGION A</text>
+<text x="125" y="76" text-anchor="middle" fill="#eaf0f8" style="font-size: 24px" font-weight="800" class="sc-mono">$60</text>
+<text x="125" y="106" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="600">Latest confirmed price</text>
 
 <line x1="236" y1="73" x2="366" y2="73" stroke="#f87171" stroke-width="3" stroke-dasharray="7 6" />
 <circle cx="301" cy="73" r="18" fill="#1a1118" stroke="#f87171" stroke-width="2.5" />
 <path d="M294 66 L308 80 M308 66 L294 80" stroke="#f87171" stroke-width="2.8" stroke-linecap="round" />
-<text x="301" y="110" text-anchor="middle" fill="#fca5a5" font-size="11.5" font-weight="700">Cannot check Region A</text>
+<text x="301" y="110" text-anchor="middle" fill="#fca5a5" style="font-size: 11.5px" font-weight="700">Cannot check Region A</text>
 
 <rect x="372" y="16" width="224" height="114" rx="16" fill="rgba(16,27,43,0.92)" stroke="#7dd3fc" stroke-width="2.2" />
-<text x="484" y="42" text-anchor="middle" fill="#bae6fd" font-size="12.5" font-weight="800" letter-spacing="1.2">REGION B</text>
-<text x="484" y="76" text-anchor="middle" fill="#f4c14a" font-size="24" font-weight="800" class="sc-mono">$50</text>
-<text x="484" y="106" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="600">Only local copy known</text>
+<text x="484" y="42" text-anchor="middle" fill="#bae6fd" style="font-size: 12.5px" font-weight="800" letter-spacing="1.2">REGION B</text>
+<text x="484" y="76" text-anchor="middle" fill="#f4c14a" style="font-size: 24px" font-weight="800" class="sc-mono">$50</text>
+<text x="484" y="106" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="600">Only local copy known</text>
 
 <ScArrow :x1="782" :y1="73" :x2="602" :y2="73" color="#7dd3fc" :width="2.6" flow label="GET /price" :ly="-12" :labelSize="13" />
 <ScGlyph kind="user" :x="834" :y="73" :scale="0.86" label="Customer" :labelSize="14" />
@@ -265,14 +265,14 @@ section: Core Definitions
 <ScArrow :x1="92" :y1="74" :x2="256" :y2="74" color="#5eead4" :width="2.6" flow label="1. SET $60" :ly="-12" :labelSize="12.5" />
 
 <rect x="262" y="24" width="184" height="128" rx="16" fill="rgba(16,27,43,0.92)" stroke="#5eead4" stroke-width="2" />
-<text x="354" y="48" text-anchor="middle" fill="#99f6e4" font-size="12" font-weight="800" letter-spacing="1.2">NODE A</text>
+<text x="354" y="48" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="800" letter-spacing="1.2">NODE A</text>
 <ScGlyph kind="db" :x="354" :y="98" :scale="0.78" label="$60" :labelSize="14" />
 
 <!-- Replication before OK -->
 <g v-click="1">
 <ScArrow :x1="452" :y1="74" :x2="636" :y2="74" color="#f4c14a" :width="2.6" flow label="2. Replicate $60" :ly="-12" :labelSize="12.5" />
 <rect x="642" y="24" width="184" height="128" rx="16" fill="rgba(16,27,43,0.92)" stroke="#7dd3fc" stroke-width="2" />
-<text x="734" y="48" text-anchor="middle" fill="#bae6fd" font-size="12" font-weight="800" letter-spacing="1.2">NODE B</text>
+<text x="734" y="48" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="800" letter-spacing="1.2">NODE B</text>
 <ScGlyph kind="db" :x="734" :y="98" :scale="0.78" label="$60" :labelSize="14" />
 <ScArrow :x1="636" :y1="106" :x2="452" :y2="106" color="#34d399" :width="2.4" label="3. Ack" :ly="18" :labelSize="12.5" />
 </g>
@@ -281,7 +281,7 @@ section: Core Definitions
 <g v-click="2">
 <ScArrow :x1="256" :y1="106" :x2="92" :y2="106" color="#34d399" :width="2.6" label="4. OK" :ly="18" :labelSize="13" />
 <rect x="242" y="168" width="600" height="30" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.5" />
-<text x="542" y="187" text-anchor="middle" fill="#a7f3d0" font-size="13" font-weight="700">Once this update succeeds, any read that starts afterward returns $60 (or newer)</text>
+<text x="542" y="187" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="700">Once this update succeeds, any read that starts afterward returns $60 (or newer)</text>
 </g>
 </svg>
 
@@ -385,7 +385,7 @@ section: Core Definitions
 <g v-click="1">
 <rect x="14" y="14" width="428" height="170" rx="16" fill="rgba(52,211,153,0.08)" stroke="#34d399" stroke-width="2" />
 <rect x="30" y="28" width="176" height="24" rx="12" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.4" />
-<text x="118" y="44" text-anchor="middle" fill="#a7f3d0" font-size="11.5" font-weight="800" letter-spacing="1">CAP AVAILABLE</text>
+<text x="118" y="44" text-anchor="middle" fill="#a7f3d0" style="font-size: 11.5px" font-weight="800" letter-spacing="1">CAP AVAILABLE</text>
 <ScGlyph kind="user" :x="72" :y="112" :scale="0.78" label="Client" :labelSize="13" />
 <ScGlyph kind="db" :x="356" :y="112" :scale="0.78" label="Region B" sub="healthy" :labelSize="13" />
 <ScArrow :x1="106" :y1="96" :x2="318" :y2="96" color="#7dd3fc" :width="2.2" label="GET /price" :ly="-10" :labelSize="12" />
@@ -396,7 +396,7 @@ section: Core Definitions
 <g v-click="2">
 <rect x="478" y="14" width="428" height="170" rx="16" fill="rgba(248,113,113,0.08)" stroke="#f87171" stroke-width="2" />
 <rect x="494" y="28" width="214" height="24" rx="12" fill="rgba(248,113,113,0.18)" stroke="#f87171" stroke-width="1.4" />
-<text x="601" y="44" text-anchor="middle" fill="#fecaca" font-size="11.5" font-weight="800" letter-spacing="1">NOT AVAILABLE (FOR REQUEST)</text>
+<text x="601" y="44" text-anchor="middle" fill="#fecaca" style="font-size: 11.5px" font-weight="800" letter-spacing="1">NOT AVAILABLE (FOR REQUEST)</text>
 <ScGlyph kind="user" :x="536" :y="112" :scale="0.78" label="Client" :labelSize="13" />
 <ScGlyph kind="db" :x="820" :y="112" :scale="0.78" label="Region B" sub="healthy" :labelSize="13" />
 <ScArrow :x1="570" :y1="96" :x2="782" :y2="96" color="#7dd3fc" :width="2.2" label="GET /price" :ly="-10" :labelSize="12" />
@@ -447,20 +447,20 @@ section: Core Definitions
 
 <svg viewBox="0 0 920 185" class="sc-svg mt-1">
 <rect x="26" y="14" width="268" height="156" rx="18" fill="rgba(16,27,43,0.92)" stroke="#5eead4" stroke-width="2" />
-<text x="160" y="38" text-anchor="middle" fill="#99f6e4" font-size="12.5" font-weight="800" letter-spacing="1.2">REGION A · RUNNING</text>
+<text x="160" y="38" text-anchor="middle" fill="#99f6e4" style="font-size: 12.5px" font-weight="800" letter-spacing="1.2">REGION A · RUNNING</text>
 <ScGlyph kind="app" :x="102" :y="102" :scale="0.78" label="App A" :labelSize="12.5" />
 <ScGlyph kind="db" :x="218" :y="102" :scale="0.78" label="Replica A" :labelSize="12.5" />
 
 <!-- Broken link in center -->
 <line x1="302" y1="92" x2="618" y2="92" stroke="#f87171" stroke-width="3.2" stroke-dasharray="8 7" />
 <rect x="372" y="20" width="176" height="26" rx="13" fill="rgba(248,113,113,0.2)" stroke="#f87171" stroke-width="1.6" />
-<text x="460" y="37" text-anchor="middle" fill="#fecaca" font-size="11.5" font-weight="800" letter-spacing="1.2">NETWORK PARTITION</text>
+<text x="460" y="37" text-anchor="middle" fill="#fecaca" style="font-size: 11.5px" font-weight="800" letter-spacing="1.2">NETWORK PARTITION</text>
 <circle cx="460" cy="92" r="22" fill="#1a1118" stroke="#f87171" stroke-width="2.6" />
 <path d="M451 83 L469 101 M469 83 L451 101" stroke="#f87171" stroke-width="3.2" stroke-linecap="round" />
-<text x="460" y="138" text-anchor="middle" fill="#fca5a5" font-size="12.5" font-weight="700">Messages dropped or delayed</text>
+<text x="460" y="138" text-anchor="middle" fill="#fca5a5" style="font-size: 12.5px" font-weight="700">Messages dropped or delayed</text>
 
 <rect x="626" y="14" width="268" height="156" rx="18" fill="rgba(16,27,43,0.92)" stroke="#7dd3fc" stroke-width="2" />
-<text x="760" y="38" text-anchor="middle" fill="#bae6fd" font-size="12.5" font-weight="800" letter-spacing="1.2">REGION B · RUNNING</text>
+<text x="760" y="38" text-anchor="middle" fill="#bae6fd" style="font-size: 12.5px" font-weight="800" letter-spacing="1.2">REGION B · RUNNING</text>
 <ScGlyph kind="db" :x="702" :y="102" :scale="0.78" label="Replica B" :labelSize="12.5" />
 <ScGlyph kind="app" :x="818" :y="102" :scale="0.78" label="App B" :labelSize="12.5" />
 </svg>
@@ -639,7 +639,7 @@ section: CP vs AP
 <svg viewBox="0 0 920 206" class="sc-svg mt-1">
 <!-- Region A: Leader / Authority -->
 <rect x="20" y="14" width="336" height="176" rx="18" fill="rgba(16,27,43,0.92)" stroke="#5eead4" stroke-width="2.2" />
-<text x="188" y="38" text-anchor="middle" fill="#99f6e4" font-size="12.5" font-weight="800" letter-spacing="1.2">REGION A · LEADER / AUTHORITY</text>
+<text x="188" y="38" text-anchor="middle" fill="#99f6e4" style="font-size: 12.5px" font-weight="800" letter-spacing="1.2">REGION A · LEADER / AUTHORITY</text>
 <ScGlyph kind="user" :x="84" :y="108" :scale="0.78" label="Buyer 1" :labelSize="13" />
 <ScGlyph kind="db" :x="278" :y="108" :scale="0.82" label="Stock: 1 → 0" :labelSize="13.5" />
 <ScArrow :x1="118" :y1="94" :x2="242" :y2="94" color="#5eead4" :width="2.3" flow label="Reserve last unit" :ly="-10" :labelSize="11.5" />
@@ -649,13 +649,13 @@ section: CP vs AP
 <line x1="364" y1="102" x2="556" y2="102" stroke="#f87171" stroke-width="3" stroke-dasharray="7 6" />
 <circle cx="460" cy="102" r="20" fill="#1a1118" stroke="#f87171" stroke-width="2.5" />
 <path d="M452 94 L468 110 M468 94 L452 110" stroke="#f87171" stroke-width="3" stroke-linecap="round" />
-<text x="460" y="64" text-anchor="middle" fill="#fecaca" font-size="11.5" font-weight="800" letter-spacing="1">PARTITION</text>
-<text x="460" y="142" text-anchor="middle" fill="#fca5a5" font-size="11.5" font-weight="700">Cannot reach authority</text>
+<text x="460" y="64" text-anchor="middle" fill="#fecaca" style="font-size: 11.5px" font-weight="800" letter-spacing="1">PARTITION</text>
+<text x="460" y="142" text-anchor="middle" fill="#fca5a5" style="font-size: 11.5px" font-weight="700">Cannot reach authority</text>
 
 <!-- Region B: Rejects or waits -->
 <g v-click="1">
 <rect x="564" y="14" width="336" height="176" rx="18" fill="rgba(16,27,43,0.92)" stroke="#7dd3fc" stroke-width="2" />
-<text x="732" y="38" text-anchor="middle" fill="#bae6fd" font-size="12.5" font-weight="800" letter-spacing="1.2">REGION B · ISOLATED REPLICA</text>
+<text x="732" y="38" text-anchor="middle" fill="#bae6fd" style="font-size: 12.5px" font-weight="800" letter-spacing="1.2">REGION B · ISOLATED REPLICA</text>
 <ScGlyph kind="db" :x="642" :y="108" :scale="0.82" label="Local copy: 1" :labelSize="13" />
 <ScGlyph kind="user" :x="836" :y="108" :scale="0.78" label="Buyer 2" :labelSize="13" />
 <ScArrow :x1="802" :y1="94" :x2="678" :y2="94" color="#7dd3fc" :width="2.3" label="Reserve last unit" :ly="-10" :labelSize="11.5" />
@@ -707,24 +707,24 @@ section: CP vs AP
 <svg viewBox="0 0 920 212" class="sc-svg mt-1">
 <!-- Phase 1: Disconnected local writes -->
 <rect x="16" y="10" width="268" height="128" rx="16" fill="rgba(16,27,43,0.92)" stroke="#5eead4" stroke-width="2" />
-<text x="150" y="33" text-anchor="middle" fill="#99f6e4" font-size="12" font-weight="800" letter-spacing="1.2">REGION A · PHONE</text>
+<text x="150" y="33" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="800" letter-spacing="1.2">REGION A · PHONE</text>
 <ScGlyph kind="user" :x="74" :y="86" :scale="0.72" label="Add book" :labelSize="12.5" />
 <ScArrow :x1="104" :y1="86" :x2="170" :y2="86" color="#f4c14a" :width="2.4" flow />
 <rect x="174" y="56" width="96" height="58" rx="11" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.8" />
-<text x="222" y="79" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700">CART A</text>
-<text x="222" y="100" text-anchor="middle" fill="#eaf0f8" font-size="13.5" font-weight="800">[book]</text>
+<text x="222" y="79" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">CART A</text>
+<text x="222" y="100" text-anchor="middle" fill="#eaf0f8" style="font-size: 13.5px" font-weight="800">[book]</text>
 
 <!-- Broken link -->
 <line x1="292" y1="74" x2="628" y2="74" stroke="#f87171" stroke-width="3" stroke-dasharray="7 6" />
 <circle cx="460" cy="74" r="18" fill="#1a1118" stroke="#f87171" stroke-width="2.4" />
 <path d="M453 67 L467 81 M467 67 L453 81" stroke="#f87171" stroke-width="2.8" stroke-linecap="round" />
-<text x="460" y="42" text-anchor="middle" fill="#fecaca" font-size="11.5" font-weight="800" letter-spacing="1">DISCONNECTED · BOTH SUCCEED</text>
+<text x="460" y="42" text-anchor="middle" fill="#fecaca" style="font-size: 11.5px" font-weight="800" letter-spacing="1">DISCONNECTED · BOTH SUCCEED</text>
 
 <rect x="636" y="10" width="268" height="128" rx="16" fill="rgba(16,27,43,0.92)" stroke="#7dd3fc" stroke-width="2" />
-<text x="770" y="33" text-anchor="middle" fill="#bae6fd" font-size="12" font-weight="800" letter-spacing="1.2">REGION B · LAPTOP</text>
+<text x="770" y="33" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="800" letter-spacing="1.2">REGION B · LAPTOP</text>
 <rect x="650" y="56" width="112" height="58" rx="11" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.8" />
-<text x="706" y="79" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="700">CART B</text>
-<text x="706" y="100" text-anchor="middle" fill="#eaf0f8" font-size="13.5" font-weight="800">[notebook]</text>
+<text x="706" y="79" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">CART B</text>
+<text x="706" y="100" text-anchor="middle" fill="#eaf0f8" style="font-size: 13.5px" font-weight="800">[notebook]</text>
 <ScArrow :x1="826" :y1="86" :x2="766" :y2="86" color="#f4c14a" :width="2.4" flow />
 <ScGlyph kind="user" :x="858" :y="86" :scale="0.72" label="Add notebook" :labelSize="12" />
 
@@ -733,8 +733,8 @@ section: CP vs AP
 <ScArrow :points="[[222,138],[222,178],[318,178]]" color="#34d399" :width="2.4" />
 <ScArrow :points="[[706,138],[706,178],[602,178]]" color="#34d399" :width="2.4" />
 <rect x="322" y="150" width="276" height="54" rx="14" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="2.2" />
-<text x="460" y="171" text-anchor="middle" fill="#a7f3d0" font-size="11.5" font-weight="800" letter-spacing="1">LINK RETURNS → MERGED CART</text>
-<text x="460" y="193" text-anchor="middle" fill="#eaf0f8" font-size="16" font-weight="800" class="sc-mono">[book, notebook]</text>
+<text x="460" y="171" text-anchor="middle" fill="#a7f3d0" style="font-size: 11.5px" font-weight="800" letter-spacing="1">LINK RETURNS → MERGED CART</text>
+<text x="460" y="193" text-anchor="middle" fill="#eaf0f8" style="font-size: 16px" font-weight="800" class="sc-mono">[book, notebook]</text>
 </g>
 </svg>
 
@@ -836,16 +836,16 @@ section: Beyond Partitions
 <g v-click="1">
 <ScArrow :x1="98" :y1="54" :x2="292" :y2="46" color="#f4c14a" :width="2.5" flow label="Read nearby replica" :ly="-11" :labelSize="12.5" />
 <rect x="298" y="14" width="256" height="58" rx="14" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" stroke-width="2" />
-<text x="426" y="38" text-anchor="middle" fill="#fde68a" font-size="14" font-weight="800">Region B Replica</text>
-<text x="426" y="59" text-anchor="middle" fill="#eaf0f8" font-size="12.5" font-weight="600">Faster (lower latency) · May be behind</text>
+<text x="426" y="38" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">Region B Replica</text>
+<text x="426" y="59" text-anchor="middle" fill="#eaf0f8" style="font-size: 12.5px" font-weight="600">Faster (lower latency) · May be behind</text>
 </g>
 
 <!-- Slower leader read -->
 <g v-click="2">
 <ScArrow :x1="98" :y1="100" :x2="594" :y2="112" color="#5eead4" :width="2.5" flow label="Read from Leader in Region A (cross-region)" :ly="18" :labelSize="12.5" />
 <rect x="600" y="78" width="298" height="58" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="2" />
-<text x="749" y="102" text-anchor="middle" fill="#99f6e4" font-size="14" font-weight="800">Region A Leader</text>
-<text x="749" y="123" text-anchor="middle" fill="#eaf0f8" font-size="12.5" font-weight="600">Slower (extra round trip) · Up to date</text>
+<text x="749" y="102" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Region A Leader</text>
+<text x="749" y="123" text-anchor="middle" fill="#eaf0f8" style="font-size: 12.5px" font-weight="600">Slower (extra round trip) · Up to date</text>
 </g>
 </svg>
 

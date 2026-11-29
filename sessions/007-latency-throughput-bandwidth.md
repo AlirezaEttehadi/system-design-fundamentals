@@ -63,7 +63,7 @@ class: sc text-left
 <line x1="36" y1="193" x2="444" y2="193" stroke="#2a3f5c" stroke-width="2" stroke-dasharray="14 10" />
 <!-- Lane capacity bracket (Bandwidth) -->
 <path d="M12 104 H6 V236 H12" fill="none" stroke="#f4c14a" stroke-width="2.2" />
-<text x="240" y="88" text-anchor="middle" fill="#f4c14a" font-size="12.5" font-weight="700" letter-spacing="0.8">3 LANES = BANDWIDTH (MAX CAPACITY)</text>
+<text x="240" y="88" text-anchor="middle" fill="#f4c14a" style="font-size: 12.5px" font-weight="700" letter-spacing="0.8">3 LANES = BANDWIDTH (MAX CAPACITY)</text>
 </g>
 <!-- Cars -->
 <g class="sc-in" style="--d:.25s">
@@ -78,17 +78,17 @@ class: sc text-left
 <!-- Check gate (Throughput) -->
 <line x1="382" y1="96" x2="382" y2="244" stroke="#34d399" stroke-width="2.5" stroke-dasharray="5 4" />
 <rect x="320" y="256" width="136" height="36" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.6" />
-<text x="388" y="272" text-anchor="middle" fill="#a7f3d0" font-size="11.5" font-weight="700">THROUGHPUT</text>
-<text x="388" y="286" text-anchor="middle" fill="#93a6bd" font-size="10.5">Cars passing a point</text>
+<text x="388" y="272" text-anchor="middle" fill="#a7f3d0" style="font-size: 11.5px" font-weight="700">THROUGHPUT</text>
+<text x="388" y="286" text-anchor="middle" fill="#93a6bd" style="font-size: 10.5px">Cars passing a point</text>
 </g>
 <!-- Travel time arrow (Latency) -->
 <g class="sc-in" style="--d:.4s">
 <ScArrow :x1="64" :y1="52" :x2="420" :y2="52" color="#5eead4" :width="2.4" flow />
 <rect x="138" y="22" width="204" height="22" rx="8" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.4" />
-<text x="240" y="37" text-anchor="middle" fill="#99f6e4" font-size="11.5" font-weight="700">LATENCY: TRAVEL TIME (A → B)</text>
+<text x="240" y="37" text-anchor="middle" fill="#99f6e4" style="font-size: 11.5px" font-weight="700">LATENCY: TRAVEL TIME (A → B)</text>
 <!-- Footnote -->
 <rect x="24" y="302" width="432" height="26" rx="8" fill="rgba(16,27,43,0.9)" stroke="#2a3f5c" stroke-width="1.2" />
-<text x="240" y="319" text-anchor="middle" fill="#93a6bd" font-size="11.5" font-weight="600">Improving one metric does not automatically improve the others</text>
+<text x="240" y="319" text-anchor="middle" fill="#93a6bd" style="font-size: 11.5px" font-weight="600">Improving one metric does not automatically improve the others</text>
 </g>
 </svg>
 </div>
@@ -126,13 +126,13 @@ section: Analogy
 <svg viewBox="0 0 920 235" class="sc-svg mt-1">
 <!-- City A -->
 <rect x="14" y="64" width="110" height="106" rx="14" fill="rgba(21,35,56,0.92)" stroke="#7dd3fc" stroke-width="2" />
-<text x="69" y="112" text-anchor="middle" fill="#eaf0f8" font-size="17" font-weight="700">City A</text>
-<text x="69" y="134" text-anchor="middle" fill="#93a6bd" font-size="12">Origin</text>
+<text x="69" y="112" text-anchor="middle" fill="#eaf0f8" style="font-size: 17px" font-weight="700">City A</text>
+<text x="69" y="134" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Origin</text>
 
 <!-- City B -->
 <rect x="796" y="64" width="110" height="106" rx="14" fill="rgba(21,35,56,0.92)" stroke="#34d399" stroke-width="2" />
-<text x="851" y="112" text-anchor="middle" fill="#eaf0f8" font-size="17" font-weight="700">City B</text>
-<text x="851" y="134" text-anchor="middle" fill="#93a6bd" font-size="12">Destination</text>
+<text x="851" y="112" text-anchor="middle" fill="#eaf0f8" style="font-size: 17px" font-weight="700">City B</text>
+<text x="851" y="134" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Destination</text>
 
 <!-- Highway -->
 <rect x="136" y="64" width="648" height="106" rx="10" fill="#101b2b" stroke="#2a3f5c" stroke-width="2" />
@@ -153,7 +153,7 @@ section: Analogy
 <g v-click="1">
 <ScArrow :x1="136" :y1="34" :x2="784" :y2="34" color="#5eead4" :width="2.4" flow />
 <rect x="318" y="8" width="284" height="24" rx="8" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="1.5" />
-<text x="460" y="24" text-anchor="middle" fill="#99f6e4" font-size="12.5" font-weight="700">LATENCY = Travel time from City A to City B</text>
+<text x="460" y="24" text-anchor="middle" fill="#99f6e4" style="font-size: 12.5px" font-weight="700">LATENCY = Travel time from City A to City B</text>
 </g>
 
 <!-- Bandwidth Callout (left-bottom) -->
@@ -163,7 +163,7 @@ section: Analogy
 <line x1="152" y1="166" x2="164" y2="166" stroke="#f4c14a" stroke-width="2.2" />
 <line x1="158" y1="166" x2="158" y2="196" stroke="#f4c14a" stroke-width="1.6" stroke-dasharray="4 3" />
 <rect x="30" y="196" width="258" height="32" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.6" />
-<text x="159" y="216" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="700">BANDWIDTH = Number of lanes</text>
+<text x="159" y="216" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">BANDWIDTH = Number of lanes</text>
 </g>
 
 <!-- Throughput Callout (right-bottom) -->
@@ -171,7 +171,7 @@ section: Analogy
 <line x1="726" y1="58" x2="726" y2="176" stroke="#34d399" stroke-width="2.6" stroke-dasharray="5 4" />
 <line x1="726" y1="176" x2="726" y2="196" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4 3" />
 <rect x="576" y="196" width="310" height="32" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.6" />
-<text x="731" y="216" text-anchor="middle" fill="#a7f3d0" font-size="13" font-weight="700">THROUGHPUT = Cars arriving per hour</text>
+<text x="731" y="216" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="700">THROUGHPUT = Cars arriving per hour</text>
 </g>
 </svg>
 
@@ -247,7 +247,7 @@ section: Latency
 <line x1="76" y1="175" x2="76" y2="193" stroke="#5eead4" stroke-width="2.4" />
 <line x1="852" y1="175" x2="852" y2="193" stroke="#5eead4" stroke-width="2.4" />
 <rect x="292" y="192" width="344" height="28" rx="9" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="1.6" />
-<text x="464" y="210" text-anchor="middle" fill="#99f6e4" font-size="13" font-weight="700">End-to-End Application Latency (Total Elapsed Time)</text>
+<text x="464" y="210" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700">End-to-End Application Latency (Total Elapsed Time)</text>
 </g>
 </svg>
 
@@ -293,11 +293,11 @@ section: Latency
 <g v-click="1">
 <rect x="12" y="22" width="204" height="148" rx="14" fill="rgba(21,35,56,0.92)" stroke="#5eead4" stroke-width="2" />
 <circle cx="42" cy="52" r="14" fill="#5eead4" />
-<text x="42" y="57" text-anchor="middle" fill="#071018" font-size="13" font-weight="800">1</text>
-<text x="64" y="57" fill="#99f6e4" font-size="13" font-weight="700">PROPAGATION</text>
-<text x="28" y="92" fill="#eaf0f8" font-size="15.5" font-weight="700">Signal travel distance</text>
-<text x="28" y="118" fill="#93a6bd" font-size="12.5">Limited by physics</text>
-<text x="28" y="136" fill="#93a6bd" font-size="12.5">and cable path length</text>
+<text x="42" y="57" text-anchor="middle" fill="#071018" style="font-size: 13px" font-weight="800">1</text>
+<text x="64" y="57" fill="#99f6e4" style="font-size: 13px" font-weight="700">PROPAGATION</text>
+<text x="28" y="92" fill="#eaf0f8" style="font-size: 15.5px" font-weight="700">Signal travel distance</text>
+<text x="28" y="118" fill="#93a6bd" style="font-size: 12.5px">Limited by physics</text>
+<text x="28" y="136" fill="#93a6bd" style="font-size: 12.5px">and cable path length</text>
 </g>
 
 <!-- Step 2: Transmission -->
@@ -305,11 +305,11 @@ section: Latency
 <ScArrow :x1="218" :y1="96" :x2="244" :y2="96" color="#6d829b" :width="2.2" />
 <rect x="246" y="22" width="204" height="148" rx="14" fill="rgba(21,35,56,0.92)" stroke="#f4c14a" stroke-width="2" />
 <circle cx="276" cy="52" r="14" fill="#f4c14a" />
-<text x="276" y="57" text-anchor="middle" fill="#071018" font-size="13" font-weight="800">2</text>
-<text x="298" y="57" fill="#fde68a" font-size="13" font-weight="700">TRANSMISSION</text>
-<text x="262" y="92" fill="#eaf0f8" font-size="15.5" font-weight="700">Bits onto the link</text>
-<text x="262" y="118" fill="#93a6bd" font-size="12.5">Time to push message</text>
-<text x="262" y="136" fill="#93a6bd" font-size="12.5">bits onto the wire</text>
+<text x="276" y="57" text-anchor="middle" fill="#071018" style="font-size: 13px" font-weight="800">2</text>
+<text x="298" y="57" fill="#fde68a" style="font-size: 13px" font-weight="700">TRANSMISSION</text>
+<text x="262" y="92" fill="#eaf0f8" style="font-size: 15.5px" font-weight="700">Bits onto the link</text>
+<text x="262" y="118" fill="#93a6bd" style="font-size: 12.5px">Time to push message</text>
+<text x="262" y="136" fill="#93a6bd" style="font-size: 12.5px">bits onto the wire</text>
 </g>
 
 <!-- Step 3: Queuing -->
@@ -317,11 +317,11 @@ section: Latency
 <ScArrow :x1="452" :y1="96" :x2="478" :y2="96" color="#6d829b" :width="2.2" />
 <rect x="480" y="22" width="204" height="148" rx="14" fill="rgba(21,35,56,0.92)" stroke="#fb923c" stroke-width="2" />
 <circle cx="510" cy="52" r="14" fill="#fb923c" />
-<text x="510" y="57" text-anchor="middle" fill="#071018" font-size="13" font-weight="800">3</text>
-<text x="532" y="57" fill="#fed7aa" font-size="13" font-weight="700">QUEUING</text>
-<text x="496" y="92" fill="#eaf0f8" font-size="15.5" font-weight="700">Waiting in buffers</text>
-<text x="496" y="118" fill="#93a6bd" font-size="12.5">Packets wait inside</text>
-<text x="496" y="136" fill="#93a6bd" font-size="12.5">busy router buffers</text>
+<text x="510" y="57" text-anchor="middle" fill="#071018" style="font-size: 13px" font-weight="800">3</text>
+<text x="532" y="57" fill="#fed7aa" style="font-size: 13px" font-weight="700">QUEUING</text>
+<text x="496" y="92" fill="#eaf0f8" style="font-size: 15.5px" font-weight="700">Waiting in buffers</text>
+<text x="496" y="118" fill="#93a6bd" style="font-size: 12.5px">Packets wait inside</text>
+<text x="496" y="136" fill="#93a6bd" style="font-size: 12.5px">busy router buffers</text>
 </g>
 
 <!-- Step 4: Processing -->
@@ -329,17 +329,17 @@ section: Latency
 <ScArrow :x1="686" :y1="96" :x2="712" :y2="96" color="#6d829b" :width="2.2" />
 <rect x="714" y="22" width="194" height="148" rx="14" fill="rgba(21,35,56,0.92)" stroke="#a5b4fc" stroke-width="2" />
 <circle cx="744" cy="52" r="14" fill="#a5b4fc" />
-<text x="744" y="57" text-anchor="middle" fill="#071018" font-size="13" font-weight="800">4</text>
-<text x="766" y="57" fill="#c7d2fe" font-size="13" font-weight="700">PROCESSING</text>
-<text x="730" y="92" fill="#eaf0f8" font-size="15.5" font-weight="700">Inspect &amp; forward</text>
-<text x="730" y="118" fill="#93a6bd" font-size="12.5">Devices examine headers</text>
-<text x="730" y="136" fill="#93a6bd" font-size="12.5">and forward packets</text>
+<text x="744" y="57" text-anchor="middle" fill="#071018" style="font-size: 13px" font-weight="800">4</text>
+<text x="766" y="57" fill="#c7d2fe" style="font-size: 13px" font-weight="700">PROCESSING</text>
+<text x="730" y="92" fill="#eaf0f8" style="font-size: 15.5px" font-weight="700">Inspect &amp; forward</text>
+<text x="730" y="118" fill="#93a6bd" style="font-size: 12.5px">Devices examine headers</text>
+<text x="730" y="136" fill="#93a6bd" style="font-size: 12.5px">and forward packets</text>
 </g>
 
 <!-- Extra setup bar -->
 <g v-click="5">
 <rect x="12" y="184" width="896" height="32" rx="10" fill="rgba(248,113,113,0.1)" stroke="rgba(248,113,113,0.45)" stroke-width="1.6" />
-<text x="460" y="204" text-anchor="middle" fill="#fecaca" font-size="13" font-weight="700">+ New connection setup adds extra round trips: DNS lookup → TCP handshake → TLS handshake</text>
+<text x="460" y="204" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="700">+ New connection setup adds extra round trips: DNS lookup → TCP handshake → TLS handshake</text>
 </g>
 </svg>
 
@@ -380,24 +380,24 @@ section: Latency
 <!-- Axes -->
 <line x1="56" y1="176" x2="880" y2="176" stroke="#2a3f5c" stroke-width="2" />
 <line x1="56" y1="24" x2="56" y2="176" stroke="#2a3f5c" stroke-width="2" />
-<text x="468" y="210" text-anchor="middle" fill="#93a6bd" font-size="12.5" font-weight="600">Requests sorted by response time (100 requests)</text>
-<text x="38" y="102" text-anchor="middle" fill="#93a6bd" font-size="12" transform="rotate(-90 38 102)">Latency</text>
+<text x="468" y="210" text-anchor="middle" fill="#93a6bd" style="font-size: 12.5px" font-weight="600">Requests sorted by response time (100 requests)</text>
+<text x="38" y="102" text-anchor="middle" fill="#93a6bd" style="font-size: 12px" transform="rotate(-90 38 102)">Latency</text>
 
 <!-- 98 fast requests block -->
 <rect x="64" y="148" width="760" height="28" rx="4" fill="rgba(94,234,212,0.22)" stroke="#5eead4" stroke-width="1.8" />
-<text x="444" y="166" text-anchor="middle" fill="#99f6e4" font-size="13" font-weight="700">98 requests → 50 ms</text>
+<text x="444" y="166" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700">98 requests → 50 ms</text>
 
 <!-- 2 slow requests spike -->
 <g v-click="1">
 <rect x="828" y="34" width="44" height="142" rx="4" fill="rgba(248,113,113,0.28)" stroke="#f87171" stroke-width="2" />
-<text x="850" y="24" text-anchor="middle" fill="#fecaca" font-size="12.5" font-weight="800">2 reqs: 2 s</text>
+<text x="850" y="24" text-anchor="middle" fill="#fecaca" style="font-size: 12.5px" font-weight="800">2 reqs: 2 s</text>
 </g>
 
 <!-- Average line -->
 <g v-click="2">
 <line x1="56" y1="132" x2="880" y2="132" stroke="#f4c14a" stroke-width="2" stroke-dasharray="6 5" />
 <rect x="614" y="104" width="176" height="24" rx="7" fill="rgba(244,193,74,0.16)" stroke="#f4c14a" stroke-width="1.4" />
-<text x="702" y="120" text-anchor="middle" fill="#fde68a" font-size="12.5" font-weight="700">Average = 89 ms</text>
+<text x="702" y="120" text-anchor="middle" fill="#fde68a" style="font-size: 12.5px" font-weight="700">Average = 89 ms</text>
 </g>
 
 <!-- Percentile markers -->
@@ -405,15 +405,15 @@ section: Latency
 <!-- P50 -->
 <line x1="444" y1="136" x2="444" y2="184" stroke="#34d399" stroke-width="2" />
 <rect x="404" y="84" width="80" height="24" rx="7" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.4" />
-<text x="444" y="100" text-anchor="middle" fill="#a7f3d0" font-size="12" font-weight="700">P50: 50 ms</text>
+<text x="444" y="100" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">P50: 50 ms</text>
 <!-- P95 -->
 <line x1="784" y1="136" x2="784" y2="184" stroke="#5eead4" stroke-width="2" />
 <rect x="742" y="62" width="84" height="24" rx="7" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="1.4" />
-<text x="784" y="78" text-anchor="middle" fill="#99f6e4" font-size="12" font-weight="700">P95: 50 ms</text>
+<text x="784" y="78" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">P95: 50 ms</text>
 <!-- P99 -->
 <line x1="850" y1="34" x2="850" y2="184" stroke="#f87171" stroke-width="2" stroke-dasharray="3 3" />
 <rect x="676" y="34" width="144" height="24" rx="7" fill="rgba(248,113,113,0.2)" stroke="#f87171" stroke-width="1.6" />
-<text x="748" y="50" text-anchor="middle" fill="#fecaca" font-size="12.5" font-weight="800">P99: 2,000 ms (2 s)</text>
+<text x="748" y="50" text-anchor="middle" fill="#fecaca" style="font-size: 12.5px" font-weight="800">P99: 2,000 ms (2 s)</text>
 </g>
 </svg>
 
@@ -473,28 +473,28 @@ section: Latency
 
 <!-- Service timeline bars -->
 <rect x="270" y="22" width="140" height="24" rx="6" fill="rgba(94,234,212,0.18)" stroke="#5eead4" stroke-width="1.6" />
-<text x="284" y="38" fill="#99f6e4" font-size="12" font-weight="700">Service 1 · fast</text>
+<text x="284" y="38" fill="#99f6e4" style="font-size: 12px" font-weight="700">Service 1 · fast</text>
 
 <rect x="270" y="70" width="165" height="24" rx="6" fill="rgba(94,234,212,0.18)" stroke="#5eead4" stroke-width="1.6" />
-<text x="284" y="86" fill="#99f6e4" font-size="12" font-weight="700">Service 2 · fast</text>
+<text x="284" y="86" fill="#99f6e4" style="font-size: 12px" font-weight="700">Service 2 · fast</text>
 
-<text x="335" y="134" fill="#93a6bd" font-size="16" font-weight="700">· · ·  17 more fast services  · · ·</text>
+<text x="335" y="134" fill="#93a6bd" style="font-size: 16px" font-weight="700">· · ·  17 more fast services  · · ·</text>
 
 <!-- Slow service bar -->
 <g v-click="1">
 <rect x="270" y="166" width="446" height="26" rx="6" fill="rgba(248,113,113,0.24)" stroke="#f87171" stroke-width="2.2" />
-<text x="284" y="183" fill="#fecaca" font-size="12.5" font-weight="800">Service 18 · SLOW TAIL CALL (blocks the whole page)</text>
+<text x="284" y="183" fill="#fecaca" style="font-size: 12.5px" font-weight="800">Service 18 · SLOW TAIL CALL (blocks the whole page)</text>
 </g>
 
 <rect x="270" y="208" width="152" height="24" rx="6" fill="rgba(94,234,212,0.18)" stroke="#5eead4" stroke-width="1.6" />
-<text x="284" y="224" fill="#99f6e4" font-size="12" font-weight="700">Service 20 · fast</text>
+<text x="284" y="224" fill="#99f6e4" style="font-size: 12px" font-weight="700">Service 20 · fast</text>
 
 <!-- Page ready line -->
 <g v-click="2">
 <line x1="716" y1="16" x2="716" y2="236" stroke="#f87171" stroke-width="2.4" stroke-dasharray="6 4" />
 <rect x="734" y="88" width="174" height="68" rx="14" fill="rgba(248,113,113,0.14)" stroke="#f87171" stroke-width="2" />
-<text x="821" y="114" text-anchor="middle" fill="#fecaca" font-size="14" font-weight="800">Page Ready</text>
-<text x="821" y="136" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="600">Delayed by slowest call</text>
+<text x="821" y="114" text-anchor="middle" fill="#fecaca" style="font-size: 14px" font-weight="800">Page Ready</text>
+<text x="821" y="136" text-anchor="middle" fill="#fca5a5" style="font-size: 12px" font-weight="600">Delayed by slowest call</text>
 </g>
 </svg>
 
@@ -538,7 +538,7 @@ section: Bandwidth & Throughput
 <svg viewBox="0 0 920 225" class="sc-svg mt-1">
 <!-- Pipe / Link gauge -->
 <rect x="28" y="34" width="520" height="116" rx="18" fill="#101b2b" stroke="#f4c14a" stroke-width="2.4" />
-<text x="52" y="64" fill="#fde68a" font-size="13" font-weight="800" letter-spacing="1">LINK CAPACITY CEILING</text>
+<text x="52" y="64" fill="#fde68a" style="font-size: 13px" font-weight="800" letter-spacing="1">LINK CAPACITY CEILING</text>
 <!-- Capacity bar -->
 <rect x="52" y="80" width="472" height="32" rx="8" fill="rgba(244,193,74,0.18)" stroke="#f4c14a" stroke-width="1.6" />
 <rect x="52" y="80" width="472" height="32" rx="8" fill="url(#bwGrad)" opacity="0.55" />
@@ -548,26 +548,26 @@ section: Bandwidth & Throughput
 <stop offset="100%" stop-color="#f4c14a" stop-opacity="0.85" />
 </linearGradient>
 </defs>
-<text x="288" y="101" text-anchor="middle" fill="#eaf0f8" font-size="15" font-weight="800">1 Gbps (1,000,000,000 bits / second)</text>
-<text x="52" y="136" fill="#93a6bd" font-size="12.5">Theoretical maximum — not actual delivered rate or request speed</text>
+<text x="288" y="101" text-anchor="middle" fill="#eaf0f8" style="font-size: 15px" font-weight="800">1 Gbps (1,000,000,000 bits / second)</text>
+<text x="52" y="136" fill="#93a6bd" style="font-size: 12.5px">Theoretical maximum — not actual delivered rate or request speed</text>
 
 <!-- Conversion box -->
 <g v-click="1">
 <ScArrow :x1="554" :y1="92" :x2="594" :y2="92" color="#f4c14a" :width="2.6" />
 <rect x="598" y="24" width="298" height="136" rx="16" fill="rgba(21,35,56,0.92)" stroke="#5eead4" stroke-width="2" />
-<text x="747" y="52" text-anchor="middle" fill="#99f6e4" font-size="12.5" font-weight="800" letter-spacing="1">BITS VS BYTES</text>
-<text x="747" y="82" text-anchor="middle" fill="#eaf0f8" font-size="17" font-weight="700" class="sc-mono">1 byte = 8 bits</text>
+<text x="747" y="52" text-anchor="middle" fill="#99f6e4" style="font-size: 12.5px" font-weight="800" letter-spacing="1">BITS VS BYTES</text>
+<text x="747" y="82" text-anchor="middle" fill="#eaf0f8" style="font-size: 17px" font-weight="700" class="sc-mono">1 byte = 8 bits</text>
 <line x1="628" y1="98" x2="866" y2="98" stroke="#2a3f5c" stroke-width="1.5" />
-<text x="747" y="124" text-anchor="middle" fill="#f4c14a" font-size="19" font-weight="800" class="sc-mono">1 Gbps ≈ 125 MB/s</text>
-<text x="747" y="146" text-anchor="middle" fill="#93a6bd" font-size="12">(theoretical maximum)</text>
+<text x="747" y="124" text-anchor="middle" fill="#f4c14a" style="font-size: 19px" font-weight="800" class="sc-mono">1 Gbps ≈ 125 MB/s</text>
+<text x="747" y="146" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">(theoretical maximum)</text>
 </g>
 
 <!-- Units row -->
 <g v-click="2">
 <rect x="28" y="174" width="420" height="40" rx="10" fill="rgba(244,193,74,0.09)" stroke="rgba(244,193,74,0.4)" stroke-width="1.5" />
-<text x="238" y="199" text-anchor="middle" fill="#fde68a" font-size="13.5" font-weight="700">Network speeds use bits (Mbps, Gbps)</text>
+<text x="238" y="199" text-anchor="middle" fill="#fde68a" style="font-size: 13.5px" font-weight="700">Network speeds use bits (Mbps, Gbps)</text>
 <rect x="476" y="174" width="420" height="40" rx="10" fill="rgba(94,234,212,0.09)" stroke="rgba(94,234,212,0.4)" stroke-width="1.5" />
-<text x="686" y="199" text-anchor="middle" fill="#99f6e4" font-size="13.5" font-weight="700">File sizes use bytes (KB, MB, GB)</text>
+<text x="686" y="199" text-anchor="middle" fill="#99f6e4" style="font-size: 13.5px" font-weight="700">File sizes use bytes (KB, MB, GB)</text>
 </g>
 </svg>
 
@@ -601,27 +601,27 @@ section: Bandwidth & Throughput
 <rect x="24" y="20" width="872" height="104" rx="16" fill="#101b2b" stroke="#2a3f5c" stroke-width="2" />
 <!-- Bandwidth ceiling line -->
 <line x1="48" y1="54" x2="872" y2="54" stroke="#f4c14a" stroke-width="2.2" stroke-dasharray="8 6" />
-<text x="868" y="44" text-anchor="end" fill="#fde68a" font-size="12.5" font-weight="800">BANDWIDTH CEILING (Maximum Capacity)</text>
+<text x="868" y="44" text-anchor="end" fill="#fde68a" style="font-size: 12.5px" font-weight="800">BANDWIDTH CEILING (Maximum Capacity)</text>
 
 <!-- Actual throughput fill -->
 <g v-click="1">
 <rect x="48" y="68" width="620" height="36" rx="8" fill="rgba(52,211,153,0.24)" stroke="#34d399" stroke-width="2" />
-<text x="358" y="91" text-anchor="middle" fill="#a7f3d0" font-size="14.5" font-weight="800">ACTUAL THROUGHPUT (Successfully Completed Work)</text>
+<text x="358" y="91" text-anchor="middle" fill="#a7f3d0" style="font-size: 14.5px" font-weight="800">ACTUAL THROUGHPUT (Successfully Completed Work)</text>
 <!-- Gap annotation -->
 <rect x="678" y="68" width="194" height="36" rx="8" fill="rgba(248,113,113,0.12)" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4 4" />
-<text x="775" y="90" text-anchor="middle" fill="#fecaca" font-size="12" font-weight="700">Overhead &amp; Losses</text>
+<text x="775" y="90" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">Overhead &amp; Losses</text>
 </g>
 
 <!-- Why below bandwidth chips -->
 <g v-click="2">
 <rect x="24" y="142" width="276" height="46" rx="12" fill="rgba(21,35,56,0.92)" stroke="#2a3f5c" stroke-width="1.6" />
-<text x="162" y="169" text-anchor="middle" fill="#eaf0f8" font-size="13.5" font-weight="700">Protocol Overhead</text>
+<text x="162" y="169" text-anchor="middle" fill="#eaf0f8" style="font-size: 13.5px" font-weight="700">Protocol Overhead</text>
 
 <rect x="322" y="142" width="276" height="46" rx="12" fill="rgba(21,35,56,0.92)" stroke="#2a3f5c" stroke-width="1.6" />
-<text x="460" y="169" text-anchor="middle" fill="#eaf0f8" font-size="13.5" font-weight="700">Retransmissions</text>
+<text x="460" y="169" text-anchor="middle" fill="#eaf0f8" style="font-size: 13.5px" font-weight="700">Retransmissions</text>
 
 <rect x="620" y="142" width="276" height="46" rx="12" fill="rgba(21,35,56,0.92)" stroke="#2a3f5c" stroke-width="1.6" />
-<text x="758" y="169" text-anchor="middle" fill="#eaf0f8" font-size="13.5" font-weight="700">Congestion Control</text>
+<text x="758" y="169" text-anchor="middle" fill="#eaf0f8" style="font-size: 13.5px" font-weight="700">Congestion Control</text>
 </g>
 </svg>
 
@@ -664,8 +664,8 @@ section: Bandwidth & Throughput
 <!-- Network Stage -->
 <rect x="20" y="42" width="230" height="136" rx="16" fill="rgba(21,35,56,0.92)" stroke="#5eead4" stroke-width="2" />
 <ScGlyph kind="lb" :x="135" :y="92" :scale="0.82" labelPos="none" />
-<text x="135" y="138" text-anchor="middle" fill="#eaf0f8" font-size="16" font-weight="700">Network Link</text>
-<text x="135" y="160" text-anchor="middle" fill="#5eead4" font-size="14" font-weight="800" class="sc-mono">10 Gbps ≈ 1,250 MB/s</text>
+<text x="135" y="138" text-anchor="middle" fill="#eaf0f8" style="font-size: 16px" font-weight="700">Network Link</text>
+<text x="135" y="160" text-anchor="middle" fill="#5eead4" style="font-size: 14px" font-weight="800" class="sc-mono">10 Gbps ≈ 1,250 MB/s</text>
 
 <!-- Arrow 1 -->
 <ScArrow :x1="254" :y1="110" :x2="338" :y2="110" color="#5eead4" :width="3.4" flow />
@@ -673,8 +673,8 @@ section: Bandwidth & Throughput
 <!-- Server Stage -->
 <rect x="344" y="42" width="210" height="136" rx="16" fill="rgba(21,35,56,0.92)" stroke="#a5b4fc" stroke-width="2" />
 <ScGlyph kind="app" :x="449" :y="92" :scale="0.82" labelPos="none" />
-<text x="449" y="138" text-anchor="middle" fill="#eaf0f8" font-size="16" font-weight="700">Server</text>
-<text x="449" y="160" text-anchor="middle" fill="#93a6bd" font-size="13">Receives &amp; writes</text>
+<text x="449" y="138" text-anchor="middle" fill="#eaf0f8" style="font-size: 16px" font-weight="700">Server</text>
+<text x="449" y="160" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">Receives &amp; writes</text>
 
 <!-- Arrow 2 (narrowed) -->
 <ScArrow :x1="558" :y1="110" :x2="642" :y2="110" color="#f87171" :width="2.2" flow />
@@ -683,11 +683,11 @@ section: Bandwidth & Throughput
 <g v-click="1">
 <rect x="648" y="22" width="252" height="176" rx="16" fill="rgba(248,113,113,0.12)" stroke="#f87171" stroke-width="2.6" />
 <rect x="708" y="34" width="132" height="22" rx="11" fill="rgba(248,113,113,0.25)" stroke="#f87171" stroke-width="1.4" />
-<text x="774" y="49" text-anchor="middle" fill="#fecaca" font-size="11.5" font-weight="800" letter-spacing="1">BOTTLENECK</text>
+<text x="774" y="49" text-anchor="middle" fill="#fecaca" style="font-size: 11.5px" font-weight="800" letter-spacing="1">BOTTLENECK</text>
 <ScGlyph kind="storage" :x="774" :y="96" :scale="0.84" state="hot" labelPos="none" />
-<text x="774" y="144" text-anchor="middle" fill="#eaf0f8" font-size="16" font-weight="700">Disk Storage</text>
-<text x="774" y="168" text-anchor="middle" fill="#fecaca" font-size="16" font-weight="800" class="sc-mono">200 MB/s max</text>
-<text x="774" y="186" text-anchor="middle" fill="#fca5a5" font-size="11.5">Caps overall write throughput</text>
+<text x="774" y="144" text-anchor="middle" fill="#eaf0f8" style="font-size: 16px" font-weight="700">Disk Storage</text>
+<text x="774" y="168" text-anchor="middle" fill="#fecaca" style="font-size: 16px" font-weight="800" class="sc-mono">200 MB/s max</text>
+<text x="774" y="186" text-anchor="middle" fill="#fca5a5" style="font-size: 11.5px">Caps overall write throughput</text>
 </g>
 </svg>
 
@@ -740,13 +740,13 @@ Transfer Time ≈ Network Latency + Data Size / Bandwidth
 </div>
 <svg viewBox="0 0 400 128" class="sc-svg mt-3">
 <!-- RTT bar -->
-<text x="0" y="18" fill="#99f6e4" font-size="12.5" font-weight="700">RTT (Network Latency)</text>
+<text x="0" y="18" fill="#99f6e4" style="font-size: 12.5px" font-weight="700">RTT (Network Latency)</text>
 <rect x="0" y="26" width="380" height="26" rx="6" fill="rgba(94,234,212,0.28)" stroke="#5eead4" stroke-width="1.8" />
-<text x="190" y="43" text-anchor="middle" fill="#eaf0f8" font-size="13" font-weight="800" class="sc-mono">50 ms (50,000 µs)</text>
+<text x="190" y="43" text-anchor="middle" fill="#eaf0f8" style="font-size: 13px" font-weight="800" class="sc-mono">50 ms (50,000 µs)</text>
 <!-- Transmission bar -->
-<text x="0" y="76" fill="#fde68a" font-size="12.5" font-weight="700">Data Transmission (1 KB @ 1 Gbps)</text>
+<text x="0" y="76" fill="#fde68a" style="font-size: 12.5px" font-weight="700">Data Transmission (1 KB @ 1 Gbps)</text>
 <rect x="0" y="84" width="6" height="26" rx="2" fill="#f4c14a" />
-<text x="18" y="101" fill="#fde68a" font-size="13" font-weight="800" class="sc-mono">≈ 8 µs (tiny sliver!)</text>
+<text x="18" y="101" fill="#fde68a" style="font-size: 13px" font-weight="800" class="sc-mono">≈ 8 µs (tiny sliver!)</text>
 </svg>
 <div class="sc-card-sub" style="font-size: 0.9rem">Upgrading bandwidth barely changes total time.</div>
 </div>
@@ -759,13 +759,13 @@ Transfer Time ≈ Network Latency + Data Size / Bandwidth
 </div>
 <svg viewBox="0 0 400 128" class="sc-svg mt-3">
 <!-- RTT bar -->
-<text x="0" y="18" fill="#99f6e4" font-size="12.5" font-weight="700">RTT (Network Latency)</text>
+<text x="0" y="18" fill="#99f6e4" style="font-size: 12.5px" font-weight="700">RTT (Network Latency)</text>
 <rect x="0" y="26" width="6" height="26" rx="2" fill="#5eead4" />
-<text x="18" y="43" fill="#99f6e4" font-size="13" font-weight="800" class="sc-mono">50 ms (0.05 s)</text>
+<text x="18" y="43" fill="#99f6e4" style="font-size: 13px" font-weight="800" class="sc-mono">50 ms (0.05 s)</text>
 <!-- Transmission bar -->
-<text x="0" y="76" fill="#fde68a" font-size="12.5" font-weight="700">Data Transfer (10 GB @ 125 MB/s)</text>
+<text x="0" y="76" fill="#fde68a" style="font-size: 12.5px" font-weight="700">Data Transfer (10 GB @ 125 MB/s)</text>
 <rect x="0" y="84" width="380" height="26" rx="6" fill="rgba(244,193,74,0.28)" stroke="#f4c14a" stroke-width="1.8" />
-<text x="190" y="101" text-anchor="middle" fill="#eaf0f8" font-size="13" font-weight="800" class="sc-mono">≈ 80 seconds</text>
+<text x="190" y="101" text-anchor="middle" fill="#eaf0f8" style="font-size: 13px" font-weight="800" class="sc-mono">≈ 80 seconds</text>
 </svg>
 <div class="sc-card-sub" style="font-size: 0.9rem">More bandwidth directly shrinks transfer time.</div>
 </div>
@@ -807,15 +807,15 @@ section: How They Interact
 
 <!-- Link pipe -->
 <rect x="122" y="34" width="676" height="128" rx="14" fill="#101b2b" stroke="#2a3f5c" stroke-width="2" />
-<text x="460" y="24" text-anchor="middle" fill="#93a6bd" font-size="12" font-weight="700">HIGH-CAPACITY, HIGH-LATENCY PIPE (1 Gbps · 100 ms RTT)</text>
+<text x="460" y="24" text-anchor="middle" fill="#93a6bd" style="font-size: 12px" font-weight="700">HIGH-CAPACITY, HIGH-LATENCY PIPE (1 Gbps · 100 ms RTT)</text>
 
 <!-- Small TCP window packets -->
 <g v-click="1">
 <rect x="142" y="52" width="110" height="36" rx="8" fill="rgba(248,113,113,0.24)" stroke="#f87171" stroke-width="2" />
-<text x="197" y="74" text-anchor="middle" fill="#fecaca" font-size="12.5" font-weight="800">64 KB Window</text>
+<text x="197" y="74" text-anchor="middle" fill="#fecaca" style="font-size: 12.5px" font-weight="800">64 KB Window</text>
 <!-- Idle space -->
 <rect x="262" y="52" width="516" height="36" rx="8" fill="rgba(147,166,189,0.06)" stroke="#2a3f5c" stroke-width="1.5" stroke-dasharray="6 5" />
-<text x="520" y="74" text-anchor="middle" fill="#93a6bd" font-size="12.5" font-weight="600">Unused capacity while sender waits for ACKs</text>
+<text x="520" y="74" text-anchor="middle" fill="#93a6bd" style="font-size: 12.5px" font-weight="600">Unused capacity while sender waits for ACKs</text>
 </g>
 
 <!-- ACK return -->
@@ -824,7 +824,7 @@ section: How They Interact
 <!-- BDP full pipe -->
 <g v-click="2">
 <rect x="142" y="128" width="636" height="24" rx="6" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="1.8" />
-<text x="460" y="144" text-anchor="middle" fill="#a7f3d0" font-size="12" font-weight="800">BDP = 1 Gbps × 100 ms ≈ 12.5 MB needed in flight to fill the link</text>
+<text x="460" y="144" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="800">BDP = 1 Gbps × 100 ms ≈ 12.5 MB needed in flight to fill the link</text>
 </g>
 </svg>
 
@@ -875,38 +875,38 @@ Requests in Progress (Concurrency) = Throughput × Latency
 <svg viewBox="0 0 920 198" class="sc-svg mt-2">
 <!-- Incoming rate -->
 <rect x="16" y="42" width="178" height="106" rx="14" fill="rgba(21,35,56,0.92)" stroke="#7dd3fc" stroke-width="2" />
-<text x="105" y="78" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="800" letter-spacing="0.8">INCOMING</text>
-<text x="105" y="108" text-anchor="middle" fill="#eaf0f8" font-size="18" font-weight="800" class="sc-mono">1,000 req/s</text>
-<text x="105" y="130" text-anchor="middle" fill="#93a6bd" font-size="12">Steady arrival rate</text>
+<text x="105" y="78" text-anchor="middle" fill="#7dd3fc" style="font-size: 12px" font-weight="800" letter-spacing="0.8">INCOMING</text>
+<text x="105" y="108" text-anchor="middle" fill="#eaf0f8" style="font-size: 18px" font-weight="800" class="sc-mono">1,000 req/s</text>
+<text x="105" y="130" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Steady arrival rate</text>
 
 <ScArrow :x1="198" :y1="95" :x2="254" :y2="95" color="#7dd3fc" :width="2.6" flow />
 
 <!-- Growing queue -->
 <g v-click="2">
 <rect x="260" y="34" width="186" height="122" rx="14" fill="rgba(248,113,113,0.12)" stroke="#f87171" stroke-width="2" stroke-dasharray="6 4" />
-<text x="353" y="58" text-anchor="middle" fill="#fecaca" font-size="12" font-weight="800">GROWING QUEUE</text>
+<text x="353" y="58" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="800">GROWING QUEUE</text>
 <ScGlyph kind="queue" :x="353" :y="98" :scale="0.78" state="hot" labelPos="none" />
-<text x="353" y="142" text-anchor="middle" fill="#fca5a5" font-size="11.5" font-weight="600">Extra wait raises latency</text>
+<text x="353" y="142" text-anchor="middle" fill="#fca5a5" style="font-size: 11.5px" font-weight="600">Extra wait raises latency</text>
 </g>
 
 <ScArrow :x1="450" :y1="95" :x2="504" :y2="95" color="#f4c14a" :width="2.6" flow />
 
 <!-- Service pool -->
 <rect x="510" y="24" width="394" height="146" rx="16" fill="rgba(21,35,56,0.92)" stroke="#f4c14a" stroke-width="2" />
-<text x="707" y="48" text-anchor="middle" fill="#fde68a" font-size="12.5" font-weight="800" letter-spacing="0.8">SERVICE WORKER / CONNECTION POOL (LIMIT: 200)</text>
+<text x="707" y="48" text-anchor="middle" fill="#fde68a" style="font-size: 12.5px" font-weight="800" letter-spacing="0.8">SERVICE WORKER / CONNECTION POOL (LIMIT: 200)</text>
 
 <!-- Healthy row -->
 <g v-click="1">
-<rect x="530" y="62" width="354" height="42" rx="10" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="1.6" />
-<text x="546" y="81" fill="#a7f3d0" font-size="12.5" font-weight="800">At 200 ms latency:</text>
-<text x="546" y="97" fill="#eaf0f8" font-size="12.5" class="sc-mono">1,000 req/s × 0.2 s = 200 concurrent (fits)</text>
+<rect x="524" y="62" width="366" height="42" rx="10" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="1.6" />
+<text x="538" y="81" fill="#a7f3d0" style="font-size: 12px" font-weight="800">At 200 ms latency:</text>
+<text x="538" y="97" fill="#eaf0f8" style="font-size: 11px" class="sc-mono">1,000 req/s × 0.2 s = 200 concurrent (fits)</text>
 </g>
 
 <!-- Degraded row -->
 <g v-click="2">
-<rect x="530" y="114" width="354" height="44" rx="10" fill="rgba(248,113,113,0.16)" stroke="#f87171" stroke-width="1.8" />
-<text x="546" y="133" fill="#fecaca" font-size="12.5" font-weight="800">At 1 s latency:</text>
-<text x="546" y="149" fill="#eaf0f8" font-size="12.5" class="sc-mono">1,000 req/s × 1 s = 1,000 needed (overflows 200!)</text>
+<rect x="524" y="114" width="366" height="44" rx="10" fill="rgba(248,113,113,0.16)" stroke="#f87171" stroke-width="1.8" />
+<text x="538" y="133" fill="#fecaca" style="font-size: 12px" font-weight="800">At 1 s latency:</text>
+<text x="538" y="149" fill="#eaf0f8" style="font-size: 11px" class="sc-mono">1,000 req/s × 1 s = 1,000 needed (overflows 200!)</text>
 </g>
 </svg>
 
@@ -953,19 +953,19 @@ section: How They Interact
 <svg viewBox="0 0 400 120" class="sc-svg mt-3">
 <!-- Items waiting -->
 <rect x="6" y="18" width="136" height="84" rx="10" fill="rgba(94,234,212,0.08)" stroke="#5eead4" stroke-width="1.6" stroke-dasharray="5 4" />
-<text x="74" y="38" text-anchor="middle" fill="#99f6e4" font-size="11.5" font-weight="700">Wait for batch</text>
+<text x="74" y="38" text-anchor="middle" fill="#99f6e4" style="font-size: 11.5px" font-weight="700">Wait for batch</text>
 <rect x="20" y="48" width="22" height="22" rx="4" fill="#5eead4" opacity="0.7" />
 <rect x="48" y="48" width="22" height="22" rx="4" fill="#5eead4" opacity="0.7" />
 <rect x="76" y="48" width="22" height="22" rx="4" fill="#5eead4" opacity="0.7" />
 <rect x="104" y="48" width="22" height="22" rx="4" fill="#5eead4" opacity="0.3" stroke="#5eead4" stroke-dasharray="3 2" />
-<text x="74" y="90" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">+ Latency</text>
+<text x="74" y="90" text-anchor="middle" fill="#fca5a5" style="font-size: 11px" font-weight="700">+ Latency</text>
 
 <ScArrow :x1="148" :y1="60" :x2="206" :y2="60" color="#34d399" :width="2.4" flow />
 
 <!-- Batch sent -->
 <rect x="212" y="24" width="180" height="72" rx="10" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="2" />
-<text x="302" y="54" text-anchor="middle" fill="#a7f3d0" font-size="13.5" font-weight="800">1 Batch Sent</text>
-<text x="302" y="76" text-anchor="middle" fill="#93a6bd" font-size="11.5">Higher Throughput</text>
+<text x="302" y="54" text-anchor="middle" fill="#a7f3d0" style="font-size: 13.5px" font-weight="800">1 Batch Sent</text>
+<text x="302" y="76" text-anchor="middle" fill="#93a6bd" style="font-size: 11.5px">Higher Throughput</text>
 </svg>
 
 <div class="sc-chips mt-2">
@@ -987,24 +987,24 @@ section: How They Interact
 <!-- Axes -->
 <line x1="42" y1="120" x2="380" y2="120" stroke="#2a3f5c" stroke-width="2" />
 <line x1="42" y1="14" x2="42" y2="120" stroke="#2a3f5c" stroke-width="2" />
-<text x="210" y="142" text-anchor="middle" fill="#93a6bd" font-size="11.5" font-weight="600">Utilization (%)</text>
-<text x="16" y="70" text-anchor="middle" fill="#93a6bd" font-size="11.5" transform="rotate(-90 16 70)">Latency</text>
+<text x="210" y="142" text-anchor="middle" fill="#93a6bd" style="font-size: 11.5px" font-weight="600">Utilization (%)</text>
+<text x="16" y="70" text-anchor="middle" fill="#93a6bd" style="font-size: 11.5px" transform="rotate(-90 16 70)">Latency</text>
 
 <!-- Danger zone -->
 <rect x="296" y="14" width="84" height="106" fill="rgba(248,113,113,0.12)" />
-<text x="338" y="30" text-anchor="middle" fill="#fecaca" font-size="10.5" font-weight="800">SATURATION</text>
+<text x="338" y="30" text-anchor="middle" fill="#fecaca" style="font-size: 10.5px" font-weight="800">SATURATION</text>
 
 <!-- Queueing curve -->
 <path d="M 46 112 Q 190 110, 265 96 T 335 58 T 366 18" fill="none" stroke="#f4c14a" stroke-width="3" stroke-linecap="round" />
 <!-- Markers -->
 <circle cx="198" cy="107" r="4.5" fill="#34d399" />
-<text x="198" y="132" text-anchor="middle" fill="#93a6bd" font-size="10">50%</text>
+<text x="198" y="132" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">50%</text>
 <circle cx="296" cy="84" r="4.5" fill="#f4c14a" />
-<text x="296" y="132" text-anchor="middle" fill="#fde68a" font-size="10">80%</text>
+<text x="296" y="132" text-anchor="middle" fill="#fde68a" style="font-size: 10px">80%</text>
 <circle cx="336" cy="56" r="4.5" fill="#fb923c" />
-<text x="336" y="132" text-anchor="middle" fill="#fed7aa" font-size="10">90%</text>
+<text x="336" y="132" text-anchor="middle" fill="#fed7aa" style="font-size: 10px">90%</text>
 <circle cx="362" cy="24" r="5" fill="#f87171" />
-<text x="364" y="132" text-anchor="middle" fill="#fecaca" font-size="10">95%</text>
+<text x="364" y="132" text-anchor="middle" fill="#fecaca" style="font-size: 10px">95%</text>
 </svg>
 <div class="sc-card-sub" style="font-size: 0.88rem">Keep spare capacity and scale <b>before</b> saturation.</div>
 </div>
@@ -1038,34 +1038,34 @@ section: Optimization
 <svg viewBox="0 0 920 156" class="sc-svg mt-1">
 <!-- Before -->
 <rect x="14" y="10" width="892" height="58" rx="12" fill="rgba(248,113,113,0.08)" stroke="rgba(248,113,113,0.4)" stroke-width="1.6" />
-<text x="30" y="44" fill="#fecaca" font-size="12.5" font-weight="800" letter-spacing="0.8">BEFORE</text>
+<text x="30" y="44" fill="#fecaca" style="font-size: 12.5px" font-weight="800" letter-spacing="0.8">BEFORE</text>
 <rect x="116" y="24" width="84" height="30" rx="8" fill="#152338" stroke="#7dd3fc" stroke-width="1.5" />
-<text x="158" y="43" text-anchor="middle" fill="#eaf0f8" font-size="12" font-weight="700">Client</text>
+<text x="158" y="43" text-anchor="middle" fill="#eaf0f8" style="font-size: 12px" font-weight="700">Client</text>
 <ScArrow :x1="204" :y1="39" :x2="344" :y2="39" color="#f87171" :width="2" label="Far origin + many RTTs" :ly="-8" :labelSize="11" />
 <rect x="350" y="24" width="110" height="30" rx="8" fill="#152338" stroke="#a5b4fc" stroke-width="1.5" />
-<text x="405" y="43" text-anchor="middle" fill="#eaf0f8" font-size="12" font-weight="700">Far Origin</text>
+<text x="405" y="43" text-anchor="middle" fill="#eaf0f8" style="font-size: 12px" font-weight="700">Far Origin</text>
 <ScArrow :x1="464" :y1="39" :x2="564" :y2="39" color="#f87171" :width="2" label="Sequential" :ly="-8" :labelSize="11" />
 <rect x="570" y="24" width="126" height="30" rx="8" fill="#152338" stroke="#f4c14a" stroke-width="1.5" />
-<text x="633" y="43" text-anchor="middle" fill="#eaf0f8" font-size="12" font-weight="700">Slow Queries</text>
+<text x="633" y="43" text-anchor="middle" fill="#eaf0f8" style="font-size: 12px" font-weight="700">Slow Queries</text>
 <ScArrow :x1="700" :y1="39" :x2="756" :y2="39" color="#f87171" :width="2" />
 <rect x="762" y="24" width="128" height="30" rx="8" fill="#152338" stroke="#fb923c" stroke-width="1.5" />
-<text x="826" y="43" text-anchor="middle" fill="#eaf0f8" font-size="12" font-weight="700">Sync Extras</text>
+<text x="826" y="43" text-anchor="middle" fill="#eaf0f8" style="font-size: 12px" font-weight="700">Sync Extras</text>
 
 <!-- After -->
 <g v-click="1">
 <rect x="14" y="84" width="892" height="62" rx="12" fill="rgba(52,211,153,0.08)" stroke="rgba(52,211,153,0.45)" stroke-width="1.8" />
-<text x="30" y="119" fill="#a7f3d0" font-size="12.5" font-weight="800" letter-spacing="0.8">AFTER</text>
+<text x="30" y="119" fill="#a7f3d0" style="font-size: 12.5px" font-weight="800" letter-spacing="0.8">AFTER</text>
 <rect x="116" y="99" width="84" height="32" rx="8" fill="#152338" stroke="#7dd3fc" stroke-width="1.5" />
-<text x="158" y="119" text-anchor="middle" fill="#eaf0f8" font-size="12" font-weight="700">Client</text>
+<text x="158" y="119" text-anchor="middle" fill="#eaf0f8" style="font-size: 12px" font-weight="700">Client</text>
 <ScArrow :x1="204" :y1="115" :x2="274" :y2="115" color="#34d399" :width="2.4" flow />
 <rect x="280" y="99" width="150" height="32" rx="8" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="1.8" />
-<text x="355" y="119" text-anchor="middle" fill="#99f6e4" font-size="12" font-weight="800">CDN / Nearby Region</text>
+<text x="355" y="119" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="800">CDN / Nearby Region</text>
 <ScArrow :x1="434" :y1="115" :x2="494" :y2="115" color="#34d399" :width="2.4" flow />
 <rect x="500" y="99" width="144" height="32" rx="8" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.8" />
-<text x="572" y="119" text-anchor="middle" fill="#fecdd3" font-size="12" font-weight="800">Cache + Parallel</text>
+<text x="572" y="119" text-anchor="middle" fill="#fecdd3" style="font-size: 12px" font-weight="800">Cache + Parallel</text>
 <ScArrow :x1="648" :y1="115" :x2="718" :y2="115" color="#d8b4fe" :width="2" dashed label="Async" :ly="-8" :labelSize="11" />
 <rect x="724" y="99" width="166" height="32" rx="8" fill="rgba(216,180,254,0.14)" stroke="#d8b4fe" stroke-width="1.6" />
-<text x="807" y="119" text-anchor="middle" fill="#e9d5ff" font-size="12" font-weight="700">Queue Non-Critical</text>
+<text x="807" y="119" text-anchor="middle" fill="#e9d5ff" style="font-size: 12px" font-weight="700">Queue Non-Critical</text>
 </g>
 </svg>
 
