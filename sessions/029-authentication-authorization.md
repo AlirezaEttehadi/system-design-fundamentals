@@ -50,25 +50,26 @@ class: sc text-left
 <div style="flex: 1">
 <svg viewBox="0 0 420 280" class="sc-svg">
 <g class="sc-in" style="--d:.08s">
-<rect x="30" y="40" width="160" height="120" rx="16" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8" />
-<!-- key icon -->
-<circle cx="110" cy="78" r="18" fill="none" stroke="#99f6e4" stroke-width="3"/>
-<rect x="126" y="74" width="36" height="8" rx="2" fill="#99f6e4"/>
-<rect x="150" y="74" width="4" height="16" rx="1" fill="#99f6e4"/>
-<rect x="158" y="74" width="4" height="12" rx="1" fill="#99f6e4"/>
-<text x="110" y="128" text-anchor="middle" fill="#99f6e4" style="font-size: 15px" font-weight="800">AuthN</text>
-<text x="110" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">Who are you?</text>
+<rect x="20" y="36" width="170" height="128" rx="16" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8" />
+<circle cx="105" cy="72" r="16" fill="none" stroke="#99f6e4" stroke-width="2.8"/>
+<rect x="119" y="68" width="32" height="7" rx="2" fill="#99f6e4"/>
+<rect x="141" y="68" width="3.5" height="14" rx="1" fill="#99f6e4"/>
+<rect x="148" y="68" width="3.5" height="11" rx="1" fill="#99f6e4"/>
+<text x="105" y="118" text-anchor="middle" fill="#99f6e4" style="font-size: 15px" font-weight="800">AuthN</text>
+<text x="105" y="140" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Who are you?</text>
 </g>
 <g class="sc-in" style="--d:.22s">
-<text x="210" y="105" text-anchor="middle" fill="#93a6bd" style="font-size: 22px" font-weight="700">→</text>
+<text x="210" y="104" text-anchor="middle" fill="#93a6bd" style="font-size: 22px" font-weight="700">→</text>
 </g>
 <g class="sc-in" style="--d:.32s">
-<rect x="230" y="40" width="160" height="120" rx="16" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.8" />
-<!-- shield -->
-<path d="M310 52 L338 64 L338 88 Q338 108 310 120 Q282 108 282 88 L282 64 Z" fill="none" stroke="#fde68a" stroke-width="2.4"/>
-<text x="310" y="92" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">✓</text>
-<text x="310" y="128" text-anchor="middle" fill="#fde68a" style="font-size: 15px" font-weight="800">AuthZ</text>
-<text x="310" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">What can you do?</text>
+<rect x="230" y="36" width="170" height="128" rx="16" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.8" />
+<path d="M315 46 L336 55 L336 74 Q336 90 315 100 Q294 90 294 74 L294 55 Z" fill="none" stroke="#fde68a" stroke-width="2.2"/>
+<text x="315" y="78" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="800">✓</text>
+<text x="315" y="118" text-anchor="middle" fill="#fde68a" style="font-size: 15px" font-weight="800">AuthZ</text>
+<text text-anchor="middle" fill="#93a6bd" style="font-size: 11px" font-weight="600">
+<tspan x="315" y="136">What can</tspan>
+<tspan x="315" y="150">you do?</tspan>
+</text>
 </g>
 <g class="sc-in" style="--d:.48s">
 <rect x="50" y="200" width="320" height="50" rx="12" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" stroke-width="1.4" />
