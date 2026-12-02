@@ -50,23 +50,23 @@ class: sc text-left
 </div>
 </div>
 <div style="flex: 1">
-<svg viewBox="0 0 480 340" class="sc-svg">
+<svg viewBox="0 0 480 320" class="sc-svg">
 <g class="sc-in" style="--d:.1s">
-<ScGlyph kind="user" :x="70" :y="100" :scale="0.72" label="Clients" :labelSize="13" />
-<ScGlyph kind="user" :x="70" :y="210" :scale="0.72" labelPos="none" />
+<ScGlyph kind="user" :x="60" :y="90" :scale="0.65" label="Clients" :labelSize="12" />
+<ScGlyph kind="user" :x="60" :y="190" :scale="0.65" labelPos="none" />
 </g>
 <g class="sc-in" style="--d:.25s">
-<ScArrow :x1="105" :y1="110" :x2="190" :y2="160" color="#5eead4" :width="2.4" flow />
-<ScArrow :x1="105" :y1="200" :x2="190" :y2="170" color="#5eead4" :width="2.4" flow />
-<ScGlyph kind="lb" :x="230" :y="165" :scale="0.95" state="ok" label="Load Balancer" :labelSize="14" />
+<ScArrow :x1="95" :y1="100" :x2="175" :y2="145" color="#5eead4" :width="2.3" flow />
+<ScArrow :x1="95" :y1="180" :x2="175" :y2="155" color="#5eead4" :width="2.3" flow />
+<ScGlyph kind="lb" :x="220" :y="150" :scale="0.85" state="ok" label="Load Balancer" :labelSize="13" />
 </g>
 <g class="sc-in" style="--d:.45s">
-<ScArrow :x1="270" :y1="145" :x2="360" :y2="70" color="#a5b4fc" :width="2.2" flow />
-<ScArrow :x1="270" :y1="165" :x2="360" :y2="165" color="#a5b4fc" :width="2.2" flow />
-<ScArrow :x1="270" :y1="185" :x2="360" :y2="260" color="#a5b4fc" :width="2.2" flow />
-<ScGlyph kind="app" :x="400" :y="70" :scale="0.68" label="Server 1" :labelSize="13" />
-<ScGlyph kind="app" :x="400" :y="165" :scale="0.68" label="Server 2" :labelSize="13" />
-<ScGlyph kind="app" :x="400" :y="260" :scale="0.68" label="Server 3" :labelSize="13" />
+<ScArrow :x1="260" :y1="125" :x2="340" :y2="55" color="#a5b4fc" :width="2.1" flow />
+<ScArrow :x1="260" :y1="150" :x2="340" :y2="150" color="#a5b4fc" :width="2.1" flow />
+<ScArrow :x1="260" :y1="175" :x2="340" :y2="245" color="#a5b4fc" :width="2.1" flow />
+<ScGlyph kind="app" :x="390" :y="55" :scale="0.6" label="Server 1" :labelSize="12" />
+<ScGlyph kind="app" :x="390" :y="150" :scale="0.6" label="Server 2" :labelSize="12" />
+<ScGlyph kind="app" :x="390" :y="245" :scale="0.6" label="Server 3" :labelSize="12" />
 </g>
 </svg>
 </div>
@@ -96,46 +96,33 @@ section: The Problem
 
 <div class="sc-lead"><b>More requests</b> overload one machine — then a failure can take the whole app down.</div>
 
-<svg viewBox="0 0 920 255" class="sc-svg mt-1">
-<!-- Request arrows into one server -->
+<svg viewBox="0 0 920 250" class="sc-svg mt-1">
 <g class="sc-in" style="--d:.08s">
-<text x="90" y="36" text-anchor="middle" fill="#7dd3fc" style="font-size: 13px" font-weight="800" letter-spacing="1">MORE REQUESTS</text>
-<ScGlyph kind="user" :x="50" :y="90" :scale="0.55" labelPos="none" />
-<ScGlyph kind="user" :x="50" :y="150" :scale="0.55" labelPos="none" />
-<ScGlyph kind="user" :x="50" :y="210" :scale="0.55" labelPos="none" />
-<ScArrow :x1="80" :y1="90" :x2="200" :y2="145" color="#f87171" :width="2.4" flow />
-<ScArrow :x1="80" :y1="150" :x2="200" :y2="155" color="#f87171" :width="2.4" flow />
-<ScArrow :x1="80" :y1="210" :x2="200" :y2="165" color="#f87171" :width="2.4" flow />
+<text x="100" y="28" text-anchor="middle" fill="#7dd3fc" style="font-size: 12px" font-weight="800" letter-spacing="1">MORE REQUESTS</text>
+<ScGlyph kind="user" :x="60" :y="80" :scale="0.5" labelPos="none" />
+<ScGlyph kind="user" :x="60" :y="130" :scale="0.5" labelPos="none" />
+<ScGlyph kind="user" :x="60" :y="180" :scale="0.5" labelPos="none" />
+<ScArrow :x1="90" :y1="80" :x2="200" :y2="115" color="#f87171" :width="2.2" flow />
+<ScArrow :x1="90" :y1="130" :x2="200" :y2="130" color="#f87171" :width="2.2" flow />
+<ScArrow :x1="90" :y1="180" :x2="200" :y2="145" color="#f87171" :width="2.2" flow />
 </g>
 
 <g class="sc-in" style="--d:.22s">
-<ScGlyph kind="app" :x="260" :y="155" :scale="1.05" state="hot" label="Overloaded server" :labelSize="14" />
+<ScGlyph kind="app" :x="255" :y="130" :scale="0.85" state="hot" label="Overloaded server" :labelSize="12" />
 </g>
 
-<!-- Outcome 1 -->
 <g class="sc-in" style="--d:.38s">
-<ScArrow :x1="320" :y1="120" :x2="430" :y2="70" color="#f4c14a" :width="2.4" />
-<rect x="440" y="28" width="220" height="90" rx="16" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2" />
-<text x="550" y="68" text-anchor="middle" fill="#fde68a" style="font-size: 18px" font-weight="800">Slower responses</text>
-<text x="550" y="94" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">Server struggles under load</text>
+<ScArrow :x1="310" :y1="100" :x2="400" :y2="65" color="#f4c14a" :width="2.3" />
+<rect x="410" y="28" width="470" height="72" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2" />
+<text x="645" y="58" text-anchor="middle" fill="#fde68a" style="font-size: 18px" font-weight="800">Slower responses</text>
+<text x="645" y="82" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">More requests → overloaded server</text>
 </g>
 
-<!-- Outcome 2 -->
 <g class="sc-in" style="--d:.52s">
-<ScArrow :x1="320" :y1="190" :x2="430" :y2="210" color="#f87171" :width="2.4" />
-<rect x="440" y="168" width="220" height="90" rx="16" fill="rgba(248,113,113,0.12)" stroke="#f87171" stroke-width="2" />
-<text x="550" y="208" text-anchor="middle" fill="#fecaca" style="font-size: 18px" font-weight="800">Application unavailable</text>
-<text x="550" y="234" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">Server failure → whole app down</text>
-</g>
-
-<!-- Flow labels -->
-<g class="sc-in" style="--d:.65s">
-<rect x="700" y="70" width="200" height="140" rx="16" fill="rgba(21,35,56,0.92)" stroke="#2a3f5c" stroke-width="1.5" />
-<text x="800" y="110" text-anchor="middle" fill="#eaf0f8" style="font-size: 15px" font-weight="700">More requests</text>
-<text x="800" y="138" text-anchor="middle" fill="#93a6bd" style="font-size: 20px">→</text>
-<text x="800" y="168" text-anchor="middle" fill="#fecaca" style="font-size: 15px" font-weight="700">Overloaded server</text>
-<text x="800" y="192" text-anchor="middle" fill="#93a6bd" style="font-size: 20px">→</text>
-<text x="800" y="220" text-anchor="middle" fill="#fde68a" style="font-size: 15px" font-weight="700">Slower responses</text>
+<ScArrow :x1="310" :y1="160" :x2="400" :y2="185" color="#f87171" :width="2.3" />
+<rect x="410" y="145" width="470" height="72" rx="14" fill="rgba(248,113,113,0.12)" stroke="#f87171" stroke-width="2" />
+<text x="645" y="175" text-anchor="middle" fill="#fecaca" style="font-size: 18px" font-weight="800">Application unavailable</text>
+<text x="645" y="199" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">Server failure → whole app down</text>
 </g>
 </svg>
 
@@ -165,32 +152,31 @@ section: The Problem
 
 <svg viewBox="0 0 920 250" class="sc-svg mt-1">
 <g class="sc-in" style="--d:.1s">
-<ScGlyph kind="user" :x="90" :y="125" :scale="0.85" label="Clients" :labelSize="14" />
-<!-- Confused request arrows -->
-<path d="M140 100 Q220 40 310 70" fill="none" stroke="#f87171" stroke-width="2.2" stroke-dasharray="6 5" />
-<path d="M140 125 H290" fill="none" stroke="#f4c14a" stroke-width="2.2" stroke-dasharray="6 5" />
-<path d="M140 150 Q220 210 310 180" fill="none" stroke="#93a6bd" stroke-width="2.2" stroke-dasharray="6 5" />
-<text x="210" y="55" fill="#fecaca" style="font-size: 13px" font-weight="700">?</text>
+<ScGlyph kind="user" :x="80" :y="115" :scale="0.78" label="Clients" :labelSize="13" />
+<path d="M125 90 Q200 40 280 65" fill="none" stroke="#f87171" stroke-width="2.2" stroke-dasharray="6 5" />
+<path d="M125 115 H260" fill="none" stroke="#f4c14a" stroke-width="2.2" stroke-dasharray="6 5" />
+<path d="M125 140 Q200 190 280 165" fill="none" stroke="#93a6bd" stroke-width="2.2" stroke-dasharray="6 5" />
+<text x="190" y="50" fill="#fecaca" style="font-size: 13px" font-weight="700">?</text>
 </g>
 
 <g class="sc-in" style="--d:.28s">
-<ScGlyph kind="app" :x="380" :y="55" :scale="0.78" label="Server 1" :labelSize="13" />
-<ScGlyph kind="app" :x="380" :y="125" :scale="0.78" label="Server 2" :labelSize="13" />
-<ScGlyph kind="app" :x="380" :y="195" :scale="0.78" label="Server 3" :labelSize="13" />
+<ScGlyph kind="app" :x="340" :y="55" :scale="0.68" label="Server 1" :labelSize="12" />
+<ScGlyph kind="app" :x="340" :y="115" :scale="0.68" label="Server 2" :labelSize="12" />
+<ScGlyph kind="app" :x="340" :y="175" :scale="0.68" label="Server 3" :labelSize="12" />
 </g>
 
 <g class="sc-in" style="--d:.45s">
-<rect x="520" y="30" width="370" height="190" rx="18" fill="rgba(21,35,56,0.94)" stroke="#2a3f5c" stroke-width="1.8" />
-<text x="545" y="68" fill="#fde68a" style="font-size: 13px" font-weight="800" letter-spacing="1.1">OPEN QUESTIONS</text>
+<rect x="470" y="28" width="420" height="194" rx="18" fill="rgba(21,35,56,0.94)" stroke="#2a3f5c" stroke-width="1.8" />
+<text x="495" y="62" fill="#fde68a" style="font-size: 13px" font-weight="800" letter-spacing="1.1">OPEN QUESTIONS</text>
 
-<rect x="545" y="88" width="320" height="36" rx="10" fill="rgba(248,113,113,0.12)" stroke="rgba(248,113,113,0.4)" stroke-width="1.4" />
-<text x="705" y="111" text-anchor="middle" fill="#fecaca" style="font-size: 16px" font-weight="700">Which server?</text>
+<rect x="495" y="80" width="370" height="36" rx="10" fill="rgba(248,113,113,0.12)" stroke="rgba(248,113,113,0.4)" stroke-width="1.4" />
+<text x="680" y="103" text-anchor="middle" fill="#fecaca" style="font-size: 16px" font-weight="700">Which server?</text>
 
-<rect x="545" y="136" width="320" height="36" rx="10" fill="rgba(244,193,74,0.12)" stroke="rgba(244,193,74,0.4)" stroke-width="1.4" />
-<text x="705" y="159" text-anchor="middle" fill="#fde68a" style="font-size: 16px" font-weight="700">Even distribution?</text>
+<rect x="495" y="128" width="370" height="36" rx="10" fill="rgba(244,193,74,0.12)" stroke="rgba(244,193,74,0.4)" stroke-width="1.4" />
+<text x="680" y="151" text-anchor="middle" fill="#fde68a" style="font-size: 16px" font-weight="700">Even distribution?</text>
 
-<rect x="545" y="184" width="320" height="36" rx="10" fill="rgba(94,234,212,0.1)" stroke="rgba(94,234,212,0.4)" stroke-width="1.4" />
-<text x="705" y="207" text-anchor="middle" fill="#99f6e4" style="font-size: 16px" font-weight="700">What if one fails?</text>
+<rect x="495" y="176" width="370" height="36" rx="10" fill="rgba(94,234,212,0.1)" stroke="rgba(94,234,212,0.4)" stroke-width="1.4" />
+<text x="680" y="199" text-anchor="middle" fill="#99f6e4" style="font-size: 16px" font-weight="700">What if one fails?</text>
 </g>
 </svg>
 
@@ -218,27 +204,30 @@ section: Architecture
 
 <div class="sc-lead">Clients talk to the <b>load balancer</b>; it chooses a backend and forwards the request.</div>
 
-<svg viewBox="0 0 920 255" class="sc-svg mt-1">
+<svg viewBox="0 0 920 250" class="sc-svg mt-1">
 <g class="sc-in" style="--d:.1s">
-<text x="100" y="36" text-anchor="middle" fill="#7dd3fc" style="font-size: 12px" font-weight="800" letter-spacing="1.2">CLIENTS</text>
-<ScGlyph kind="user" :x="70" :y="100" :scale="0.7" labelPos="none" />
-<ScGlyph kind="user" :x="130" :y="100" :scale="0.7" labelPos="none" />
-<ScGlyph kind="user" :x="100" :y="175" :scale="0.7" label="Clients" :labelSize="13" />
+<text x="100" y="28" text-anchor="middle" fill="#7dd3fc" style="font-size: 12px" font-weight="800" letter-spacing="1.2">CLIENTS</text>
+<ScGlyph kind="user" :x="70" :y="85" :scale="0.62" labelPos="none" />
+<ScGlyph kind="user" :x="130" :y="85" :scale="0.62" labelPos="none" />
+<ScGlyph kind="user" :x="100" :y="155" :scale="0.62" label="Clients" :labelSize="12" />
 </g>
 
 <g class="sc-in" style="--d:.25s">
-<ScArrow :x1="160" :y1="120" :x2="320" :y2="145" color="#5eead4" :width="2.6" flow />
-<ScArrow :x1="145" :y1="175" :x2="320" :y2="155" color="#5eead4" :width="2.6" flow />
-<ScGlyph kind="lb" :x="380" :y="150" :scale="1" label="Load Balancer" sub="One logical endpoint" :labelSize="14" />
+<ScArrow :x1="155" :y1="100" :x2="300" :y2="120" color="#5eead4" :width="2.4" flow />
+<ScArrow :x1="140" :y1="155" :x2="300" :y2="135" color="#5eead4" :width="2.4" flow />
+<ScGlyph kind="lb" :x="360" :y="130" :scale="0.88" label="Load Balancer" sub="One logical endpoint" :labelSize="13" />
 </g>
 
 <g class="sc-in" style="--d:.42s">
-<ScArrow :x1="430" :y1="120" :x2="620" :y2="55" color="#a5b4fc" :width="2.3" flow />
-<ScArrow :x1="440" :y1="150" :x2="620" :y2="150" color="#a5b4fc" :width="2.3" flow />
-<ScArrow :x1="430" :y1="180" :x2="620" :y2="245" color="#a5b4fc" :width="2.3" flow />
-<ScGlyph kind="app" :x="680" :y="55" :scale="0.78" label="Server 1" :labelSize="14" />
-<ScGlyph kind="app" :x="680" :y="150" :scale="0.78" label="Server 2" :labelSize="14" />
-<ScGlyph kind="app" :x="680" :y="245" :scale="0.78" label="Server 3" :labelSize="14" />
+<ScArrow :x1="410" :y1="100" :x2="560" :y2="45" color="#a5b4fc" :width="2.2" flow />
+<ScArrow :x1="420" :y1="130" :x2="560" :y2="130" color="#a5b4fc" :width="2.2" flow />
+<ScArrow :x1="410" :y1="160" :x2="560" :y2="210" color="#a5b4fc" :width="2.2" flow />
+<ScGlyph kind="app" :x="620" :y="45" :scale="0.68" labelPos="none" />
+<text x="680" y="50" fill="#eaf0f8" style="font-size: 14px" font-weight="700">Server 1</text>
+<ScGlyph kind="app" :x="620" :y="130" :scale="0.68" labelPos="none" />
+<text x="680" y="135" fill="#eaf0f8" style="font-size: 14px" font-weight="700">Server 2</text>
+<ScGlyph kind="app" :x="620" :y="210" :scale="0.68" labelPos="none" />
+<text x="680" y="215" fill="#eaf0f8" style="font-size: 14px" font-weight="700">Server 3</text>
 </g>
 </svg>
 
@@ -266,37 +255,41 @@ section: Benefits
 
 <div class="sc-lead"><b>Horizontal scaling</b> — add servers as traffic grows, and spread requests across available capacity.</div>
 
-<svg viewBox="0 0 920 250" class="sc-svg mt-1">
-<!-- Before: small pool -->
+<svg viewBox="0 0 920 220" class="sc-svg mt-1">
 <g class="sc-in" style="--d:.1s">
-<rect x="20" y="20" width="420" height="210" rx="18" fill="rgba(21,35,56,0.92)" stroke="#2a3f5c" stroke-width="1.6" />
-<text x="40" y="52" fill="#93a6bd" style="font-size: 12px" font-weight="800" letter-spacing="1.1">SMALLER POOL</text>
-<ScGlyph kind="lb" :x="100" :y="130" :scale="0.72" label="LB" :labelSize="12" />
-<ScArrow :x1="140" :y1="115" :x2="230" :y2="80" color="#a5b4fc" :width="2" flow />
-<ScArrow :x1="140" :y1="145" :x2="230" :y2="170" color="#a5b4fc" :width="2" flow />
-<ScGlyph kind="app" :x="280" :y="75" :scale="0.68" label="S1" :labelSize="13" />
-<ScGlyph kind="app" :x="280" :y="170" :scale="0.68" label="S2" :labelSize="13" />
+<rect x="20" y="12" width="420" height="196" rx="18" fill="rgba(21,35,56,0.92)" stroke="#2a3f5c" stroke-width="1.6" />
+<text x="40" y="40" fill="#93a6bd" style="font-size: 12px" font-weight="800" letter-spacing="1.1">SMALLER POOL</text>
+<ScGlyph kind="lb" :x="110" :y="110" :scale="0.62" label="LB" :labelSize="11" />
+<ScArrow :x1="145" :y1="95" :x2="240" :y2="70" color="#a5b4fc" :width="2" flow />
+<ScArrow :x1="145" :y1="125" :x2="240" :y2="145" color="#a5b4fc" :width="2" flow />
+<ScGlyph kind="app" :x="290" :y="65" :scale="0.55" labelPos="none" />
+<text x="340" y="70" fill="#eaf0f8" style="font-size: 13px" font-weight="700">S1</text>
+<ScGlyph kind="app" :x="290" :y="145" :scale="0.55" labelPos="none" />
+<text x="340" y="150" fill="#eaf0f8" style="font-size: 13px" font-weight="700">S2</text>
 </g>
 
-<!-- After: expanded pool -->
 <g class="sc-in" style="--d:.3s">
-<rect x="480" y="20" width="420" height="210" rx="18" fill="rgba(94,234,212,0.08)" stroke="#5eead4" stroke-width="2" />
-<text x="500" y="52" fill="#99f6e4" style="font-size: 12px" font-weight="800" letter-spacing="1.1">EXPANDED POOL</text>
-<ScGlyph kind="lb" :x="560" :y="130" :scale="0.72" label="LB" :labelSize="12" />
-<ScArrow :x1="600" :y1="105" :x2="690" :y2="55" color="#5eead4" :width="2" flow />
-<ScArrow :x1="600" :y1="125" :x2="690" :y2="110" color="#5eead4" :width="2" flow />
-<ScArrow :x1="600" :y1="145" :x2="690" :y2="165" color="#5eead4" :width="2" flow />
-<ScArrow :x1="600" :y1="160" :x2="690" :y2="215" color="#5eead4" :width="2" flow />
-<ScGlyph kind="app" :x="740" :y="50" :scale="0.58" label="S1" :labelSize="12" />
-<ScGlyph kind="app" :x="740" :y="105" :scale="0.58" label="S2" :labelSize="12" />
-<ScGlyph kind="app" :x="740" :y="160" :scale="0.58" label="S3" :labelSize="12" />
-<ScGlyph kind="app" :x="740" :y="215" :scale="0.58" label="S4" :labelSize="12" />
+<rect x="480" y="12" width="420" height="196" rx="18" fill="rgba(94,234,212,0.08)" stroke="#5eead4" stroke-width="2" />
+<text x="500" y="40" fill="#99f6e4" style="font-size: 12px" font-weight="800" letter-spacing="1.1">EXPANDED POOL</text>
+<ScGlyph kind="lb" :x="560" :y="110" :scale="0.58" label="LB" :labelSize="11" />
+<ScArrow :x1="595" :y1="85" :x2="680" :y2="48" color="#5eead4" :width="2" flow />
+<ScArrow :x1="595" :y1="100" :x2="680" :y2="85" color="#5eead4" :width="2" flow />
+<ScArrow :x1="595" :y1="120" :x2="680" :y2="135" color="#5eead4" :width="2" flow />
+<ScArrow :x1="595" :y1="135" :x2="680" :y2="172" color="#5eead4" :width="2" flow />
+<ScGlyph kind="app" :x="720" :y="45" :scale="0.48" labelPos="none" />
+<text x="765" y="50" fill="#eaf0f8" style="font-size: 12px" font-weight="700">S1</text>
+<ScGlyph kind="app" :x="720" :y="85" :scale="0.48" labelPos="none" />
+<text x="765" y="90" fill="#eaf0f8" style="font-size: 12px" font-weight="700">S2</text>
+<ScGlyph kind="app" :x="720" :y="125" :scale="0.48" labelPos="none" />
+<text x="765" y="130" fill="#eaf0f8" style="font-size: 12px" font-weight="700">S3</text>
+<ScGlyph kind="app" :x="720" :y="165" :scale="0.48" labelPos="none" />
+<text x="765" y="170" fill="#eaf0f8" style="font-size: 12px" font-weight="700">S4</text>
 </g>
 </svg>
 
 <div class="sc-chips mt-1">
-<span class="sc-chip teal">Add servers as traffic grows</span>
-<span class="sc-chip gold">Spread requests across capacity</span>
+<span class="sc-chip teal" style="font-size: 0.95rem; padding: 0.28rem 0.8rem">Add servers as traffic grows</span>
+<span class="sc-chip gold" style="font-size: 0.95rem; padding: 0.28rem 0.8rem">Spread requests across capacity</span>
 </div>
 
 <!--
@@ -323,33 +316,39 @@ section: Benefits
 
 <div class="sc-lead">When one backend fails, traffic can continue to the <b>healthy</b> servers.</div>
 
-<svg viewBox="0 0 920 255" class="sc-svg mt-1">
+<svg viewBox="0 0 920 250" class="sc-svg mt-1">
 <g class="sc-in" style="--d:.1s">
-<ScGlyph kind="user" :x="90" :y="130" :scale="0.8" label="Clients" :labelSize="13" />
-<ScArrow :x1="140" :y1="130" :x2="280" :y2="130" color="#5eead4" :width="2.6" flow />
-<ScGlyph kind="lb" :x="340" :y="130" :scale="0.95" label="Load Balancer" :labelSize="14" />
+<ScGlyph kind="user" :x="80" :y="120" :scale="0.7" label="Clients" :labelSize="12" />
+<ScArrow :x1="125" :y1="120" :x2="250" :y2="120" color="#5eead4" :width="2.4" flow />
+<ScGlyph kind="lb" :x="310" :y="120" :scale="0.82" label="Load Balancer" :labelSize="12" />
 </g>
 
 <g class="sc-in" style="--d:.28s">
-<!-- Healthy routes -->
-<ScArrow :x1="400" :y1="100" :x2="560" :y2="50" color="#34d399" :width="2.5" flow />
-<ScArrow :x1="400" :y1="160" :x2="560" :y2="210" color="#34d399" :width="2.5" flow />
-<!-- Failed route blocked -->
-<path d="M400 130 H520" stroke="#f87171" stroke-width="2.4" stroke-dasharray="6 5" />
-<circle cx="490" cy="130" r="14" fill="rgba(248,113,113,0.25)" stroke="#f87171" stroke-width="2" />
-<text x="490" y="135" text-anchor="middle" fill="#fecaca" style="font-size: 16px" font-weight="800">✕</text>
+<ScArrow :x1="365" :y1="95" :x2="500" :y2="45" color="#34d399" :width="2.3" flow />
+<ScArrow :x1="365" :y1="145" :x2="500" :y2="195" color="#34d399" :width="2.3" flow />
+<path d="M365 120 H470" stroke="#f87171" stroke-width="2.3" stroke-dasharray="6 5" />
+<circle cx="445" cy="120" r="13" fill="rgba(248,113,113,0.25)" stroke="#f87171" stroke-width="2" />
+<text x="445" y="125" text-anchor="middle" fill="#fecaca" style="font-size: 15px" font-weight="800">✕</text>
 </g>
 
 <g class="sc-in" style="--d:.42s">
-<ScGlyph kind="app" :x="640" :y="50" :scale="0.82" state="ok" label="Server 1" sub="Healthy" :labelSize="13" />
-<ScGlyph kind="app" :x="640" :y="130" :scale="0.82" state="hot" label="Server 2" sub="Unhealthy" :labelSize="13" />
-<ScGlyph kind="app" :x="640" :y="210" :scale="0.82" state="ok" label="Server 3" sub="Healthy" :labelSize="13" />
+<ScGlyph kind="app" :x="560" :y="45" :scale="0.68" state="ok" labelPos="none" />
+<text x="610" y="42" fill="#eaf0f8" style="font-size: 14px" font-weight="700">Server 1</text>
+<text x="610" y="60" fill="#34d399" style="font-size: 12px" font-weight="600">Healthy</text>
+
+<ScGlyph kind="app" :x="560" :y="120" :scale="0.68" state="hot" labelPos="none" />
+<text x="610" y="117" fill="#eaf0f8" style="font-size: 14px" font-weight="700">Server 2</text>
+<text x="610" y="135" fill="#f87171" style="font-size: 12px" font-weight="600">Unhealthy</text>
+
+<ScGlyph kind="app" :x="560" :y="195" :scale="0.68" state="ok" labelPos="none" />
+<text x="610" y="192" fill="#eaf0f8" style="font-size: 14px" font-weight="700">Server 3</text>
+<text x="610" y="210" fill="#34d399" style="font-size: 12px" font-weight="600">Healthy</text>
 </g>
 
 <g class="sc-in" style="--d:.58s">
-<rect x="760" y="90" width="140" height="80" rx="14" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-width="1.8" />
-<text x="830" y="125" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">Traffic goes</text>
-<text x="830" y="148" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">to healthy</text>
+<rect x="760" y="85" width="140" height="70" rx="14" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-width="1.8" />
+<text x="830" y="115" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="800">Traffic goes</text>
+<text x="830" y="136" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="800">to healthy</text>
 </g>
 </svg>
 
@@ -377,40 +376,46 @@ section: Benefits
 
 <div class="sc-lead">Add or remove servers as traffic changes — the <b>client endpoint stays the same</b>.</div>
 
-<svg viewBox="0 0 920 250" class="sc-svg mt-1">
-<!-- Before -->
+<svg viewBox="0 0 920 220" class="sc-svg mt-1">
 <g class="sc-in" style="--d:.1s">
-<rect x="16" y="16" width="430" height="218" rx="18" fill="rgba(21,35,56,0.94)" stroke="#2a3f5c" stroke-width="1.6" />
-<text x="36" y="48" fill="#93a6bd" style="font-size: 12px" font-weight="800" letter-spacing="1.1">BEFORE</text>
-<text x="230" y="48" text-anchor="middle" fill="#7dd3fc" style="font-size: 13px" font-weight="700" class="sc-mono">api.example.com</text>
-<ScGlyph kind="lb" :x="100" :y="130" :scale="0.7" label="LB" :labelSize="12" />
-<ScArrow :x1="140" :y1="115" :x2="230" :y2="80" color="#a5b4fc" :width="2" />
-<ScArrow :x1="140" :y1="145" :x2="230" :y2="170" color="#a5b4fc" :width="2" />
-<ScGlyph kind="app" :x="290" :y="75" :scale="0.65" label="Server 1" :labelSize="12" />
-<ScGlyph kind="app" :x="290" :y="170" :scale="0.65" label="Server 2" :labelSize="12" />
+<rect x="16" y="12" width="430" height="196" rx="18" fill="rgba(21,35,56,0.94)" stroke="#2a3f5c" stroke-width="1.6" />
+<text x="36" y="38" fill="#93a6bd" style="font-size: 12px" font-weight="800" letter-spacing="1.1">BEFORE</text>
+<rect x="200" y="22" width="220" height="28" rx="8" fill="rgba(125,211,252,0.1)" stroke="#7dd3fc" stroke-width="1.2" />
+<text x="310" y="41" text-anchor="middle" fill="#7dd3fc" style="font-size: 12px" font-weight="700" class="sc-mono">api.example.com</text>
+<ScGlyph kind="lb" :x="100" :y="120" :scale="0.58" label="LB" :labelSize="11" />
+<ScArrow :x1="135" :y1="105" :x2="240" :y2="80" color="#a5b4fc" :width="2" />
+<ScArrow :x1="135" :y1="135" :x2="240" :y2="155" color="#a5b4fc" :width="2" />
+<ScGlyph kind="app" :x="290" :y="75" :scale="0.5" labelPos="none" />
+<text x="330" y="80" fill="#eaf0f8" style="font-size: 13px" font-weight="700">Server 1</text>
+<ScGlyph kind="app" :x="290" :y="155" :scale="0.5" labelPos="none" />
+<text x="330" y="160" fill="#eaf0f8" style="font-size: 13px" font-weight="700">Server 2</text>
 </g>
 
-<!-- After -->
 <g class="sc-in" style="--d:.3s">
-<rect x="474" y="16" width="430" height="218" rx="18" fill="rgba(94,234,212,0.08)" stroke="#5eead4" stroke-width="2" />
-<text x="494" y="48" fill="#99f6e4" style="font-size: 12px" font-weight="800" letter-spacing="1.1">AFTER</text>
-<text x="688" y="48" text-anchor="middle" fill="#7dd3fc" style="font-size: 13px" font-weight="700" class="sc-mono">api.example.com</text>
-<ScGlyph kind="lb" :x="548" :y="130" :scale="0.7" label="LB" :labelSize="12" />
-<ScArrow :x1="588" :y1="105" :x2="680" :y2="55" color="#5eead4" :width="2" />
-<ScArrow :x1="588" :y1="125" :x2="680" :y2="110" color="#5eead4" :width="2" />
-<ScArrow :x1="588" :y1="145" :x2="680" :y2="165" color="#5eead4" :width="2" />
-<ScArrow :x1="588" :y1="160" :x2="680" :y2="210" color="#f4c14a" :width="2" dashed />
-<ScGlyph kind="app" :x="740" :y="50" :scale="0.55" label="S1" :labelSize="11" />
-<ScGlyph kind="app" :x="740" :y="105" :scale="0.55" label="S2" :labelSize="11" />
-<ScGlyph kind="app" :x="740" :y="160" :scale="0.55" label="S3" :labelSize="11" />
-<ScGlyph kind="app" :x="740" :y="210" :scale="0.55" state="dim" label="S4 out" :labelSize="11" />
+<rect x="474" y="12" width="430" height="196" rx="18" fill="rgba(94,234,212,0.08)" stroke="#5eead4" stroke-width="2" />
+<text x="494" y="38" fill="#99f6e4" style="font-size: 12px" font-weight="800" letter-spacing="1.1">AFTER</text>
+<rect x="660" y="22" width="220" height="28" rx="8" fill="rgba(125,211,252,0.1)" stroke="#7dd3fc" stroke-width="1.2" />
+<text x="770" y="41" text-anchor="middle" fill="#7dd3fc" style="font-size: 12px" font-weight="700" class="sc-mono">api.example.com</text>
+<ScGlyph kind="lb" :x="545" :y="120" :scale="0.52" label="LB" :labelSize="11" />
+<ScArrow :x1="580" :y1="95" :x2="680" :y2="70" color="#5eead4" :width="2" />
+<ScArrow :x1="580" :y1="110" :x2="680" :y2="100" color="#5eead4" :width="2" />
+<ScArrow :x1="580" :y1="130" :x2="680" :y2="140" color="#5eead4" :width="2" />
+<ScArrow :x1="580" :y1="145" :x2="680" :y2="175" color="#f4c14a" :width="2" dashed />
+<ScGlyph kind="app" :x="720" :y="68" :scale="0.42" labelPos="none" />
+<text x="755" y="73" fill="#eaf0f8" style="font-size: 12px" font-weight="700">S1</text>
+<ScGlyph kind="app" :x="720" :y="100" :scale="0.42" labelPos="none" />
+<text x="755" y="105" fill="#eaf0f8" style="font-size: 12px" font-weight="700">S2</text>
+<ScGlyph kind="app" :x="720" :y="132" :scale="0.42" labelPos="none" />
+<text x="755" y="137" fill="#eaf0f8" style="font-size: 12px" font-weight="700">S3</text>
+<ScGlyph kind="app" :x="720" :y="168" :scale="0.42" state="dim" labelPos="none" />
+<text x="755" y="173" fill="#93a6bd" style="font-size: 12px" font-weight="700">S4 out</text>
 </g>
 </svg>
 
 <div class="sc-chips mt-1">
-<span class="sc-chip good">Add servers</span>
-<span class="sc-chip gold">Remove servers</span>
-<span class="sc-chip teal">Client endpoint stays the same</span>
+<span class="sc-chip good" style="font-size: 0.95rem; padding: 0.28rem 0.8rem">Add servers</span>
+<span class="sc-chip gold" style="font-size: 0.95rem; padding: 0.28rem 0.8rem">Remove servers</span>
+<span class="sc-chip teal" style="font-size: 0.95rem; padding: 0.28rem 0.8rem">Client endpoint stays the same</span>
 </div>
 
 <!--
@@ -479,28 +484,34 @@ section: State
 
 <div class="sc-lead"><b>Any request → any healthy server</b> — no local dependency on previous requests.</div>
 
-<svg viewBox="0 0 920 255" class="sc-svg mt-1">
+<svg viewBox="0 0 920 240" class="sc-svg mt-1">
 <g class="sc-in" style="--d:.1s">
-<ScGlyph kind="user" :x="90" :y="130" :scale="0.85" label="Same client" :labelSize="13" />
+<ScGlyph kind="user" :x="80" :y="115" :scale="0.72" label="Same client" :labelSize="12" />
 </g>
 
 <g class="sc-in" style="--d:.22s">
-<ScArrow :x1="140" :y1="110" :x2="280" :y2="55" color="#5eead4" :width="2.3" flow label="Req 1" :ly="-14" :labelSize="12" />
-<ScArrow :x1="140" :y1="130" :x2="280" :y2="130" color="#f4c14a" :width="2.3" flow label="Req 2" :ly="-14" :labelSize="12" />
-<ScArrow :x1="140" :y1="150" :x2="280" :y2="205" color="#a5b4fc" :width="2.3" flow label="Req 3" :ly="18" :labelSize="12" />
+<ScArrow :x1="125" :y1="95" :x2="250" :y2="45" color="#5eead4" :width="2.2" flow label="Req 1" :ly="-12" :labelSize="11" />
+<ScArrow :x1="125" :y1="115" :x2="250" :y2="115" color="#f4c14a" :width="2.2" flow label="Req 2" :ly="-12" :labelSize="11" />
+<ScArrow :x1="125" :y1="135" :x2="250" :y2="185" color="#a5b4fc" :width="2.2" flow label="Req 3" :ly="16" :labelSize="11" />
 </g>
 
 <g class="sc-in" style="--d:.38s">
-<ScGlyph kind="lb" :x="340" :y="130" :scale="0.85" label="Load Balancer" :labelSize="13" />
+<ScGlyph kind="lb" :x="310" :y="115" :scale="0.75" label="Load Balancer" :labelSize="12" />
 </g>
 
 <g class="sc-in" style="--d:.5s">
-<ScArrow :x1="390" :y1="95" :x2="560" :y2="50" color="#5eead4" :width="2.3" flow />
-<ScArrow :x1="400" :y1="130" :x2="560" :y2="130" color="#f4c14a" :width="2.3" flow />
-<ScArrow :x1="390" :y1="165" :x2="560" :y2="210" color="#a5b4fc" :width="2.3" flow />
-<ScGlyph kind="app" :x="640" :y="50" :scale="0.78" label="Server 1" sub="Req 1" :labelSize="13" />
-<ScGlyph kind="app" :x="640" :y="130" :scale="0.78" label="Server 2" sub="Req 2" :labelSize="13" />
-<ScGlyph kind="app" :x="640" :y="210" :scale="0.78" label="Server 3" sub="Req 3" :labelSize="13" />
+<ScArrow :x1="360" :y1="85" :x2="500" :y2="45" color="#5eead4" :width="2.2" flow />
+<ScArrow :x1="370" :y1="115" :x2="500" :y2="115" color="#f4c14a" :width="2.2" flow />
+<ScArrow :x1="360" :y1="145" :x2="500" :y2="185" color="#a5b4fc" :width="2.2" flow />
+<ScGlyph kind="app" :x="560" :y="45" :scale="0.65" labelPos="none" />
+<text x="610" y="42" fill="#eaf0f8" style="font-size: 14px" font-weight="700">Server 1</text>
+<text x="610" y="60" fill="#5eead4" style="font-size: 12px" font-weight="600">Req 1</text>
+<ScGlyph kind="app" :x="560" :y="115" :scale="0.65" labelPos="none" />
+<text x="610" y="112" fill="#eaf0f8" style="font-size: 14px" font-weight="700">Server 2</text>
+<text x="610" y="130" fill="#f4c14a" style="font-size: 12px" font-weight="600">Req 2</text>
+<ScGlyph kind="app" :x="560" :y="185" :scale="0.65" labelPos="none" />
+<text x="610" y="182" fill="#eaf0f8" style="font-size: 14px" font-weight="700">Server 3</text>
+<text x="610" y="200" fill="#a5b4fc" style="font-size: 12px" font-weight="600">Req 3</text>
 </g>
 </svg>
 
@@ -528,40 +539,43 @@ section: State
 
 <div class="sc-lead">Local session memory breaks free routing — <b>session affinity</b> can pin a client to one server.</div>
 
-<svg viewBox="0 0 920 255" class="sc-svg mt-1">
-<!-- Session on Server 1 -->
+<svg viewBox="0 0 920 220" class="sc-svg mt-1">
 <g class="sc-in" style="--d:.1s">
-<ScGlyph kind="user" :x="80" :y="130" :scale="0.75" label="User" :labelSize="13" />
-<ScArrow :x1="125" :y1="130" :x2="230" :y2="130" color="#5eead4" :width="2.4" flow />
-<ScGlyph kind="lb" :x="280" :y="130" :scale="0.78" label="LB" :labelSize="12" />
+<ScGlyph kind="user" :x="60" :y="90" :scale="0.6" label="User" :labelSize="11" />
+<ScArrow :x1="100" :y1="90" :x2="185" :y2="90" color="#5eead4" :width="2.2" flow />
+<ScGlyph kind="lb" :x="230" :y="90" :scale="0.62" label="LB" :labelSize="11" />
 </g>
 
 <g class="sc-in" style="--d:.28s">
-<ScArrow :x1="325" :y1="110" :x2="430" :y2="60" color="#f4c14a" :width="2.5" flow />
-<!-- sticky loop back -->
-<path d="M325 150 Q360 210 430 200" fill="none" stroke="#f4c14a" stroke-width="2.2" stroke-dasharray="5 4" />
-<text x="370" y="205" fill="#fde68a" style="font-size: 11px" font-weight="700">affinity</text>
+<ScArrow :x1="275" :y1="75" :x2="360" :y2="50" color="#f4c14a" :width="2.2" flow />
+<path d="M275 110 Q320 160 370 150" fill="none" stroke="#f4c14a" stroke-width="2" stroke-dasharray="5 4" />
+<text x="300" y="158" fill="#fde68a" style="font-size: 11px" font-weight="700">affinity</text>
 
-<rect x="450" y="20" width="200" height="100" rx="14" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="2" />
-<text x="550" y="52" text-anchor="middle" fill="#fde68a" style="font-size: 15px" font-weight="800">Server 1</text>
-<text x="550" y="78" text-anchor="middle" fill="#eaf0f8" style="font-size: 13px" font-weight="700">Session in memory</text>
-<text x="550" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Sticky target</text>
+<rect x="380" y="16" width="240" height="90" rx="14" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="2" />
+<text x="500" y="45" text-anchor="middle" fill="#fde68a" style="font-size: 15px" font-weight="800">Server 1</text>
+<text x="500" y="68" text-anchor="middle" fill="#eaf0f8" style="font-size: 13px" font-weight="700">Session in memory</text>
+<text x="500" y="90" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Sticky target</text>
 
-<ScGlyph kind="app" :x="550" :y="175" :scale="0.65" state="dim" label="Server 2" sub="No session" :labelSize="12" />
-<ScGlyph kind="app" :x="720" :y="175" :scale="0.65" state="dim" label="Server 3" sub="No session" :labelSize="12" />
+<ScGlyph kind="app" :x="420" :y="160" :scale="0.5" state="dim" labelPos="none" />
+<text x="455" y="157" fill="#93a6bd" style="font-size: 12px" font-weight="700">Server 2</text>
+<text x="455" y="174" fill="#64748b" style="font-size: 11px">No session</text>
+
+<ScGlyph kind="app" :x="560" :y="160" :scale="0.5" state="dim" labelPos="none" />
+<text x="595" y="157" fill="#93a6bd" style="font-size: 12px" font-weight="700">Server 3</text>
+<text x="595" y="174" fill="#64748b" style="font-size: 11px">No session</text>
 </g>
 
 <g class="sc-in" style="--d:.48s">
-<rect x="700" y="30" width="200" height="100" rx="14" fill="rgba(21,35,56,0.94)" stroke="#2a3f5c" stroke-width="1.6" />
-<text x="800" y="62" text-anchor="middle" fill="#93a6bd" style="font-size: 12px" font-weight="800">IF NO AFFINITY</text>
-<text x="800" y="90" text-anchor="middle" fill="#fecaca" style="font-size: 14px" font-weight="700">Next request</text>
-<text x="800" y="112" text-anchor="middle" fill="#fecaca" style="font-size: 14px" font-weight="700">reaches Server 2?</text>
+<rect x="660" y="16" width="240" height="90" rx="14" fill="rgba(21,35,56,0.94)" stroke="#2a3f5c" stroke-width="1.6" />
+<text x="780" y="45" text-anchor="middle" fill="#93a6bd" style="font-size: 11px" font-weight="800">IF NO AFFINITY</text>
+<text x="780" y="70" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="700">Next request</text>
+<text x="780" y="90" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="700">reaches Server 2?</text>
 </g>
 </svg>
 
 <div class="sc-chips mt-1">
-<span class="sc-chip gold">Session affinity (sticky sessions)</span>
-<span class="sc-chip teal">Prefer shared state when possible</span>
+<span class="sc-chip gold" style="font-size: 0.95rem; padding: 0.28rem 0.8rem">Session affinity (sticky sessions)</span>
+<span class="sc-chip teal" style="font-size: 0.95rem; padding: 0.28rem 0.8rem">Prefer shared state when possible</span>
 </div>
 
 <!--
@@ -588,43 +602,41 @@ section: Health
 
 <div class="sc-lead">Periodic checks decide who stays in the pool — and who can return after recovery.</div>
 
-<svg viewBox="0 0 920 255" class="sc-svg mt-1">
-<!-- Cycle steps -->
+<svg viewBox="0 0 920 235" class="sc-svg mt-1">
 <g class="sc-in" style="--d:.1s">
-<rect x="20" y="40" width="200" height="100" rx="16" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="2" />
-<text x="120" y="82" text-anchor="middle" fill="#99f6e4" style="font-size: 16px" font-weight="800">Periodic check</text>
-<text x="120" y="110" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">Probe the backend</text>
+<rect x="20" y="30" width="190" height="90" rx="16" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="2" />
+<text x="115" y="68" text-anchor="middle" fill="#99f6e4" style="font-size: 15px" font-weight="800">Periodic check</text>
+<text x="115" y="94" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Probe the backend</text>
 </g>
 
 <g class="sc-in" style="--d:.22s">
-<ScArrow :x1="230" :y1="90" :x2="270" :y2="90" color="#5eead4" :width="2.4" />
-<rect x="280" y="20" width="200" height="70" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2" />
-<text x="380" y="50" text-anchor="middle" fill="#a7f3d0" style="font-size: 15px" font-weight="800">Healthy → In pool</text>
-<text x="380" y="72" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Receives traffic</text>
+<ScArrow :x1="220" :y1="75" :x2="255" :y2="75" color="#5eead4" :width="2.3" />
+<rect x="265" y="16" width="210" height="58" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2" />
+<text x="370" y="40" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">Healthy → In pool</text>
+<text x="370" y="58" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">Receives traffic</text>
 </g>
 
 <g class="sc-in" style="--d:.34s">
-<rect x="280" y="110" width="200" height="70" rx="14" fill="rgba(248,113,113,0.12)" stroke="#f87171" stroke-width="2" />
-<text x="380" y="140" text-anchor="middle" fill="#fecaca" style="font-size: 15px" font-weight="800">Repeated failures</text>
-<text x="380" y="162" text-anchor="middle" fill="#fecaca" style="font-size: 15px" font-weight="800">→ Out of pool</text>
+<rect x="265" y="88" width="210" height="58" rx="12" fill="rgba(248,113,113,0.12)" stroke="#f87171" stroke-width="2" />
+<text x="370" y="112" text-anchor="middle" fill="#fecaca" style="font-size: 14px" font-weight="800">Repeated failures</text>
+<text x="370" y="132" text-anchor="middle" fill="#fecaca" style="font-size: 14px" font-weight="800">→ Out of pool</text>
 </g>
 
 <g class="sc-in" style="--d:.48s">
-<ScArrow :x1="490" :y1="145" :x2="540" :y2="145" color="#f4c14a" :width="2.4" />
-<rect x="550" y="40" width="200" height="100" rx="16" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2" />
-<text x="650" y="82" text-anchor="middle" fill="#fde68a" style="font-size: 16px" font-weight="800">Recovery → Recheck</text>
-<text x="650" y="110" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">May rejoin the pool</text>
+<ScArrow :x1="485" :y1="117" :x2="525" :y2="117" color="#f4c14a" :width="2.3" />
+<rect x="535" y="30" width="210" height="90" rx="16" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2" />
+<text x="640" y="68" text-anchor="middle" fill="#fde68a" style="font-size: 15px" font-weight="800">Recovery → Recheck</text>
+<text x="640" y="94" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">May rejoin the pool</text>
 </g>
 
 <g class="sc-in" style="--d:.6s">
-<!-- Loop arrow back -->
-<path d="M650 150 Q650 220 120 220 Q120 150 120 150" fill="none" stroke="#93a6bd" stroke-width="2" stroke-dasharray="6 5" />
-<text x="380" y="240" text-anchor="middle" fill="#93a6bd" style="font-size: 13px" font-weight="700">Background checks continue</text>
+<path d="M640 130 Q640 195 115 195 Q115 130 115 125" fill="none" stroke="#93a6bd" stroke-width="2" stroke-dasharray="6 5" />
+<text x="380" y="218" text-anchor="middle" fill="#93a6bd" style="font-size: 12px" font-weight="700">Background checks continue</text>
 </g>
 
 <g class="sc-in" style="--d:.72s">
-<ScGlyph kind="lb" :x="820" :y="90" :scale="0.7" label="LB" :labelSize="12" />
-<text x="820" y="145" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">e.g. GET /health</text>
+<ScGlyph kind="lb" :x="820" :y="75" :scale="0.62" label="LB" :labelSize="11" />
+<text x="820" y="125" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">e.g. GET /health</text>
 </g>
 </svg>
 
@@ -696,32 +708,32 @@ section: Layers
 
 <div class="sc-lead"><b>Transport layer</b> decisions use IP, protocol, and ports — not the application payload.</div>
 
-<svg viewBox="0 0 920 250" class="sc-svg mt-1">
-<!-- Packet layers -->
+<svg viewBox="0 0 920 240" class="sc-svg mt-1">
 <g class="sc-in" style="--d:.1s">
-<rect x="40" y="30" width="420" height="200" rx="18" fill="rgba(21,35,56,0.94)" stroke="#f4c14a" stroke-width="2" />
-<text x="60" y="60" fill="#fde68a" style="font-size: 12px" font-weight="800" letter-spacing="1.1">WHAT LAYER 4 CAN SEE</text>
+<rect x="30" y="20" width="430" height="200" rx="18" fill="rgba(21,35,56,0.94)" stroke="#f4c14a" stroke-width="2" />
+<text x="50" y="50" fill="#fde68a" style="font-size: 12px" font-weight="800" letter-spacing="1.1">WHAT LAYER 4 CAN SEE</text>
 
-<rect x="60" y="80" width="380" height="36" rx="8" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="1.5" />
-<text x="250" y="104" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="700">IP addresses · TCP or UDP · Port numbers</text>
+<rect x="50" y="70" width="390" height="42" rx="8" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="1.5" />
+<text x="245" y="88" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">IP addresses · TCP or UDP · Ports</text>
+<text x="245" y="104" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">Transport-layer fields only</text>
 
-<rect x="60" y="130" width="380" height="70" rx="8" fill="rgba(148,163,184,0.08)" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4" />
-<text x="250" y="160" text-anchor="middle" fill="#93a6bd" style="font-size: 14px" font-weight="700">Application payload</text>
-<text x="250" y="182" text-anchor="middle" fill="#64748b" style="font-size: 13px" class="sc-mono">e.g. /video  — encrypted / not inspected</text>
+<rect x="50" y="128" width="390" height="72" rx="8" fill="rgba(148,163,184,0.08)" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4" />
+<text x="245" y="158" text-anchor="middle" fill="#93a6bd" style="font-size: 14px" font-weight="700">Application payload</text>
+<text x="245" y="180" text-anchor="middle" fill="#64748b" style="font-size: 12px" class="sc-mono">e.g. /video — encrypted / not inspected</text>
 </g>
 
 <g class="sc-in" style="--d:.3s">
-<rect x="500" y="30" width="390" height="200" rx="18" fill="rgba(21,35,56,0.94)" stroke="#2a3f5c" stroke-width="1.6" />
-<text x="520" y="60" fill="#93a6bd" style="font-size: 12px" font-weight="800" letter-spacing="1.1">TRAITS</text>
+<rect x="490" y="20" width="400" height="200" rx="18" fill="rgba(21,35,56,0.94)" stroke="#2a3f5c" stroke-width="1.6" />
+<text x="510" y="50" fill="#93a6bd" style="font-size: 12px" font-weight="800" letter-spacing="1.1">TRAITS</text>
 
-<rect x="520" y="80" width="350" height="40" rx="10" fill="rgba(94,234,212,0.1)" stroke="rgba(94,234,212,0.35)" stroke-width="1.4" />
-<text x="695" y="105" text-anchor="middle" fill="#99f6e4" style="font-size: 15px" font-weight="700">Generally fast</text>
+<rect x="510" y="70" width="360" height="36" rx="10" fill="rgba(94,234,212,0.1)" stroke="rgba(94,234,212,0.35)" stroke-width="1.4" />
+<text x="690" y="93" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="700">Generally fast</text>
 
-<rect x="520" y="134" width="350" height="40" rx="10" fill="rgba(165,180,252,0.1)" stroke="rgba(165,180,252,0.35)" stroke-width="1.4" />
-<text x="695" y="159" text-anchor="middle" fill="#c7d2fe" style="font-size: 15px" font-weight="700">Supports protocols beyond HTTP</text>
+<rect x="510" y="118" width="360" height="36" rx="10" fill="rgba(165,180,252,0.1)" stroke="rgba(165,180,252,0.35)" stroke-width="1.4" />
+<text x="690" y="141" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="700">Protocols beyond HTTP</text>
 
-<rect x="520" y="188" width="350" height="28" rx="8" fill="rgba(248,113,113,0.08)" stroke="rgba(248,113,113,0.3)" stroke-width="1.2" />
-<text x="695" y="207" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="600">Application data not inspected</text>
+<rect x="510" y="166" width="360" height="36" rx="10" fill="rgba(248,113,113,0.08)" stroke="rgba(248,113,113,0.3)" stroke-width="1.2" />
+<text x="690" y="189" text-anchor="middle" fill="#fecaca" style="font-size: 14px" font-weight="600">Payload not inspected</text>
 </g>
 </svg>
 
@@ -749,34 +761,32 @@ section: Layers
 
 <div class="sc-lead">Use <b>path, hostname, headers, cookies, and HTTP method</b> to choose where traffic goes.</div>
 
-<svg viewBox="0 0 920 255" class="sc-svg mt-1">
+<svg viewBox="0 0 920 220" class="sc-svg mt-1">
 <g class="sc-in" style="--d:.1s">
-<ScGlyph kind="user" :x="80" :y="130" :scale="0.75" label="Client" :labelSize="13" />
-<ScArrow :x1="125" :y1="130" :x2="250" :y2="130" color="#5eead4" :width="2.5" flow />
-<ScGlyph kind="lb" :x="310" :y="130" :scale="0.9" label="L7 Load Balancer" :labelSize="13" />
+<ScGlyph kind="user" :x="70" :y="105" :scale="0.65" label="Client" :labelSize="12" />
+<ScArrow :x1="115" :y1="105" :x2="230" :y2="105" color="#5eead4" :width="2.3" flow />
+<ScGlyph kind="lb" :x="290" :y="105" :scale="0.78" label="L7 Load Balancer" :labelSize="12" />
 </g>
 
 <g class="sc-in" style="--d:.3s">
-<!-- /images path -->
-<ScArrow :x1="365" :y1="100" :x2="520" :y2="55" color="#a5b4fc" :width="2.4" flow />
-<rect x="540" y="20" width="340" height="80" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="2" />
-<text x="710" y="52" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800" class="sc-mono">/images</text>
-<text x="710" y="78" text-anchor="middle" fill="#eaf0f8" style="font-size: 16px" font-weight="700">Image Service</text>
+<ScArrow :x1="345" :y1="80" :x2="480" :y2="45" color="#a5b4fc" :width="2.2" flow />
+<rect x="500" y="16" width="390" height="70" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="2" />
+<text x="695" y="45" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800" class="sc-mono">/images</text>
+<text x="695" y="68" text-anchor="middle" fill="#eaf0f8" style="font-size: 15px" font-weight="700">Image Service</text>
 
-<!-- /payments path -->
-<ScArrow :x1="365" :y1="160" :x2="520" :y2="200" color="#f4c14a" :width="2.4" flow />
-<rect x="540" y="160" width="340" height="80" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2" />
-<text x="710" y="192" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800" class="sc-mono">/payments</text>
-<text x="710" y="218" text-anchor="middle" fill="#eaf0f8" style="font-size: 16px" font-weight="700">Payment Service</text>
+<ScArrow :x1="345" :y1="130" :x2="480" :y2="170" color="#f4c14a" :width="2.2" flow />
+<rect x="500" y="140" width="390" height="70" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2" />
+<text x="695" y="169" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800" class="sc-mono">/payments</text>
+<text x="695" y="192" text-anchor="middle" fill="#eaf0f8" style="font-size: 15px" font-weight="700">Payment Service</text>
 </g>
 </svg>
 
 <div class="sc-chips mt-1">
-<span class="sc-chip teal">Path</span>
-<span class="sc-chip gold">Hostname</span>
-<span class="sc-chip">Headers</span>
-<span class="sc-chip">Cookies</span>
-<span class="sc-chip">HTTP method</span>
+<span class="sc-chip teal" style="font-size: 0.9rem; padding: 0.25rem 0.75rem">Path</span>
+<span class="sc-chip gold" style="font-size: 0.9rem; padding: 0.25rem 0.75rem">Hostname</span>
+<span class="sc-chip" style="font-size: 0.9rem; padding: 0.25rem 0.75rem">Headers</span>
+<span class="sc-chip" style="font-size: 0.9rem; padding: 0.25rem 0.75rem">Cookies</span>
+<span class="sc-chip" style="font-size: 0.9rem; padding: 0.25rem 0.75rem">HTTP method</span>
 </div>
 
 <!--
@@ -845,31 +855,36 @@ section: TLS
 
 <div class="sc-lead">Client HTTPS ends at the load balancer — internal traffic may stay encrypted or not.</div>
 
-<svg viewBox="0 0 920 220" class="sc-svg mt-1">
+<svg viewBox="0 0 920 200" class="sc-svg mt-1">
 <g class="sc-in" style="--d:.1s">
-<ScGlyph kind="user" :x="70" :y="100" :scale="0.72" label="Client" :labelSize="13" />
-<ScArrow :x1="115" :y1="100" :x2="250" :y2="100" color="#5eead4" :width="2.6" flow />
-<text x="180" y="82" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700">Client HTTPS</text>
+<ScGlyph kind="user" :x="60" :y="90" :scale="0.62" label="Client" :labelSize="12" />
+<ScArrow :x1="100" :y1="90" :x2="210" :y2="90" color="#5eead4" :width="2.4" flow />
+<text x="155" y="74" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">Client HTTPS</text>
 </g>
 
 <g class="sc-in" style="--d:.28s">
-<rect x="260" y="30" width="260" height="150" rx="16" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="2" />
-<ScGlyph kind="lb" :x="390" :y="85" :scale="0.78" label="TLS termination" :labelSize="12" />
-<text x="390" y="145" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">Handshake · decrypt</text>
+<rect x="220" y="28" width="280" height="130" rx="16" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="2" />
+<ScGlyph kind="lb" :x="360" :y="75" :scale="0.68" labelPos="none" />
+<text x="360" y="120" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">TLS termination</text>
+<text x="360" y="140" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="600">Handshake · decrypt</text>
 </g>
 
 <g class="sc-in" style="--d:.45s">
-<ScArrow :x1="530" :y1="70" :x2="650" :y2="50" color="#a5b4fc" :width="2.2" />
-<ScArrow :x1="530" :y1="120" :x2="650" :y2="150" color="#f4c14a" :width="2.2" />
-<ScGlyph kind="app" :x="720" :y="45" :scale="0.65" label="Backend" sub="HTTP" :labelSize="12" />
-<ScGlyph kind="app" :x="720" :y="155" :scale="0.65" label="Backend" sub="Encrypted again" :labelSize="12" />
+<ScArrow :x1="510" :y1="60" :x2="610" :y2="45" color="#a5b4fc" :width="2.1" />
+<ScArrow :x1="510" :y1="110" :x2="610" :y2="140" color="#f4c14a" :width="2.1" />
+<ScGlyph kind="app" :x="670" :y="40" :scale="0.55" labelPos="none" />
+<text x="715" y="37" fill="#eaf0f8" style="font-size: 13px" font-weight="700">Backend</text>
+<text x="715" y="55" fill="#a5b4fc" style="font-size: 11px" font-weight="600">HTTP</text>
+<ScGlyph kind="app" :x="670" :y="140" :scale="0.55" labelPos="none" />
+<text x="715" y="137" fill="#eaf0f8" style="font-size: 13px" font-weight="700">Backend</text>
+<text x="715" y="155" fill="#f4c14a" style="font-size: 11px" font-weight="600">Encrypted again</text>
 </g>
 </svg>
 
-<div class="sc-chips mt-2">
-<span class="sc-chip teal">Centralized certificates</span>
-<span class="sc-chip gold">Less TLS work on backends</span>
-<span class="sc-chip">Consistent configuration</span>
+<div class="sc-chips mt-1">
+<span class="sc-chip teal" style="font-size: 0.95rem; padding: 0.28rem 0.8rem">Centralized certificates</span>
+<span class="sc-chip gold" style="font-size: 0.95rem; padding: 0.28rem 0.8rem">Less TLS work on backends</span>
+<span class="sc-chip" style="font-size: 0.95rem; padding: 0.28rem 0.8rem">Consistent configuration</span>
 </div>
 
 <!--
@@ -896,37 +911,37 @@ section: Operations
 
 <div class="sc-lead"><b>Stop new requests</b>, let existing work finish, then remove the server safely.</div>
 
-<svg viewBox="0 0 920 250" class="sc-svg mt-1">
+<svg viewBox="0 0 920 230" class="sc-svg mt-1">
 <g class="sc-in" style="--d:.1s">
-<ScGlyph kind="user" :x="70" :y="125" :scale="0.7" label="Clients" :labelSize="12" />
-<ScArrow :x1="115" :y1="125" :x2="230" :y2="125" color="#5eead4" :width="2.4" flow />
-<ScGlyph kind="lb" :x="280" :y="125" :scale="0.8" label="Load Balancer" :labelSize="12" />
+<ScGlyph kind="user" :x="60" :y="110" :scale="0.62" label="Clients" :labelSize="11" />
+<ScArrow :x1="100" :y1="110" :x2="200" :y2="110" color="#5eead4" :width="2.3" flow />
+<ScGlyph kind="lb" :x="250" :y="110" :scale="0.7" label="Load Balancer" :labelSize="11" />
 </g>
 
 <g class="sc-in" style="--d:.28s">
-<!-- New traffic to 1 and 3 -->
-<ScArrow :x1="330" :y1="95" :x2="480" :y2="45" color="#34d399" :width="2.3" flow />
-<ScArrow :x1="330" :y1="155" :x2="480" :y2="205" color="#34d399" :width="2.3" flow />
-<!-- No new traffic to 2 -->
-<path d="M330 125 H450" stroke="#f87171" stroke-width="2.2" stroke-dasharray="6 5" />
-<text x="390" y="112" fill="#fecaca" style="font-size: 11px" font-weight="700">no new</text>
+<ScArrow :x1="300" :y1="85" :x2="430" :y2="40" color="#34d399" :width="2.2" flow />
+<ScArrow :x1="300" :y1="135" :x2="430" :y2="185" color="#34d399" :width="2.2" flow />
+<path d="M300 110 H410" stroke="#f87171" stroke-width="2.1" stroke-dasharray="6 5" />
+<text x="345" y="98" fill="#fecaca" style="font-size: 11px" font-weight="700">no new</text>
 </g>
 
 <g class="sc-in" style="--d:.42s">
-<ScGlyph kind="app" :x="560" :y="45" :scale="0.72" state="ok" label="Server 1" :labelSize="13" />
+<ScGlyph kind="app" :x="490" :y="40" :scale="0.6" state="ok" labelPos="none" />
+<text x="535" y="45" fill="#eaf0f8" style="font-size: 13px" font-weight="700">Server 1</text>
 
-<rect x="490" y="100" width="140" height="70" rx="14" fill="rgba(244,193,74,0.16)" stroke="#f4c14a" stroke-width="2.2" />
-<text x="560" y="128" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">Server 2</text>
-<text x="560" y="150" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">Draining</text>
+<rect x="430" y="85" width="150" height="55" rx="12" fill="rgba(244,193,74,0.16)" stroke="#f4c14a" stroke-width="2" />
+<text x="505" y="108" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Server 2</text>
+<text x="505" y="126" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">Draining</text>
 
-<ScGlyph kind="app" :x="560" :y="205" :scale="0.72" state="ok" label="Server 3" :labelSize="13" />
+<ScGlyph kind="app" :x="490" :y="185" :scale="0.6" state="ok" labelPos="none" />
+<text x="535" y="190" fill="#eaf0f8" style="font-size: 13px" font-weight="700">Server 3</text>
 </g>
 
 <g class="sc-in" style="--d:.58s">
-<rect x="680" y="70" width="220" height="120" rx="16" fill="rgba(21,35,56,0.94)" stroke="#2a3f5c" stroke-width="1.6" />
-<text x="790" y="105" text-anchor="middle" fill="#eaf0f8" style="font-size: 14px" font-weight="700">Finish existing work</text>
-<text x="790" y="135" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">Long-running requests</text>
-<text x="790" y="160" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">WebSockets</text>
+<rect x="660" y="60" width="230" height="100" rx="14" fill="rgba(21,35,56,0.94)" stroke="#2a3f5c" stroke-width="1.6" />
+<text x="775" y="95" text-anchor="middle" fill="#eaf0f8" style="font-size: 14px" font-weight="700">Finish existing work</text>
+<text x="775" y="120" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Long-running requests</text>
+<text x="775" y="142" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">WebSockets</text>
 </g>
 </svg>
 
@@ -954,33 +969,30 @@ section: Redundancy
 
 <div class="sc-lead">The load balancer itself needs redundancy — or it becomes the new SPOF.</div>
 
-<svg viewBox="0 0 920 250" class="sc-svg mt-1">
-<!-- Active-active -->
+<svg viewBox="0 0 920 230" class="sc-svg mt-1">
 <g class="sc-in" style="--d:.1s">
-<rect x="16" y="16" width="290" height="218" rx="16" fill="rgba(94,234,212,0.08)" stroke="#5eead4" stroke-width="2" />
-<text x="161" y="48" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800" letter-spacing="0.8">ACTIVE-ACTIVE</text>
-<ScGlyph kind="lb" :x="100" :y="120" :scale="0.65" state="ok" label="LB A" :labelSize="12" />
-<ScGlyph kind="lb" :x="220" :y="120" :scale="0.65" state="ok" label="LB B" :labelSize="12" />
-<text x="161" y="195" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Both serve traffic</text>
+<rect x="16" y="12" width="290" height="206" rx="16" fill="rgba(94,234,212,0.08)" stroke="#5eead4" stroke-width="2" />
+<text x="161" y="42" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="800" letter-spacing="0.8">ACTIVE-ACTIVE</text>
+<ScGlyph kind="lb" :x="100" :y="105" :scale="0.58" state="ok" label="LB A" :labelSize="11" />
+<ScGlyph kind="lb" :x="220" :y="105" :scale="0.58" state="ok" label="LB B" :labelSize="11" />
+<text x="161" y="180" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Both serve traffic</text>
 </g>
 
-<!-- Active-passive -->
 <g class="sc-in" style="--d:.28s">
-<rect x="322" y="16" width="290" height="218" rx="16" fill="rgba(244,193,74,0.08)" stroke="#f4c14a" stroke-width="2" />
-<text x="467" y="48" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800" letter-spacing="0.8">ACTIVE-PASSIVE</text>
-<ScGlyph kind="lb" :x="400" :y="120" :scale="0.65" state="ok" label="Active" :labelSize="12" />
-<ScGlyph kind="lb" :x="530" :y="120" :scale="0.65" state="dim" label="Standby" :labelSize="12" />
-<text x="467" y="195" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Standby takes over</text>
+<rect x="322" y="12" width="290" height="206" rx="16" fill="rgba(244,193,74,0.08)" stroke="#f4c14a" stroke-width="2" />
+<text x="467" y="42" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="800" letter-spacing="0.8">ACTIVE-PASSIVE</text>
+<ScGlyph kind="lb" :x="400" :y="105" :scale="0.58" state="ok" label="Active" :labelSize="11" />
+<ScGlyph kind="lb" :x="530" :y="105" :scale="0.58" state="dim" label="Standby" :labelSize="11" />
+<text x="467" y="180" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Standby takes over</text>
 </g>
 
-<!-- Managed cloud -->
 <g class="sc-in" style="--d:.45s">
-<rect x="628" y="16" width="276" height="218" rx="16" fill="rgba(165,180,252,0.08)" stroke="#a5b4fc" stroke-width="2" />
-<text x="766" y="48" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="800" letter-spacing="0.8">MANAGED CLOUD</text>
-<rect x="668" y="90" width="196" height="70" rx="14" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" stroke-width="1.8" />
-<text x="766" y="120" text-anchor="middle" fill="#eaf0f8" style="font-size: 15px" font-weight="800">One logical</text>
-<text x="766" y="142" text-anchor="middle" fill="#eaf0f8" style="font-size: 15px" font-weight="800">endpoint</text>
-<text x="766" y="195" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Redundancy handled for you</text>
+<rect x="628" y="12" width="276" height="206" rx="16" fill="rgba(165,180,252,0.08)" stroke="#a5b4fc" stroke-width="2" />
+<text x="766" y="42" text-anchor="middle" fill="#c7d2fe" style="font-size: 12px" font-weight="800" letter-spacing="0.8">MANAGED CLOUD</text>
+<rect x="668" y="80" width="196" height="64" rx="14" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" stroke-width="1.8" />
+<text x="766" y="106" text-anchor="middle" fill="#eaf0f8" style="font-size: 14px" font-weight="800">One logical</text>
+<text x="766" y="126" text-anchor="middle" fill="#eaf0f8" style="font-size: 14px" font-weight="800">endpoint</text>
+<text x="766" y="180" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Redundancy handled for you</text>
 </g>
 </svg>
 
@@ -1063,29 +1075,32 @@ section: Summary
 
 <div class="sc-lead"><b>Receive traffic</b> → <b>choose a healthy backend</b> → <b>distribute requests</b>.</div>
 
-<svg viewBox="0 0 920 175" class="sc-svg mt-1">
+<svg viewBox="0 0 920 160" class="sc-svg mt-1">
 <g class="sc-in" style="--d:.1s">
-<ScGlyph kind="user" :x="80" :y="80" :scale="0.7" label="Clients" :labelSize="12" />
-<ScArrow :x1="125" :y1="80" :x2="250" :y2="80" color="#5eead4" :width="2.5" flow />
-<ScGlyph kind="lb" :x="310" :y="80" :scale="0.85" label="Load Balancer" :labelSize="13" />
-<ScArrow :x1="360" :y1="55" :x2="520" :y2="30" color="#a5b4fc" :width="2.2" flow />
-<ScArrow :x1="370" :y1="80" :x2="520" :y2="80" color="#a5b4fc" :width="2.2" flow />
-<ScArrow :x1="360" :y1="105" :x2="520" :y2="130" color="#a5b4fc" :width="2.2" flow />
-<ScGlyph kind="app" :x="580" :y="30" :scale="0.58" label="Healthy" :labelSize="11" />
-<ScGlyph kind="app" :x="580" :y="80" :scale="0.58" label="Healthy" :labelSize="11" />
-<ScGlyph kind="app" :x="580" :y="130" :scale="0.58" label="Healthy" :labelSize="11" />
+<ScGlyph kind="user" :x="70" :y="75" :scale="0.58" label="Clients" :labelSize="11" />
+<ScArrow :x1="110" :y1="75" :x2="220" :y2="75" color="#5eead4" :width="2.3" flow />
+<ScGlyph kind="lb" :x="280" :y="75" :scale="0.7" label="Load Balancer" :labelSize="11" />
+<ScArrow :x1="330" :y1="55" :x2="460" :y2="30" color="#a5b4fc" :width="2" flow />
+<ScArrow :x1="340" :y1="75" :x2="460" :y2="75" color="#a5b4fc" :width="2" flow />
+<ScArrow :x1="330" :y1="95" :x2="460" :y2="120" color="#a5b4fc" :width="2" flow />
+<ScGlyph kind="app" :x="510" :y="30" :scale="0.48" labelPos="none" />
+<text x="550" y="35" fill="#34d399" style="font-size: 12px" font-weight="700">Healthy</text>
+<ScGlyph kind="app" :x="510" :y="75" :scale="0.48" labelPos="none" />
+<text x="550" y="80" fill="#34d399" style="font-size: 12px" font-weight="700">Healthy</text>
+<ScGlyph kind="app" :x="510" :y="120" :scale="0.48" labelPos="none" />
+<text x="550" y="125" fill="#34d399" style="font-size: 12px" font-weight="700">Healthy</text>
 </g>
 
 <g class="sc-in" style="--d:.35s">
-<rect x="680" y="35" width="220" height="100" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2" />
-<text x="790" y="75" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Receive</text>
-<text x="790" y="98" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Choose healthy</text>
-<text x="790" y="121" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Distribute</text>
+<rect x="680" y="30" width="220" height="100" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2" />
+<text x="790" y="62" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Receive</text>
+<text x="790" y="85" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Choose healthy</text>
+<text x="790" y="108" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Distribute</text>
 </g>
 </svg>
 
-<div class="sc-card mt-2 sc-in" style="--d:.5s; border-color: rgba(94,234,212,0.4); padding: 0.9rem 1.2rem">
-<div style="font-size: 1.15rem; font-weight: 700; color: #99f6e4">What state must leave an application server to make scaling easier?</div>
+<div class="sc-card mt-2 sc-in" style="--d:.5s; border-color: rgba(94,234,212,0.4); padding: 0.75rem 1.1rem">
+<div style="font-size: 1.05rem; font-weight: 700; color: #99f6e4">What state must leave an application server to make scaling easier?</div>
 </div>
 
 <!--
