@@ -800,45 +800,51 @@ section: Dynamic
 
 # Power of Two Choices
 
-<div class="sc-lead formula" style="font-size: 1.15rem">pick = min(sample(server pool, 2), by load)</div>
+<div class="sc-lead formula" style="font-size: 1.05rem; margin-bottom: 0.25rem">pick = min(sample(server pool, 2), by load)</div>
 
-<div class="sc-grid-2 mt-2" style="gap: 1rem">
-<div class="sc-card bad" style="padding: 0.8rem 1rem">
+<div>
+<div class="sc-grid-2" style="gap: 0.7rem">
+<div class="sc-card bad" style="padding: 0.5rem 0.65rem">
 <div class="text-xs uppercase tracking-widest muted font-bold">Herding risk</div>
-<svg viewBox="0 0 400 150" class="sc-svg mt-2">
-<ScGlyph kind="lb" :x="50" :y="40" :scale="0.45" labelPos="none" />
-<ScGlyph kind="lb" :x="50" :y="85" :scale="0.45" labelPos="none" />
-<ScGlyph kind="lb" :x="50" :y="130" :scale="0.45" labelPos="none" />
-<ScArrow :x1="75" :y1="40" :x2="250" :y2="85" color="#f87171" :width="2" />
-<ScArrow :x1="75" :y1="85" :x2="250" :y2="85" color="#f87171" :width="2" />
-<ScArrow :x1="75" :y1="130" :x2="250" :y2="85" color="#f87171" :width="2" />
-<ScGlyph kind="app" :x="290" :y="40" :scale="0.45" state="dim" labelPos="none" />
-<ScGlyph kind="app" :x="290" :y="85" :scale="0.5" state="hot" label="same target" :labelSize="11" />
-<ScGlyph kind="app" :x="290" :y="130" :scale="0.45" state="dim" labelPos="none" />
+<svg viewBox="0 0 400 112" class="sc-svg mt-1">
+<ScGlyph kind="lb" :x="42" :y="24" :scale="0.36" labelPos="none" />
+<ScGlyph kind="lb" :x="42" :y="56" :scale="0.36" labelPos="none" />
+<ScGlyph kind="lb" :x="42" :y="88" :scale="0.36" labelPos="none" />
+<ScArrow :x1="64" :y1="24" :x2="200" :y2="56" color="#f87171" :width="1.9" />
+<ScArrow :x1="64" :y1="56" :x2="200" :y2="56" color="#f87171" :width="1.9" />
+<ScArrow :x1="64" :y1="88" :x2="200" :y2="56" color="#f87171" :width="1.9" />
+<ScGlyph kind="app" :x="238" :y="24" :scale="0.36" state="dim" labelPos="none" />
+<ScGlyph kind="app" :x="238" :y="56" :scale="0.4" state="hot" labelPos="none" />
+<ScGlyph kind="app" :x="238" :y="88" :scale="0.36" state="dim" labelPos="none" />
+<text x="280" y="60" fill="#fecaca" style="font-size: 13px" font-weight="700">same target</text>
 </svg>
 </div>
 
-<div v-click class="sc-card good" style="padding: 0.8rem 1rem">
-<div class="text-xs uppercase tracking-widest muted font-bold">Independent two-server samples</div>
-<svg viewBox="0 0 400 150" class="sc-svg mt-2">
-<ScGlyph kind="lb" :x="50" :y="40" :scale="0.45" labelPos="none" />
-<ScGlyph kind="lb" :x="50" :y="85" :scale="0.45" labelPos="none" />
-<ScGlyph kind="lb" :x="50" :y="130" :scale="0.45" labelPos="none" />
-<ScArrow :x1="75" :y1="40" :x2="250" :y2="40" color="#34d399" :width="2" flow />
-<ScArrow :x1="75" :y1="85" :x2="250" :y2="85" color="#5eead4" :width="2" flow />
-<ScArrow :x1="75" :y1="130" :x2="250" :y2="130" color="#f4c14a" :width="2" flow />
-<ScGlyph kind="app" :x="290" :y="40" :scale="0.48" label="pick" :labelSize="11" />
-<ScGlyph kind="app" :x="290" :y="85" :scale="0.48" label="pick" :labelSize="11" />
-<ScGlyph kind="app" :x="290" :y="130" :scale="0.48" label="pick" :labelSize="11" />
+<div class="sc-card good" style="padding: 0.5rem 0.65rem">
+<div class="text-xs uppercase tracking-widest muted font-bold">Independent samples</div>
+<svg viewBox="0 0 400 112" class="sc-svg mt-1">
+<ScGlyph kind="lb" :x="42" :y="24" :scale="0.36" labelPos="none" />
+<ScGlyph kind="lb" :x="42" :y="56" :scale="0.36" labelPos="none" />
+<ScGlyph kind="lb" :x="42" :y="88" :scale="0.36" labelPos="none" />
+<ScArrow :x1="64" :y1="24" :x2="200" :y2="24" color="#34d399" :width="1.9" flow />
+<ScArrow :x1="64" :y1="56" :x2="200" :y2="56" color="#5eead4" :width="1.9" flow />
+<ScArrow :x1="64" :y1="88" :x2="200" :y2="88" color="#f4c14a" :width="1.9" flow />
+<ScGlyph kind="app" :x="238" :y="24" :scale="0.38" labelPos="none" />
+<ScGlyph kind="app" :x="238" :y="56" :scale="0.38" labelPos="none" />
+<ScGlyph kind="app" :x="238" :y="88" :scale="0.38" labelPos="none" />
+<text x="280" y="28" fill="#a7f3d0" style="font-size: 12px" font-weight="700">pick</text>
+<text x="280" y="60" fill="#99f6e4" style="font-size: 12px" font-weight="700">pick</text>
+<text x="280" y="92" fill="#fde68a" style="font-size: 12px" font-weight="700">pick</text>
 </svg>
 </div>
 </div>
 
-<div class="sc-chips mt-3 flex-wrap">
-<span class="sc-chip teal">Avoids full-pool scans</span>
-<span class="sc-chip">Reduces correlated choices</span>
-<span class="sc-chip gold">Limits herding</span>
-<span class="sc-chip good">Constant comparison cost</span>
+<div class="sc-chips mt-2 flex-wrap justify-center" style="gap: 0.4rem">
+<span class="sc-chip teal" style="font-size: 0.85rem; padding: 0.22rem 0.65rem">Avoids full-pool scans</span>
+<span class="sc-chip" style="font-size: 0.85rem; padding: 0.22rem 0.65rem">Reduces correlated choices</span>
+<span class="sc-chip gold" style="font-size: 0.85rem; padding: 0.22rem 0.65rem">Limits herding</span>
+<span class="sc-chip good" style="font-size: 0.85rem; padding: 0.22rem 0.65rem">Constant comparison cost</span>
+</div>
 </div>
 
 <!--
