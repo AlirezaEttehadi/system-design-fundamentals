@@ -115,7 +115,7 @@ section: Problem
 <g v-click class="sc-in" style="--d:.08s">
 <path d="M200 60 H350" stroke="#5eead4" stroke-width="2.2" />
 <polygon points="350,55 362,60 350,65" fill="#5eead4" />
-<text x="275" y="48" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700">1 · Charge ₹1,000</text>
+<text x="275" y="48" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700">1 · Charge $1,000</text>
 </g>
 
 <g v-click class="sc-in" style="--d:.08s">
@@ -147,7 +147,7 @@ section: Problem
 <!--
 <div dir="rtl">
 
-بیایید با مثال پرداخت شروع کنیم. کلاینت درخواست شارژ ⁨₹1,000⁩ را می‌فرستد. سرور پرداخت را انجام می‌دهد و شارژ موفق می‌شود؛ ولی پاسخ در شبکه گم می‌شود. از دید کلاینت، فقط یک قطعی یا ⁨Timeout⁩ دیده می‌شود—نه موفقیت، نه شکست قطعی.
+بیایید با مثال پرداخت شروع کنیم. کلاینت درخواست شارژ ⁨$1,000⁩ را می‌فرستد. سرور پرداخت را انجام می‌دهد و شارژ موفق می‌شود؛ ولی پاسخ در شبکه گم می‌شود. از دید کلاینت، فقط یک قطعی یا ⁨Timeout⁩ دیده می‌شود—نه موفقیت، نه شکست قطعی.
 
 کلاینت چه باید بکند؟ اگر دوباره همان پرداخت را بفرستد و سرور هیچ حفاظتی نداشته باشد، ممکن است کارت دو بار شارژ شود. مشکل اینجاست که نبودِ پاسخ، وضعیت سمت سرور را روشن نمی‌کند؛ اثر ممکن است قبلاً رخ داده باشد. دقیقاً برای همین به مفهوم ⁨Idempotency⁩ نیاز داریم: تکرار امنِ یک عملیات منطقی. حالا تعریف را با دو اثر خیلی متفاوت مقایسه می‌کنیم.
 
@@ -398,7 +398,7 @@ section: Lifecycle
 
 <div class="sc-card sc-in mt-2" style="--d:.6s; padding: 0.75rem 1rem">
 <div class="sc-mono" style="font-size: 0.95rem; color: #d5e0ee; line-height: 1.55">
-payment:7842 &nbsp;|&nbsp; charge ₹1,000 &nbsp;|&nbsp; COMPLETED &nbsp;|&nbsp; 201 Created, pay_581
+payment:7842 &nbsp;|&nbsp; charge $1,000 &nbsp;|&nbsp; COMPLETED &nbsp;|&nbsp; 201 Created, pay_581
 </div>
 </div>
 
@@ -407,7 +407,7 @@ payment:7842 &nbsp;|&nbsp; charge ₹1,000 &nbsp;|&nbsp; COMPLETED &nbsp;|&nbsp;
 
 سمت سرور، کلید معمولاً چنین مسیری را طی می‌کند: اول ⁨NEW⁩ است و رزرو می‌شود؛ بعد وارد ⁨IN_PROGRESS⁩ می‌شود و اثر کسب‌وکار اجرا می‌گردد؛ سپس با ذخیره‌ی نتیجه به ⁨COMPLETED⁩ می‌رسد. اگر درخواست تکراری وقتی برسد که کار تمام شده، سرور باید همان نتیجه‌ی ذخیره‌شده را برگرداند، نه این‌که دوباره شارژ کند یا منبع تازه بسازد.
 
-رکورد نمونه را ببینید: کلید ⁨payment:7842⁩، درخواست شارژ ⁨₹1,000⁩، وضعیت ⁨COMPLETED⁩، و نتیجه‌ای مثل ⁨201 Created⁩ همراه با شناسه‌ی ⁨pay_581⁩. فیلدهای رکورد—مالک، هش درخواست، وضعیت، منبع ساخته‌شده، و گاه کل پاسخ—به سرور اجازه می‌دهند تکرار را از اجرای دوباره تشخیص دهد. قدم بعد: کلید باید به همان درخواست منطقی گره بخورد، نه فقط به یک رشته‌ی متنی.
+رکورد نمونه را ببینید: کلید ⁨payment:7842⁩، درخواست شارژ ⁨$1,000⁩، وضعیت ⁨COMPLETED⁩، و نتیجه‌ای مثل ⁨201 Created⁩ همراه با شناسه‌ی ⁨pay_581⁩. فیلدهای رکورد—مالک، هش درخواست، وضعیت، منبع ساخته‌شده، و گاه کل پاسخ—به سرور اجازه می‌دهند تکرار را از اجرای دوباره تشخیص دهد. قدم بعد: کلید باید به همان درخواست منطقی گره بخورد، نه فقط به یک رشته‌ی متنی.
 
 </div>
 -->
@@ -427,19 +427,19 @@ section: Match
 <div class="mt-2 flex flex-col gap-2">
 <div class="sc-card sc-in" style="--d:.08s; padding: 0.7rem 1rem; border-color: rgba(52,211,153,0.35)">
 <div class="flex items-center justify-between gap-4">
-<div class="sc-mono" style="font-size: 1.05rem; color: #d5e0ee">Key A + ₹1,000</div>
+<div class="sc-mono" style="font-size: 1.05rem; color: #d5e0ee">Key A + $1,000</div>
 <div class="sc-chip good" style="font-size: 0.75rem; padding: 0.1rem 0.55rem">Process</div>
 </div>
 </div>
 <div class="sc-card sc-in" style="--d:.16s; padding: 0.7rem 1rem; border-color: rgba(94,234,212,0.35)">
 <div class="flex items-center justify-between gap-4">
-<div class="sc-mono" style="font-size: 1.05rem; color: #d5e0ee">Key A + ₹1,000</div>
+<div class="sc-mono" style="font-size: 1.05rem; color: #d5e0ee">Key A + $1,000</div>
 <div class="sc-chip teal" style="font-size: 0.75rem; padding: 0.1rem 0.55rem">Return original result</div>
 </div>
 </div>
 <div class="sc-card sc-in" style="--d:.24s; padding: 0.7rem 1rem; border-color: rgba(251,113,133,0.4)">
 <div class="flex items-center justify-between gap-4">
-<div class="sc-mono" style="font-size: 1.05rem; color: #d5e0ee">Key A + ₹2,000 <span style="color:#fda4af">≠</span> stored</div>
+<div class="sc-mono" style="font-size: 1.05rem; color: #d5e0ee">Key A + $2,000 <span style="color:#fda4af">≠</span> stored</div>
 <div class="sc-chip bad" style="font-size: 0.75rem; padding: 0.1rem 0.55rem">Reject</div>
 </div>
 </div>
@@ -452,7 +452,7 @@ section: Match
 <!--
 <div dir="rtl">
 
-کلید فقط یک برچسب آزاد نیست؛ هویت یک درخواست منطقی مشخص است. اگر با کلید ⁨A⁩ مبلغ ⁨₹1,000⁩ بیاید، سرور پردازش می‌کند. اگر همان کلید و همان مبلغ دوباره برسد، باید نتیجه‌ی اصلی را برگرداند. اما اگر همان کلید با ⁨₹2,000⁩ بیاید، نباید بی‌صدا آن را همان عملیات قبلی فرض کند.
+کلید فقط یک برچسب آزاد نیست؛ هویت یک درخواست منطقی مشخص است. اگر با کلید ⁨A⁩ مبلغ ⁨$1,000⁩ بیاید، سرور پردازش می‌کند. اگر همان کلید و همان مبلغ دوباره برسد، باید نتیجه‌ی اصلی را برگرداند. اما اگر همان کلید با ⁨$2,000⁩ بیاید، نباید بی‌صدا آن را همان عملیات قبلی فرض کند.
 
 ساکت قبول کردن پارامترهای متفاوت خطرناک است: یا پول اشتباهی گرفته می‌شود، یا معنای کلید خراب می‌شود. راه رایج این است که هش درخواست یا فیلدهای مهم ذخیره شود و در تکرارها مقایسه گردد. ناسازگاری باید ⁨Reject⁩ شود. حالا سراغ حالت سخت‌تر می‌رویم: وقتی دو ⁨Retry⁩ تقریباً هم‌زمان می‌رسند.
 
