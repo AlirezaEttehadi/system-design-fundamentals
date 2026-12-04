@@ -1,0 +1,1070 @@
+---
+theme: default
+title: Connection Pooling
+info: |
+  Connection Pooling — System Design Fundamentals, Session 72.
+  A Persian-narrated educational video covering connection setup cost,
+  pool internals (idle, active, wait queue, reaper, metrics), HikariCP
+  sizing parameters, pool exhaustion, the myth of thousands of connections,
+  fleet multiplier math, serverless proxies, pooling modes, timeouts and
+  lifetimes, stale connections, leaks, transaction pinning, session reset,
+  hold-time throughput math, monitoring, and a decision framework.
+  All slide text is English; speaker notes are Persian.
+highlighter: shiki
+colorSchema: dark
+transition: fade
+clickAnimation: fade-in
+lineNumbers: false
+drawings:
+  persist: false
+canvasWidth: 980
+aspectRatio: 16/9
+fonts:
+  sans: Outfit
+  serif: Fraunces
+  mono: JetBrains Mono
+presenter: true
+record: dev
+twoslash: false
+wakeLock: true
+duration: 14min
+timer: countdown
+defaults:
+  layout: default
+seoMeta:
+  ogTitle: Connection Pooling
+  ogDescription: Database Internals · Resource Management · Concurrency · Proxies
+layout: cover
+class: sc text-left
+---
+
+<div class="flex items-center gap-8 h-full">
+<div style="flex: 0 0 48%">
+<div class="sc-kicker">System Design Fundamentals · Session 72</div>
+<h1 style="font-size: 2.35rem; line-height: 1.05">Connection<br><span style="color:#99f6e4">Pooling</span></h1>
+<div class="mt-3 text-base muted leading-snug">Reusing Sockets, Reducing Latency, and Protecting the Database</div>
+<div class="mt-5 flex flex-wrap gap-2 text-sm">
+<span class="sc-chip gold" style="font-size: 0.68rem; padding: 0.12rem 0.5rem">Database Internals</span>
+<span class="sc-chip teal" style="font-size: 0.68rem; padding: 0.12rem 0.5rem">Resource Management</span>
+<span class="sc-chip" style="font-size: 0.68rem; padding: 0.12rem 0.5rem; border-color: rgba(125,211,252,0.5); color:#bae6fd">Concurrency</span>
+<span class="sc-chip bad" style="font-size: 0.68rem; padding: 0.12rem 0.5rem">Proxies</span>
+</div>
+</div>
+<div style="flex: 1">
+<svg viewBox="0 0 460 280" class="sc-svg">
+<defs>
+<marker id="cov-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
+</defs>
+<g class="sc-in" style="--d:.06s">
+<rect x="12" y="36" width="88" height="36" rx="8" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
+<text x="56" y="59" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">Req A</text>
+<rect x="12" y="86" width="88" height="36" rx="8" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
+<text x="56" y="109" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">Req B</text>
+<rect x="12" y="136" width="88" height="36" rx="8" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
+<text x="56" y="159" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">Req C</text>
+<rect x="12" y="186" width="88" height="36" rx="8" fill="rgba(125,211,252,0.1)" stroke="#64748b" stroke-dasharray="4 3"/>
+<text x="56" y="209" text-anchor="middle" fill="#93a6bd" style="font-size:12px" font-weight="700">Req …</text>
+</g>
+<path d="M100 54 H148" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
+<path d="M100 104 H148" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
+<path d="M100 154 H148" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
+<g class="sc-in" style="--d:.18s">
+<rect x="148" y="48" width="150" height="184" rx="16" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2"/>
+<text x="223" y="78" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">Connection Pool</text>
+<rect x="168" y="98" width="50" height="28" rx="6" fill="rgba(52,211,153,0.25)" stroke="#34d399"/>
+<rect x="228" y="98" width="50" height="28" rx="6" fill="rgba(52,211,153,0.25)" stroke="#34d399"/>
+<rect x="168" y="138" width="50" height="28" rx="6" fill="rgba(251,113,133,0.22)" stroke="#fb7185"/>
+<rect x="228" y="138" width="50" height="28" rx="6" fill="rgba(251,113,133,0.22)" stroke="#fb7185"/>
+<rect x="168" y="178" width="110" height="28" rx="6" fill="rgba(168,85,247,0.18)" stroke="#c4b5fd"/>
+<text x="223" y="197" text-anchor="middle" fill="#e9d5ff" style="font-size:11px" font-weight="700">wait / idle / active</text>
+</g>
+<path d="M298 140 H348" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
+<g class="sc-in" style="--d:.3s">
+<rect x="348" y="88" width="96" height="104" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2"/>
+<text x="396" y="128" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">Database</text>
+<text x="396" y="152" text-anchor="middle" fill="#93a6bd" style="font-size:11px">few sockets</text>
+<circle cx="372" cy="172" r="5" fill="#34d399"/>
+<circle cx="396" cy="172" r="5" fill="#34d399"/>
+<circle cx="420" cy="172" r="5" fill="#34d399"/>
+</g>
+</svg>
+</div>
+</div>
+<!--
+<div dir="rtl" lang="fa">
+
+سلام و خوش اومدید به جلسه‌ی هفتادودوم. موضوع امروز ⁨Connection Pooling⁩ است: مجموعه‌ای مدیریت‌شده از کانکشن‌های قابل‌استفاده‌ی مجدد که بین اپلیکیشن و دیتابیس می‌نشیند.
+
+ایجاد کانکشن خام خیلی گران است؛ پول علاوه بر کم‌کردن تأخیر، مثل یک سپر محافظ جلوی انفجار تعداد کانکشن‌ها را می‌گیرد و بار هم‌زمانی را کنترل می‌کند.
+
+در حدود دوازده تا پانزده دقیقه هزینه‌ی برپایی کانکشن، اجزای داخلی پول، تنظیمات ⁨HikariCP⁩، خستگی استخر، مقیاس ناوگان، پراکسی‌های سرورلس، تایم‌اوت‌ها، نشت کانکشن، و ریاضی توان عملیاتی را مرور می‌کنیم.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Cost
+---
+
+<div class="sc-kicker">Setup Cost · Before the Query</div>
+
+# What Happens Before a Query Runs?
+
+<div class="sc-lead" style="font-size: 0.86rem">Four heavy steps before a single millisecond of query work</div>
+
+<svg viewBox="0 0 920 210" class="sc-svg mt-1">
+<g class="sc-in" style="--d:.05s">
+<rect x="20" y="20" width="200" height="120" rx="14" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
+<text x="120" y="55" text-anchor="middle" fill="#fecaca" style="font-size:14px" font-weight="800">1. Open TCP</text>
+<text x="120" y="82" text-anchor="middle" fill="#93a6bd" style="font-size:12px">3-way handshake</text>
+<text x="120" y="108" text-anchor="middle" fill="#93a6bd" style="font-size:12px">socket open</text>
+</g>
+<g class="sc-in" style="--d:.12s">
+<rect x="240" y="20" width="200" height="120" rx="14" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
+<text x="340" y="55" text-anchor="middle" fill="#fecaca" style="font-size:14px" font-weight="800">2. TLS Negotiate</text>
+<text x="340" y="82" text-anchor="middle" fill="#93a6bd" style="font-size:12px">encryption handshake</text>
+<text x="340" y="108" text-anchor="middle" fill="#93a6bd" style="font-size:12px">certs &amp; keys</text>
+</g>
+<g class="sc-in" style="--d:.19s">
+<rect x="460" y="20" width="200" height="120" rx="14" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
+<text x="560" y="55" text-anchor="middle" fill="#fecaca" style="font-size:14px" font-weight="800">3. Auth Handshake</text>
+<text x="560" y="82" text-anchor="middle" fill="#93a6bd" style="font-size:12px">credentials check</text>
+<text x="560" y="108" text-anchor="middle" fill="#93a6bd" style="font-size:12px">DB protocol</text>
+</g>
+<g class="sc-in" style="--d:.26s">
+<rect x="680" y="20" width="200" height="120" rx="14" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
+<text x="780" y="55" text-anchor="middle" fill="#fecaca" style="font-size:14px" font-weight="800">4. Allocate Session</text>
+<text x="780" y="82" text-anchor="middle" fill="#93a6bd" style="font-size:12px">memory &amp; structures</text>
+<text x="780" y="108" text-anchor="middle" fill="#93a6bd" style="font-size:12px">client + server</text>
+</g>
+<path d="M220 80 H240" stroke="#fb7185" stroke-width="2"/>
+<path d="M440 80 H460" stroke="#fb7185" stroke-width="2"/>
+<path d="M660 80 H680" stroke="#fb7185" stroke-width="2"/>
+<g class="sc-in" style="--d:.34s">
+<rect x="280" y="160" width="360" height="40" rx="10" fill="rgba(52,211,153,0.1)" stroke="#34d399"/>
+<text x="460" y="186" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="700">Tiny query exec · then teardown — setup often dominates!</text>
+</g>
+</svg>
+<!--
+<div dir="rtl" lang="fa">
+
+قبل از این‌که حتی یک کوئری اجرا شود، چهار مرحله‌ی سنگین اتفاق می‌افتد: باز کردن سوکت ⁨TCP⁩ با هندشیک سه‌طرفه، مذاکره‌ی ⁨TLS⁩ برای رمزنگاری، احراز هویت و هندشیک پروتکل دیتابیس، و تخصیص حافظه و ساختارهای سشن در هر دو سمت کلاینت و سرور.
+
+برای کوئری‌های چند میلی‌ثانیه‌ای، همین برپایی کانکشن معمولاً از خود اجرای کوئری طولانی‌تر است. اگر هر درخواست ⁨HTTP⁩ یک کانکشن تازه بسازد، بیشتر زمان را در هندشیک تلف می‌کنید، نه در کار واقعی دیتابیس.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Definition
+---
+
+<div class="sc-kicker">Core Idea · Reuse, Don't Recreate</div>
+
+# Borrow, Execute, Return
+
+<div class="sc-lead" style="font-size: 0.86rem">A managed cache of reusable, persistent database connections</div>
+
+<svg viewBox="0 0 920 175" class="sc-svg mt-1">
+<defs>
+<marker id="bor-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
+</defs>
+<g class="sc-in" style="--d:.06s">
+<rect x="30" y="50" width="140" height="80" rx="14" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
+<text x="100" y="85" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="800">Request</text>
+<text x="100" y="108" text-anchor="middle" fill="#93a6bd" style="font-size:12px">borrow</text>
+</g>
+<path d="M170 90 H230" stroke="#5eead4" stroke-width="2.5" marker-end="url(#bor-a)"/>
+<g class="sc-in" style="--d:.14s">
+<rect x="230" y="30" width="220" height="120" rx="16" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2"/>
+<text x="340" y="65" text-anchor="middle" fill="#fde68a" style="font-size:15px" font-weight="800">Pool</text>
+<rect x="255" y="85" width="70" height="36" rx="8" fill="rgba(52,211,153,0.25)" stroke="#34d399"/>
+<text x="290" y="108" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="700">idle</text>
+<rect x="345" y="85" width="70" height="36" rx="8" fill="rgba(251,113,133,0.2)" stroke="#fb7185"/>
+<text x="380" y="108" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">active</text>
+</g>
+<path d="M450 90 H510" stroke="#5eead4" stroke-width="2.5" marker-end="url(#bor-a)"/>
+<g class="sc-in" style="--d:.22s">
+<rect x="510" y="50" width="140" height="80" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
+<text x="580" y="85" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">Execute</text>
+<text x="580" y="108" text-anchor="middle" fill="#93a6bd" style="font-size:12px">query</text>
+</g>
+<path d="M650 90 H710" stroke="#5eead4" stroke-width="2.5" marker-end="url(#bor-a)"/>
+<g class="sc-in" style="--d:.3s">
+<rect x="710" y="50" width="170" height="80" rx="14" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd"/>
+<text x="795" y="85" text-anchor="middle" fill="#e9d5ff" style="font-size:14px" font-weight="800">Return</text>
+<text x="795" y="108" text-anchor="middle" fill="#93a6bd" style="font-size:12px" class="sc-mono">close() ≠ disconnect</text>
+</g>
+</svg>
+
+<div class="sc-card mt-2" style="padding: 0.55rem 0.9rem; text-align: center; border-color: rgba(244,193,74,0.4)">
+<div style="font-size: 0.88rem; color:#fde68a; font-weight:700"><code>close()</code> does NOT disconnect — it releases the connection back to the pool</div>
+</div>
+<!--
+<div dir="rtl" lang="fa">
+
+مفهوم اصلی پول ساده است: به‌جای ساختن و نابود کردن کانکشن در هر درخواست، یک کانکشن آماده را قرض می‌گیرید، کوئری را اجرا می‌کنید، و برمی‌گردانید.
+
+در درایورها، فراخوانی ⁨<code>close()</code>⁩ روی کانکشن پول‌شده سوکت شبکه را قطع نمی‌کند؛ فقط کانکشن را به فهرست بیکار پول برمی‌گرداند. همین بازاستفاده جلوی تکرار هندشیک‌ها در هر درخواست ⁨HTTP⁩ را می‌گیرد.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Internals
+---
+
+<div class="sc-kicker">Architecture · Five Core Parts</div>
+
+# Inside the Connection Pool
+
+<div class="sc-grid-3 mt-2" style="gap: 0.5rem">
+<div v-click class="sc-card good" style="padding: 0.55rem 0.7rem">
+<div class="sc-chip good" style="font-size: 0.55rem">Idle</div>
+<div style="font-size: 0.82rem; color:#a7f3d0; font-weight:800; margin-top:0.4rem">Open sockets waiting for work</div>
+</div>
+<div v-click class="sc-card bad" style="padding: 0.55rem 0.7rem">
+<div class="sc-chip bad" style="font-size: 0.55rem">Active</div>
+<div style="font-size: 0.82rem; color:#fecaca; font-weight:800; margin-top:0.4rem">Currently checked out by requests</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.55rem 0.7rem; border-color: rgba(168,85,247,0.45)">
+<div class="sc-chip" style="font-size: 0.55rem; border-color: rgba(168,85,247,0.5); color:#e9d5ff">Wait Queue</div>
+<div style="font-size: 0.82rem; color:#e9d5ff; font-weight:800; margin-top:0.4rem">Queued when pool is at capacity</div>
+</div>
+</div>
+
+<div class="sc-grid-2 mt-2" style="gap: 0.5rem">
+<div v-click class="sc-card" style="padding: 0.55rem 0.7rem; border-color: rgba(244,193,74,0.45)">
+<div class="sc-chip gold" style="font-size: 0.55rem">Housekeeper / Reaper</div>
+<div style="font-size: 0.82rem; color:#fde68a; font-weight:800; margin-top:0.4rem">Retires stale, expired, or dead sockets</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.55rem 0.7rem; border-color: rgba(125,211,252,0.45)">
+<div class="sc-chip" style="font-size: 0.55rem; border-color: rgba(125,211,252,0.5); color:#bae6fd">Metrics Engine</div>
+<div style="font-size: 0.82rem; color:#bae6fd; font-weight:800; margin-top:0.4rem">Tracks wait latency, timeouts, and errors</div>
+</div>
+</div>
+<!--
+<div dir="rtl" lang="fa">
+
+داخل پول چند جزء اصلی داریم. ⁨Idle Connections⁩ سوکت‌های باز و آماده‌ی قرض‌گرفتن‌اند. ⁨Active Connections⁩ آن‌هایی‌اند که الان در اختیار یک درخواست‌اند. وقتی ظرفیت پر است، درخواست‌های جدید وارد ⁨Wait Queue⁩ می‌شوند.
+
+⁨Housekeeper⁩ یا ⁨Reaper⁩ در پس‌زمینه کانکشن‌های منقضی، کهنه یا ناسالم را بازنشسته می‌کند. و زیرسیستم متریک‌ها زمان انتظار، تایم‌اوت‌ها و خطاها را ثبت می‌کند تا بعداً فشار روی پول را ببینید.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Benefits
+---
+
+<div class="sc-kicker">Why It Matters · Three Pillars</div>
+
+# Triple Benefits: Latency, Resources &amp; Concurrency
+
+<div class="sc-grid-3 mt-3" style="gap: 0.6rem">
+<div v-click class="sc-card" style="padding: 0.85rem 0.8rem; border-color: rgba(94,234,212,0.45); text-align:center">
+<div class="sc-chip teal" style="font-size: 0.55rem">1 · Latency</div>
+<div style="font-size: 1rem; color:#99f6e4; font-weight:800; margin-top:0.55rem; line-height:1.3">Lower Latency</div>
+<div class="sc-card-sub mt-2" style="font-size: 0.78rem">Instant dispatch via pre-warmed sockets</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.85rem 0.8rem; border-color: rgba(244,193,74,0.45); text-align:center">
+<div class="sc-chip gold" style="font-size: 0.55rem">2 · Resources</div>
+<div style="font-size: 1rem; color:#fde68a; font-weight:800; margin-top:0.55rem; line-height:1.3">Lower Resource Usage</div>
+<div class="sc-card-sub mt-2" style="font-size: 0.78rem">Cuts CPU, memory, and socket churn</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.85rem 0.8rem; border-color: rgba(251,113,133,0.45); text-align:center">
+<div class="sc-chip bad" style="font-size: 0.55rem">3 · Concurrency</div>
+<div style="font-size: 1rem; color:#fecaca; font-weight:800; margin-top:0.55rem; line-height:1.3">Concurrency Limiter</div>
+<div class="sc-card-sub mt-2" style="font-size: 0.78rem">Caps max concurrent DB workload</div>
+</div>
+</div>
+
+<div v-click class="sc-card gold mt-4" style="padding: 0.6rem 0.9rem; text-align: center; background: rgba(244,193,74,0.08); border-color: rgba(244,193,74,0.4)">
+<div style="font-size: 0.92rem; color:#fde68a; font-weight:700">A pool is not just a cache — it is a resource barrier</div>
+</div>
+<!--
+<div dir="rtl" lang="fa">
+
+سه مزیت بنیادین داریم. اول، افت شدید ⁨Latency⁩: سوکت‌های از قبل گرم‌شده یعنی کوئری بلافاصله ارسال می‌شود. دوم، صرفه‌جویی منابع: دیگر هر بار ⁨CPU⁩، حافظه و سوکت را از نو نمی‌سازید و دور نمی‌ریزید.
+
+سوم و شاید مهم‌ترین نقش: پول یک محدودکننده‌ی هم‌زمانی است. سقف مشخصی روی بار هم‌زمان دیتابیس می‌گذارد و جلوی خفه‌شدن آن در ترافیک سنگین را می‌گیرد. پول فقط کش نیست؛ یک سد محافظ منابع است.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Config
+---
+
+<div class="sc-kicker">HikariCP · Sizing Knobs</div>
+
+# Sizing Settings: The HikariCP Standard
+
+<table class="sc-table mt-2" style="font-size: 0.72rem">
+<thead>
+<tr>
+<th style="width:28%">Parameter</th>
+<th>Role in the pool lifecycle</th>
+</tr>
+</thead>
+<tbody>
+<tr v-click>
+<td class="sc-mono" style="color:#99f6e4">minimumIdle</td>
+<td>Warm connections kept alive during low traffic</td>
+</tr>
+<tr v-click>
+<td class="sc-mono" style="color:#fde68a">maximumPoolSize</td>
+<td>Strict upper limit on open database sockets</td>
+</tr>
+<tr v-click>
+<td class="sc-mono" style="color:#fecaca">connectionTimeout</td>
+<td>Max wait before failing fast (e.g. 2,000 ms)</td>
+</tr>
+<tr v-click>
+<td class="sc-mono" style="color:#bae6fd">idleTimeout</td>
+<td>Max time extra idle connections can sit unused</td>
+</tr>
+<tr v-click>
+<td class="sc-mono" style="color:#e9d5ff">maxLifetime</td>
+<td>Max age before a healthy socket is retired and refreshed</td>
+</tr>
+</tbody>
+</table>
+<!--
+<div dir="rtl" lang="fa">
+
+مدل رایج تنظیمات را با مرجع ⁨HikariCP⁩ می‌بینیم. ⁨<code>minimumIdle</code>⁩ حداقل کانکشن‌های گرم را در ترافیک کم نگه می‌دارد. ⁨<code>maximumPoolSize</code>⁩ سقف سخت تعداد سوکت‌های باز روی دیتابیس است.
+
+⁨<code>connectionTimeout</code>⁩ حداکثر زمان انتظار برای گرفتن کانکشن است—مثلاً دو هزار میلی‌ثانیه—و بعد از آن Fail Fast می‌کند. ⁨<code>idleTimeout</code>⁩ می‌گوید کانکشن‌های بیکار اضافه چقدر می‌توانند بی‌استفاده بمانند، و ⁨<code>maxLifetime</code>⁩ حداکثر سن قبل از بازنشستگی و تازه‌سازی است.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Exhaustion
+---
+
+<div class="sc-kicker">Failure Mode · At Capacity</div>
+
+# When Every Connection Is Busy
+
+<svg viewBox="0 0 920 195" class="sc-svg mt-1">
+<g class="sc-in" style="--d:.06s">
+<rect x="40" y="20" width="320" height="155" rx="16" fill="rgba(244,193,74,0.1)" stroke="#f4c14a"/>
+<text x="200" y="50" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">Pool size = 10 · all active</text>
+<rect x="60" y="70" width="48" height="28" rx="6" fill="rgba(251,113,133,0.35)" stroke="#fb7185"/>
+<rect x="118" y="70" width="48" height="28" rx="6" fill="rgba(251,113,133,0.35)" stroke="#fb7185"/>
+<rect x="176" y="70" width="48" height="28" rx="6" fill="rgba(251,113,133,0.35)" stroke="#fb7185"/>
+<rect x="234" y="70" width="48" height="28" rx="6" fill="rgba(251,113,133,0.35)" stroke="#fb7185"/>
+<rect x="292" y="70" width="48" height="28" rx="6" fill="rgba(251,113,133,0.35)" stroke="#fb7185"/>
+<rect x="60" y="112" width="48" height="28" rx="6" fill="rgba(251,113,133,0.35)" stroke="#fb7185"/>
+<rect x="118" y="112" width="48" height="28" rx="6" fill="rgba(251,113,133,0.35)" stroke="#fb7185"/>
+<rect x="176" y="112" width="48" height="28" rx="6" fill="rgba(251,113,133,0.35)" stroke="#fb7185"/>
+<rect x="234" y="112" width="48" height="28" rx="6" fill="rgba(251,113,133,0.35)" stroke="#fb7185"/>
+<rect x="292" y="112" width="48" height="28" rx="6" fill="rgba(251,113,133,0.35)" stroke="#fb7185"/>
+</g>
+<path d="M360 95 H420" stroke="#c4b5fd" stroke-width="2.5"/>
+<g class="sc-in" style="--d:.16s">
+<rect x="420" y="35" width="200" height="125" rx="14" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd"/>
+<text x="520" y="70" text-anchor="middle" fill="#e9d5ff" style="font-size:13px" font-weight="800">Wait Queue</text>
+<text x="520" y="100" text-anchor="middle" fill="#93a6bd" style="font-size:12px">Request #11…</text>
+<text x="520" y="125" text-anchor="middle" fill="#93a6bd" style="font-size:12px">awaits free slot</text>
+</g>
+<path d="M620 95 H680" stroke="#fb7185" stroke-width="2.5"/>
+<g class="sc-in" style="--d:.26s">
+<rect x="680" y="45" width="200" height="105" rx="14" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
+<text x="780" y="85" text-anchor="middle" fill="#fecaca" style="font-size:13px" font-weight="800">Timeout?</text>
+<text x="780" y="112" text-anchor="middle" fill="#93a6bd" style="font-size:12px">Fail fast · exhaustion</text>
+</g>
+</svg>
+
+<div class="sc-card mt-1" style="padding: 0.45rem 0.85rem; border-color: rgba(251,113,133,0.4)">
+<div style="font-size: 0.78rem; color:#fecaca; font-weight:700">Causes: traffic spikes · slow queries · long transactions · connection leaks</div>
+</div>
+<!--
+<div dir="rtl" lang="fa">
+
+⁨Pool Exhaustion⁩ وقتی رخ می‌دهد که همه‌ی کانکشن‌ها فعال‌اند. فرض کنید سایز پول ده است و ده درخواست مشغول‌اند؛ درخواست یازدهم وارد صف انتظار می‌شود.
+
+اگر تا قبل از ⁨<code>connectionTimeout</code>⁩ یک کانکشن آزاد شود، کار ادامه پیدا می‌کند؛ وگرنه با خطای خستگی پول Fail Fast می‌کند. ریشه‌ی مشکل لزوماً کوچک بودن پول نیست—اغلب اسپایک ترافیک، کوئری کند، تراکنش طولانی، یا نشت کانکشن است.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Myth
+---
+
+<div class="sc-kicker">Capacity Myth · Hardware Reality</div>
+
+# More Connections ≠ More Performance
+
+<div class="sc-grid-2 mt-2" style="gap: 0.55rem">
+<div class="sc-card" style="padding: 0.7rem 0.85rem; border-color: rgba(251,113,133,0.45)">
+<div class="sc-chip bad" style="font-size: 0.55rem">Each connection costs</div>
+<div class="sc-list cons mt-2" style="font-size: 0.8rem">
+<div class="item">RAM &amp; OS socket buffers</div>
+<div class="item">Transaction metadata</div>
+<div class="item">Process / session overhead</div>
+</div>
+</div>
+<div class="sc-card" style="padding: 0.7rem 0.85rem; border-color: rgba(244,193,74,0.45)">
+<div class="sc-chip gold" style="font-size: 0.55rem">8-core reality</div>
+<div style="font-size: 0.88rem; color:#fde68a; font-weight:800; margin-top:0.5rem; line-height:1.35">An 8-core CPU cannot run 1,000 queries in parallel</div>
+<div class="sc-card-sub mt-2" style="font-size: 0.76rem">Excess → context switching · lock contention · disk I/O thrashing</div>
+</div>
+</div>
+
+<svg viewBox="0 0 920 95" class="sc-svg mt-2">
+<path d="M80 75 C180 70, 240 20, 340 25 C420 28, 480 55, 560 70 C640 82, 720 78, 840 85" fill="none" stroke="#5eead4" stroke-width="3"/>
+<circle cx="340" cy="25" r="7" fill="#f4c14a"/>
+<text x="340" y="14" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">sweet spot</text>
+<text x="120" y="92" fill="#93a6bd" style="font-size:11px">few conns</text>
+<text x="780" y="92" fill="#fecaca" style="font-size:11px">thrashing</text>
+<text x="460" y="55" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="700">Typical start: 5–20 connections per instance</text>
+</svg>
+<!--
+<div dir="rtl" lang="fa">
+
+این باور غلط را بشکنیم که «ده هزار کانکشن» مشکل را حل می‌کند. هر کانکشن ⁨RAM⁩، بافر سوکت سیستم‌عامل، متادیتای تراکنش و سربار پروسس مصرف می‌کند.
+
+یک ⁨CPU⁩ هشت‌هسته‌ای نمی‌تواند هزار کوئری را واقعاً موازی اجرا کند. هم‌زمانی بیش از حد باعث Context Switch، رقابت قفل، و فشار دیسک می‌شود و اغلب عملکرد را بدتر می‌کند. قانون عملی: از سایز کوچک شروع کنید—معمولاً پنج تا بیست کانکشن در هر اینستنس—و با تست تنظیم کنید.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Fleet
+---
+
+<div class="sc-kicker">Horizontal Scale · Multiplier Effect</div>
+
+# Fleet Pooling Math
+
+<svg viewBox="0 0 920 200" class="sc-svg mt-1">
+<g class="sc-in" style="--d:.06s">
+<rect x="40" y="40" width="200" height="120" rx="14" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
+<text x="140" y="85" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="800">1 App Instance</text>
+<text x="140" y="115" text-anchor="middle" fill="#99f6e4" style="font-size:13px" class="sc-mono">× 50 pool max</text>
+<text x="140" y="142" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">= 50 DB conns</text>
+</g>
+<path d="M240 100 H300" stroke="#94a3b8" stroke-width="2"/>
+<g class="sc-in" style="--d:.16s">
+<rect x="300" y="40" width="260" height="120" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
+<text x="430" y="85" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">20 App Instances</text>
+<text x="430" y="115" text-anchor="middle" fill="#fde68a" style="font-size:13px" class="sc-mono">× 50 pool max</text>
+<text x="430" y="142" text-anchor="middle" fill="#fecaca" style="font-size:14px" font-weight="800">= 1,000 DB conns</text>
+</g>
+<path d="M560 100 H620" stroke="#fb7185" stroke-width="2.5"/>
+<g class="sc-in" style="--d:.26s">
+<rect x="620" y="40" width="260" height="120" rx="14" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
+<text x="750" y="85" text-anchor="middle" fill="#fecaca" style="font-size:14px" font-weight="800">Autoscaling burst</text>
+<text x="750" y="115" text-anchor="middle" fill="#93a6bd" style="font-size:12px">sudden DB exhaustion</text>
+<text x="750" y="142" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">fleet ≫ safe capacity</text>
+</g>
+</svg>
+
+<div class="sc-card mt-1" style="padding: 0.5rem 0.9rem; text-align: center; border-color: rgba(244,193,74,0.4)">
+<div style="font-size: 0.82rem; color:#fde68a; font-weight:700">Total fleet connections must stay well below the DB’s safe capacity — not just <code>max_connections</code></div>
+</div>
+<!--
+<div dir="rtl" lang="fa">
+
+سایز پول را نمی‌شود در انزوا تنظیم کرد. یک سرور با سقف پنجاه یعنی پنجاه کانکشن روی دیتابیس؛ اما بیست اینستنس اتواسکیل‌شده یعنی هزار کانکشن.
+
+در لحظه‌ی ⁨Autoscaling⁩ دیتابیس ممکن است ناگهان با صدها کانکشن جدید غافلگیر شود. مجموع ناوگان باید خیلی پایین‌تر از ظرفیت عملیاتی امن دیتابیس بماند—نه فقط زیر ⁨<code>max_connections</code>⁩ که اغلب خیلی بالاتر از حد امن واقعی است.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Serverless
+---
+
+<div class="sc-kicker">Ephemeral Scale · Proxy Needed</div>
+
+# The Serverless Dilemma
+
+<svg viewBox="0 0 920 195" class="sc-svg mt-1">
+<g class="sc-in" style="--d:.05s">
+<rect x="20" y="20" width="70" height="40" rx="8" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
+<rect x="100" y="20" width="70" height="40" rx="8" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
+<rect x="180" y="20" width="70" height="40" rx="8" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
+<rect x="20" y="75" width="70" height="40" rx="8" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
+<rect x="100" y="75" width="70" height="40" rx="8" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
+<rect x="180" y="75" width="70" height="40" rx="8" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
+<rect x="20" y="130" width="70" height="40" rx="8" fill="rgba(125,211,252,0.1)" stroke="#64748b" stroke-dasharray="4 3"/>
+<rect x="100" y="130" width="70" height="40" rx="8" fill="rgba(125,211,252,0.1)" stroke="#64748b" stroke-dasharray="4 3"/>
+<rect x="180" y="130" width="70" height="40" rx="8" fill="rgba(125,211,252,0.1)" stroke="#64748b" stroke-dasharray="4 3"/>
+<text x="135" y="188" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">Thousands of functions</text>
+</g>
+<path d="M250 95 H320" stroke="#fb7185" stroke-width="2.5"/>
+<text x="285" y="80" text-anchor="middle" fill="#fecaca" style="font-size:11px" font-weight="700">direct?</text>
+<g class="sc-in" style="--d:.16s">
+<rect x="320" y="50" width="220" height="90" rx="14" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="2"/>
+<text x="430" y="90" text-anchor="middle" fill="#fde68a" style="font-size:15px" font-weight="800">Connection Proxy</text>
+<text x="430" y="115" text-anchor="middle" fill="#93a6bd" style="font-size:12px">standalone multiplexer</text>
+</g>
+<path d="M540 95 H610" stroke="#5eead4" stroke-width="2.5"/>
+<g class="sc-in" style="--d:.26s">
+<rect x="610" y="45" width="270" height="100" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2"/>
+<text x="745" y="85" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">Stable DB pool</text>
+<text x="745" y="112" text-anchor="middle" fill="#93a6bd" style="font-size:12px">few real sockets survive</text>
+</g>
+</svg>
+
+<div class="sc-card mt-1" style="padding: 0.5rem 0.9rem; border-color: rgba(251,113,133,0.4)">
+<div style="font-size: 0.8rem; color:#fecaca; font-weight:700">Per-process pools fail in serverless — ephemeral lifecycles overwhelm the database</div>
+</div>
+<!--
+<div dir="rtl" lang="fa">
+
+در معماری‌های سرورلس مثل ⁨AWS Lambda⁩، توابع می‌توانند به هزاران اینستنس هم‌زمان اسکیل شوند. اگر هر فراخوانی سوکت خودش را به دیتابیس باز کند، دیتابیس در ثانیه‌ها از پا می‌افتد.
+
+چرخه‌ی عمر ephemeral باعث می‌شود پول داخل پروسس بی‌اثر باشد. راه‌حل: یک ⁨Connection Proxy⁩ مستقل که هزاران کلاینت کوتاه‌عمر را به یک استخر پایدار و محدود از کانکشن‌های واقعی دیتابیس مالتی‌پلکس کند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Proxies
+---
+
+<div class="sc-kicker">Tooling · Dedicated Multiplexers</div>
+
+# Database Connection Proxies &amp; Tools
+
+<div class="sc-grid-2 mt-2" style="gap: 0.5rem">
+<div v-click class="sc-card" style="padding: 0.65rem 0.8rem; border-color: rgba(94,234,212,0.45)">
+<div class="sc-chip teal" style="font-size: 0.55rem">PostgreSQL</div>
+<div style="font-size: 1rem; color:#99f6e4; font-weight:800; margin-top:0.4rem">PgBouncer</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.76rem">Lightweight PostgreSQL pooler</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.65rem 0.8rem; border-color: rgba(244,193,74,0.45)">
+<div class="sc-chip gold" style="font-size: 0.55rem">MySQL</div>
+<div style="font-size: 1rem; color:#fde68a; font-weight:800; margin-top:0.4rem">ProxySQL</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.76rem">High-performance pooler &amp; query router</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.65rem 0.8rem; border-color: rgba(125,211,252,0.45)">
+<div class="sc-chip" style="font-size: 0.55rem; border-color: rgba(125,211,252,0.5); color:#bae6fd">Managed</div>
+<div style="font-size: 1rem; color:#bae6fd; font-weight:800; margin-top:0.4rem">AWS RDS Proxy</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.76rem">Fully managed pooling for RDS / Aurora</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.65rem 0.8rem; border-color: rgba(168,85,247,0.45)">
+<div class="sc-chip" style="font-size: 0.55rem; border-color: rgba(168,85,247,0.5); color:#e9d5ff">PostgreSQL+</div>
+<div style="font-size: 1rem; color:#e9d5ff; font-weight:800; margin-top:0.4rem">Pgpool-II</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.76rem">Pooling, load balancing &amp; high availability</div>
+</div>
+</div>
+<!--
+<div dir="rtl" lang="fa">
+
+چند ابزار برجسته برای پراکسی کانکشن وجود دارد. ⁨PgBouncer⁩ پولر سبک برای ⁨PostgreSQL⁩ است. ⁨ProxySQL⁩ برای ⁨MySQL⁩ هم پولینگ با کارایی بالا و هم مسیریابی کوئری می‌دهد.
+
+⁨AWS RDS Proxy⁩ نسخه‌ی مدیریت‌شده برای ⁨RDS⁩ و ⁨Aurora⁩ است. و ⁨Pgpool-II⁩ علاوه بر پولینگ، ⁨Load Balancing⁩ و قابلیت‌های دسترس‌پذیری بالا را برای ⁨PostgreSQL⁩ فراهم می‌کند. نقش مشترک‌شان: تجمیع و مالتی‌پلکس کردن کانکشن‌های زیاد کلاینت به تعداد کم سوکت واقعی روی دیتابیس.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Modes
+---
+
+<div class="sc-kicker">Proxy Behavior · Checkout Lifetime</div>
+
+# Three Proxy Pooling Models
+
+<div class="sc-grid-3 mt-2" style="gap: 0.45rem">
+<div v-click class="sc-card" style="padding: 0.65rem 0.7rem; border-color: rgba(52,211,153,0.45)">
+<div class="sc-chip good" style="font-size: 0.55rem">Safest</div>
+<div style="font-size: 0.92rem; color:#a7f3d0; font-weight:800; margin-top:0.4rem">Session Pooling</div>
+<div class="sc-card-sub mt-2" style="font-size: 0.74rem">Pinned for entire client session — lowest sharing</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.65rem 0.7rem; border-color: rgba(244,193,74,0.45)">
+<div class="sc-chip gold" style="font-size: 0.55rem">High sharing</div>
+<div style="font-size: 0.92rem; color:#fde68a; font-weight:800; margin-top:0.4rem">Transaction Pooling</div>
+<div class="sc-card-sub mt-2" style="font-size: 0.74rem">Returned after every <code>COMMIT</code>/<code>ROLLBACK</code> — breaks session state!</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.65rem 0.7rem; border-color: rgba(251,113,133,0.45)">
+<div class="sc-chip bad" style="font-size: 0.55rem">Most restrictive</div>
+<div style="font-size: 0.92rem; color:#fecaca; font-weight:800; margin-top:0.4rem">Statement Pooling</div>
+<div class="sc-card-sub mt-2" style="font-size: 0.74rem">Returned after every query — no multi-statement transactions</div>
+</div>
+</div>
+
+<svg viewBox="0 0 920 80" class="sc-svg mt-3">
+<text x="60" y="28" fill="#93a6bd" style="font-size:12px">hold →</text>
+<rect x="110" y="12" width="240" height="28" rx="8" fill="rgba(52,211,153,0.2)" stroke="#34d399"/>
+<text x="230" y="31" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="700">session lifetime</text>
+<rect x="380" y="12" width="160" height="28" rx="8" fill="rgba(244,193,74,0.2)" stroke="#f4c14a"/>
+<text x="460" y="31" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">one txn</text>
+<rect x="570" y="12" width="100" height="28" rx="8" fill="rgba(251,113,133,0.2)" stroke="#fb7185"/>
+<text x="620" y="31" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">1 stmt</text>
+<text x="460" y="68" text-anchor="middle" fill="#93a6bd" style="font-size:12px">shorter hold = more sharing · more restrictions</text>
+</svg>
+<!--
+<div dir="rtl" lang="fa">
+
+سه مدل عملکرد در پراکسی‌ها مهم است. در ⁨Session Pooling⁩ کانکشن تا پایان سشن کلاینت نگه داشته می‌شود—امن‌ترین، اما کم‌ترین اشتراک. در ⁨Transaction Pooling⁩ بعد از هر ⁨<code>COMMIT</code>⁩ یا ⁨<code>ROLLBACK</code>⁩ کانکشن برمی‌گردد؛ اشتراک بالاست، اما وضعیت سشن می‌شکند.
+
+⁨Statement Pooling⁩ بعد از هر کوئری کانکشن را آزاد می‌کند—سخت‌گیرانه‌ترین حالت و بدون تراکنش چنددستوری. هرچه نگه‌داشت کوتاه‌تر باشد، اشتراک بیشتر و محدودیت‌ها شدیدتر است.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Timeout
+---
+
+<div class="sc-kicker">Fail Fast · Protect the App</div>
+
+# Never Let Requests Wait Forever
+
+<div class="sc-grid-2 mt-2" style="gap: 0.55rem">
+<div class="sc-card bad" style="padding: 0.75rem 0.85rem">
+<div class="sc-chip bad" style="font-size: 0.55rem">Indefinite wait</div>
+<div class="sc-list cons mt-2" style="font-size: 0.8rem">
+<div class="item">Queued threads pile up</div>
+<div class="item">Memory pressure &amp; leaks</div>
+<div class="item">Cascading outages</div>
+</div>
+</div>
+<div class="sc-card good" style="padding: 0.75rem 0.85rem">
+<div class="sc-chip good" style="font-size: 0.55rem">Acquisition timeout</div>
+<div style="font-size: 0.9rem; color:#a7f3d0; font-weight:800; margin-top:0.45rem; line-height:1.35">e.g. 2 s — fail the request when the pool is locked</div>
+<div class="sc-card-sub mt-2" style="font-size: 0.76rem">Pair with query timeout &amp; transaction timeout</div>
+</div>
+</div>
+
+<svg viewBox="0 0 920 70" class="sc-svg mt-3">
+<rect x="80" y="12" width="760" height="46" rx="12" fill="rgba(52,211,153,0.1)" stroke="#34d399"/>
+<text x="460" y="42" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="700">Failing fast preserves application health during database saturation</text>
+</svg>
+<!--
+<div dir="rtl" lang="fa">
+
+اگر درخواست‌ها نامحدود منتظر کانکشن بمانند، تردها صف می‌کشند، حافظه پر می‌شود، و خرابی آبشاری کل اپلیکیشن را می‌گیرد. ⁨Acquisition Timeout⁩—مثلاً دو ثانیه—وقتی پول قفل است درخواست را سریع شکست می‌دهد.
+
+این Fail Fast سلامت اپ را در اشباع دیتابیس حفظ می‌کند. تایم‌اوت کوئری و تایم‌اوت تراکنش را هم کنارش بگذارید تا هیچ لایه برای همیشه گیر نکند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Lifetime
+---
+
+<div class="sc-kicker">Lifecycle · Graceful Refresh</div>
+
+# Why Retire Healthy Connections?
+
+<svg viewBox="0 0 920 175" class="sc-svg mt-1">
+<defs>
+<marker id="life-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
+</defs>
+<!-- timeline -->
+<line x1="60" y1="90" x2="860" y2="90" stroke="#2a3f5c" stroke-width="3"/>
+<g class="sc-in" style="--d:.06s">
+<circle cx="120" cy="90" r="10" fill="#34d399"/>
+<text x="120" y="55" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="700">Created</text>
+</g>
+<g class="sc-in" style="--d:.14s">
+<circle cx="380" cy="90" r="10" fill="#f4c14a"/>
+<text x="380" y="55" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">maxLifetime</text>
+<text x="380" y="125" text-anchor="middle" fill="#93a6bd" style="font-size:11px">retire &amp; refresh</text>
+</g>
+<g class="sc-in" style="--d:.22s">
+<circle cx="620" cy="90" r="10" fill="#fb7185"/>
+<text x="620" y="55" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">LB / firewall idle drop</text>
+<text x="620" y="125" text-anchor="middle" fill="#fecaca" style="font-size:11px">abrupt socket kill</text>
+</g>
+<path d="M390 90 H610" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 4"/>
+</svg>
+
+<div class="sc-card mt-1" style="padding: 0.55rem 0.9rem; border-color: rgba(244,193,74,0.4)">
+<div style="font-size: 0.82rem; color:#fde68a; font-weight:700">Best practice: set <code>maxLifetime</code> slightly below infrastructure / NAT / LB timeouts</div>
+</div>
+
+<div class="sc-card-sub mt-2" style="font-size: 0.78rem; text-align:center">Also covers credential rotations and database failovers that need fresh handshakes</div>
+<!--
+<div dir="rtl" lang="fa">
+
+چرا کانکشن‌های سالم را بازنشسته می‌کنیم؟ سوییچ‌های شبکه، ⁨Load Balancer⁩ها و فایروال‌ها سوکت‌های قدیمی و بیکار را ناگهانی قطع می‌کنند. چرخش اعتبارنامه و ⁨Failover⁩ دیتابیس هم نیاز به هندشیک تازه دارند.
+
+بهترین کار: ⁨<code>maxLifetime</code>⁩ را کمی پایین‌تر از تایم‌اوت‌های زیرساخت، ⁨NAT⁩ یا ⁨LB⁩ بگذارید تا پول پیش‌دستانه و منظم کانکشن را عوض کند—قبل از این‌که شبکه وسط ترافیک زنده سوکت را بکشد.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Stale
+---
+
+<div class="sc-kicker">Ghost Sockets · After Restarts</div>
+
+# Handling Ghost Sockets
+
+<svg viewBox="0 0 920 185" class="sc-svg mt-1">
+<g class="sc-in" style="--d:.06s">
+<rect x="40" y="40" width="240" height="120" rx="14" fill="rgba(244,193,74,0.1)" stroke="#f4c14a"/>
+<text x="160" y="80" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">App Pool</text>
+<circle cx="110" cy="120" r="12" fill="rgba(251,113,133,0.5)" stroke="#fb7185"/>
+<circle cx="160" cy="120" r="12" fill="rgba(251,113,133,0.5)" stroke="#fb7185"/>
+<circle cx="210" cy="120" r="12" fill="rgba(251,113,133,0.5)" stroke="#fb7185"/>
+<text x="160" y="155" text-anchor="middle" fill="#fecaca" style="font-size:11px">look alive · are dead</text>
+</g>
+<path d="M280 100 H340" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+<g class="sc-in" style="--d:.14s">
+<rect x="340" y="55" width="220" height="90" rx="14" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
+<text x="450" y="95" text-anchor="middle" fill="#fecaca" style="font-size:14px" font-weight="800">DB restarted</text>
+<text x="450" y="120" text-anchor="middle" fill="#93a6bd" style="font-size:12px">old sockets orphaned</text>
+</g>
+<path d="M560 100 H620" stroke="#5eead4" stroke-width="2.5"/>
+<g class="sc-in" style="--d:.24s">
+<rect x="620" y="40" width="260" height="120" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
+<text x="750" y="75" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">Health probes</text>
+<text x="750" y="105" text-anchor="middle" fill="#93a6bd" style="font-size:12px">validate on borrow</text>
+<text x="750" y="128" text-anchor="middle" fill="#93a6bd" style="font-size:12px">background checks</text>
+<text x="750" y="148" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">evict on socket errors</text>
+</g>
+</svg>
+<!--
+<div dir="rtl" lang="fa">
+
+بعد از ریستارت یا کرش دیتابیس، سوکت‌های داخل پول اپلیکیشن هنوز «زنده» به نظر می‌رسند، اما در واقع مرده‌اند—⁨Ghost Sockets⁩ یا ⁨Stale Connections⁩. قرض‌گرفتن یکی از آن‌ها بلافاصله خطای رو به کاربر می‌سازد.
+
+پول باید قبل از تحویل اعتبارسنجی کند، در پس‌زمینه ⁨Health Probe⁩ بزند، و با خطای سوکت کانکشن را بیرون بیندازد. بدون این لایه‌ها، هر ریستارت دیتابیس موجی از خطای ناگهانی در اپ می‌فرستد.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Leaks
+---
+
+<div class="sc-kicker">Silent Killer · Never Returned</div>
+
+# Always Return What You Borrow
+
+<div class="sc-grid-2 mt-2" style="gap: 0.55rem">
+<div class="sc-card bad" style="padding: 0.7rem 0.85rem">
+<div class="sc-chip bad" style="font-size: 0.55rem">Bug path</div>
+<div style="font-size: 0.86rem; color:#fecaca; font-weight:800; margin-top:0.45rem; line-height:1.35">Exception skips <code>close()</code></div>
+<div class="sc-card-sub mt-2" style="font-size: 0.76rem">Connection stays active forever → pool exhausts completely</div>
+</div>
+<div class="sc-card good" style="padding: 0.7rem 0.85rem">
+<div class="sc-chip good" style="font-size: 0.55rem">Safe idioms</div>
+<div class="sc-list pros mt-2" style="font-size: 0.78rem">
+<div class="item"><span class="sc-mono">Java:</span> try-with-resources</div>
+<div class="item"><span class="sc-mono">Python:</span> with statement</div>
+<div class="item"><span class="sc-mono">C#:</span> using block</div>
+<div class="item"><span class="sc-mono">Go:</span> defer conn.Close()</div>
+</div>
+</div>
+</div>
+<!--
+<div dir="rtl" lang="fa">
+
+⁨Connection Leak⁩ قاتل خاموش است. اگر داخل منطق کسب‌وکار استثنا رخ دهد و ⁨<code>close()</code>⁩ اجرا نشود، کانکشن برای همیشه Active می‌ماند. یکی‌یکی قفل می‌شوند تا پول کاملاً خالی شود و Exhaustion رخ دهد.
+
+راه‌حل: همیشه از ساختارهای زبانی Scoped استفاده کنید—⁨try-with-resources⁩ در جاوا، ⁨with⁩ در پایتون، ⁨using⁩ در سی‌شارپ، و ⁨<code>defer conn.Close()</code>⁩ در گو—تا بازگشت به پول حتی در مسیر خطا تضمین شود.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Txn
+---
+
+<div class="sc-kicker">Atomicity · Same Socket</div>
+
+# Transactions Must Pin the Connection
+
+<svg viewBox="0 0 920 175" class="sc-svg mt-1">
+<g class="sc-in" style="--d:.06s">
+<rect x="40" y="30" width="520" height="120" rx="16" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" stroke-width="2"/>
+<text x="300" y="60" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">One connection pinned</text>
+<rect x="70" y="80" width="100" height="40" rx="8" fill="rgba(52,211,153,0.25)" stroke="#34d399"/>
+<text x="120" y="105" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="700">BEGIN</text>
+<path d="M170 100 H230" stroke="#5eead4" stroke-width="2"/>
+<rect x="230" y="80" width="120" height="40" rx="8" fill="rgba(125,211,252,0.2)" stroke="#7dd3fc"/>
+<text x="290" y="105" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">DB work</text>
+<path d="M350 100 H410" stroke="#5eead4" stroke-width="2"/>
+<rect x="410" y="80" width="120" height="40" rx="8" fill="rgba(52,211,153,0.25)" stroke="#34d399"/>
+<text x="470" y="105" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="700">COMMIT</text>
+</g>
+<g class="sc-in" style="--d:.18s">
+<rect x="600" y="30" width="280" height="120" rx="16" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
+<text x="740" y="75" text-anchor="middle" fill="#fecaca" style="font-size:13px" font-weight="800">Never do this</text>
+<text x="740" y="105" text-anchor="middle" fill="#93a6bd" style="font-size:12px">external API call</text>
+<text x="740" y="128" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">inside open txn</text>
+</g>
+</svg>
+
+<div class="sc-card mt-1" style="padding: 0.5rem 0.9rem; text-align: center; border-color: rgba(251,113,133,0.4)">
+<div style="font-size: 0.82rem; color:#fecaca; font-weight:700">Keep transactions tiny · releasing early mixes ops with other requests</div>
+</div>
+<!--
+<div dir="rtl" lang="fa">
+
+تراکنش باید از ⁨BEGIN⁩ تا ⁨COMMIT⁩ یا ⁨ROLLBACK⁩ روی دقیقاً همان کانکشن بماند. اگر وسط کار آزادش کنید، عملیات با درخواست‌های دیگر قاطی می‌شود و اتمیسیته از بین می‌رود.
+
+قانون حیاتی: تراکنش‌ها را کوتاه نگه دارید و هرگز فراخوانی ⁨API⁩ خارجی یا کار کند دیگر را داخل تراکنش باز دیتابیس انجام ندهید—کانکشن را بی‌دلیل قفل می‌کنید و پول را خفه می‌کنید.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Reset
+---
+
+<div class="sc-kicker">Hygiene · Before Reuse</div>
+
+# Preventing Cross-Request Contamination
+
+<div class="sc-lead" style="font-size: 0.86rem">Connections accumulate session state between borrowers</div>
+
+<div class="sc-grid-3 mt-2" style="gap: 0.45rem">
+<div v-click class="sc-card bad" style="padding: 0.55rem 0.7rem">
+<div class="sc-chip bad" style="font-size: 0.55rem">Dirty</div>
+<div style="font-size: 0.8rem; color:#fecaca; font-weight:800; margin-top:0.35rem">Uncommitted transactions</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.55rem 0.7rem; border-color: rgba(244,193,74,0.45)">
+<div class="sc-chip gold" style="font-size: 0.55rem">Changed</div>
+<div style="font-size: 0.8rem; color:#fde68a; font-weight:800; margin-top:0.35rem">Modified isolation levels</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.55rem 0.7rem; border-color: rgba(168,85,247,0.45)">
+<div class="sc-chip" style="font-size: 0.55rem; border-color: rgba(168,85,247,0.5); color:#e9d5ff">Leftovers</div>
+<div style="font-size: 0.8rem; color:#e9d5ff; font-weight:800; margin-top:0.35rem">Temp tables &amp; session vars</div>
+</div>
+</div>
+
+<svg viewBox="0 0 920 75" class="sc-svg mt-3">
+<rect x="60" y="15" width="180" height="45" rx="10" fill="rgba(251,113,133,0.15)" stroke="#fb7185"/>
+<text x="150" y="43" text-anchor="middle" fill="#fecaca" style="font-size:13px" font-weight="700">Dirty return</text>
+<path d="M240 37 H310" stroke="#5eead4" stroke-width="2"/>
+<rect x="310" y="15" width="300" height="45" rx="10" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
+<text x="460" y="43" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="700">Rollback + sanitize</text>
+<path d="M610 37 H680" stroke="#5eead4" stroke-width="2"/>
+<rect x="680" y="15" width="180" height="45" rx="10" fill="rgba(52,211,153,0.15)" stroke="#34d399"/>
+<text x="770" y="43" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="700">Clean idle</text>
+</svg>
+<!--
+<div dir="rtl" lang="fa">
+
+کانکشن‌ها بین قرض‌گیرنده‌ها وضعیت سشن جمع می‌کنند: تراکنش ناتمام، سطح ایزولیشن عوض‌شده، جداول موقت و متغیرهای سشن. اگر پول این‌ها را پاک نکند، آلودگی به درخواست بعدی سرایت می‌کند—باگ منطقی و حتی امنیتی.
+
+مسئولیت درایور و پول این است که قبل از تحویل مجدد، کار ناتمام را ⁨Rollback⁩ کند و وضعیت را Sanitize کند تا هر قرض‌گیرنده کانکشن تمیز ببیند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Throughput
+---
+
+<div class="sc-kicker">Math · Hold Time = Capacity</div>
+
+# Throughput Math: Hold Time Dictates Capacity
+
+<div class="sc-grid-2 mt-2" style="gap: 0.55rem">
+<div v-click class="sc-card good" style="padding: 0.75rem 0.85rem">
+<div class="sc-chip good" style="font-size: 0.55rem">Fast · 100 ms hold</div>
+<div style="font-size: 0.95rem; color:#a7f3d0; font-weight:800; margin-top:0.5rem">1 conn = 10 ops/sec</div>
+<div style="font-size: 1.15rem; color:#99f6e4; font-weight:800; margin-top:0.35rem">20 conns ≈ <span style="color:#34d399">200 ops/sec</span></div>
+</div>
+<div v-click class="sc-card bad" style="padding: 0.75rem 0.85rem">
+<div class="sc-chip bad" style="font-size: 0.55rem">Slow · 1,000 ms hold</div>
+<div style="font-size: 0.95rem; color:#fecaca; font-weight:800; margin-top:0.5rem">1 conn = 1 op/sec</div>
+<div style="font-size: 1.15rem; color:#fecaca; font-weight:800; margin-top:0.35rem">20 conns ≈ <span style="color:#fb7185">20 ops/sec</span></div>
+<div class="sc-card-sub mt-2" style="font-size: 0.78rem">10× collapse — same pool size!</div>
+</div>
+</div>
+
+<div v-click class="sc-card gold mt-3" style="padding: 0.55rem 0.9rem; text-align: center; background: rgba(244,193,74,0.08); border-color: rgba(244,193,74,0.4)">
+<div style="font-size: 0.88rem; color:#fde68a; font-weight:700">Fix slow queries before blindly expanding pool size</div>
+</div>
+<!--
+<div dir="rtl" lang="fa">
+
+ظرفیت پول مستقیماً به زمان نگه‌داشت کانکشن وابسته است. کوئری صد میلی‌ثانیه‌ای یعنی هر کانکشن حدود ده عملیات در ثانیه؛ با بیست کانکشن حدود دویست ops/sec.
+
+اگر نگه‌داشت به یک ثانیه برسد، هر کانکشن فقط یک عملیات در ثانیه می‌دهد و همان بیست کانکشن فقط حدود بیست ops/sec می‌سازند—افت ده برابری بدون تغییر سایز پول. اول کوئری‌های کند را درست کنید؛ بزرگ‌کردن کورکورانه‌ی پول معمولاً جواب اشتباه است.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Monitor
+---
+
+<div class="sc-kicker">Operations · What to Watch</div>
+
+# Vital Pool Health Indicators
+
+<div class="sc-grid-2 mt-2" style="gap: 0.45rem">
+<div v-click class="sc-card" style="padding: 0.55rem 0.75rem; border-color: rgba(94,234,212,0.45)">
+<div style="font-size: 0.88rem; color:#99f6e4; font-weight:800">Active vs. Idle</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.74rem">Utilization headroom</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.55rem 0.75rem; border-color: rgba(244,193,74,0.45)">
+<div style="font-size: 0.88rem; color:#fde68a; font-weight:800">Waiting &amp; Acquisition Time</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.74rem">Pressure gauge on the pool</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.55rem 0.75rem; border-color: rgba(125,211,252,0.45)">
+<div style="font-size: 0.88rem; color:#bae6fd; font-weight:800">Connection Creation Rate</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.74rem">Detects flapping / restarts</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.55rem 0.75rem; border-color: rgba(251,113,133,0.45)">
+<div style="font-size: 0.88rem; color:#fecaca; font-weight:800">Timeouts &amp; Errors</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.74rem">Exhaustion alerts</div>
+</div>
+</div>
+
+<svg viewBox="0 0 920 70" class="sc-svg mt-3">
+<rect x="80" y="12" width="760" height="46" rx="12" fill="rgba(244,193,74,0.1)" stroke="#f4c14a"/>
+<text x="460" y="42" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="700">Correlate pool metrics with DB CPU, memory, and lock contention</text>
+</svg>
+<!--
+<div dir="rtl" lang="fa">
+
+در پروداکشن این متریک‌ها حیاتی‌اند: نسبت ⁨Active⁩ به ⁨Idle⁩ برای دیدن فضای خالی، طول صف انتظار و زمان Acquisition به‌عنوان فشارسنج، نرخ ساخت کانکشن جدید برای تشخیص Flapping یا ریستارت، و تایم‌اوت‌ها و خطاها برای هشدار Exhaustion.
+
+همیشه آمار پول را با ⁨CPU⁩، حافظه و رقابت قفل در دیتابیس هم‌بسته کنید؛ بدون این همبستگی، تشخیص ریشه‌ی بحران ناقص می‌ماند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Decision
+---
+
+<div class="sc-kicker">Framework · Architect Checklist</div>
+
+# When to Use Connection Pools
+
+<div class="sc-grid-2 mt-2" style="gap: 0.45rem">
+<div v-click class="sc-card" style="padding: 0.55rem 0.75rem; border-color: rgba(244,193,74,0.45)">
+<div class="sc-chip gold" style="font-size: 0.55rem">1</div>
+<div style="font-size: 0.86rem; color:#fde68a; font-weight:800; margin-top:0.35rem">Is connection setup expensive?</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.72rem">TCP + TLS + Auth</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.55rem 0.75rem; border-color: rgba(94,234,212,0.45)">
+<div class="sc-chip teal" style="font-size: 0.55rem">2</div>
+<div style="font-size: 0.86rem; color:#99f6e4; font-weight:800; margin-top:0.35rem">How many concurrent connections can the backend safely handle?</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.55rem 0.75rem; border-color: rgba(125,211,252,0.45)">
+<div class="sc-chip" style="font-size: 0.55rem; border-color: rgba(125,211,252,0.5); color:#bae6fd">3</div>
+<div style="font-size: 0.86rem; color:#bae6fd; font-weight:800; margin-top:0.35rem">How long does each query hold the socket?</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.55rem 0.75rem; border-color: rgba(168,85,247,0.45)">
+<div class="sc-chip" style="font-size: 0.55rem; border-color: rgba(168,85,247,0.5); color:#e9d5ff">4</div>
+<div style="font-size: 0.86rem; color:#e9d5ff; font-weight:800; margin-top:0.35rem">How many app instances / workers share the target backend?</div>
+</div>
+</div>
+
+<div v-click class="sc-card mt-3" style="padding: 0.5rem 0.9rem; text-align: center; border-color: rgba(52,211,153,0.4)">
+<div style="font-size: 0.82rem; color:#a7f3d0; font-weight:700">Applicable to databases, microservices, and persistent network RPCs</div>
+</div>
+<!--
+<div dir="rtl" lang="fa">
+
+چارچوب تصمیم‌گیری چهار سؤال دارد: آیا برپایی کانکشن گران است؟ بک‌اند چند کانکشن هم‌زمان را ایمن تحمل می‌کند؟ هر کوئری چقدر سوکت را نگه می‌دارد؟ و چند اینستنس یا ورکر به همان بک‌اند وصل‌اند؟
+
+با پاسخ این‌ها می‌فهمید پول داخل پروسس کافی است یا باید پراکسی بگذارید و سایز ناوگان را چطور حساب کنید. همین منطق فقط برای دیتابیس نیست—برای میکروسرویس‌ها و ⁨RPC⁩های پایدار شبکه هم کاربرد دارد.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Summary
+---
+
+<div class="sc-kicker">Recap · Closing Question</div>
+
+# Key Takeaways
+
+<div class="sc-grid-2 mt-1" style="gap: 0.4rem">
+<div v-click class="sc-card" style="padding: 0.45rem 0.65rem; border-color: rgba(244,193,74,0.45)">
+<div style="font-size: 0.8rem; color:#fde68a; font-weight:800">Setup is expensive</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.7rem">Reuse persistent sockets instead of handshaking every request</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.45rem 0.65rem; border-color: rgba(94,234,212,0.45)">
+<div style="font-size: 0.8rem; color:#99f6e4; font-weight:800">Concurrency limiter</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.7rem">Pools protect the database from unbounded connection spikes</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.45rem 0.65rem; border-color: rgba(125,211,252,0.45)">
+<div style="font-size: 0.8rem; color:#bae6fd; font-weight:800">Fleet math</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.7rem">instances × pool size = total DB load</div>
+</div>
+<div v-click class="sc-card" style="padding: 0.45rem 0.65rem; border-color: rgba(168,85,247,0.45)">
+<div style="font-size: 0.8rem; color:#e9d5ff; font-weight:800">Proxies &amp; hold time</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.7rem">PgBouncer / RDS Proxy for serverless · fix slow queries first</div>
+</div>
+</div>
+
+<svg viewBox="0 0 920 55" class="sc-svg mt-2">
+<rect x="40" y="10" width="200" height="35" rx="8" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
+<text x="140" y="32" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">App Fleet</text>
+<path d="M240 28 H300" stroke="#94a3b8" stroke-width="2"/>
+<rect x="300" y="10" width="280" height="35" rx="8" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
+<text x="440" y="32" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">Pool / Proxy</text>
+<path d="M580 28 H640" stroke="#94a3b8" stroke-width="2"/>
+<rect x="640" y="10" width="240" height="35" rx="8" fill="rgba(52,211,153,0.14)" stroke="#34d399"/>
+<text x="760" y="32" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="700">Database</text>
+</svg>
+
+<div v-click class="sc-card gold mt-2" style="padding: 0.5rem 0.85rem; text-align: center; background: rgba(244,193,74,0.08); border-color: rgba(244,193,74,0.4)">
+<div style="font-size: 0.86rem; color:#fde68a; font-weight:700">What is your total fleet connection count right now relative to your database limit?</div>
+</div>
+<!--
+<div dir="rtl" lang="fa">
+
+جمع‌بندی: برپایی کانکشن گران است—سوکت‌های پایدار را بازاستفاده کنید. پول محدودکننده‌ی هم‌زمانی و محافظ دیتابیس است. سایز ناوگان را ضرب کنید: تعداد اینستنس × سایز پول. برای سرورلس و ناوگان متراکم از پراکسی‌هایی مثل ⁨PgBouncer⁩ و ⁨RDS Proxy⁩ استفاده کنید، و قبل از بزرگ‌کردن پول کوئری‌های کند را درست کنید.
+
+سؤال پایانی برای کامنت‌ها: مجموع کانکشن ناوگان شما الان نسبت به حد امن دیتابیس چقدر است؟ تا جلسه‌ی بعد موفق باشید.
+
+</div>
+-->
