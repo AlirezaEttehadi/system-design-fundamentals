@@ -376,39 +376,35 @@ section: Key-Value
 
 <div class="sc-lead">A known key returns its value — like a distributed hash map.</div>
 
-<svg viewBox="0 0 920 145" class="sc-svg mt-1">
-<g class="sc-in" style="--d:.06s">
-<rect x="60" y="30" width="200" height="90" rx="12" fill="rgba(94,234,212,0.1)" stroke="#5eead4" />
-<text x="160" y="65" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">session:a91f</text>
-<text x="160" y="90" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">→ { userId, … }</text>
-<path d="M280 75 H330" stroke="#94a3b8" stroke-width="2" />
-<polygon points="330,70 342,75 330,80" fill="#94a3b8" />
-</g>
-<g class="sc-in" style="--d:.1s">
-<rect x="350" y="30" width="200" height="90" rx="12" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" />
-<text x="450" y="65" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">cart:42</text>
-<text x="450" y="90" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">→ [items…]</text>
-<path d="M570 75 H620" stroke="#94a3b8" stroke-width="2" />
-<polygon points="620,70 632,75 620,80" fill="#94a3b8" />
-</g>
-<g class="sc-in" style="--d:.14s">
-<rect x="650" y="20" width="230" height="50" rx="10" fill="rgba(168,85,247,0.1)" stroke="#c4b5fd" />
-<text x="765" y="52" text-anchor="middle" fill="#e9d5ff" style="font-size: 13px" font-weight="800">rate:ip → count</text>
-<rect x="650" y="80" width="230" height="50" rx="10" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
-<text x="765" y="112" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="800">flag:x → on/off</text>
-</g>
-</svg>
+<div class="sc-grid-2 mt-1" style="gap: 0.45rem">
+<div class="sc-card sc-in" style="--d:.05s; padding: 0.5rem 0.7rem; border-color: rgba(94,234,212,0.4)">
+<div style="font-size: 0.78rem; color:#99f6e4; font-weight:800" class="sc-mono">session:a91f</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.72rem">→ { userId, roles, … }</div>
+</div>
+<div class="sc-card sc-in" style="--d:.08s; padding: 0.5rem 0.7rem; border-color: rgba(244,193,74,0.4)">
+<div style="font-size: 0.78rem; color:#fde68a; font-weight:800" class="sc-mono">cart:42</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.72rem">→ [sku, qty, …]</div>
+</div>
+<div class="sc-card sc-in" style="--d:.11s; padding: 0.5rem 0.7rem; border-color: rgba(168,85,247,0.4)">
+<div style="font-size: 0.78rem; color:#e9d5ff; font-weight:800" class="sc-mono">rate:ip:1.2.3.4</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.72rem">→ request count</div>
+</div>
+<div class="sc-card sc-in" style="--d:.14s; padding: 0.5rem 0.7rem; border-color: rgba(251,113,133,0.4)">
+<div style="font-size: 0.78rem; color:#fecaca; font-weight:800" class="sc-mono">flag:checkout_v2</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.72rem">→ on / off</div>
+</div>
+</div>
 
-<div class="sc-grid-2 mt-1" style="gap: 0.4rem">
-<div class="sc-card good" style="padding: 0.45rem 0.7rem">
+<div class="sc-grid-2 mt-2" style="gap: 0.45rem">
+<div class="sc-card good sc-in" style="--d:.16s; padding: 0.45rem 0.7rem">
 <div class="sc-chip good" style="font-size: 0.52rem">Strengths</div>
 <div class="sc-list pros mt-1" style="font-size: 0.7rem; gap: 0.15rem">
 <div class="item" style="padding: 0.3rem 0.5rem 0.3rem 1.65rem !important; font-size: 0.7rem">Fast direct lookups</div>
 <div class="item" style="padding: 0.3rem 0.5rem 0.3rem 1.65rem !important; font-size: 0.7rem">Horizontal scale by hashing keys</div>
-<div class="item" style="padding: 0.3rem 0.5rem 0.3rem 1.65rem !important; font-size: 0.7rem">TTL support · Redis, Memcached, DynamoDB</div>
+<div class="item" style="padding: 0.3rem 0.5rem 0.3rem 1.65rem !important; font-size: 0.7rem">TTL · Redis, Memcached, DynamoDB</div>
 </div>
 </div>
-<div v-click class="sc-card bad" style="padding: 0.45rem 0.7rem">
+<div class="sc-card bad sc-in" style="--d:.18s; padding: 0.45rem 0.7rem">
 <div class="sc-chip bad" style="font-size: 0.52rem">Trade-offs</div>
 <div class="sc-list cons mt-1" style="font-size: 0.7rem; gap: 0.15rem">
 <div class="item" style="padding: 0.3rem 0.5rem 0.3rem 1.65rem !important; font-size: 0.7rem">Limited querying · opaque values · no joins</div>
@@ -420,9 +416,9 @@ section: Key-Value
 <!--
 <div dir="rtl" lang="fa">
 
-فروشگاه کلید-مقدار مثل یک ⁨Hash Map⁩ توزیع‌شده است: کلید شناخته‌شده، مقدار را برمی‌گرداند. مثال‌ها: نشست، سبد، محدودیت نرخ، و ⁨Feature Flag⁩.
+فروشگاه کلید-مقدار مثل یک ⁨Hash Map⁩ توزیع‌شده است: کلید شناخته‌شده، مقدار را برمی‌گرداند. چهار مثال هم‌تراز را ببینید: نشست، سبد، محدودیت نرخ، و ⁨Feature Flag⁩—هر کدام یک جفت کلید→مقدار مستقل است، نه یک زنجیره‌ی ترتیبی.
 
-نقاط قوت: جستجوی مستقیم سریع، توزیع افقی با هش کلید، و پشتیبانی ⁨TTL⁩. مثال‌ها: ⁨Redis⁩، ⁨Memcached⁩، ⁨DynamoDB⁩. با کلیک ⁨Trade-off⁩ها را نشان دهید: پرسش محدود، مقادیر اغلب مات، بدون ⁨Join⁩، و خطر ⁨Hot Key⁩. معمولاً مکمل پایگاه اصلی پایدار است، نه جایگزین کامل آن.
+سمت چپ نقاط قوت است: جستجوی مستقیم سریع، توزیع افقی با هش کلید، و ⁨TTL⁩ با مثال‌های ⁨Redis⁩، ⁨Memcached⁩، ⁨DynamoDB⁩. سمت راست ⁨Trade-off⁩ها: پرسش محدود، مقادیر اغلب مات، بدون ⁨Join⁩، خطر ⁨Hot Key⁩، و این‌که معمولاً مکمل پایگاه اصلی پایدار است نه جایگزین کامل آن.
 
 </div>
 -->
@@ -533,43 +529,57 @@ section: Graph
 
 <div class="sc-lead">Nodes and edges make multi-hop relationship queries natural.</div>
 
-<svg viewBox="0 0 920 200" class="sc-svg mt-1">
-<g class="sc-in" style="--d:.06s">
-<circle cx="160" cy="100" r="42" fill="rgba(125,211,252,0.15)" stroke="#7dd3fc" stroke-width="2" />
-<text x="160" y="96" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Ada</text>
-<text x="160" y="114" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">person</text>
-<circle cx="400" cy="60" r="42" fill="rgba(125,211,252,0.15)" stroke="#7dd3fc" stroke-width="2" />
-<text x="400" y="56" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Lin</text>
-<text x="400" y="74" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">person</text>
-<circle cx="400" cy="150" r="42" fill="rgba(244,193,74,0.15)" stroke="#f4c14a" stroke-width="2" />
-<text x="400" y="146" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Acme</text>
-<text x="400" y="164" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">company</text>
-<circle cx="680" cy="100" r="42" fill="rgba(125,211,252,0.15)" stroke="#7dd3fc" stroke-width="2" />
-<text x="680" y="96" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Sam</text>
-<text x="680" y="114" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">person</text>
-<path d="M202 85 Q280 50 358 60" stroke="#5eead4" stroke-width="2" fill="none" />
-<text x="280" y="48" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">FOLLOWS</text>
-<path d="M202 115 Q280 150 358 150" stroke="#f4c14a" stroke-width="2" fill="none" />
-<text x="280" y="168" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">WORKS_AT</text>
-<path d="M442 150 H638" stroke="#c4b5fd" stroke-width="2" />
-<text x="540" y="140" text-anchor="middle" fill="#e9d5ff" style="font-size: 11px" font-weight="700">WORKS_AT</text>
+<svg viewBox="0 0 920 195" class="sc-svg mt-1">
+<defs>
+<marker id="g-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#5eead4" />
+</marker>
+<marker id="g-arr-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#f4c14a" />
+</marker>
+</defs>
+<g class="sc-in" style="--d:.05s">
+<circle cx="200" cy="48" r="36" fill="rgba(125,211,252,0.15)" stroke="#7dd3fc" stroke-width="2" />
+<text x="200" y="44" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Ada</text>
+<text x="200" y="60" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">person</text>
+<circle cx="460" cy="48" r="36" fill="rgba(125,211,252,0.15)" stroke="#7dd3fc" stroke-width="2" />
+<text x="460" y="44" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Lin</text>
+<text x="460" y="60" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">person</text>
+<circle cx="720" cy="48" r="36" fill="rgba(125,211,252,0.15)" stroke="#7dd3fc" stroke-width="2" />
+<text x="720" y="44" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Sam</text>
+<text x="720" y="60" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">person</text>
+<circle cx="460" cy="150" r="38" fill="rgba(244,193,74,0.15)" stroke="#f4c14a" stroke-width="2" />
+<text x="460" y="146" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Acme</text>
+<text x="460" y="164" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">company</text>
+</g>
+<g class="sc-in" style="--d:.1s">
+<path d="M236 48 H424" stroke="#5eead4" stroke-width="2.2" fill="none" marker-end="url(#g-arr-teal)" />
+<text x="330" y="38" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">FOLLOWS</text>
+<path d="M220 82 Q300 150 422 150" stroke="#f4c14a" stroke-width="2.2" fill="none" marker-end="url(#g-arr-gold)" />
+<text x="260" y="128" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">WORKS_AT</text>
+<path d="M700 82 Q620 150 498 150" stroke="#f4c14a" stroke-width="2.2" fill="none" marker-end="url(#g-arr-gold)" />
+<text x="660" y="128" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">WORKS_AT</text>
 </g>
 </svg>
 
 <div class="sc-grid-2 mt-1" style="gap: 0.4rem">
-<div class="sc-card" style="padding: 0.4rem 0.7rem">
-<div style="font-size: 0.74rem; color:#d5e0ee">Social graphs · recommendations · fraud · knowledge graphs · Neo4j, Neptune</div>
+<div class="sc-card sc-in" style="--d:.12s; padding: 0.45rem 0.7rem; border-color: rgba(94,234,212,0.4)">
+<div class="sc-chip teal" style="font-size: 0.52rem">Fits</div>
+<div style="font-size: 0.72rem; color:#d5e0ee; margin-top: 0.35rem">Social · recommendations · fraud · knowledge graphs</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.68rem">Neo4j · Neptune</div>
 </div>
-<div v-click class="sc-card bad" style="padding: 0.4rem 0.7rem">
-<div style="font-size: 0.74rem; color:#fecaca; font-weight:600">Partitioning is hard · poor fit for unrelated bulk workloads</div>
+<div class="sc-card bad sc-in" style="--d:.14s; padding: 0.45rem 0.7rem">
+<div class="sc-chip bad" style="font-size: 0.52rem">Trade-offs</div>
+<div style="font-size: 0.72rem; color:#fecaca; margin-top: 0.35rem; font-weight:600">Partitioning is hard</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.68rem">Poor fit for unrelated bulk workloads</div>
 </div>
 </div>
 <!--
 <div dir="rtl" lang="fa">
 
-در پایگاه گراف، افراد و شرکت‌ها ⁨Node⁩ هستند و روابطی مثل ⁨FOLLOWS⁩ و ⁨WORKS_AT⁩ یال‌اند. پرسش‌های چندگامی روی روابط اینجا طبیعی‌اند؛ در مدل رابطه‌ای همان کار اغلب به ⁨Join⁩های تکراری و سخت تبدیل می‌شود.
+در پایگاه گراف، افراد و شرکت‌ها ⁨Node⁩ هستند و روابط جهت‌دار یال‌اند. روی اسلاید: ⁨Ada FOLLOWS Lin⁩؛ هم ⁨Ada⁩ و هم ⁨Sam⁩ با یال ⁨WORKS_AT⁩ به شرکت ⁨Acme⁩ وصل می‌شوند. پرسش چندگامی—مثل پیدا کردن همکاران کسانی که ⁨Ada⁩ دنبال می‌کند—اینجا طبیعی است؛ در مدل رابطه‌ای معمولاً به ⁨Join⁩های تکراری تبدیل می‌شود.
 
-کاربردها: شبکه‌ی اجتماعی، پیشنهاد، کشف تقلب، ⁨Knowledge Graph⁩. مثال‌ها: ⁨Neo4j⁩ و ⁨Neptune⁩. با کلیک ⁨Trade-off⁩: پارتیشن‌بندی سخت است و برای بارهای حجیم نامرتبط معمولاً مناسب نیست.
+سمت چپ کاربردها و مثال‌ها: شبکه‌ی اجتماعی، پیشنهاد، کشف تقلب، ⁨Knowledge Graph⁩، با ⁨Neo4j⁩ و ⁨Neptune⁩. سمت راست ⁨Trade-off⁩: پارتیشن‌بندی سخت است و برای بارهای حجیم نامرتبط معمولاً مناسب نیست.
 
 </div>
 -->
@@ -749,59 +759,59 @@ section: Compare
 
 <div class="sc-lead" style="font-size: 0.9rem">Eight types at a glance — best-fit workload and a key trade-off.</div>
 
-<table class="sc-table mt-1" style="font-size: 0.58rem">
+<table class="sc-table mt-1" style="font-size: 0.62rem">
 <thead>
 <tr>
 <th style="width: 14%">Type</th>
-<th style="width: 28%">Examples</th>
-<th style="width: 30%">Best fit</th>
+<th style="width: 30%">Examples</th>
+<th style="width: 28%">Best fit</th>
 <th style="width: 28%">Key trade-off</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="sc-in" style="--d:.04s">
 <td style="color:#fde68a">Relational</td>
 <td>PostgreSQL, MySQL</td>
 <td>Transactions, joins, integrity</td>
 <td>Write scale / sharding complexity</td>
 </tr>
-<tr>
+<tr class="sc-in" style="--d:.06s">
 <td style="color:#99f6e4">Key-value</td>
 <td>Redis, Memcached, DynamoDB</td>
 <td>Known-key get/set, TTL</td>
 <td>Limited query · hot keys</td>
 </tr>
-<tr>
+<tr class="sc-in" style="--d:.08s">
 <td style="color:#bae6fd">Document</td>
 <td>MongoDB, Couchbase</td>
 <td>Nested, evolving records</td>
 <td>Relationships / duplication</td>
 </tr>
-<tr>
+<tr class="sc-in" style="--d:.1s">
 <td style="color:#e9d5ff">Wide-column</td>
 <td>Cassandra, HBase, Bigtable</td>
 <td>Massive writes, known queries</td>
 <td>Query-first modeling cost</td>
 </tr>
-<tr v-click>
+<tr class="sc-in" style="--d:.12s">
 <td style="color:#fecaca">Graph</td>
 <td>Neo4j, Neptune</td>
 <td>Multi-hop relationships</td>
 <td>Hard to partition</td>
 </tr>
-<tr v-click>
+<tr class="sc-in" style="--d:.14s">
 <td style="color:#fda4af">Time-series</td>
 <td>InfluxDB, TimescaleDB, Prometheus</td>
 <td>Append + time windows</td>
 <td>Label cardinality risk</td>
 </tr>
-<tr v-click>
+<tr class="sc-in" style="--d:.16s">
 <td style="color:#c4b5fd">Search</td>
 <td>Elasticsearch, OpenSearch</td>
 <td>Relevance & full-text</td>
 <td>Derived index may lag</td>
 </tr>
-<tr v-click>
+<tr class="sc-in" style="--d:.18s">
 <td style="color:#a7f3d0">Vector</td>
 <td>Pinecone, Milvus, Weaviate, pgvector</td>
 <td>Semantic similarity</td>
@@ -809,12 +819,16 @@ section: Compare
 </tr>
 </tbody>
 </table>
+
+<div v-click class="sc-card mt-2" style="padding: 0.4rem 0.8rem; border-color: rgba(244,193,74,0.4); text-align: center">
+<div style="font-size: 0.76rem; color:#fde68a; font-weight:600">A map for reasoning — not a substitute for workload analysis</div>
+</div>
 <!--
 <div dir="rtl" lang="fa">
 
-جدول مقایسه‌ی فشرده هر هشت نوع را نشان می‌دهد: مثال‌ها، بهترین بار کاری، و یک ⁨Trade-off⁩ کلیدی. چهار ردیف اول را یک‌جا بگویید؛ با کلیک‌ها گراف، سری‌زمانی، جستجو و برداری را اضافه کنید تا اسلاید شلوغ نشود.
+جدول مقایسه‌ی فشرده هر هشت نوع را یک‌جا نشان می‌دهد: مثال‌ها، بهترین بار کاری، و یک ⁨Trade-off⁩ کلیدی. ردیف‌ها را از بالا به پایین مرور کنید—رابطه‌ای تا برداری—بدون این‌که با کلیک‌های پیاپی جدول بپرد یا نیمه‌خالی بماند.
 
-تأکید کنید این خلاصه راهنماست، نه جایگزین تحلیل بار واقعی. جزئیات هر مدل در اسلایدهای قبلی بود.
+با یک کلیک یادآوری پایانی را نشان دهید: این نقشه برای فکر کردن است، نه جایگزین تحلیل بار واقعی. جزئیات هر مدل در اسلایدهای قبلی بود.
 
 </div>
 -->
@@ -918,45 +932,49 @@ section: Polyglot
 
 <div class="sc-lead">Map each workload to a fitting store — then sync what must be shared.</div>
 
-<svg viewBox="0 0 920 230" class="sc-svg mt-1">
+<svg viewBox="0 0 920 250" class="sc-svg mt-1">
+<defs>
+<marker id="p-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#f4c14a" />
+</marker>
+</defs>
 <g class="sc-in" style="--d:.05s">
-<rect x="360" y="10" width="200" height="44" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
-<text x="460" y="38" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">E-commerce app</text>
+<rect x="360" y="8" width="200" height="44" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+<text x="460" y="36" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">E-commerce app</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M400 54 V78" stroke="#94a3b8" stroke-width="1.6" />
-<path d="M460 54 V78" stroke="#94a3b8" stroke-width="1.6" />
-<path d="M520 54 V78" stroke="#94a3b8" stroke-width="1.6" />
-<path d="M300 78 H620" stroke="#94a3b8" stroke-width="1.6" />
-<path d="M300 78 V98" stroke="#94a3b8" stroke-width="1.6" />
-<path d="M460 78 V98" stroke="#94a3b8" stroke-width="1.6" />
-<path d="M620 78 V98" stroke="#94a3b8" stroke-width="1.6" />
+<path d="M460 52 V72" stroke="#94a3b8" stroke-width="1.8" />
+<path d="M140 72 H830" stroke="#94a3b8" stroke-width="1.8" />
+<path d="M140 72 V92" stroke="#94a3b8" stroke-width="1.8" />
+<path d="M380 72 V92" stroke="#94a3b8" stroke-width="1.8" />
+<path d="M620 72 V92" stroke="#94a3b8" stroke-width="1.8" />
+<path d="M830 72 V92" stroke="#94a3b8" stroke-width="1.8" />
 </g>
 <g class="sc-in" style="--d:.14s">
-<rect x="40" y="98" width="200" height="70" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
-<text x="140" y="128" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">PostgreSQL</text>
-<text x="140" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">users · orders · payments</text>
-<rect x="280" y="98" width="200" height="70" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
-<text x="380" y="128" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Redis</text>
-<text x="380" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">sessions · carts</text>
-<rect x="520" y="98" width="200" height="70" rx="12" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd" />
-<text x="620" y="128" text-anchor="middle" fill="#e9d5ff" style="font-size: 13px" font-weight="800">Elasticsearch</text>
-<text x="620" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">product search</text>
-<rect x="760" y="98" width="140" height="70" rx="12" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
-<text x="830" y="128" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="800">TSDB</text>
-<text x="830" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">metrics</text>
+<rect x="40" y="92" width="200" height="68" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
+<text x="140" y="122" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">PostgreSQL</text>
+<text x="140" y="142" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">users · orders · payments</text>
+<rect x="280" y="92" width="200" height="68" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+<text x="380" y="122" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Redis</text>
+<text x="380" y="142" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">sessions · carts</text>
+<rect x="520" y="92" width="200" height="68" rx="12" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd" />
+<text x="620" y="122" text-anchor="middle" fill="#e9d5ff" style="font-size: 13px" font-weight="800">Elasticsearch</text>
+<text x="620" y="142" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">product search</text>
+<rect x="760" y="92" width="140" height="68" rx="12" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
+<text x="830" y="122" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="800">TSDB</text>
+<text x="830" y="142" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">metrics</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M140 168 V190 H620 V168" stroke="#f4c14a" stroke-width="2" fill="none" stroke-dasharray="5 3" />
-<text x="380" y="212" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">Catalog changes copied into the search index</text>
+<path d="M140 160 C140 210, 620 210, 620 160" stroke="#f4c14a" stroke-width="2" fill="none" stroke-dasharray="5 3" marker-end="url(#p-arr)" />
+<text x="380" y="236" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">Catalog changes copied into the search index</text>
 </g>
 </svg>
 <!--
 <div dir="rtl" lang="fa">
 
-به مثال فروشگاه برگردید: ⁨PostgreSQL⁩ برای کاربران، سفارش و پرداخت؛ ⁨Redis⁩ برای نشست و سبد؛ ⁨Elasticsearch⁩ برای جستجوی محصول؛ پایگاه سری‌زمانی برای متریک درخواست‌ها. این ⁨Polyglot Persistence⁩ است—چند پایگاه برای یک اپلیکیشن.
+به مثال فروشگاه برگردید: از اپلیکیشن چهار خط به چهار فروشگاه می‌رود—⁨PostgreSQL⁩ برای کاربران، سفارش و پرداخت؛ ⁨Redis⁩ برای نشست و سبد؛ ⁨Elasticsearch⁩ برای جستجوی محصول؛ پایگاه سری‌زمانی برای متریک. این ⁨Polyglot Persistence⁩ است.
 
-با کلیک جریان همگام‌سازی را نشان دهید: تغییرات کاتالوگ به ایندکس جستجو کپی می‌شوند. هر سیستم نقش خودش را دارد، ولی کپی داده مسئولیت جدید می‌آورد.
+با کلیک پیکان چین‌دار را نشان دهید: تغییرات کاتالوگ از ⁨PostgreSQL⁩ به ایندکس جستجو کپی می‌شوند. هر سیستم نقش خودش را دارد، ولی کپی داده مسئولیت جدید می‌آورد.
 
 </div>
 -->
