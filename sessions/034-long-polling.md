@@ -682,26 +682,24 @@ section: Resilience
 
 <div class="sc-kicker">Resilience · Client Retries</div>
 
-# Handling Failures: Backoff &amp; Jitter
+<h1 style="font-size: 2.05rem; line-height: 1.1; margin-bottom: 0.25rem">Handling Failures: Backoff &amp; Jitter</h1>
 
-<div class="sc-lead">Empty timeouts reconnect now. Real errors wait — with exponential backoff and jitter.</div>
+<div class="sc-lead" style="font-size: 0.95rem">Empty timeouts reconnect now. Real errors wait — with backoff and jitter.</div>
 
-<div class="sc-grid-2 mt-1" style="gap: 0.65rem">
-<div>
-<div class="sc-list" style="gap: 0.3rem">
-<div class="item sc-in" style="--d:.08s; font-size: 0.82rem; padding: 0.38rem 0.5rem 0.38rem 1.7rem !important"><span style="color:#a7f3d0">Timeout (empty)</span> → reconnect immediately</div>
-<div class="item sc-in" style="--d:.14s; font-size: 0.82rem; padding: 0.38rem 0.5rem 0.38rem 1.7rem !important"><span style="color:#fecaca">Network / server error</span> → do not retry instantly</div>
-<div class="item sc-in" style="--d:.2s; font-size: 0.82rem; padding: 0.38rem 0.5rem 0.38rem 1.7rem !important">Exponential backoff: 1s → 2s → 4s → 8s (cap e.g. 30s)</div>
-<div class="item sc-in" style="--d:.26s; font-size: 0.82rem; padding: 0.38rem 0.5rem 0.38rem 1.7rem !important">Jitter: randomness prevents reconnect storms</div>
-<div class="item sc-in" style="--d:.32s; font-size: 0.82rem; padding: 0.38rem 0.5rem 0.38rem 1.7rem !important">Cursor → resume on <span style="color:#99f6e4">any</span> server</div>
+<div class="sc-grid-2 mt-1" style="gap: 0.55rem; align-items: stretch">
+<div class="sc-list" style="gap: 0.22rem">
+<div class="item sc-in" style="--d:.08s; font-size: 0.78rem; padding: 0.28rem 0.45rem 0.28rem 1.55rem !important"><span style="color:#a7f3d0">Timeout (empty)</span> → reconnect immediately</div>
+<div class="item sc-in" style="--d:.12s; font-size: 0.78rem; padding: 0.28rem 0.45rem 0.28rem 1.55rem !important"><span style="color:#fecaca">Network / server error</span> → do not retry instantly</div>
+<div class="item sc-in" style="--d:.16s; font-size: 0.78rem; padding: 0.28rem 0.45rem 0.28rem 1.55rem !important">Backoff: 1s → 2s → 4s → 8s (cap ~30s)</div>
+<div class="item sc-in" style="--d:.2s; font-size: 0.78rem; padding: 0.28rem 0.45rem 0.28rem 1.55rem !important">Jitter: randomness prevents reconnect storms</div>
+<div class="item sc-in" style="--d:.24s; font-size: 0.78rem; padding: 0.28rem 0.45rem 0.28rem 1.55rem !important">Cursor → resume on <span style="color:#99f6e4">any</span> server</div>
 </div>
-</div>
-<svg viewBox="0 0 420 200" class="sc-svg sc-in" style="--d:.2s">
-<text x="20" y="24" fill="#93a6bd" style="font-size: 11px" font-weight="700">Retry load without jitter</text>
-<path d="M20 50 L50 50 L50 20 L80 20 L80 50 L110 50 L110 20 L140 20 L140 50 L170 50" fill="none" stroke="#fb7185" stroke-width="2" />
-<text x="20" y="100" fill="#93a6bd" style="font-size: 11px" font-weight="700">With backoff + jitter</text>
-<path d="M20 160 L55 140 L95 155 L140 125 L185 145 L230 115 L280 130 L330 105" fill="none" stroke="#34d399" stroke-width="2.2" />
-<text x="300" y="180" fill="#a7f3d0" style="font-size: 11px" font-weight="600">spread the spike</text>
+<svg viewBox="0 0 400 168" class="sc-svg sc-in" style="--d:.2s; max-height: 11.5rem">
+<text x="16" y="18" fill="#93a6bd" style="font-size: 11px" font-weight="700">Without jitter · synchronized spikes</text>
+<path d="M16 42 L46 42 L46 22 L76 22 L76 42 L106 42 L106 22 L136 22 L136 42 L166 42" fill="none" stroke="#fb7185" stroke-width="2" />
+<text x="16" y="88" fill="#93a6bd" style="font-size: 11px" font-weight="700">Backoff + jitter · spread the load</text>
+<path d="M16 140 L50 122 L88 136 L128 110 L170 128 L214 102 L258 118 L302 96 L346 112" fill="none" stroke="#34d399" stroke-width="2.2" />
+<text x="346" y="152" text-anchor="end" fill="#a7f3d0" style="font-size: 11px" font-weight="600">spread the spike</text>
 </svg>
 </div>
 
