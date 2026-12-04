@@ -234,49 +234,76 @@ section: Request Path
 
 # The Request Path
 
-<div class="sc-lead">Build a key → route to a node → hit returns; miss reads the database and may populate with a TTL.</div>
+<div class="sc-lead">Build a key → route to a node → <b>hit</b> returns; <b>miss</b> reads the DB and may populate with a TTL.</div>
 
-<svg viewBox="0 0 920 275" class="sc-svg mt-1">
+<svg viewBox="0 0 920 280" class="sc-svg mt-1">
+<!-- Actors -->
 <g class="sc-in" style="--d:.05s">
-<rect x="20" y="95" width="110" height="70" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
-<text x="75" y="128" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">App</text>
-<text x="75" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">build key</text>
-<rect x="200" y="85" width="130" height="90" rx="12" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" />
-<text x="265" y="122" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="800">Router</text>
-<text x="265" y="145" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">hash → node</text>
-<rect x="420" y="40" width="100" height="50" rx="10" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
-<text x="470" y="70" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700">Node</text>
-<rect x="700" y="95" width="110" height="70" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
-<text x="755" y="128" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">DB</text>
-<text x="755" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">source</text>
-<path d="M140 130 H190" stroke="#93a6bd" stroke-width="2" />
-<polygon points="190,125 200,130 190,135" fill="#93a6bd" />
-<path d="M340 110 H410" stroke="#93a6bd" stroke-width="2" />
-<polygon points="410,105 420,110 410,115" fill="#93a6bd" />
+<rect x="40" y="20" width="150" height="64" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.8" />
+<text x="115" y="48" text-anchor="middle" fill="#bae6fd" style="font-size: 15px" font-weight="800">App</text>
+<text x="115" y="68" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">1 · build key</text>
+
+<path d="M200 52 H245" stroke="#93a6bd" stroke-width="2.2" />
+<polygon points="245,47 257,52 245,57" fill="#93a6bd" />
+
+<rect x="265" y="20" width="160" height="64" rx="12" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.8" />
+<text x="345" y="48" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800">Cache client</text>
+<text x="345" y="68" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">2 · route to node</text>
+
+<path d="M435 52 H480" stroke="#93a6bd" stroke-width="2.2" />
+<polygon points="480,47 492,52 480,57" fill="#93a6bd" />
+
+<rect x="500" y="20" width="160" height="64" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8" />
+<text x="580" y="48" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Cache node</text>
+<text x="580" y="68" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">owning shard</text>
+
+<rect x="735" y="20" width="145" height="64" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.8" />
+<text x="807" y="48" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">Database</text>
+<text x="807" y="68" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">source of truth</text>
 </g>
 
+<!-- HIT lane -->
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M470 100 V160 H140" fill="none" stroke="#34d399" stroke-width="2.2" />
-<polygon points="140,160 152,155 152,165" fill="#34d399" />
-<rect x="160" y="175" width="280" height="40" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
-<text x="300" y="201" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="800">HIT · return value from owning node</text>
+<rect x="40" y="105" width="840" height="62" rx="14" fill="rgba(52,211,153,0.08)" stroke="#34d399" stroke-width="1.6" />
+<rect x="55" y="118" width="70" height="36" rx="10" fill="rgba(52,211,153,0.2)" stroke="#34d399" />
+<text x="90" y="141" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">HIT</text>
+<path d="M145 136 H220" stroke="#34d399" stroke-width="2.2" />
+<polygon points="220,131 232,136 220,141" fill="#34d399" />
+<text x="290" y="132" text-anchor="middle" fill="#d5e0ee" style="font-size: 13px" font-weight="700">Node has the value</text>
+<text x="290" y="152" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">3 · return to App · skip Database</text>
+<path d="M430 136 H520" stroke="#34d399" stroke-width="2.2" stroke-dasharray="6 4" />
+<polygon points="520,131 532,136 520,141" fill="#34d399" />
+<text x="640" y="141" fill="#a7f3d0" style="font-size: 13px" font-weight="700">fast path · no DB round trip</text>
 </g>
 
+<!-- MISS lane -->
 <g v-click class="sc-in" style="--d:.1s">
-<path d="M520 65 H690" stroke="#fb7185" stroke-width="2.2" />
-<polygon points="690,60 702,65 690,70" fill="#fb7185" />
-<path d="M700 160 C620 230, 470 230, 470 100" fill="none" stroke="#f4c14a" stroke-width="2" stroke-dasharray="5 3" />
-<path d="M470 100 C400 210, 200 210, 130 165" fill="none" stroke="#fb7185" stroke-width="2" />
-<rect x="480" y="220" width="380" height="40" rx="10" fill="rgba(251,113,133,0.12)" stroke="#fb7185" />
-<text x="670" y="246" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="800">MISS · read DB · populate node (TTL) · return</text>
+<rect x="40" y="185" width="840" height="82" rx="14" fill="rgba(251,113,133,0.07)" stroke="#fb7185" stroke-width="1.6" />
+<rect x="55" y="205" width="70" height="42" rx="10" fill="rgba(251,113,133,0.2)" stroke="#fb7185" />
+<text x="90" y="231" text-anchor="middle" fill="#fecaca" style="font-size: 14px" font-weight="800">MISS</text>
+
+<text x="175" y="218" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">3</text>
+<text x="175" y="238" text-anchor="middle" fill="#d5e0ee" style="font-size: 12px" font-weight="600">App → DB</text>
+<path d="M230 226 H270" stroke="#fb7185" stroke-width="2" />
+<polygon points="270,221 282,226 270,231" fill="#fb7185" />
+
+<text x="345" y="218" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">4</text>
+<text x="345" y="238" text-anchor="middle" fill="#d5e0ee" style="font-size: 12px" font-weight="600">populate node (TTL)</text>
+<path d="M450 226 H490" stroke="#5eead4" stroke-width="2" />
+<polygon points="490,221 502,226 490,231" fill="#5eead4" />
+
+<text x="580" y="218" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">5</text>
+<text x="580" y="238" text-anchor="middle" fill="#d5e0ee" style="font-size: 12px" font-weight="600">return value to caller</text>
+
+<text x="780" y="232" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">lazy fill · then serve</text>
 </g>
 </svg>
 <!--
 <div dir="rtl" lang="fa">
 
-مسیر درخواست در الگوی ⁨Cache-aside⁩ این‌طور است: برنامه کلید را می‌سازد، کلاینت یا روتر آن را به نود مالک می‌فرستد.
+مسیر درخواست در ⁨Cache-aside⁩ را مرحله‌به‌مرحله ببینید. اول برنامه کلید را می‌سازد؛ بعد ⁨Cache Client⁩ همان کلید را به نود مالک مسیریابی می‌کند.
 
-روی ⁨Hit⁩ همان نود مقدار را برمی‌گرداند و کار تمام است. روی ⁨Miss⁩ برنامه از پایگاه داده می‌خواند، ممکن است مقدار را با یک ⁨TTL⁩ در همان نود بنشاند، و بعد پاسخ را برگرداند. ترتیب نمایش اسلاید همین دو مسیر را جدا می‌کند تا تفاوت هزینه روشن شود.
+روی ⁨Hit⁩ مقدار از همان نود برمی‌گردد و پایگاه داده درگیر نمی‌شود. روی ⁨Miss⁩ خود برنامه از پایگاه می‌خواند، مقدار را با ⁨TTL⁩ در نود می‌نشاند، و بعد پاسخ را به فراخواننده می‌دهد. دو مسیر را جدا نشان می‌دهیم تا ترتیب و هزینه روشن بماند.
 
 </div>
 -->
