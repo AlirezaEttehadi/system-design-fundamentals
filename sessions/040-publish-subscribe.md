@@ -621,34 +621,34 @@ section: Ordering
 
 <div class="sc-kicker">Ordering · Keys &amp; Versions</div>
 
-# Ordering and Ordering Keys
+<h1 style="font-size: 2.1rem; line-height: 1.1; margin-bottom: 0.2rem">Ordering and Ordering Keys</h1>
 
-<div class="sc-lead">Global topic order is generally not guaranteed. Same key → same partition → ordered; hot keys cost parallelism.</div>
+<div class="sc-lead" style="font-size: 1.0rem">Global topic order is generally not guaranteed. Same key → same partition → ordered; hot keys cost parallelism.</div>
 
-<svg viewBox="0 0 920 300" class="sc-svg mt-1">
+<svg viewBox="0 0 920 268" class="sc-svg mt-1" style="max-height: 17rem">
 <g class="sc-in" style="--d:.08s">
-<rect x="20" y="30" width="280" height="110" rx="14" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
-<text x="160" y="65" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="800">Whole-topic order</text>
-<text x="160" y="95" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Partitions / servers + retries</text>
-<text x="160" y="118" text-anchor="middle" fill="#fda4af" style="font-size: 12px">can deliver out of order</text>
+<rect x="20" y="18" width="280" height="96" rx="14" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
+<text x="160" y="48" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="800">Whole-topic order</text>
+<text x="160" y="74" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Partitions / servers + retries</text>
+<text x="160" y="96" text-anchor="middle" fill="#fda4af" style="font-size: 12px">can deliver out of order</text>
 </g>
 <g v-click class="sc-in" style="--d:.14s">
-<rect x="330" y="20" width="560" height="160" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" />
-<text x="610" y="50" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Kafka key → same partition</text>
-<rect x="360" y="70" width="150" height="80" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
-<text x="435" y="100" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="800">order-42</text>
-<text x="435" y="122" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">e1 → e2 → e3</text>
-<rect x="530" y="70" width="150" height="80" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
-<text x="605" y="100" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="800">order-99</text>
-<text x="605" y="122" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">parallel track</text>
-<rect x="700" y="70" width="160" height="80" rx="10" fill="rgba(216,180,254,0.12)" stroke="#d8b4fe" />
-<text x="780" y="100" text-anchor="middle" fill="#e9d5ff" style="font-size: 12px" font-weight="800">Trade-off</text>
-<text x="780" y="122" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">hot key ↓ parallelism</text>
+<rect x="330" y="12" width="560" height="140" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" />
+<text x="610" y="40" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Kafka key → same partition</text>
+<rect x="360" y="58" width="150" height="72" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
+<text x="435" y="86" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="800">order-42</text>
+<text x="435" y="108" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">e1 → e2 → e3</text>
+<rect x="530" y="58" width="150" height="72" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+<text x="605" y="86" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="800">order-99</text>
+<text x="605" y="108" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">parallel track</text>
+<rect x="700" y="58" width="160" height="72" rx="10" fill="rgba(216,180,254,0.12)" stroke="#d8b4fe" />
+<text x="780" y="86" text-anchor="middle" fill="#e9d5ff" style="font-size: 12px" font-weight="800">Trade-off</text>
+<text x="780" y="108" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">hot key ↓ parallelism</text>
 </g>
 <g v-click class="sc-in" style="--d:.26s">
-<rect x="20" y="170" width="870" height="100" rx="14" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" />
-<text x="455" y="210" text-anchor="middle" fill="#d5e0ee" style="font-size: 14px" font-weight="700">When order is not assured: version numbers help ignore stale events</text>
-<text x="455" y="240" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Same-key ordering reduces parallelism for messages with that key</text>
+<rect x="20" y="168" width="870" height="82" rx="14" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" />
+<text x="455" y="200" text-anchor="middle" fill="#d5e0ee" style="font-size: 13px" font-weight="700">When order is not assured: version numbers help ignore stale events</text>
+<text x="455" y="226" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Same-key ordering reduces parallelism for messages with that key</text>
 </g>
 </svg>
 <!--
