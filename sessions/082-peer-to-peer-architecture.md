@@ -1,0 +1,1178 @@
+---
+theme: default
+title: Peer-to-Peer (P2P) Architecture
+info: |
+  Peer-to-Peer (P2P) Architecture — System Design Fundamentals, Session 82.
+  A Persian-narrated educational video covering the central-server bandwidth
+  bottleneck, peer dual roles, BitTorrent chunks and swarms, rarest-first,
+  discovery paradigms (Napster, Gnutella, DHT), Kademlia/Chord routing,
+  bootstrapping, churn, Tit-for-Tat incentives, Sybil and integrity risks,
+  WebRTC hybrid NAT traversal, real-world case studies, and when to adopt P2P.
+  All slide text is English; speaker notes are Persian.
+highlighter: shiki
+colorSchema: dark
+transition: fade
+clickAnimation: fade-in
+lineNumbers: false
+drawings:
+  persist: false
+canvasWidth: 980
+aspectRatio: 16/9
+fonts:
+  sans: Outfit
+  serif: Fraunces
+  mono: JetBrains Mono
+presenter: true
+record: dev
+twoslash: false
+wakeLock: true
+duration: 14min
+timer: countdown
+defaults:
+  layout: default
+seoMeta:
+  ogTitle: Peer-to-Peer (P2P) Architecture
+  ogDescription: Distributed Resource Sharing, Swarms, DHTs, and Hybrid Networks
+layout: cover
+class: sc text-left
+---
+
+<div class="flex items-center gap-8 h-full">
+<div style="flex: 0 0 48%">
+<div class="sc-kicker">System Design Fundamentals · Session 82</div>
+<h1 style="font-size: 2.35rem; line-height: 1.05">Peer-to-Peer<br><span style="color:#99f6e4">(P2P) Architecture</span></h1>
+<div class="mt-4 text-base muted leading-snug">Distributed Resource Sharing, Swarms,<br>DHTs, and Hybrid Networks</div>
+<div class="mt-5 flex flex-wrap gap-2 text-sm">
+<span class="sc-chip gold" style="font-size: 0.72rem; padding: 0.12rem 0.55rem">Swarm</span>
+<span class="sc-chip teal" style="font-size: 0.72rem; padding: 0.12rem 0.55rem">DHT</span>
+<span class="sc-chip" style="font-size: 0.72rem; padding: 0.12rem 0.55rem; border-color: rgba(125,211,252,0.5); color: #bae6fd">BitTorrent</span>
+<span class="sc-chip good" style="font-size: 0.72rem; padding: 0.12rem 0.55rem">Hybrid</span>
+</div>
+</div>
+<div style="flex: 1">
+<svg viewBox="0 0 460 320" class="sc-svg">
+  <g class="sc-in" style="--d:.08s">
+    <text x="110" y="28" text-anchor="middle" fill="#fda4af" style="font-size:13px" font-weight="800">Centralized</text>
+    <circle cx="110" cy="120" r="28" fill="rgba(251,113,133,0.18)" stroke="#fb7185" stroke-width="2.2" />
+    <text x="110" y="125" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">Server</text>
+    <circle cx="40" cy="210" r="16" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
+    <circle cx="110" cy="240" r="16" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
+    <circle cx="180" cy="210" r="16" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
+    <line x1="110" y1="148" x2="48" y2="196" stroke="#fb7185" stroke-width="1.6" opacity="0.7" />
+    <line x1="110" y1="148" x2="110" y2="224" stroke="#fb7185" stroke-width="1.6" opacity="0.7" />
+    <line x1="110" y1="148" x2="172" y2="196" stroke="#fb7185" stroke-width="1.6" opacity="0.7" />
+  </g>
+  <g class="sc-in" style="--d:.22s">
+    <text x="340" y="28" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">Peer Mesh</text>
+    <circle cx="300" cy="90" r="18" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="2" />
+    <circle cx="390" cy="90" r="18" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="2" />
+    <circle cx="270" cy="170" r="18" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="2" />
+    <circle cx="345" cy="160" r="18" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="2" />
+    <circle cx="415" cy="175" r="18" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="2" />
+    <circle cx="320" cy="250" r="18" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="2" />
+    <circle cx="400" cy="255" r="18" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="2" />
+    <line x1="312" y1="100" x2="378" y2="100" stroke="#5eead4" stroke-width="1.4" opacity="0.65" />
+    <line x1="290" y1="105" x2="278" y2="154" stroke="#5eead4" stroke-width="1.4" opacity="0.65" />
+    <line x1="390" y1="108" x2="350" y2="145" stroke="#5eead4" stroke-width="1.4" opacity="0.65" />
+    <line x1="390" y1="108" x2="410" y2="158" stroke="#5eead4" stroke-width="1.4" opacity="0.65" />
+    <line x1="286" y1="178" x2="330" y2="168" stroke="#5eead4" stroke-width="1.4" opacity="0.65" />
+    <line x1="360" y1="170" x2="400" y2="178" stroke="#5eead4" stroke-width="1.4" opacity="0.65" />
+    <line x1="280" y1="186" x2="315" y2="235" stroke="#5eead4" stroke-width="1.4" opacity="0.65" />
+    <line x1="355" y1="178" x2="330" y2="235" stroke="#5eead4" stroke-width="1.4" opacity="0.65" />
+    <line x1="410" y1="192" x2="405" y2="238" stroke="#5eead4" stroke-width="1.4" opacity="0.65" />
+    <line x1="338" y1="250" x2="382" y2="255" stroke="#5eead4" stroke-width="1.4" opacity="0.65" />
+  </g>
+</svg>
+</div>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+به نام خدا، سلام به همه همراهان عزیز. در این جلسه—هشتادودوم از مجموعه‌ی ⁨System Design Fundamentals⁩—می‌خواهیم به سراغ یکی از جذاب‌ترین الگوهای معماری برویم: معماری همتا‌به‌همتا یا ⁨Peer-to-Peer⁩.
+
+بررسی می‌کنیم که چگونه این معماری محدودیت‌های شدید پهنای باند سرورهای مرکزی را برطرف می‌کند و سیستم چگونه بدون نقطه شکست مرکزی مقیاس می‌پذیرد. همچنین چالش‌های کلیدی مثل یافتن داده، ⁨Churn⁩، امنیت و سیستم‌های هیبریدی مثل ⁨WebRTC⁩ را بررسی خواهیم کرد.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Bottleneck
+---
+
+<div class="sc-kicker">Problem · Scale</div>
+
+# The Central Server Bottleneck
+
+<div class="sc-lead"><b>Scenario:</b> Releasing a New Linux OS · 4 GB × 1,000,000 users</div>
+
+<div class="grid grid-cols-3 gap-3 mt-2">
+  <div class="sc-card" style="padding:0.85rem 1rem; text-align:center">
+    <div class="sc-card-sub" style="font-size:0.8rem">File size</div>
+    <div class="sc-card-title mt-1" style="font-size:1.45rem; color:#bae6fd">4 GB</div>
+  </div>
+  <div class="sc-card" style="padding:0.85rem 1rem; text-align:center">
+    <div class="sc-card-sub" style="font-size:0.8rem">Day-one downloaders</div>
+    <div class="sc-card-title mt-1" style="font-size:1.45rem; color:#fde68a">1,000,000</div>
+  </div>
+  <div class="sc-card bad" style="padding:0.85rem 1rem; text-align:center">
+    <div class="sc-card-sub" style="font-size:0.8rem">Outbound traffic</div>
+    <div class="sc-card-title mt-1" style="font-size:1.25rem; color:#fda4af">~4 Petabytes</div>
+    <div class="muted mt-1" style="font-size:0.75rem">~4,000,000 GB</div>
+  </div>
+</div>
+
+<svg viewBox="0 0 920 175" class="sc-svg mt-3" style="height:155px">
+  <g class="sc-in" style="--d:.06s">
+    <ScGlyph kind="app" :x="460" :y="55" :scale="0.85" label="Central server" :labelSize="12" state="hot" />
+    <text x="460" y="105" text-anchor="middle" fill="#fb7185" style="font-size:11px" font-weight="700">saturated</text>
+  </g>
+  <g class="sc-in" style="--d:.14s">
+    <ScGlyph kind="user" :x="80" :y="140" :scale="0.45" labelPos="none" />
+    <ScGlyph kind="user" :x="160" :y="140" :scale="0.45" labelPos="none" />
+    <ScGlyph kind="user" :x="240" :y="140" :scale="0.45" labelPos="none" />
+    <ScGlyph kind="user" :x="680" :y="140" :scale="0.45" labelPos="none" />
+    <ScGlyph kind="user" :x="760" :y="140" :scale="0.45" labelPos="none" />
+    <ScGlyph kind="user" :x="840" :y="140" :scale="0.45" labelPos="none" />
+    <text x="460" y="165" text-anchor="middle" fill="#93a6bd" style="font-size:12px">1,000,000 download requests</text>
+    <ScArrow :x1="120" :y1="120" :x2="420" :y2="70" color="#fb7185" :width="1.6" />
+    <ScArrow :x1="200" :y1="120" :x2="430" :y2="75" color="#fb7185" :width="1.6" />
+    <ScArrow :x1="280" :y1="120" :x2="435" :y2="80" color="#fb7185" :width="1.6" />
+    <ScArrow :x1="640" :y1="120" :x2="490" :y2="80" color="#fb7185" :width="1.6" />
+    <ScArrow :x1="720" :y1="120" :x2="495" :y2="75" color="#fb7185" :width="1.6" />
+    <ScArrow :x1="800" :y1="120" :x2="500" :y2="70" color="#fb7185" :width="1.6" />
+  </g>
+</svg>
+
+<div class="mt-1 grid grid-cols-3 gap-3">
+  <div v-click class="sc-card bad" style="padding:0.65rem 0.85rem; font-size:0.88rem; color:#fda4af">Enormous bandwidth bills and infrastructure strain</div>
+  <div v-click class="sc-card bad" style="padding:0.65rem 0.85rem; font-size:0.88rem; color:#fda4af">Every new user increases server load linearly</div>
+  <div v-click class="sc-card" style="padding:0.65rem 0.85rem; font-size:0.88rem; color:#fde68a; border-color:rgba(244,193,74,0.4)">Idle client capacity: unused upload bandwidth &amp; disk</div>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+تصور کنید قصد دارید یک نسخه ۴ گیگابایتی از یک توزیع لینوکس را منتشر کنید و یک میلیون کاربر همزمان می‌خواهند آن را دریافت کنند. در معماری ⁨Client-Server⁩، سرورهای شما باید حدود ۴ پتابایت ترافیک خروجی ارسال کنند. این یعنی هزینه سرسام‌آور پهنای باند و احتمال داون شدن سرورها.
+
+نکته جالب اینجاست که هر کاربری که در حال دانلود است، مقداری پهنای باند آپلود و فضای دیسک دست‌نخورده دارد که در مدل سنتی کاملاً هدر می‌رود. هر کاربر جدید فقط بار سرور را خطی بالا می‌برد—بدون اینکه ظرفیتی به شبکه اضافه کند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Definition
+---
+
+<div class="sc-kicker">Definition</div>
+
+# What Is Peer-to-Peer Architecture?
+
+<div class="sc-lead"><b>Core principle:</b> Participants (Peers) act as both clients and servers simultaneously</div>
+
+<div class="grid grid-cols-2 gap-4 mt-2">
+  <div class="sc-card bad" style="padding:0.9rem 1rem">
+    <div class="sc-card-title" style="font-size:1.05rem; color:#fda4af">Client-Server</div>
+    <div class="sc-card-sub mt-1" style="font-size:0.85rem">More users = more server load &amp; degraded performance</div>
+    <svg viewBox="0 0 360 150" class="sc-svg mt-2" style="height:130px">
+      <circle cx="180" cy="40" r="22" fill="rgba(251,113,133,0.18)" stroke="#fb7185" stroke-width="2" />
+      <text x="180" y="45" text-anchor="middle" fill="#fecaca" style="font-size:11px" font-weight="700">Server</text>
+      <circle cx="80" cy="120" r="14" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
+      <circle cx="180" cy="130" r="14" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
+      <circle cx="280" cy="120" r="14" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
+      <line x1="180" y1="62" x2="90" y2="108" stroke="#fb7185" stroke-width="1.5" opacity="0.7" />
+      <line x1="180" y1="62" x2="180" y2="116" stroke="#fb7185" stroke-width="1.5" opacity="0.7" />
+      <line x1="180" y1="62" x2="270" y2="108" stroke="#fb7185" stroke-width="1.5" opacity="0.7" />
+    </svg>
+  </div>
+  <div class="sc-card good" style="padding:0.9rem 1rem">
+    <div class="sc-card-title" style="font-size:1.05rem; color:#a7f3d0">Peer-to-Peer</div>
+    <div class="sc-card-sub mt-1" style="font-size:0.85rem">More users = more total serving capacity</div>
+    <svg viewBox="0 0 360 150" class="sc-svg mt-2" style="height:130px">
+      <circle cx="100" cy="45" r="16" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="2" />
+      <circle cx="260" cy="45" r="16" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="2" />
+      <circle cx="70" cy="115" r="16" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="2" />
+      <circle cx="180" cy="120" r="16" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="2" />
+      <circle cx="290" cy="115" r="16" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="2" />
+      <line x1="114" y1="52" x2="246" y2="52" stroke="#5eead4" stroke-width="1.4" opacity="0.7" />
+      <line x1="95" y1="60" x2="80" y2="100" stroke="#5eead4" stroke-width="1.4" opacity="0.7" />
+      <line x1="250" y1="60" x2="280" y2="100" stroke="#5eead4" stroke-width="1.4" opacity="0.7" />
+      <line x1="110" y1="55" x2="168" y2="108" stroke="#5eead4" stroke-width="1.4" opacity="0.7" />
+      <line x1="250" y1="55" x2="192" y2="108" stroke="#5eead4" stroke-width="1.4" opacity="0.7" />
+      <line x1="86" y1="115" x2="164" y2="120" stroke="#5eead4" stroke-width="1.4" opacity="0.7" />
+      <line x1="196" y1="120" x2="274" y2="115" stroke="#5eead4" stroke-width="1.4" opacity="0.7" />
+    </svg>
+  </div>
+</div>
+
+<div class="mt-3 sc-card" style="padding:0.75rem 1.1rem; text-align:center">
+  <div style="font-size:0.95rem; color:#d5e0ee"><b style="color:#99f6e4">Resource sharing:</b> Bandwidth, storage, and computing power are distributed across peers</div>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+در معماری ⁨Peer-to-Peer⁩، ماهیت نقش‌ها تغییر می‌کند. هر گره یا ⁨Peer⁩ هم نقش کلاینت را بازی می‌کند و هم نقش سرور. وقتی کاربری تکه‌ای از فایل را دانلود کرد، بلافاصله آن را برای دیگران به اشتراک می‌گذارد.
+
+به همین خاطر، برعکس سیستم‌های سنتی که هجوم کاربران جدید باعث کندی و افت کیفیت سرور می‌شود، در ⁨P2P⁩ ورود کاربران جدید به معنای تزریق ظرفیت و پهنای باند بیشتر به شبکه است—همان چیزی که به آن ⁨Scaling Inversion⁩ می‌گوییم.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Comparison
+---
+
+<div class="sc-kicker">Comparison</div>
+
+# Architectural Comparison
+
+<table class="sc-table mt-2" style="font-size:0.84rem">
+  <thead>
+    <tr>
+      <th>Dimension</th>
+      <th>Client-Server</th>
+      <th>Peer-to-Peer</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Roles</td>
+      <td>Dedicated clients request, servers respond</td>
+      <td>Every peer performs both roles</td>
+    </tr>
+    <tr>
+      <td>Resource Provider</td>
+      <td>The infrastructure operator</td>
+      <td>All participating peers</td>
+    </tr>
+    <tr>
+      <td>Adding Users</td>
+      <td>Increases load on central servers</td>
+      <td>Increases load, but simultaneously adds capacity</td>
+    </tr>
+    <tr>
+      <td>Finding Data</td>
+      <td>Direct query to a known server URL</td>
+      <td>Distributed discovery across dynamic peers</td>
+    </tr>
+    <tr>
+      <td>Operational Control</td>
+      <td>Centralized governance and policy</td>
+      <td>Fully distributed across untrusted nodes</td>
+    </tr>
+  </tbody>
+</table>
+
+<!--
+<div dir="rtl" lang="fa">
+
+بیایید تفاوت‌های بنیادین این دو مدل را در جدول مقایسه کنیم. در ⁨Client-Server⁩، تأمین‌کننده منابع صرفاً اپراتور زیرساخت است و کلاینت‌ها دقیقاً می‌دانند به چه آدرسی رجوع کنند.
+
+اما در ⁨P2P⁩، منابع توسط خود کاربران تأمین می‌شود، کنترل غیرمتمرکز است، و پیدا کردن داده‌ها به دلیل حضور و غیاب دائمی گره‌ها نیاز به مکانیزم‌های خاص اکتشاف دارد. این تفاوت‌ها در ادامه جلسه، کل طراحی سیستم را شکل می‌دهند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: BitTorrent
+---
+
+<div class="sc-kicker">BitTorrent · Mechanics</div>
+
+# How BitTorrent Works: Chunks &amp; Swarms
+
+<div class="sc-lead"><b>Step-by-step distribution</b> from one file to a global swarm</div>
+
+<svg viewBox="0 0 920 280" class="sc-svg mt-1">
+  <g v-click class="sc-in" style="--d:.06s">
+    <rect x="20" y="20" width="200" height="70" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="1.8" />
+    <text x="120" y="48" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">1 · File Chunking</text>
+    <text x="120" y="70" text-anchor="middle" fill="#93a6bd" style="font-size:11px">hundreds of KB → several MB</text>
+    <rect x="30" y="110" width="36" height="28" rx="5" fill="rgba(125,211,252,0.15)" stroke="#7dd3fc" />
+    <text x="48" y="129" text-anchor="middle" fill="#bae6fd" style="font-size:11px" font-weight="700">1</text>
+    <rect x="72" y="110" width="36" height="28" rx="5" fill="rgba(125,211,252,0.15)" stroke="#7dd3fc" />
+    <text x="90" y="129" text-anchor="middle" fill="#bae6fd" style="font-size:11px" font-weight="700">2</text>
+    <rect x="114" y="110" width="36" height="28" rx="5" fill="rgba(125,211,252,0.15)" stroke="#7dd3fc" />
+    <text x="132" y="129" text-anchor="middle" fill="#bae6fd" style="font-size:11px" font-weight="700">3</text>
+    <rect x="156" y="110" width="36" height="28" rx="5" fill="rgba(125,211,252,0.15)" stroke="#7dd3fc" />
+    <text x="174" y="129" text-anchor="middle" fill="#bae6fd" style="font-size:11px" font-weight="700">…</text>
+  </g>
+  <g v-click class="sc-in" style="--d:.06s">
+    <rect x="250" y="20" width="200" height="70" rx="12" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" stroke-width="1.8" />
+    <text x="350" y="48" text-anchor="middle" fill="#c7d2fe" style="font-size:13px" font-weight="800">2 · Metadata Hashing</text>
+    <text x="350" y="70" text-anchor="middle" fill="#93a6bd" style="font-size:11px">hash per chunk in .torrent</text>
+    <text x="350" y="125" text-anchor="middle" fill="#a5b4fc" style="font-family:var(--slidev-font-mono); font-size:12px">SHA(chunk) → metadata</text>
+  </g>
+  <g v-click class="sc-in" style="--d:.06s">
+    <rect x="480" y="20" width="200" height="70" rx="12" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="1.8" />
+    <text x="580" y="48" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">3 · The Swarm</text>
+    <text x="580" y="70" text-anchor="middle" fill="#93a6bd" style="font-size:11px">peers sharing one file</text>
+    <circle cx="530" cy="125" r="12" fill="rgba(94,234,212,0.2)" stroke="#5eead4" />
+    <circle cx="580" cy="125" r="12" fill="rgba(94,234,212,0.2)" stroke="#5eead4" />
+    <circle cx="630" cy="125" r="12" fill="rgba(94,234,212,0.2)" stroke="#5eead4" />
+  </g>
+  <g v-click class="sc-in" style="--d:.06s">
+    <rect x="710" y="20" width="190" height="70" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.8" />
+    <text x="805" y="48" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">4 · Parallel DL</text>
+    <text x="805" y="70" text-anchor="middle" fill="#93a6bd" style="font-size:11px">piece 3 · DE · piece 40 · BR</text>
+    <text x="805" y="125" text-anchor="middle" fill="#34d399" style="font-size:12px" font-weight="700">multi-geo peers</text>
+  </g>
+  <g v-click class="sc-in" style="--d:.08s">
+    <rect x="180" y="175" width="560" height="85" rx="14" fill="rgba(244,193,74,0.10)" stroke="#f4c14a" stroke-width="1.8" />
+    <text x="460" y="210" text-anchor="middle" fill="#fde68a" style="font-size:15px" font-weight="800">5 · Immediate Relay</text>
+    <text x="460" y="238" text-anchor="middle" fill="#d5e0ee" style="font-size:13px">Verified chunks are immediately made available to other peers</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+بیت‌تورنت بهترین نمونه کاربردی این معماری است. در ⁨BitTorrent⁩، فایل بزرگ به قطعات کوچک چند صد کیلوبایتی یا چند مگابایتی تقسیم می‌شود. متادیتا یا فایل تورنت، هش رمزنگاری‌شده هر قطعه را نگه می‌دارد.
+
+به مجموعه گره‌هایی که در حال دانلود یا آپلود یک فایل مشترک هستند ⁨Swarm⁩ می‌گویند. کلاینت شما می‌تواند قطعه سوم را از آلمان و قطعه چهلم را همزمان از برزیل دریافت کند و به محض تایید صحت، آن را برای دیگران آپلود نماید.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Swarm
+---
+
+<div class="sc-kicker">Swarm Dynamics</div>
+
+# Swarm Dynamics &amp; Rarest-First
+
+<div class="grid grid-cols-2 gap-4 mt-1">
+  <div>
+    <div class="sc-card good" style="padding:0.85rem 1rem; margin-bottom:0.7rem">
+      <div class="sc-card-title" style="font-size:1.05rem; color:#a7f3d0">Seeder</div>
+      <div class="sc-card-sub mt-1" style="font-size:0.9rem">Possesses 100% of the file and continuously uploads</div>
+    </div>
+    <div class="sc-card" style="padding:0.85rem 1rem; border-color:rgba(125,211,252,0.45)">
+      <div class="sc-card-title" style="font-size:1.05rem; color:#bae6fd">Leecher</div>
+      <div class="sc-card-sub mt-1" style="font-size:0.9rem">Still downloading missing pieces while uploading acquired ones</div>
+    </div>
+  </div>
+  <div class="sc-card" style="padding:0.85rem 1rem; border-color:rgba(244,193,74,0.4)">
+    <div class="sc-card-title" style="font-size:1.05rem; color:#fde68a">Rarest-First Heuristic</div>
+    <ul class="mt-2" style="font-size:0.88rem; line-height:1.55; color:#d5e0ee; padding-left:1.1rem">
+      <li>Prioritize pieces on the fewest peers</li>
+      <li>Prevents rare-piece bottlenecks if that peer disconnects</li>
+      <li>Rapidly spreads rare chunks across the swarm</li>
+    </ul>
+  </div>
+</div>
+
+<svg viewBox="0 0 920 145" class="sc-svg mt-3" style="height:130px">
+  <g class="sc-in" style="--d:.08s">
+    <text x="60" y="28" fill="#93a6bd" style="font-size:12px" font-weight="700">Piece availability</text>
+    <rect x="60" y="50" width="140" height="50" rx="10" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="2" />
+    <text x="130" y="80" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">Common</text>
+    <text x="130" y="125" text-anchor="middle" fill="#93a6bd" style="font-size:11px">many copies</text>
+  </g>
+  <g class="sc-in" style="--d:.16s">
+    <rect x="260" y="50" width="140" height="50" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.6" />
+    <text x="330" y="80" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">Common</text>
+  </g>
+  <g class="sc-in" style="--d:.24s">
+    <rect x="460" y="50" width="140" height="50" rx="10" fill="rgba(251,113,133,0.18)" stroke="#fb7185" stroke-width="2.2" />
+    <text x="530" y="80" text-anchor="middle" fill="#fda4af" style="font-size:14px" font-weight="800">RARE</text>
+    <text x="530" y="125" text-anchor="middle" fill="#fb7185" style="font-size:11px" font-weight="700">priority target</text>
+  </g>
+  <g class="sc-in" style="--d:.32s">
+    <ScArrow :x1="620" :y1="75" :x2="700" :y2="75" color="#f4c14a" :width="2.2" />
+    <circle cx="740" cy="55" r="14" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc" />
+    <circle cx="780" cy="85" r="14" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc" />
+    <circle cx="820" cy="55" r="14" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc" />
+    <text x="780" y="125" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">many leechers race for it</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+در شبکه تورنت دو اصطلاح پایه‌ای داریم: ⁨Seeder⁩ به کاربری می‌گویند که ۱۰۰ درصد فایل را دارد و فقط در حال سید کردن یا آپلود است؛ و ⁨Leecher⁩ کاربری است که هنوز در حال دانلود بخش‌هایی از فایل است.
+
+یکی از هوشمندانه‌ترین استراتژی‌های بیت‌تورنت، الگوریتم ⁨Rarest-First⁩ است. کلاینت‌ها به جای دانلود ترتیبی، ابتدا سراغ نادرترین قطعات موجود در کل ⁨Swarm⁩ می‌روند تا اگر تنها کاربری که آن قطعه را دارد آفلاین شد، فایل روی دست بقیه گره‌ها ناقص نماند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Discovery
+---
+
+<div class="sc-kicker">Core Challenge</div>
+
+# The Core Challenge: Locating Data
+
+<div class="sc-lead"><b>The question:</b> How does a peer locate which other peers hold the requested file?</div>
+
+<div class="grid grid-cols-3 gap-4 mt-3">
+  <div class="sc-card" style="padding:1rem; text-align:center">
+    <svg viewBox="0 0 200 100" class="sc-svg" style="height:90px">
+      <circle cx="100" cy="35" r="18" fill="rgba(251,113,133,0.18)" stroke="#fb7185" stroke-width="2" />
+      <text x="100" y="40" text-anchor="middle" fill="#fecaca" style="font-size:10px" font-weight="700">Index</text>
+      <circle cx="45" cy="85" r="10" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
+      <circle cx="100" cy="85" r="10" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
+      <circle cx="155" cy="85" r="10" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
+      <line x1="100" y1="53" x2="50" y2="76" stroke="#fb7185" stroke-width="1.3" opacity="0.7" />
+      <line x1="100" y1="53" x2="100" y2="75" stroke="#fb7185" stroke-width="1.3" opacity="0.7" />
+      <line x1="100" y1="53" x2="150" y2="76" stroke="#fb7185" stroke-width="1.3" opacity="0.7" />
+    </svg>
+    <div class="sc-card-title mt-1" style="font-size:1rem; color:#fda4af">1 · Centralized Index</div>
+    <div class="sc-card-sub mt-1" style="font-size:0.82rem">Napster · central directory</div>
+  </div>
+  <div class="sc-card" style="padding:1rem; text-align:center">
+    <svg viewBox="0 0 200 100" class="sc-svg" style="height:90px">
+      <circle cx="100" cy="50" r="12" fill="rgba(244,193,74,0.2)" stroke="#f4c14a" stroke-width="2" />
+      <circle cx="40" cy="30" r="10" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
+      <circle cx="160" cy="30" r="10" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
+      <circle cx="40" cy="80" r="10" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
+      <circle cx="160" cy="80" r="10" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
+      <line x1="100" y1="50" x2="50" y2="35" stroke="#f4c14a" stroke-width="1.3" />
+      <line x1="100" y1="50" x2="150" y2="35" stroke="#f4c14a" stroke-width="1.3" />
+      <line x1="100" y1="50" x2="50" y2="75" stroke="#f4c14a" stroke-width="1.3" />
+      <line x1="100" y1="50" x2="150" y2="75" stroke="#f4c14a" stroke-width="1.3" />
+    </svg>
+    <div class="sc-card-title mt-1" style="font-size:1rem; color:#fde68a">2 · Query Flooding</div>
+    <div class="sc-card-sub mt-1" style="font-size:0.82rem">Early Gnutella · TTL broadcast</div>
+  </div>
+  <div class="sc-card good" style="padding:1rem; text-align:center">
+    <svg viewBox="0 0 200 100" class="sc-svg" style="height:90px">
+      <circle cx="100" cy="50" r="38" fill="none" stroke="#5eead4" stroke-width="1.6" stroke-dasharray="4 4" />
+      <circle cx="100" cy="18" r="8" fill="rgba(94,234,212,0.2)" stroke="#5eead4" />
+      <circle cx="140" cy="40" r="8" fill="rgba(94,234,212,0.2)" stroke="#5eead4" />
+      <circle cx="130" cy="78" r="8" fill="rgba(94,234,212,0.2)" stroke="#5eead4" />
+      <circle cx="70" cy="78" r="8" fill="rgba(94,234,212,0.2)" stroke="#5eead4" />
+      <circle cx="60" cy="40" r="8" fill="rgba(94,234,212,0.2)" stroke="#5eead4" />
+      <text x="100" y="54" text-anchor="middle" fill="#99f6e4" style="font-size:11px" font-weight="800">DHT</text>
+    </svg>
+    <div class="sc-card-title mt-1" style="font-size:1rem; color:#99f6e4">3 · Distributed Hash Tables</div>
+    <div class="sc-card-sub mt-1" style="font-size:0.82rem">Kademlia · structured routing</div>
+  </div>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+مهم‌ترین چالش در هر شبکه همتا‌به‌همتا پیدا کردن داده‌هاست. در مدل ⁨Client-Server⁩ می‌دانیم فایل روی کدام دامنه یا سرور است؛ اما در شبکه‌ای متشکل از میلیون‌ها کاربر که مدام وصل و قطع می‌شوند، چگونه بفهمیم چه کسی قطعه مورد نیاز ما را دارد؟
+
+در طول تاریخ شبکه‌های ⁨P2P⁩، سه معماری عمده برای این کار تکامل پیدا کرده که به ترتیب به سراغ آن‌ها می‌رویم: ایندکس مرکزی، سیل پرس‌وجو، و جدول درهم‌سازی توزیع‌شده.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Napster
+---
+
+<div class="sc-kicker">Discovery · Approach 1</div>
+
+# Approach 1: Centralized Index (Napster)
+
+<div class="sc-lead"><b>Fast lookups</b> · but discovery stays centralized</div>
+
+<svg viewBox="0 0 920 220" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.06s">
+    <ScGlyph kind="user" :x="80" :y="110" :scale="0.7" label="Peer A" :labelSize="12" />
+    <ScGlyph kind="app" :x="320" :y="60" :scale="0.75" label="Central Index" :labelSize="12" state="hot" />
+    <ScGlyph kind="user" :x="560" :y="160" :scale="0.65" label="Peer B" :labelSize="12" />
+    <ScGlyph kind="user" :x="720" :y="80" :scale="0.65" label="Peer D" :labelSize="12" />
+    <ScArrow :x1="120" :y1="100" :x2="280" :y2="65" color="#7dd3fc" :width="2" flow label="1 · query" :ly="-14" :labelSize="11" />
+    <ScArrow :x1="360" :y1="70" :x2="500" :y2="70" color="#f4c14a" :width="1.8" label="IPs" :ly="-12" :labelSize="11" />
+    <text x="430" y="55" fill="#fde68a" style="font-size:11px">B, D</text>
+  </g>
+  <g class="sc-in" style="--d:.18s">
+    <ScArrow :x1="120" :y1="125" :x2="520" :y2="155" color="#5eead4" :width="2.2" flow label="2 · direct P2P transfer" :ly="16" :labelSize="12" />
+  </g>
+</svg>
+
+<div class="grid grid-cols-2 gap-4 mt-2">
+  <div class="sc-card" style="padding:0.75rem 1rem">
+    <div class="sc-card-title" style="font-size:0.95rem; color:#bae6fd">Mechanism</div>
+    <div class="sc-card-sub mt-1" style="font-size:0.85rem; line-height:1.45">Peers register files → client queries index → server returns peer IPs → transfer is direct P2P</div>
+  </div>
+  <div class="sc-card bad" style="padding:0.75rem 1rem">
+    <div class="sc-card-title" style="font-size:0.95rem; color:#fda4af">Critical Weakness · SPOF</div>
+    <div class="sc-card-sub mt-1" style="font-size:0.85rem; line-height:1.45">Discovery is centralized · vulnerable to outages and legal shutdowns (Napster, 2001)</div>
+  </div>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+رویکرد اول که توسط ⁨Napster⁩ در سال ۱۹۹۹ پیاده شد، ایندکس مرکزی بود. فایل‌ها روی سیستم خود کاربران باقی می‌ماندند، اما لیستی از اینکه چه کسی چه آهنگی دارد روی سرور مرکزی ناپستر ثبت می‌شد.
+
+جستجو روی سرور مرکزی انجام می‌شد اما انتقال فایل مستقیم بین دو کاربر صورت می‌گرفت. نقطه ضعف مرگبار این سیستم، ⁨Single Point of Failure⁩ بودن سرور مرکزی بود؛ با بسته شدن سرورهای مرکزی به دلایل حقوقی، کل شبکه از کار افتاد.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Gnutella
+---
+
+<div class="sc-kicker">Discovery · Approach 2</div>
+
+# Approach 2: Query Flooding (Early Gnutella)
+
+<div class="sc-lead"><b>Pure decentralization</b> · neighbors forward queries with TTL limits</div>
+
+<svg viewBox="0 0 920 250" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.06s">
+    <circle cx="100" cy="125" r="22" fill="rgba(244,193,74,0.2)" stroke="#f4c14a" stroke-width="2.2" />
+    <text x="100" y="130" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">You</text>
+  </g>
+  <g v-click class="sc-in" style="--d:.06s">
+    <circle cx="280" cy="55" r="18" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc" />
+    <circle cx="280" cy="125" r="18" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc" />
+    <circle cx="280" cy="195" r="18" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc" />
+    <line x1="122" y1="115" x2="262" y2="60" stroke="#f4c14a" stroke-width="1.8" />
+    <line x1="122" y1="125" x2="262" y2="125" stroke="#f4c14a" stroke-width="1.8" />
+    <line x1="122" y1="135" x2="262" y2="190" stroke="#f4c14a" stroke-width="1.8" />
+    <text x="190" y="40" fill="#fde68a" style="font-size:12px" font-weight="700">TTL = 3</text>
+  </g>
+  <g v-click class="sc-in" style="--d:.06s">
+    <circle cx="460" cy="30" r="14" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" />
+    <circle cx="460" cy="70" r="14" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" />
+    <circle cx="460" cy="105" r="14" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" />
+    <circle cx="460" cy="145" r="14" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" />
+    <circle cx="460" cy="180" r="14" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" />
+    <circle cx="460" cy="220" r="14" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" />
+    <line x1="298" y1="55" x2="446" y2="35" stroke="#7dd3fc" stroke-width="1.4" opacity="0.8" />
+    <line x1="298" y1="55" x2="446" y2="70" stroke="#7dd3fc" stroke-width="1.4" opacity="0.8" />
+    <line x1="298" y1="125" x2="446" y2="110" stroke="#7dd3fc" stroke-width="1.4" opacity="0.8" />
+    <line x1="298" y1="125" x2="446" y2="145" stroke="#7dd3fc" stroke-width="1.4" opacity="0.8" />
+    <line x1="298" y1="195" x2="446" y2="185" stroke="#7dd3fc" stroke-width="1.4" opacity="0.8" />
+    <line x1="298" y1="195" x2="446" y2="215" stroke="#7dd3fc" stroke-width="1.4" opacity="0.8" />
+    <text x="370" y="18" fill="#bae6fd" style="font-size:12px" font-weight="700">TTL = 2</text>
+  </g>
+  <g v-click class="sc-in" style="--d:.08s">
+    <rect x="560" y="70" width="320" height="110" rx="14" fill="rgba(251,113,133,0.10)" stroke="#fb7185" stroke-width="1.8" />
+    <text x="720" y="105" text-anchor="middle" fill="#fda4af" style="font-size:14px" font-weight="800">Message storm</text>
+    <text x="720" y="130" text-anchor="middle" fill="#d5e0ee" style="font-size:12px">5 neighbors × TTL=7 → tens of thousands</text>
+    <text x="720" y="155" text-anchor="middle" fill="#93a6bd" style="font-size:12px">Rare files beyond TTL radius: never found</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+رویکرد دوم که در نسل‌های اولیه ⁨Gnutella⁩ استفاده شد، ⁨Query Flooding⁩ بود. در اینجا سرور مرکزی حذف شد. وقتی شما فایلی را سرچ می‌کردید، درخواست به چند همسایه مستقیم شما فرستاده می‌شد و آن‌ها هم پیام را به همسایه‌های خود فوروارد می‌کردند.
+
+برای جلوگیری از لوپ بی‌پایان، مقداری به نام ⁨TTL⁩ قرار داده شد؛ هر پرش یک واحد کم می‌شود و وقتی به صفر برسد پیام می‌میرد. اشکال این رویکرد طوفان پیام‌ها و هدررفت شدید پهنای باند بود، و اگر فایلی نادر خارج از محدوده ⁨TTL⁩ قرار داشت، هرگز پیدا نمی‌شد.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: DHT
+---
+
+<div class="sc-kicker">Discovery · Approach 3</div>
+
+# Approach 3: Distributed Hash Tables (DHT)
+
+<div class="sc-lead"><b>Distributed key-value store</b> partitioned across participating peers</div>
+
+<div class="grid grid-cols-2 gap-4 mt-2">
+  <div class="sc-card" style="padding:0.9rem 1rem">
+    <div class="sc-card-title" style="font-size:1.05rem; color:#bae6fd">Addressing Scheme</div>
+    <ul class="mt-2" style="font-size:0.9rem; line-height:1.55; color:#d5e0ee; padding-left:1.1rem">
+      <li>Every peer receives a unique Node ID</li>
+      <li>Every file/resource gets a cryptographic hash ID</li>
+    </ul>
+    <div class="mt-3" style="font-family:var(--slidev-font-mono); font-size:0.82rem; color:#99f6e4; background:rgba(7,16,24,0.65); padding:0.7rem; border-radius:10px">
+      File Hash → List of Peer IPs
+    </div>
+  </div>
+  <div>
+    <div class="sc-card good" style="padding:0.85rem 1rem; margin-bottom:0.7rem">
+      <div class="sc-card-title" style="font-size:1rem; color:#a7f3d0">What is stored?</div>
+      <div class="sc-card-sub mt-1" style="font-size:0.88rem">Pointer records — not the 4 GB file itself</div>
+    </div>
+    <div class="sc-card" style="padding:0.85rem 1rem; border-color:rgba(244,193,74,0.4)">
+      <div class="sc-card-title" style="font-size:1rem; color:#fde68a">Lookup cost</div>
+      <div class="sc-card-sub mt-1" style="font-size:0.88rem">Converges in $O(\log_2 n)$ steps</div>
+    </div>
+  </div>
+</div>
+
+<svg viewBox="0 0 920 120" class="sc-svg mt-3" style="height:105px">
+  <g class="sc-in" style="--d:.1s">
+    <circle cx="460" cy="60" r="48" fill="none" stroke="#5eead4" stroke-width="1.8" stroke-dasharray="5 4" />
+    <circle cx="460" cy="20" r="10" fill="rgba(94,234,212,0.2)" stroke="#5eead4" />
+    <circle cx="510" cy="45" r="10" fill="rgba(244,193,74,0.25)" stroke="#f4c14a" />
+    <circle cx="500" cy="90" r="10" fill="rgba(94,234,212,0.2)" stroke="#5eead4" />
+    <circle cx="420" cy="90" r="10" fill="rgba(94,234,212,0.2)" stroke="#5eead4" />
+    <circle cx="410" cy="45" r="10" fill="rgba(94,234,212,0.2)" stroke="#5eead4" />
+    <text x="560" y="50" fill="#fde68a" style="font-size:12px" font-weight="700">key owner</text>
+    <text x="200" y="55" fill="#93a6bd" style="font-size:13px">Key space maps file hashes → responsible nodes</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+رویکرد سوم و مدرن‌ترین روش، جدول درهم‌سازی توزیع‌شده یا ⁨DHT⁩ است. ⁨DHT⁩ را مثل یک ⁨Hash Map⁩ در نظر بگیرید که داده‌هایش روی میلیون‌ها کامپیوتر پخش شده است. هر فایل و هر گره شناسه منحصربه‌فردی دارند.
+
+نکته کلیدی این است که ⁨DHT⁩ معمولاً خود فایل حجیم را نگه نمی‌دارد، بلکه یک رکورد کوچک متادیتا را ذخیره می‌کند که نشان می‌دهد چه گره‌هایی آن فایل را در اختیار دارند. هزینه جستجو در این ساختار لگاریتمی است—حدود $O(\log_2 n)$ گام.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Routing
+---
+
+<div class="sc-kicker">DHT Routing</div>
+
+# DHT Routing Mechanics: Logarithmic Hops
+
+<div class="sc-lead">Kademlia &amp; Chord · each hop halves remaining distance</div>
+
+<svg viewBox="0 0 920 155" class="sc-svg mt-1" style="height:140px">
+  <g v-click class="sc-in" style="--d:.05s">
+    <rect x="20" y="40" width="150" height="70" rx="12" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
+    <text x="95" y="70" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">1 · Start</text>
+    <text x="95" y="92" text-anchor="middle" fill="#93a6bd" style="font-size:11px">key 0x8F3A…</text>
+  </g>
+  <g v-click class="sc-in" style="--d:.05s">
+    <ScArrow :x1="180" :y1="75" :x2="230" :y2="75" color="#f4c14a" :width="2" />
+    <rect x="240" y="40" width="170" height="70" rx="12" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" />
+    <text x="325" y="70" text-anchor="middle" fill="#c7d2fe" style="font-size:13px" font-weight="800">2 · Ask peers</text>
+    <text x="325" y="92" text-anchor="middle" fill="#93a6bd" style="font-size:11px">who is closest?</text>
+  </g>
+  <g v-click class="sc-in" style="--d:.05s">
+    <ScArrow :x1="420" :y1="75" :x2="470" :y2="75" color="#f4c14a" :width="2" />
+    <rect x="480" y="40" width="170" height="70" rx="12" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
+    <text x="565" y="70" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">3 · Halve distance</text>
+    <text x="565" y="92" text-anchor="middle" fill="#93a6bd" style="font-size:11px">like binary search</text>
+  </g>
+  <g v-click class="sc-in" style="--d:.05s">
+    <ScArrow :x1="660" :y1="75" :x2="710" :y2="75" color="#f4c14a" :width="2" />
+    <rect x="720" y="40" width="180" height="70" rx="12" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
+    <text x="810" y="70" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">4 · Closest peers</text>
+    <text x="810" y="92" text-anchor="middle" fill="#93a6bd" style="font-size:11px">pointer list found</text>
+  </g>
+</svg>
+
+<table class="sc-table mt-2" style="font-size:0.88rem">
+  <thead>
+    <tr>
+      <th>Network size</th>
+      <th>Approx. lookup steps</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1,000 peers</td>
+      <td>~10 steps</td>
+    </tr>
+    <tr>
+      <td>1,000,000 peers</td>
+      <td>~20 steps</td>
+    </tr>
+    <tr>
+      <td>1,000,000,000 peers</td>
+      <td>~30 steps</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="mt-2 text-center text-sm muted">Distance metric (Kademlia): bitwise XOR ⊕</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+فرآیند جستجو در ⁨DHT⁩ بسیار کارآمد است. کلاینت هش فایل را می‌داند و از نزدیک‌ترین گره‌هایی که می‌شناسد می‌پرسد: «کدام گره‌ها به این شناسه نزدیک‌ترند؟». هر گام مانند یک جستجوی دودویی فاصله تا هدف را نصف می‌کند.
+
+در الگوریتم ⁨Kademlia⁩ فاصله منطقی با استفاده از عملگر بیتی ⁨XOR⁩ محاسبه می‌شود. جدول مقیاس‌پذیری خیره‌کننده است: حتی در شبکه‌ای با یک میلیون کاربر، پیدا کردن منبع فایل تنها حدود ۲۰ گام شبکه زمان می‌برد؛ با یک میلیارد گره حدود ۳۰ گام.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Bootstrap
+---
+
+<div class="sc-kicker">Joining the Network</div>
+
+# Joining the Network: Bootstrapping
+
+<div class="sc-lead"><b>Cold start:</b> a new peer cannot run DHT lookups without knowing at least one active peer</div>
+
+<svg viewBox="0 0 920 220" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <ScGlyph kind="user" :x="100" :y="110" :scale="0.75" label="New peer" :labelSize="13" />
+    <ScGlyph kind="app" :x="380" :y="110" :scale="0.8" label="Bootstrap node" :labelSize="13" />
+    <ScArrow :x1="145" :y1="110" :x2="335" :y2="110" color="#7dd3fc" :width="2.2" flow label="1 · greet" :ly="-14" :labelSize="12" />
+    <ScArrow :x1="335" :y1="125" :x2="160" :y2="125" color="#f4c14a" :width="2" label="2 · peer list" :ly="16" :labelSize="12" />
+  </g>
+  <g class="sc-in" style="--d:.2s">
+    <circle cx="620" cy="60" r="16" fill="rgba(94,234,212,0.18)" stroke="#5eead4" />
+    <circle cx="700" cy="90" r="16" fill="rgba(94,234,212,0.18)" stroke="#5eead4" />
+    <circle cx="640" cy="150" r="16" fill="rgba(94,234,212,0.18)" stroke="#5eead4" />
+    <circle cx="750" cy="160" r="16" fill="rgba(94,234,212,0.18)" stroke="#5eead4" />
+    <circle cx="780" cy="70" r="16" fill="rgba(94,234,212,0.18)" stroke="#5eead4" />
+    <line x1="630" y1="70" x2="685" y2="85" stroke="#5eead4" stroke-width="1.3" opacity="0.7" />
+    <line x1="700" y1="105" x2="650" y2="140" stroke="#5eead4" stroke-width="1.3" opacity="0.7" />
+    <line x1="715" y1="100" x2="740" y2="150" stroke="#5eead4" stroke-width="1.3" opacity="0.7" />
+    <line x1="710" y1="85" x2="765" y2="75" stroke="#5eead4" stroke-width="1.3" opacity="0.7" />
+    <ScArrow :x1="430" :y1="100" :x2="590" :y2="90" color="#5eead4" :width="2" label="3 · join mesh" :ly="-12" :labelSize="12" />
+    <text x="700" y="210" text-anchor="middle" fill="#93a6bd" style="font-size:12px">Then disconnect from bootstrap · cache peers on disk</text>
+  </g>
+</svg>
+
+<div class="mt-2 sc-card" style="padding:0.7rem 1.1rem; text-align:center">
+  <div style="font-size:0.92rem; color:#d5e0ee">Hardcoded / well-known <b style="color:#99f6e4">Bootstrap Nodes</b> · used only for initial discovery</div>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+یک چالش عملیاتی در شبکه‌های توزیع‌شده مسئله ⁨Bootstrapping⁩ است: گره‌ای که به تازگی روشن شده و هیچ گره فعالی را در دنیا نمی‌شناسد، چطور باید وارد شبکه شود؟
+
+راه‌حل استفاده از گره‌های ⁨Bootstrap⁩ است. این‌ها سرورها یا آدرس‌های شناخته‌شده‌ای هستند که گره تازه‌وارد فقط برای اولین بار به آنها وصل می‌شود، لیست اولیه‌ای از همسایگان فعال را می‌گیرد و وارد شبکه می‌شود. دفعات بعد، گره این لیست را روی دیسک ذخیره کرده و دیگر نیازی به گره بوتاسترپ ندارد.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Churn
+---
+
+<div class="sc-kicker">Resilience</div>
+
+# Managing Churn: Peers Come and Go
+
+<div class="sc-lead"><b>Churn:</b> rapid, continuous joining and leaving of uncommitted consumer devices</div>
+
+<div class="grid grid-cols-3 gap-3 mt-2">
+  <div class="sc-card" style="padding:0.85rem 1rem">
+    <div class="sc-chip teal" style="font-size:0.68rem; padding:0.1rem 0.5rem">1</div>
+    <div class="sc-card-title mt-2" style="font-size:1rem; color:#99f6e4">Multi-Node Replication</div>
+    <div class="sc-card-sub mt-1" style="font-size:0.85rem">Store DHT records on $k$ closest nodes · typically $k \approx 20$ in Kademlia</div>
+  </div>
+  <div class="sc-card" style="padding:0.85rem 1rem">
+    <div class="sc-chip gold" style="font-size:0.68rem; padding:0.1rem 0.5rem">2</div>
+    <div class="sc-card-title mt-2" style="font-size:1rem; color:#fde68a">Active Health Checks</div>
+    <div class="sc-card-sub mt-1" style="font-size:0.85rem">Ping contacts regularly · evict unresponsive nodes from routing tables</div>
+  </div>
+  <div class="sc-card" style="padding:0.85rem 1rem">
+    <div class="sc-chip" style="font-size:0.68rem; padding:0.1rem 0.5rem; border-color:rgba(165,180,252,0.5); color:#c7d2fe">3</div>
+    <div class="sc-card-title mt-2" style="font-size:1rem; color:#c7d2fe">Periodic Republishing</div>
+    <div class="sc-card-sub mt-1" style="font-size:0.85rem">Refresh and re-replicate records to replace lost peers</div>
+  </div>
+</div>
+
+<svg viewBox="0 0 920 160" class="sc-svg mt-3" style="height:140px">
+  <g class="sc-in" style="--d:.08s">
+    <text x="80" y="30" fill="#93a6bd" style="font-size:12px" font-weight="700">~20 replica nodes hold a record</text>
+    <circle cx="60" cy="90" r="16" fill="rgba(94,234,212,0.18)" stroke="#5eead4" />
+    <circle cx="110" cy="90" r="16" fill="rgba(94,234,212,0.18)" stroke="#5eead4" />
+    <circle cx="160" cy="90" r="16" fill="rgba(94,234,212,0.18)" stroke="#5eead4" />
+    <circle cx="210" cy="90" r="16" fill="rgba(251,113,133,0.2)" stroke="#fb7185" stroke-dasharray="4 3" />
+    <text x="210" y="94" text-anchor="middle" fill="#fda4af" style="font-size:10px" font-weight="700">↓</text>
+    <circle cx="260" cy="90" r="16" fill="rgba(94,234,212,0.18)" stroke="#5eead4" />
+    <circle cx="310" cy="90" r="16" fill="rgba(94,234,212,0.18)" stroke="#5eead4" />
+    <text x="210" y="130" text-anchor="middle" fill="#fb7185" style="font-size:11px">one drops off</text>
+  </g>
+  <g class="sc-in" style="--d:.18s">
+    <ScArrow :x1="360" :y1="90" :x2="480" :y2="90" color="#f4c14a" :width="2.2" />
+    <rect x="500" y="50" width="360" height="80" rx="14" fill="rgba(244,193,74,0.10)" stroke="#f4c14a" />
+    <text x="680" y="85" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">Republish → fill replacement</text>
+    <text x="680" y="108" text-anchor="middle" fill="#93a6bd" style="font-size:12px">record stays reachable despite churn</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+یکی از تفاوت‌های بزرگ ⁨P2P⁩ با دیتاسنترهای ابری پدیده‌ای به نام ⁨Churn⁩ است. کاربران لپ‌تاپ خود را می‌بندند، اینترنت‌شان قطع می‌شود یا برنامه را می‌بندند. اگر رکوردی فقط روی یک گره ذخیره شده باشد، با خروج آن کاربر داده موقتاً از دست می‌رود.
+
+برای حل این مشکل، در ساختارهایی مثل ⁨Kademlia⁩ رکوردها روی حدود ۲۰ گره که نزدیک‌ترین شناسه را دارند تکثیر (⁨Replicate⁩) می‌شوند و سیستم با بررسی‌های دوره‌ای سلامت، رکوردهای از دست رفته را مجدداً منتشر می‌کند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Incentives
+---
+
+<div class="sc-kicker">Game Theory</div>
+
+# Game Theory &amp; Incentives: Combating Free Riders
+
+<div class="sc-lead"><b>Threat:</b> users who download aggressively but disable uploading</div>
+
+<div class="grid grid-cols-3 gap-3 mt-2">
+  <div class="sc-card" style="padding:0.9rem 1rem">
+    <div class="sc-card-title" style="font-size:1.05rem; color:#bae6fd">Tit-for-Tat</div>
+    <div class="sc-card-sub mt-2" style="font-size:0.88rem; line-height:1.45">Prioritize uploading to peers that provide the highest download rates in return</div>
+  </div>
+  <div class="sc-card bad" style="padding:0.9rem 1rem">
+    <div class="sc-card-title" style="font-size:1.05rem; color:#fda4af">Choking</div>
+    <div class="sc-card-sub mt-2" style="font-size:0.88rem; line-height:1.45">Peers that refuse to upload are choked — throttled or halted</div>
+  </div>
+  <div class="sc-card good" style="padding:0.9rem 1rem">
+    <div class="sc-card-title" style="font-size:1.05rem; color:#a7f3d0">Optimistic Unchoking</div>
+    <div class="sc-card-sub mt-2" style="font-size:0.88rem; line-height:1.45">Periodically gift bandwidth to random newcomers so they can acquire first chunks and begin trading</div>
+  </div>
+</div>
+
+<svg viewBox="0 0 920 150" class="sc-svg mt-3" style="height:135px">
+  <g class="sc-in" style="--d:.08s">
+    <rect x="40" y="30" width="380" height="100" rx="14" fill="rgba(52,211,153,0.10)" stroke="#34d399" />
+    <text x="230" y="70" text-anchor="middle" fill="#a7f3d0" style="font-size:15px" font-weight="800">Cooperative peer</text>
+    <text x="230" y="98" text-anchor="middle" fill="#d5e0ee" style="font-size:13px">uploads ↔ downloads · rewarded</text>
+  </g>
+  <g class="sc-in" style="--d:.16s">
+    <rect x="500" y="30" width="380" height="100" rx="14" fill="rgba(251,113,133,0.10)" stroke="#fb7185" />
+    <text x="690" y="70" text-anchor="middle" fill="#fda4af" style="font-size:15px" font-weight="800">Free rider</text>
+    <text x="690" y="98" text-anchor="middle" fill="#d5e0ee" style="font-size:13px">download only · choked</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+در شبکه‌های اشتراکی پدیده‌ای داریم به نام ⁨Free Riding⁩؛ کاربرانی که فقط دانلود می‌کنند و آپلود را صفر می‌کنند. اگر همه این کار را بکنند شبکه از پا درمی‌آید.
+
+بیت‌تورنت این مشکل را با استراتژی مبتنی بر نظریه بازی‌ها یعنی ⁨Tit-for-Tat⁩ حل کرده است: کلاینت شما بیشتر پهنای باند آپلودش را به گره‌هایی می‌دهد که بیشترین دانلود را به شما می‌دهند. اگر کسی آپلود نکند ⁨Choke⁩ می‌شود. همچنین مکانیزمی به نام ⁨Optimistic Unchoking⁩ وجود دارد تا به کاربران تازه‌وارد فرصت دهد اولین قطعه خود را دریافت کنند و بتوانند وارد بازی تبادل شوند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Security
+---
+
+<div class="sc-kicker">Security &amp; Trust</div>
+
+# Security and Trust in Untrusted Networks
+
+<div class="grid grid-cols-2 gap-3 mt-2">
+  <div class="sc-card" style="padding:0.8rem 1rem">
+    <div class="sc-card-title" style="font-size:0.98rem; color:#a7f3d0">Corrupted Data</div>
+    <div class="sc-card-sub mt-1" style="font-size:0.85rem">Malicious peers deliver altered bytes → defended by strict cryptographic chunk hashes</div>
+  </div>
+  <div class="sc-card" style="padding:0.8rem 1rem; border-color:rgba(244,193,74,0.4)">
+    <div class="sc-card-title" style="font-size:0.98rem; color:#fde68a">Authenticity Gap</div>
+    <div class="sc-card-sub mt-1" style="font-size:0.85rem">Hashes prove chunk matches torrent metadata — not that the author was genuine → need signatures</div>
+  </div>
+  <div class="sc-card bad" style="padding:0.8rem 1rem">
+    <div class="sc-card-title" style="font-size:0.98rem; color:#fda4af">Sybil Attack</div>
+    <div class="sc-card-sub mt-1" style="font-size:0.85rem">Thousands of fake identities surround DHT keys → IP limiting, PoW/stake, reputation</div>
+  </div>
+  <div class="sc-card" style="padding:0.8rem 1rem; border-color:rgba(165,180,252,0.45)">
+    <div class="sc-card-title" style="font-size:0.98rem; color:#c7d2fe">Privacy Vulnerability</div>
+    <div class="sc-card-sub mt-1" style="font-size:0.85rem">Public peer IPs exposed to the swarm → VPNs or overlay relays</div>
+  </div>
+</div>
+
+<svg viewBox="0 0 920 130" class="sc-svg mt-3" style="height:115px">
+  <g class="sc-in" style="--d:.1s">
+    <circle cx="200" cy="65" r="22" fill="rgba(244,193,74,0.2)" stroke="#f4c14a" stroke-width="2" />
+    <text x="200" y="70" text-anchor="middle" fill="#fde68a" style="font-size:11px" font-weight="800">Key</text>
+    <circle cx="140" cy="30" r="12" fill="rgba(251,113,133,0.2)" stroke="#fb7185" />
+    <circle cx="260" cy="30" r="12" fill="rgba(251,113,133,0.2)" stroke="#fb7185" />
+    <circle cx="130" cy="90" r="12" fill="rgba(251,113,133,0.2)" stroke="#fb7185" />
+    <circle cx="270" cy="90" r="12" fill="rgba(251,113,133,0.2)" stroke="#fb7185" />
+    <circle cx="160" cy="110" r="12" fill="rgba(251,113,133,0.2)" stroke="#fb7185" />
+    <circle cx="240" cy="110" r="12" fill="rgba(251,113,133,0.2)" stroke="#fb7185" />
+    <text x="200" y="20" text-anchor="middle" fill="#fda4af" style="font-size:12px" font-weight="700">Sybil flood around a key</text>
+  </g>
+  <g class="sc-in" style="--d:.18s">
+    <rect x="400" y="25" width="200" height="80" rx="12" fill="rgba(52,211,153,0.10)" stroke="#34d399" />
+    <text x="500" y="60" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">Hash verify</text>
+    <text x="500" y="82" text-anchor="middle" fill="#93a6bd" style="font-size:11px">integrity ✓ · authorship ✗</text>
+  </g>
+  <g class="sc-in" style="--d:.26s">
+    <rect x="660" y="25" width="220" height="80" rx="12" fill="rgba(165,180,252,0.10)" stroke="#a5b4fc" />
+    <text x="770" y="60" text-anchor="middle" fill="#c7d2fe" style="font-size:13px" font-weight="800">IP exposure</text>
+    <text x="770" y="82" text-anchor="middle" fill="#93a6bd" style="font-size:11px">visible to all swarm peers</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+امنیت در محیطی که با صدها گره غریبه در ارتباطید یک چالش اساسی است. هش‌های کریپتوگرافیک تضمین می‌کنند که بایت‌های دانلود شده دقیقاً مطابق متادیتا باشند و داده خراب وارد سیستم نشود. اما این فقط صحت متادیتا را ثابت می‌کند، نه مشروعیت ناشر را—برای آن به امضای دیجیتال نیاز است.
+
+خطر بزرگ‌تری به نام ⁨Sybil Attack⁩ وجود دارد که در آن یک مهاجم هزاران هویت جعلی می‌سازد تا کنترل بخشی از فضای آدرس‌دهی ⁨DHT⁩ را در دست بگیرد. همچنین، از آنجا که تبادل اطلاعات مستقیم است، آدرس ⁨IP⁩ عمومی شما برای سایر اعضای ⁨Swarm⁩ قابل مشاهده است.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: WebRTC
+---
+
+<div class="sc-kicker">Hybrid · Real-Time</div>
+
+# Hybrid P2P in Practice: WebRTC &amp; NAT Traversal
+
+<div class="sc-lead"><b>NAT/Firewall hurdle:</b> home routers block unprompted incoming connections</div>
+
+<svg viewBox="0 0 920 250" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.06s">
+    <ScGlyph kind="user" :x="80" :y="80" :scale="0.65" label="Alice" :labelSize="12" />
+    <ScGlyph kind="user" :x="80" :y="200" :scale="0.65" label="Bob" :labelSize="12" />
+  </g>
+  <g v-click class="sc-in" style="--d:.06s">
+    <rect x="250" y="55" width="140" height="50" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
+    <text x="320" y="85" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Signaling</text>
+    <ScArrow :x1="120" :y1="80" :x2="245" :y2="80" color="#f4c14a" :width="1.8" />
+    <ScArrow :x1="120" :y1="190" :x2="245" :y2="95" color="#f4c14a" :width="1.8" />
+  </g>
+  <g v-click class="sc-in" style="--d:.06s">
+    <rect x="250" y="145" width="140" height="50" rx="12" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
+    <text x="320" y="175" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">STUN</text>
+    <text x="420" y="175" fill="#93a6bd" style="font-size:11px">public IP:port</text>
+    <ScArrow :x1="120" :y1="95" :x2="245" :y2="160" color="#7dd3fc" :width="1.6" />
+  </g>
+  <g v-click class="sc-in" style="--d:.06s">
+    <rect x="520" y="100" width="160" height="70" rx="14" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="2" />
+    <text x="600" y="130" text-anchor="middle" fill="#99f6e4" style="font-size:14px" font-weight="800">ICE</text>
+    <text x="600" y="152" text-anchor="middle" fill="#93a6bd" style="font-size:11px">best direct path</text>
+    <ScArrow :x1="100" :y1="120" :x2="100" :y2="170" color="#5eead4" :width="2.4" flow />
+    <text x="145" y="148" fill="#5eead4" style="font-size:11px" font-weight="700">P2P media</text>
+  </g>
+  <g v-click class="sc-in" style="--d:.08s">
+    <rect x="740" y="100" width="150" height="70" rx="14" fill="rgba(251,113,133,0.12)" stroke="#fb7185" />
+    <text x="815" y="130" text-anchor="middle" fill="#fda4af" style="font-size:14px" font-weight="800">TURN</text>
+    <text x="815" y="152" text-anchor="middle" fill="#93a6bd" style="font-size:11px">relay fallback</text>
+    <ScArrow :x1="680" :y1="135" :x2="735" :y2="135" color="#fb7185" :width="1.8" />
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+در دنیای واقعی، اکثر سیستم‌ها هیبریدی هستند. یک نمونه عالی ⁨WebRTC⁩ برای تماس‌های صوتی و تصویری است. اتصال مستقیم کلاینت‌ها به خاطر فایروال‌ها و روترهای خانگی (⁨NAT⁩) که اتصالات ورودی ناشناس را مسدود می‌کنند دشوار است.
+
+⁨WebRTC⁩ از یک سرور سیگنالینگ مرکزی برای تبادل اطلاعات اولیه جلسه (⁨SDP⁩) استفاده می‌کند، سرور ⁨STUN⁩ به دستگاه شما می‌گوید آی‌پی و پورت عمومی‌تان چیست، پروتکل ⁨ICE⁩ کاندیداهای اتصال را می‌آزماید، و اگر اتصال مستقیم ممکن نشد، سرور رله ⁨TURN⁩ به عنوان بک‌آپ کل ترافیک را رله می‌کند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Cases
+---
+
+<div class="sc-kicker">Case Studies</div>
+
+# Real-World Case Studies
+
+<div class="grid grid-cols-2 gap-3 mt-2">
+  <div class="sc-card" style="padding:0.9rem 1rem">
+    <div class="sc-chip gold" style="font-size:0.68rem; padding:0.1rem 0.5rem">Data Centers</div>
+    <div class="sc-card-title mt-2" style="font-size:1.1rem; color:#fde68a">Twitter Murder</div>
+    <div class="sc-card-sub mt-1" style="font-size:0.88rem; line-height:1.45">Internal BitTorrent to blast multi-gigabyte software builds across tens of thousands of production servers in seconds</div>
+  </div>
+  <div class="sc-card" style="padding:0.9rem 1rem">
+    <div class="sc-chip teal" style="font-size:0.68rem; padding:0.1rem 0.5rem">Blockchain</div>
+    <div class="sc-card-title mt-2" style="font-size:1.1rem; color:#99f6e4">Bitcoin &amp; Ethereum</div>
+    <div class="sc-card-sub mt-1" style="font-size:0.88rem; line-height:1.45">Fully decentralized validation mesh · peers broadcast transactions and blocks with no central bank</div>
+  </div>
+  <div class="sc-card" style="padding:0.9rem 1rem">
+    <div class="sc-chip" style="font-size:0.68rem; padding:0.1rem 0.5rem; border-color:rgba(125,211,252,0.5); color:#bae6fd">Communications</div>
+    <div class="sc-card-title mt-2" style="font-size:1.1rem; color:#bae6fd">Early Skype</div>
+    <div class="sc-card-sub mt-1" style="font-size:0.88rem; line-height:1.45">Utilized supernodes for routing peer traffic</div>
+  </div>
+  <div class="sc-card" style="padding:0.9rem 1rem">
+    <div class="sc-chip good" style="font-size:0.68rem; padding:0.1rem 0.5rem">Media</div>
+    <div class="sc-card-title mt-2" style="font-size:1.1rem; color:#a7f3d0">Early Spotify</div>
+    <div class="sc-card-sub mt-1" style="font-size:0.88rem; line-height:1.45">Client P2P caching to minimize CDN streaming bills — before migrating to server CDNs</div>
+  </div>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+معماری ⁨P2P⁩ فقط مخصوص تورنت نیست. توییتر ابزاری متن‌باز به نام ⁨Murder⁩ توسعه داد که با پروتکل بیت‌تورنت، بیلدها و بسته‌های نرم‌افزاری چند گیگابایتی را ظرف چند ثانیه روی ده‌ها هزار سرور دیتاسنتر خود مستقر می‌کرد.
+
+در بلاک‌چین‌ها نظیر بیت‌کوین، کل شبکه تراکنش‌ها روی یک مش ⁨P2P⁩ توزیع و اعتبارسنجی می‌شود. حتی نسخه‌های اولیه اسکایپ و اسپاتیفای برای کاهش سرسام‌آور هزینه‌های ⁨CDN⁩ از ترافیک ⁨P2P⁩ کاربران استفاده می‌کردند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Hybrid Summary
+---
+
+<div class="sc-kicker">Hybrid Archetypes</div>
+
+# Centralized vs. Decentralized Components in Practice
+
+<table class="sc-table mt-2" style="font-size:0.82rem">
+  <thead>
+    <tr>
+      <th>System</th>
+      <th>Centralized Component</th>
+      <th>Peer-to-Peer Component</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Napster</td>
+      <td>Centralized search index server</td>
+      <td>Direct audio file transfer between peers</td>
+    </tr>
+    <tr>
+      <td>BitTorrent (with Trackers)</td>
+      <td>Central tracker coordinating peer list</td>
+      <td>Piece exchange and rarest-first swarm</td>
+    </tr>
+    <tr>
+      <td>WebRTC Video Calls</td>
+      <td>Central Signaling, STUN, &amp; TURN relay</td>
+      <td>Direct peer-to-peer audio and video streaming</td>
+    </tr>
+    <tr>
+      <td>Bitcoin Network</td>
+      <td>Static DNS seed addresses for bootstrapping</td>
+      <td>Peer-to-peer transaction broadcast and ledger validation</td>
+    </tr>
+  </tbody>
+</table>
+
+<!--
+<div dir="rtl" lang="fa">
+
+اگر به معماری‌های واقعی نگاه کنیم، خط‌کشی صفر و یکی وجود ندارد؛ موفق‌ترین سیستم‌ها هیبریدی هستند. در این جدول می‌بینید که ⁨Napster⁩، بیت‌تورنت، ⁨WebRTC⁩ و بیت‌کوین هر کدام کدام بخش‌ها—نظیر ایندکس، ترکر، سیگنالینگ یا بوتاسترپ—را متمرکز نگه داشته‌اند و کدام بخش‌ها—نظیر تبادل دیتای سنگین مدیا و بلاک‌ها—را به لایه ⁨P2P⁩ واگذار کرده‌اند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Decision
+---
+
+<div class="sc-kicker">Decision</div>
+
+# Architectural Decision: When to Adopt P2P
+
+<svg viewBox="0 0 920 300" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <rect x="30" y="20" width="420" height="260" rx="16" fill="rgba(52,211,153,0.10)" stroke="#34d399" stroke-width="1.8" />
+    <text x="240" y="55" text-anchor="middle" fill="#a7f3d0" style="font-size:16px" font-weight="800">Ideal Use Cases</text>
+    <text x="240" y="105" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">Mass distribution of identical massive files</text>
+    <text x="240" y="135" text-anchor="middle" fill="#93a6bd" style="font-size:12px">OS images · game patches · big data artifacts</text>
+    <text x="240" y="175" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">Direct real-time streaming (latency &amp; relay cost)</text>
+    <text x="240" y="215" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">Censorship resistance · zero SPOF</text>
+    <text x="240" y="250" text-anchor="middle" fill="#93a6bd" style="font-size:12px">P2P sweet spots</text>
+  </g>
+  <g class="sc-in" style="--d:.16s">
+    <rect x="480" y="20" width="410" height="260" rx="16" fill="rgba(251,113,133,0.08)" stroke="#fb7185" stroke-width="1.8" />
+    <text x="685" y="55" text-anchor="middle" fill="#fda4af" style="font-size:16px" font-weight="800">Poor Fit</text>
+    <text x="685" y="105" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">Banking · E-commerce · ERP</text>
+    <text x="685" y="145" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">Strict ACID transactions</text>
+    <text x="685" y="180" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">Centralized access control required</text>
+    <text x="685" y="215" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">Guaranteed deletion / moderation</text>
+    <text x="685" y="250" text-anchor="middle" fill="#93a6bd" style="font-size:12px">Client-server domains</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+چه زمانی باید از معماری ⁨P2P⁩ استفاده کنیم؟ اگر در حال توزیع فایل‌های بسیار حجیم مثل آپدیت‌های بازی یا ایمیج‌های سیستم‌عامل برای میلیون‌ها کاربر هستید، یا ارتباط ریل‌تایم ویدیویی می‌خواهید، ⁨P2P⁩ فوق‌العاده است.
+
+اما برای نرم‌افزارهای تجاری، سیستم‌های مالی، خرید آنلاین و اپلیکیشن‌هایی که نیاز به تراکنش‌های ⁨ACID⁩، کنترل دسترسی سفت‌وسخت و امکان حذف تضمینی اطلاعات دارند، معماری متمرکز ⁨Client-Server⁩ بسیار انتخاب عاقلانه‌تر و ساده‌تری است.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Takeaways
+---
+
+<div class="sc-kicker">Summary Checklist</div>
+
+# Key Takeaways: P2P Architecture
+
+<div class="grid grid-cols-2 gap-4 mt-2">
+  <div>
+    <div class="sc-card" style="padding:0.7rem 0.9rem; margin-bottom:0.55rem">
+      <div style="font-size:0.9rem; color:#d5e0ee"><span style="color:#fde68a; font-weight:700">1 ·</span> Inversion of Scale — every peer is consumer and producer</div>
+    </div>
+    <div class="sc-card" style="padding:0.7rem 0.9rem; margin-bottom:0.55rem">
+      <div style="font-size:0.9rem; color:#d5e0ee"><span style="color:#fde68a; font-weight:700">2 ·</span> Rarest-First &amp; Chunking — parallel verified distribution</div>
+    </div>
+    <div class="sc-card" style="padding:0.7rem 0.9rem; margin-bottom:0.55rem">
+      <div style="font-size:0.9rem; color:#d5e0ee"><span style="color:#fde68a; font-weight:700">3 ·</span> Scalable Discovery — DHT $O(\log_2 n)$ hops via XOR</div>
+    </div>
+    <div class="sc-card" style="padding:0.7rem 0.9rem; margin-bottom:0.55rem">
+      <div style="font-size:0.9rem; color:#d5e0ee"><span style="color:#fde68a; font-weight:700">4 ·</span> Game-Theoretic Health — Tit-for-Tat + optimistic unchoking</div>
+    </div>
+    <div class="sc-card" style="padding:0.7rem 0.9rem">
+      <div style="font-size:0.9rem; color:#d5e0ee"><span style="color:#fde68a; font-weight:700">5 ·</span> Practical Reality — hybrids win (Signaling, STUN/TURN, Bootstrap)</div>
+    </div>
+  </div>
+  <div class="sc-card good" style="padding:1rem; height:100%">
+    <div class="sc-card-title" style="font-size:1rem; color:#a7f3d0">Engineering lesson</div>
+    <svg viewBox="0 0 360 200" class="sc-svg mt-3" style="height:180px">
+      <rect x="20" y="20" width="140" height="55" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+      <text x="90" y="45" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">Central coord</text>
+      <text x="90" y="62" text-anchor="middle" fill="#93a6bd" style="font-size:10px">discover · signal</text>
+      <rect x="200" y="20" width="140" height="55" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+      <text x="270" y="45" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">P2P transfer</text>
+      <text x="270" y="62" text-anchor="middle" fill="#93a6bd" style="font-size:10px">bandwidth scales</text>
+      <rect x="60" y="110" width="240" height="60" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
+      <text x="180" y="138" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Hybrid architecture</text>
+      <text x="180" y="158" text-anchor="middle" fill="#93a6bd" style="font-size:11px">speed + coordination</text>
+    </svg>
+  </div>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+در پایان، مهم‌ترین آموزه‌های این جلسه را جمع‌بندی می‌کنیم: معماری ⁨P2P⁩ با تبدیل مصرف‌کننده به ارائه‌دهنده، محدودیت مقیاس سرورها را معکوس می‌کند؛ سیستم‌های مدرن با چانک کردن و الگوریتم‌های هوشمندی مثل ⁨Rarest-First⁩ و ⁨DHT⁩ کارایی را به اوج می‌رسانند؛ و در نهایت، به یاد داشته باشید که در دنیای مهندسی واقعی، برنده اصلی معماری‌های هیبریدی هستند که سرعت و استقلال ⁨P2P⁩ را با هماهنگی و کنترل سرورهای متمرکز ترکیب می‌کنند.
+
+ممنون که تا پایان همراه بودید.
+
+</div>
+-->
