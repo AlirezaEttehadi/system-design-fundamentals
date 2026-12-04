@@ -656,30 +656,35 @@ section: Query Tables
 
 <div class="sc-lead" style="font-size: 0.86rem">Wide-column stores (e.g. Cassandra) do not support joins</div>
 
-<svg viewBox="0 0 920 175" class="sc-svg mt-1">
+<svg viewBox="0 0 920 200" class="sc-svg mt-1">
+<defs>
+<marker id="denorm-t" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
+<marker id="denorm-g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#f4c14a"/></marker>
+</defs>
 <g class="sc-in" style="--d:.08s">
-<rect x="30" y="55" width="160" height="70" rx="12" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
-<text x="110" y="85" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">New message</text>
-<text x="110" y="105" text-anchor="middle" fill="#93a6bd" style="font-size:11px">one logical write</text>
+<rect x="30" y="65" width="160" height="70" rx="12" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
+<text x="110" y="95" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">New message</text>
+<text x="110" y="115" text-anchor="middle" fill="#93a6bd" style="font-size:11px">one logical write</text>
 </g>
-<path d="M190 90 H250" stroke="#5eead4" stroke-width="2"/>
-<path d="M250 90 H250" stroke="#5eead4" stroke-width="2"/>
-<path d="M250 55 H310" stroke="#5eead4" stroke-width="2"/>
-<path d="M250 125 H310" stroke="#f4c14a" stroke-width="2"/>
+<path d="M190 100 H250" stroke="#5eead4" stroke-width="2"/>
+<path d="M250 100 V55" stroke="#5eead4" stroke-width="2"/>
+<path d="M250 100 V145" stroke="#f4c14a" stroke-width="2"/>
+<path d="M250 55 H310" stroke="#5eead4" stroke-width="2" marker-end="url(#denorm-t)"/>
+<path d="M250 145 H310" stroke="#f4c14a" stroke-width="2" marker-end="url(#denorm-g)"/>
 <g class="sc-in" style="--d:.18s">
 <rect x="310" y="20" width="270" height="70" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="445" y="48" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">Table 1</text>
 <text x="445" y="70" text-anchor="middle" fill="#93a6bd" style="font-size:12px" class="sc-mono">partitioned by conversation_id</text>
 </g>
 <g class="sc-in" style="--d:.26s">
-<rect x="310" y="110" width="270" height="70" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
-<text x="445" y="138" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Table 2</text>
-<text x="445" y="160" text-anchor="middle" fill="#93a6bd" style="font-size:12px" class="sc-mono">partitioned by sender_id</text>
+<rect x="310" y="120" width="270" height="70" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
+<text x="445" y="148" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Table 2</text>
+<text x="445" y="170" text-anchor="middle" fill="#93a6bd" style="font-size:12px" class="sc-mono">partitioned by sender_id</text>
 </g>
 <g class="sc-in" style="--d:.34s">
-<rect x="620" y="55" width="270" height="70" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
-<text x="755" y="85" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">Two access patterns</text>
-<text x="755" y="105" text-anchor="middle" fill="#93a6bd" style="font-size:12px">by conversation · by sender</text>
+<rect x="620" y="65" width="270" height="70" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
+<text x="755" y="95" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">Two access patterns</text>
+<text x="755" y="115" text-anchor="middle" fill="#93a6bd" style="font-size:12px">by conversation · by sender</text>
 </g>
 </svg>
 

@@ -703,21 +703,27 @@ section: Write Path
 <div class="sc-lead" style="font-size: 0.78rem">No read-before-write · inserts and updates are identical Upserts</div>
 
 <svg viewBox="0 0 920 175" class="sc-svg mt-1">
+<defs>
+<marker id="lsm-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
+</defs>
 <g class="sc-in" style="--d:.04s">
 <rect x="20" y="60" width="100" height="50" rx="10" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="70" y="90" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="800">Client</text>
 </g>
 <g v-click class="sc-in" style="--d:.04s">
-<path d="M130 85 H170" stroke="#5eead4" stroke-width="2"/>
+<path d="M130 45 H170" stroke="#5eead4" stroke-width="2" marker-end="url(#lsm-arr)"/>
 <rect x="180" y="20" width="150" height="50" rx="10" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="255" y="42" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">1 · Commit Log</text>
 <text x="255" y="60" text-anchor="middle" fill="#93a6bd" style="font-size:10px">sequential append</text>
+</g>
+<g v-click class="sc-in" style="--d:.04s">
+<path d="M130 115 H170" stroke="#5eead4" stroke-width="2" marker-end="url(#lsm-arr)"/>
 <rect x="180" y="90" width="150" height="50" rx="10" fill="rgba(94,234,212,0.14)" stroke="#5eead4"/>
 <text x="255" y="112" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="800">2 · Memtable</text>
 <text x="255" y="130" text-anchor="middle" fill="#93a6bd" style="font-size:10px">in-memory</text>
 </g>
 <g v-click class="sc-in" style="--d:.06s">
-<path d="M340 85 H380" stroke="#5eead4" stroke-width="2"/>
+<path d="M340 85 H380" stroke="#5eead4" stroke-width="2" marker-end="url(#lsm-arr)"/>
 <rect x="390" y="60" width="130" height="50" rx="10" fill="rgba(52,211,153,0.16)" stroke="#34d399"/>
 <text x="455" y="82" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="800">3 · ACK</text>
 <text x="455" y="100" text-anchor="middle" fill="#93a6bd" style="font-size:10px">to client</text>
@@ -727,10 +733,11 @@ section: Write Path
 <rect x="580" y="40" width="140" height="50" rx="10" fill="rgba(168,85,247,0.14)" stroke="#c4b5fd"/>
 <text x="650" y="62" text-anchor="middle" fill="#e9d5ff" style="font-size:12px" font-weight="800">4 · SSTable</text>
 <text x="650" y="80" text-anchor="middle" fill="#93a6bd" style="font-size:10px">immutable flush</text>
-<rect x="580" y="105" width="140" height="45" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
-<text x="650" y="132" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">5 · Compaction</text>
 </g>
 <g v-click class="sc-in" style="--d:.1s">
+<rect x="580" y="105" width="140" height="45" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
+<text x="650" y="132" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">5 · Compaction</text>
+<path d="M730 85 H745" stroke="#94a3b8" stroke-width="2"/>
 <rect x="750" y="55" width="150" height="60" rx="12" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c"/>
 <text x="825" y="82" text-anchor="middle" fill="#d5e0ee" style="font-size:12px" font-weight="700">merge + clean</text>
 <text x="825" y="100" text-anchor="middle" fill="#93a6bd" style="font-size:11px">obsolete cells</text>
@@ -739,7 +746,7 @@ section: Write Path
 <!--
 <div dir="rtl" lang="fa">
 
-مسیر نوشتن ⁨LSM Tree⁩ را قدم‌به‌قدم با کلیک‌ها بگویید. اول الحاق ترتیبی به ⁨Commit Log⁩ روی دیسک برای بازیابی از کرش. دوم نوشتن در ⁨Memtable⁩ حافظه. سوم تأیید فوری به کلاینت. چهارم ⁨Flush⁩ به ⁨SSTable⁩ تغییرناپذیر. پنجم ⁨Compaction⁩ پس‌زمینه که فایل‌ها را ادغام و سلول‌های منسوخ را پاک می‌کند.
+مسیر نوشتن ⁨LSM Tree⁩ را قدم‌به‌قدم با کلیک‌ها بگویید. کلیک اول: الحاق ترتیبی به ⁨Commit Log⁩ روی دیسک برای بازیابی از کرش. کلیک دوم: نوشتن در ⁨Memtable⁩ حافظه. کلیک سوم: تأیید فوری به کلاینت. کلیک چهارم: ⁨Flush⁩ به ⁨SSTable⁩ تغییرناپذیر. کلیک پنجم: ⁨Compaction⁩ پس‌زمینه که فایل‌ها را ادغام و سلول‌های منسوخ را پاک می‌کند.
 
 نکته‌ی کلیدی: ⁨Read-before-write⁩ نیست؛ ⁨Insert⁩ و ⁨Update⁩ هر دو ⁨Upsert⁩اند. همین مسیر ترتیبی توان نوشتن بسیار بالا می‌سازد.
 

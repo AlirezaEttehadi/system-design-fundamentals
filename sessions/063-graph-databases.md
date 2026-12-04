@@ -751,25 +751,32 @@ section: Scale
 
 <div class="sc-lead" style="font-size: 0.82rem">Scale read traffic with full-graph replicas · writes may stay concentrated</div>
 
-<svg viewBox="0 0 920 175" class="sc-svg mt-1">
+<svg viewBox="0 0 920 200" class="sc-svg mt-1">
+<defs>
+<marker id="repl-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#94a3b8"/></marker>
+</defs>
 <g class="sc-in" style="--d:.05s">
-<rect x="40" y="40" width="220" height="100" rx="14" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
-<text x="150" y="80" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Primary</text>
-<text x="150" y="105" text-anchor="middle" fill="#93a6bd" style="font-size:12px">full graph + writes</text>
+<rect x="40" y="50" width="220" height="100" rx="14" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
+<text x="150" y="90" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Primary</text>
+<text x="150" y="115" text-anchor="middle" fill="#93a6bd" style="font-size:12px">full graph + writes</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M270 90 H320" stroke="#94a3b8" stroke-width="2"/>
+<path d="M270 100 H320" stroke="#94a3b8" stroke-width="2" marker-end="url(#repl-arr)"/>
+<path d="M295 100 V55" stroke="#94a3b8" stroke-width="2"/>
+<path d="M295 100 V155" stroke="#94a3b8" stroke-width="2"/>
+<path d="M295 55 H320" stroke="#94a3b8" stroke-width="2" marker-end="url(#repl-arr)"/>
+<path d="M295 155 H320" stroke="#94a3b8" stroke-width="2" marker-end="url(#repl-arr)"/>
 <rect x="330" y="20" width="220" height="70" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="440" y="48" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">Replica 1</text>
 <text x="440" y="70" text-anchor="middle" fill="#93a6bd" style="font-size:12px">full graph + reads</text>
-<rect x="330" y="110" width="220" height="70" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
-<text x="440" y="138" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">Replica 2</text>
-<text x="440" y="160" text-anchor="middle" fill="#93a6bd" style="font-size:12px">full graph + reads</text>
+<rect x="330" y="120" width="220" height="70" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
+<text x="440" y="148" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">Replica 2</text>
+<text x="440" y="170" text-anchor="middle" fill="#93a6bd" style="font-size:12px">full graph + reads</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<rect x="600" y="45" width="280" height="90" rx="14" fill="rgba(125,211,252,0.1)" stroke="#7dd3fc"/>
-<text x="740" y="80" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">Natural boundaries</text>
-<text x="740" y="105" text-anchor="middle" fill="#93a6bd" style="font-size:12px">tenant / region</text>
+<rect x="600" y="55" width="280" height="90" rx="14" fill="rgba(125,211,252,0.1)" stroke="#7dd3fc"/>
+<text x="740" y="90" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">Natural boundaries</text>
+<text x="740" y="115" text-anchor="middle" fill="#93a6bd" style="font-size:12px">tenant / region</text>
 </g>
 </svg>
 

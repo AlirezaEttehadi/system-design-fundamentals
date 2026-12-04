@@ -522,7 +522,11 @@ section: Shared Cache
 
 <div class="sc-lead">Several app servers talk to one cache cluster — and a database behind it.</div>
 
-<svg viewBox="0 0 920 150" class="sc-svg mt-1">
+<svg viewBox="0 0 920 180" class="sc-svg mt-1">
+<defs>
+<marker id="sc-teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
+<marker id="sc-gold" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#f4c14a"/></marker>
+</defs>
 <g class="sc-in" style="--d:.06s">
 <rect x="30" y="20" width="90" height="40" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="75" y="45" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">App 1</text>
@@ -532,16 +536,15 @@ section: Shared Cache
 <text x="75" y="145" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">App 3</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M130 40 H220" stroke="#5eead4" stroke-width="1.6" />
-<path d="M130 90 H220" stroke="#5eead4" stroke-width="1.6" />
-<path d="M130 140 H220" stroke="#5eead4" stroke-width="1.6" />
+<path d="M130 40 H230" stroke="#5eead4" stroke-width="1.8" marker-end="url(#sc-teal)" />
+<path d="M130 90 H230" stroke="#5eead4" stroke-width="1.8" marker-end="url(#sc-teal)" />
+<path d="M130 140 H230" stroke="#5eead4" stroke-width="1.8" marker-end="url(#sc-teal)" />
 <rect x="230" y="45" width="280" height="90" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.8" />
 <text x="370" y="78" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Shared cache cluster</text>
 <text x="370" y="104" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">N1 · N2 · N3 · …</text>
 </g>
 <g class="sc-in" style="--d:.14s">
-<path d="M520 90 H600" stroke="#f4c14a" stroke-width="2" />
-<polygon points="600,85 612,90 600,95" fill="#f4c14a" />
+<path d="M520 90 H610" stroke="#f4c14a" stroke-width="2" marker-end="url(#sc-gold)" />
 <rect x="620" y="55" width="140" height="70" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="690" y="95" text-anchor="middle" fill="#fde68a" style="font-size: 15px" font-weight="800">Database</text>
 </g>

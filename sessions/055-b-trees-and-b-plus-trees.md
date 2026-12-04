@@ -177,6 +177,9 @@ section: Hardware
 <div v-click class="sc-card" style="padding: 0.65rem 0.8rem">
 <div class="sc-chip teal" style="font-size: 0.62rem">Disk Block Transfer</div>
 <svg viewBox="0 0 340 120" class="sc-svg mt-2">
+<defs>
+<marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
+</defs>
 <rect x="20" y="20" width="300" height="48" rx="10" fill="rgba(125,211,252,0.1)" stroke="#7dd3fc" />
 <text x="170" y="42" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="700">Physical Disk / SSD</text>
 <text x="170" y="58" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">reads &amp; writes whole blocks</text>
@@ -547,11 +550,14 @@ section: Delete
 <div v-click class="sc-card" style="padding: 0.65rem 0.8rem; border-color: rgba(125,211,252,0.45)">
 <div class="sc-chip" style="font-size: 0.62rem; border-color: rgba(125,211,252,0.5); color:#bae6fd">Option A · Borrow</div>
 <svg viewBox="0 0 340 100" class="sc-svg mt-2">
+<defs>
+<marker id="borrow-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#7dd3fc"/></marker>
+</defs>
 <rect x="20" y="28" width="120" height="44" rx="8" fill="rgba(251,113,133,0.12)" stroke="#fb7185" />
 <text x="80" y="48" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">Underfull</text>
 <text x="80" y="64" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">needs a key</text>
-<path d="M150 50 H190" stroke="#7dd3fc" stroke-width="2" marker-end="" />
-<text x="170" y="42" text-anchor="middle" fill="#bae6fd" style="font-size: 11px" font-weight="700">← key</text>
+<path d="M190 50 H155" stroke="#7dd3fc" stroke-width="2" marker-end="url(#borrow-arr)" />
+<text x="172" y="42" text-anchor="middle" fill="#bae6fd" style="font-size: 11px" font-weight="700">← key</text>
 <rect x="200" y="28" width="120" height="44" rx="8" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
 <text x="260" y="48" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Sibling</text>
 <text x="260" y="64" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">has surplus</text>

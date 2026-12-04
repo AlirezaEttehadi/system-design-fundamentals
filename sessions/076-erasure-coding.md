@@ -82,25 +82,29 @@ class: sc text-left
 </g>
 <!-- servers -->
 <g class="sc-in" style="--d:.4s">
-<rect x="20" y="180" width="68" height="70" rx="10" fill="rgba(21,35,56,0.92)" stroke="#2a3f5c"/>
-<text x="54" y="212" text-anchor="middle" fill="#93a6bd" style="font-size:11px" font-weight="700">S1</text>
-<text x="54" y="232" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">D1</text>
-<rect x="100" y="180" width="68" height="70" rx="10" fill="rgba(21,35,56,0.92)" stroke="#2a3f5c"/>
-<text x="134" y="212" text-anchor="middle" fill="#93a6bd" style="font-size:11px" font-weight="700">S2</text>
-<text x="134" y="232" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">D2</text>
-<rect x="180" y="180" width="68" height="70" rx="10" fill="rgba(21,35,56,0.92)" stroke="#2a3f5c"/>
-<text x="214" y="212" text-anchor="middle" fill="#93a6bd" style="font-size:11px" font-weight="700">S3</text>
-<text x="214" y="232" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">D3</text>
-<rect x="260" y="180" width="68" height="70" rx="10" fill="rgba(21,35,56,0.92)" stroke="#2a3f5c"/>
-<text x="294" y="212" text-anchor="middle" fill="#93a6bd" style="font-size:11px" font-weight="700">S4</text>
-<text x="294" y="232" text-anchor="middle" fill="#ddd6fe" style="font-size:12px" font-weight="700">P1</text>
-<rect x="340" y="180" width="68" height="70" rx="10" fill="rgba(21,35,56,0.92)" stroke="#2a3f5c"/>
-<text x="374" y="212" text-anchor="middle" fill="#93a6bd" style="font-size:11px" font-weight="700">S5</text>
-<text x="374" y="232" text-anchor="middle" fill="#ddd6fe" style="font-size:12px" font-weight="700">P2</text>
+<rect x="10" y="180" width="60" height="70" rx="10" fill="rgba(21,35,56,0.92)" stroke="#2a3f5c"/>
+<text x="40" y="212" text-anchor="middle" fill="#93a6bd" style="font-size:11px" font-weight="700">S1</text>
+<text x="40" y="232" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">D1</text>
+<rect x="80" y="180" width="60" height="70" rx="10" fill="rgba(21,35,56,0.92)" stroke="#2a3f5c"/>
+<text x="110" y="212" text-anchor="middle" fill="#93a6bd" style="font-size:11px" font-weight="700">S2</text>
+<text x="110" y="232" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">D2</text>
+<rect x="150" y="180" width="60" height="70" rx="10" fill="rgba(21,35,56,0.92)" stroke="#2a3f5c"/>
+<text x="180" y="212" text-anchor="middle" fill="#93a6bd" style="font-size:11px" font-weight="700">S3</text>
+<text x="180" y="232" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">D3</text>
+<rect x="220" y="180" width="60" height="70" rx="10" fill="rgba(21,35,56,0.92)" stroke="#2a3f5c"/>
+<text x="250" y="212" text-anchor="middle" fill="#93a6bd" style="font-size:11px" font-weight="700">S4</text>
+<text x="250" y="232" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">D4</text>
+<rect x="290" y="180" width="60" height="70" rx="10" fill="rgba(21,35,56,0.92)" stroke="#2a3f5c"/>
+<text x="320" y="212" text-anchor="middle" fill="#93a6bd" style="font-size:11px" font-weight="700">S5</text>
+<text x="320" y="232" text-anchor="middle" fill="#ddd6fe" style="font-size:12px" font-weight="700">P1</text>
+<rect x="360" y="180" width="60" height="70" rx="10" fill="rgba(21,35,56,0.92)" stroke="#2a3f5c"/>
+<text x="390" y="212" text-anchor="middle" fill="#93a6bd" style="font-size:11px" font-weight="700">S6</text>
+<text x="390" y="232" text-anchor="middle" fill="#ddd6fe" style="font-size:12px" font-weight="700">P2</text>
 </g>
 <path d="M54 142 V175" stroke="#5eead4" stroke-width="1.5" opacity="0.6"/>
 <path d="M116 142 V175" stroke="#5eead4" stroke-width="1.5" opacity="0.6"/>
 <path d="M178 142 V175" stroke="#5eead4" stroke-width="1.5" opacity="0.6"/>
+<path d="M240 142 V175" stroke="#5eead4" stroke-width="1.5" opacity="0.6"/>
 <path d="M312 142 V175" stroke="#a78bfa" stroke-width="1.5" opacity="0.6"/>
 <path d="M374 142 V175" stroke="#a78bfa" stroke-width="1.5" opacity="0.6"/>
 </svg>
@@ -195,21 +199,21 @@ section: XOR Parity
 <text x="150" y="175" text-anchor="middle" fill="#93a6bd" style="font-size:13px">data block</text>
 </g>
 <!-- Disk 2 -->
-<g class="sc-in" style="--d:.16s">
+<g v-click class="sc-in" style="--d:.08s">
 <rect x="350" y="30" width="220" height="200" rx="16" fill="rgba(21,35,56,0.92)" stroke="#5eead4" stroke-width="2"/>
 <text x="460" y="62" text-anchor="middle" fill="#99f6e4" style="font-size:15px" font-weight="800">Disk 2 · B</text>
 <text x="460" y="130" text-anchor="middle" fill="#fde68a" style="font-size:28px" font-weight="800" class="sc-mono">0110</text>
 <text x="460" y="175" text-anchor="middle" fill="#93a6bd" style="font-size:13px">data block</text>
 </g>
 <!-- Disk 3 parity -->
-<g class="sc-in" style="--d:.28s">
+<g v-click class="sc-in" style="--d:.08s">
 <rect x="660" y="30" width="220" height="200" rx="16" fill="rgba(21,35,56,0.92)" stroke="#a78bfa" stroke-width="2"/>
 <text x="770" y="62" text-anchor="middle" fill="#ddd6fe" style="font-size:15px" font-weight="800">Disk 3 · P</text>
 <text x="770" y="130" text-anchor="middle" fill="#c4b5fd" style="font-size:28px" font-weight="800" class="sc-mono">1101</text>
 <text x="770" y="175" text-anchor="middle" fill="#93a6bd" style="font-size:13px">P = A XOR B</text>
 </g>
 <!-- XOR rule -->
-<g class="sc-in" style="--d:.4s">
+<g v-click class="sc-in" style="--d:.1s">
 <rect x="200" y="250" width="520" height="40" rx="10" fill="rgba(244,193,74,0.1)" stroke="rgba(244,193,74,0.4)"/>
 <text x="460" y="276" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="700">XOR: different bits → 1 · same bits → 0</text>
 </g>
@@ -217,7 +221,7 @@ section: XOR Parity
 <!--
 <div dir="rtl" lang="fa">
 
-ساده‌ترین مثال پاریتی: دو بلوک داده و یک بلوک ⁨XOR⁩. بیت‌به‌بیت، اگر بیت‌ها متفاوت باشند نتیجه یک است و اگر یکسان باشند صفر. اینجا ⁨A = 1011⁩ و ⁨B = 0110⁩ می‌شود ⁨P = 1101⁩.
+ساده‌ترین مثال پاریتی را قدم‌به‌قدم بسازید. دیسک اول با ⁨A = 1011⁩ از ابتدا دیده می‌شود. با کلیک اول دیسک دوم و ⁨B = 0110⁩ می‌آید؛ کلیک دوم دیسک سوم را با ⁨P = A XOR B = 1101⁩ نشان می‌دهد. کلیک سوم قاعده را جمع می‌کند: بیت‌های متفاوت یک، بیت‌های یکسان صفر.
 
 نکتهٔ مهم: دیسک سوم کپی کامل هر دو بلوک نیست؛ فقط اطلاعات بازیابی را نگه می‌دارد. با همین ایده می‌توان یک بلوک گم‌شده را از دو بلوک دیگر ساخت—بدون این‌که فضای دو برابر نگه داریم. در اسلاید بعد دقیقاً همین بازیابی را می‌بینیم.
 
@@ -284,7 +288,7 @@ section: k+m Model
 <div style="flex: 1.2">
 <svg viewBox="0 0 520 260" class="sc-svg">
 <!-- 6 data -->
-<g class="sc-in" style="--d:.06s">
+<g v-click class="sc-in" style="--d:.06s">
 <rect x="10" y="30" width="48" height="48" rx="8" fill="rgba(94,234,212,0.18)" stroke="#5eead4" stroke-width="2"/>
 <text x="34" y="60" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">D1</text>
 <rect x="68" y="30" width="48" height="48" rx="8" fill="rgba(94,234,212,0.18)" stroke="#5eead4" stroke-width="2"/>
@@ -299,7 +303,7 @@ section: k+m Model
 <text x="324" y="60" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">D6</text>
 </g>
 <!-- 3 parity -->
-<g class="sc-in" style="--d:.16s">
+<g v-click class="sc-in" style="--d:.1s">
 <rect x="380" y="30" width="48" height="48" rx="8" fill="rgba(167,139,250,0.2)" stroke="#a78bfa" stroke-width="2"/>
 <text x="404" y="60" text-anchor="middle" fill="#ddd6fe" style="font-size:13px" font-weight="800">P1</text>
 <rect x="438" y="30" width="48" height="48" rx="8" fill="rgba(167,139,250,0.2)" stroke="#a78bfa" stroke-width="2"/>
@@ -308,7 +312,7 @@ section: k+m Model
 <text x="34" y="130" text-anchor="middle" fill="#ddd6fe" style="font-size:13px" font-weight="800">P3</text>
 </g>
 <!-- survivors highlight -->
-<g class="sc-in" style="--d:.3s">
+<g v-click class="sc-in" style="--d:.1s">
 <rect x="70" y="175" width="380" height="70" rx="12" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-width="1.8"/>
 <text x="260" y="205" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">Any 6 of 9 survivors rebuild the data</text>
 <text x="260" y="228" text-anchor="middle" fill="#93a6bd" style="font-size:12px">losses may be data or parity shards</text>
@@ -316,15 +320,15 @@ section: k+m Model
 </svg>
 </div>
 <div style="flex: 0.85" class="flex flex-col gap-2">
-<div class="sc-card" style="padding: 0.55rem 0.75rem">
+<div v-click class="sc-card" style="padding: 0.55rem 0.75rem">
 <div class="sc-chip teal" style="font-size: 0.62rem; padding: 0.08rem 0.4rem">k data shards</div>
 <div class="sc-card-sub mt-1" style="font-size: 0.8rem">Original content, split</div>
 </div>
-<div class="sc-card" style="padding: 0.55rem 0.75rem; border-color: rgba(167,139,250,0.45)">
+<div v-click class="sc-card" style="padding: 0.55rem 0.75rem; border-color: rgba(167,139,250,0.45)">
 <div class="sc-chip" style="font-size: 0.62rem; padding: 0.08rem 0.4rem; border-color: rgba(167,139,250,0.5); color:#ddd6fe">m parity shards</div>
 <div class="sc-card-sub mt-1" style="font-size: 0.8rem">Recovery information</div>
 </div>
-<div class="sc-card gold" style="padding: 0.55rem 0.75rem; background: rgba(244,193,74,0.08); border-color: rgba(244,193,74,0.4)">
+<div v-click class="sc-card gold" style="padding: 0.55rem 0.75rem; background: rgba(244,193,74,0.08); border-color: rgba(244,193,74,0.4)">
 <div class="sc-card-title" style="font-size: 0.95rem; color:#fde68a">n = k + m</div>
 <div class="sc-card-sub" style="font-size: 0.78rem">6+3 → 9 shards · also (9, 6)</div>
 </div>
@@ -333,9 +337,9 @@ section: k+m Model
 <!--
 <div dir="rtl" lang="fa">
 
-مدل کلی: ⁨k⁩ تا ⁨data shard⁩ و ⁨m⁩ تا ⁨parity shard⁩؛ مجموع ⁨n = k + m⁩. مثال رایج ⁨6+3⁩ یعنی نُه ⁨shard⁩ روی مکان‌های جدا. با یک کد مناسب مثل ⁨Reed–Solomon⁩، هر شش ⁨shard⁩ از نه تا داده را بازسازی می‌کند—یعنی تا سه ⁨shard⁩ می‌تواند گم شود.
+مدل کلی را با کلیک‌ها بسازید. کلیک اول شش ⁨data shard⁩ را نشان می‌دهد؛ کلیک دوم سه ⁨parity shard⁩ را اضافه می‌کند. کلیک سوم تأکید می‌کند هر شش ⁨shard⁩ از نُه تا داده را بازسازی می‌کند—یعنی تا سه ⁨shard⁩ می‌تواند گم شود، داده یا پاریتی.
 
-گم‌شده‌ها می‌توانند داده یا پاریتی باشند؛ مهم تعداد و موقعیت مناسب است. گاهی همین طرح را با نماد ⁨(n, k)⁩ می‌نویسند: اینجا ⁨(9, 6)⁩. این همان وعدهٔ «هر ⁨k⁩ از ⁨k+m⁩» است که بعداً با ⁨LRC⁩ مقایسه می‌کنیم.
+با کلیک‌های بعدی کارت‌های کناری: ⁨k⁩ داده، ⁨m⁩ پاریتی، و ⁨n = k + m⁩. مثال رایج ⁨6+3⁩ است؛ گاهی همان را ⁨(9, 6)⁩ می‌نویسند. این همان وعدهٔ «هر ⁨k⁩ از ⁨k+m⁩» است که بعداً با ⁨LRC⁩ مقایسه می‌کنیم.
 
 </div>
 -->
@@ -515,31 +519,31 @@ section: Write Path
 <text x="95" y="78" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="800">60 MB file</text>
 <text x="95" y="105" text-anchor="middle" fill="#93a6bd" style="font-size:12px">split</text>
 </g>
+<g v-click class="sc-in" style="--d:.08s">
 <path d="M180 85 H215" stroke="#5eead4" stroke-width="2"/>
-<g class="sc-in" style="--d:.14s">
 <rect x="220" y="40" width="160" height="90" rx="12" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="2"/>
 <text x="300" y="75" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">6 × 10 MB data</text>
 <text x="300" y="100" text-anchor="middle" fill="#93a6bd" style="font-size:12px">encode</text>
 </g>
+<g v-click class="sc-in" style="--d:.08s">
 <path d="M390 85 H425" stroke="#a78bfa" stroke-width="2"/>
-<g class="sc-in" style="--d:.22s">
 <rect x="430" y="40" width="170" height="90" rx="12" fill="rgba(167,139,250,0.16)" stroke="#a78bfa" stroke-width="2"/>
 <text x="515" y="75" text-anchor="middle" fill="#ddd6fe" style="font-size:13px" font-weight="800">+ 3 × 10 MB parity</text>
 <text x="515" y="100" text-anchor="middle" fill="#93a6bd" style="font-size:12px">place</text>
 </g>
+<g v-click class="sc-in" style="--d:.08s">
 <path d="M610 85 H645" stroke="#f4c14a" stroke-width="2"/>
-<g class="sc-in" style="--d:.3s">
 <rect x="650" y="40" width="240" height="90" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2"/>
 <text x="770" y="75" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">9 separate servers</text>
 <text x="770" y="100" text-anchor="middle" fill="#93a6bd" style="font-size:12px">locations + checksums</text>
 </g>
 <!-- bottom stats -->
-<g class="sc-in" style="--d:.4s">
+<g v-click class="sc-in" style="--d:.1s">
 <rect x="120" y="175" width="280" height="70" rx="12" fill="rgba(52,211,153,0.1)" stroke="#34d399"/>
 <text x="260" y="205" text-anchor="middle" fill="#a7f3d0" style="font-size:16px" font-weight="800">90 MB stored</text>
 <text x="260" y="228" text-anchor="middle" fill="#93a6bd" style="font-size:12px">vs 180 MB for 3× replication</text>
 </g>
-<g class="sc-in" style="--d:.48s">
+<g v-click class="sc-in" style="--d:.1s">
 <rect x="460" y="175" width="340" height="70" rx="12" fill="rgba(21,35,56,0.9)" stroke="#2a3f5c"/>
 <text x="630" y="205" text-anchor="middle" fill="#eaf0f8" style="font-size:14px" font-weight="700">Record metadata</text>
 <text x="630" y="228" text-anchor="middle" fill="#93a6bd" style="font-size:12px">shard locations · checksums · layout</text>
@@ -548,9 +552,9 @@ section: Write Path
 <!--
 <div dir="rtl" lang="fa">
 
-فایل شصت مگابایتی را به شش قطعهٔ ده مگابایتی تقسیم می‌کنیم، سه پاریتی ده مگابایتی می‌سازیم، و هر ⁨shard⁩ را روی سرور جدا می‌گذاریم. مجموع ذخیره‌شده نود مگابایت است—در برابر صد و هشتاد مگابایت برای سه کپی کامل.
+از فایل شصت مگابایتی شروع کنید. با کلیک اول شش قطعهٔ ده مگابایتی ظاهر می‌شود؛ کلیک دوم سه پاریتی ده مگابایتی را اضافه می‌کند؛ کلیک سوم هر ⁨shard⁩ را روی سرور جدا می‌گذارد. کلیک چهارم هزینه را نشان می‌دهد: نود مگابایت ذخیره‌شده در برابر صد و هشتاد مگابایت برای سه کپی کامل.
 
-بعد از قرارگیری، متادیتا محل ⁨shard⁩ها و ⁨checksum⁩ها را ثبت می‌کند. پخش روی سرورهای جدا مهم است: اگر چند ⁨shard⁩ روی یک ماشین باشند، یک خرابی چند قطعه را با هم می‌برد و تحمل نظری کد از بین می‌رود. در اسلاید بعد هزینهٔ خودِ نوشتن را می‌بینیم.
+با کلیک پنجم متادیتا محل ⁨shard⁩ها و ⁨checksum⁩ها را ثبت می‌کند. پخش روی سرورهای جدا مهم است: اگر چند ⁨shard⁩ روی یک ماشین باشند، یک خرابی چند قطعه را با هم می‌برد. در اسلاید بعد هزینهٔ خودِ نوشتن را می‌بینیم.
 
 </div>
 -->
@@ -583,7 +587,7 @@ section: Write Cost
 </div>
 <div class="sc-card" style="padding: 0.85rem; border-color: rgba(167,139,250,0.45)">
 <div class="sc-chip" style="font-size: 0.65rem; padding: 0.1rem 0.45rem; border-color: rgba(167,139,250,0.5); color:#ddd6fe">6+3 Erasure Coding</div>
-<svg viewBox="0 0 400 120" class="sc-svg mt-3">
+<svg viewBox="0 0 420 120" class="sc-svg mt-3">
 <rect x="10" y="30" width="70" height="50" rx="10" fill="rgba(167,139,250,0.16)" stroke="#a78bfa"/>
 <text x="45" y="60" text-anchor="middle" fill="#ddd6fe" style="font-size:12px" font-weight="700">Encode</text>
 <path d="M90 55 H115" stroke="#93a6bd" stroke-width="2"/>
@@ -596,7 +600,7 @@ section: Write Cost
 <rect x="312" y="25" width="28" height="28" rx="5" fill="rgba(167,139,250,0.25)" stroke="#a78bfa"/>
 <rect x="344" y="25" width="28" height="28" rx="5" fill="rgba(167,139,250,0.25)" stroke="#a78bfa"/>
 <rect x="376" y="25" width="28" height="28" rx="5" fill="rgba(167,139,250,0.25)" stroke="#a78bfa"/>
-<text x="200" y="100" text-anchor="middle" fill="#93a6bd" style="font-size:12px">touch 9 servers</text>
+<text x="210" y="100" text-anchor="middle" fill="#93a6bd" style="font-size:12px">touch 9 servers</text>
 </svg>
 </div>
 </div>
@@ -637,9 +641,9 @@ section: Healthy Reads
 <text x="110" y="130" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Metadata</text>
 <text x="110" y="152" text-anchor="middle" fill="#93a6bd" style="font-size:11px">lookup D1–D6</text>
 </g>
+<g v-click class="sc-in" style="--d:.08s">
 <path d="M200 135 H240" stroke="#5eead4" stroke-width="2"/>
 <!-- six data shards -->
-<g class="sc-in" style="--d:.16s">
 <rect x="250" y="30" width="55" height="45" rx="8" fill="rgba(94,234,212,0.18)" stroke="#5eead4"/>
 <text x="277" y="58" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="800">D1</text>
 <rect x="315" y="30" width="55" height="45" rx="8" fill="rgba(94,234,212,0.18)" stroke="#5eead4"/>
@@ -660,14 +664,14 @@ section: Healthy Reads
 <rect x="380" y="170" width="55" height="40" rx="8" fill="rgba(42,63,92,0.4)" stroke="#2a3f5c"/>
 <text x="407" y="195" text-anchor="middle" fill="#6d829b" style="font-size:11px">P3</text>
 </g>
+<g v-click class="sc-in" style="--d:.08s">
 <path d="M445 100 H490" stroke="#5eead4" stroke-width="2"/>
-<g class="sc-in" style="--d:.28s">
 <rect x="500" y="70" width="140" height="80" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="2"/>
 <text x="570" y="105" text-anchor="middle" fill="#99f6e4" style="font-size:14px" font-weight="800">Join</text>
 <text x="570" y="128" text-anchor="middle" fill="#93a6bd" style="font-size:12px">no decoding</text>
 </g>
+<g v-click class="sc-in" style="--d:.08s">
 <path d="M650 110 H690" stroke="#34d399" stroke-width="2"/>
-<g class="sc-in" style="--d:.38s">
 <rect x="700" y="70" width="190" height="80" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2"/>
 <text x="795" y="105" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">Original file</text>
 <text x="795" y="128" text-anchor="middle" fill="#93a6bd" style="font-size:12px">systematic code</text>
@@ -676,7 +680,7 @@ section: Healthy Reads
 <!--
 <div dir="rtl" lang="fa">
 
-در کد ⁨systematic⁩، ⁨data shard⁩ها خودِ دادهٔ اصلی را نگه می‌دارند. در خواندن سالم کافی است ⁨D1⁩ تا ⁨D6⁩ را موازی بخوانید و به هم بچسبانید—نیازی به ⁨decode⁩ و خواندن پاریتی نیست.
+در کد ⁨systematic⁩، ⁨data shard⁩ها خودِ دادهٔ اصلی را نگه می‌دارند. از متادیتا شروع کنید؛ با کلیک اول ⁨D1⁩ تا ⁨D6⁩ را موازی بخوانید—پاریتی‌ها خاکستری می‌مانند چون لازم نیستند. کلیک دوم ⁨Join⁩ بدون ⁨decode⁩ است؛ کلیک سوم فایل اصلی را برمی‌گرداند.
 
 این نکته مهم است: برخلاف تصور رایج، هر خواندنی در ⁨erasure coding⁩ لزوماً دیکد نمی‌شود. پاریتی برای خرابی و تعمیر است؛ مسیر عادی فقط دادهٔ خام را می‌آورد. وقتی یک ⁨shard⁩ داده غایب یا کند باشد، داستان عوض می‌شود.
 
@@ -848,17 +852,17 @@ section: Operations
 <rect x="440" y="80" width="360" height="28" rx="6" fill="rgba(251,113,133,0.3)" stroke="#fb7185"/>
 <text x="620" y="99" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">Background repair</text>
 </g>
-<g class="sc-in" style="--d:.2s">
+<g v-click class="sc-in" style="--d:.08s">
 <rect x="60" y="160" width="250" height="90" rx="12" fill="rgba(251,113,133,0.1)" stroke="#fb7185"/>
 <text x="185" y="195" text-anchor="middle" fill="#fecaca" style="font-size:13px" font-weight="800">Server failure</text>
 <text x="185" y="222" text-anchor="middle" fill="#93a6bd" style="font-size:12px">many shards to rebuild</text>
 </g>
-<g class="sc-in" style="--d:.28s">
+<g v-click class="sc-in" style="--d:.08s">
 <rect x="335" y="160" width="250" height="90" rx="12" fill="rgba(244,193,74,0.1)" stroke="#f4c14a"/>
 <text x="460" y="195" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Rate-limit repair</text>
 <text x="460" y="222" text-anchor="middle" fill="#93a6bd" style="font-size:12px">protect live traffic</text>
 </g>
-<g class="sc-in" style="--d:.36s">
+<g v-click class="sc-in" style="--d:.08s">
 <rect x="610" y="160" width="250" height="90" rx="12" fill="rgba(52,211,153,0.1)" stroke="#34d399"/>
 <text x="735" y="195" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">Prioritize at-risk stripes</text>
 <text x="735" y="222" text-anchor="middle" fill="#93a6bd" style="font-size:12px">e.g. 2 of 3 spares already gone</text>
@@ -867,9 +871,9 @@ section: Operations
 <!--
 <div dir="rtl" lang="fa">
 
-وقتی یک سرور می‌افتد، ممکن است هزاران ⁨shard⁩ نیاز به بازسازی داشته باشند. ترافیک تعمیر با درخواست‌های کاربر برای پهنای باند رقابت می‌کند. اگر تعمیر را بی‌مهار باز کنید، طوفان تعمیر سرویس را خفه می‌کند؛ اگر خیلی آهسته بروید، پنجرهٔ خطر طولانی می‌ماند.
+نوار پهنای باند از ابتدا رقابت ترافیک کاربر و تعمیر پس‌زمینه را نشان می‌دهد. با کلیک اول خرابی سرور و حجم ⁨shard⁩های نیازمند بازسازی را ببینید؛ کلیک دوم ⁨rate-limit⁩ تعمیر را برای حفظ ترافیک زنده می‌آورد؛ کلیک سوم اولویت‌دادن به ⁨stripe⁩های در خطر را اضافه می‌کند—مثلاً نواری که از سه ⁨spare⁩اش دو تا را از دست داده.
 
-راه‌حل عملی: تعمیر را ⁨rate-limit⁩ کنید و ⁨stripe⁩های در خطر را اولویت بدهید—مثلاً نواری که از سه ⁨spare shard⁩اش دو تا را از دست داده، زودتر از نواری که هنوز دو ⁨spare⁩ سالم دارد تعمیر شود. ظرفیت ذخیره‌شده فقط وقتی امن است که افزونگی به‌موقع برگردد.
+اگر تعمیر را بی‌مهار باز کنید طوفان تعمیر سرویس را خفه می‌کند؛ اگر خیلی آهسته بروید پنجرهٔ خطر طولانی می‌ماند. ظرفیت ذخیره‌شده فقط وقتی امن است که افزونگی به‌موقع برگردد.
 
 </div>
 -->
@@ -957,7 +961,7 @@ section: LRC
 <text x="230" y="125" text-anchor="middle" fill="#93a6bd" style="font-size:11px">local parity</text>
 </g>
 <!-- Group 2 -->
-<g class="sc-in" style="--d:.16s">
+<g v-click class="sc-in" style="--d:.08s">
 <rect x="480" y="20" width="420" height="130" rx="14" fill="rgba(94,234,212,0.06)" stroke="#5eead4" stroke-width="1.5"/>
 <text x="500" y="45" fill="#99f6e4" style="font-size:12px" font-weight="700">Group 2</text>
 <rect x="500" y="60" width="42" height="36" rx="6" fill="rgba(94,234,212,0.2)" stroke="#5eead4"/>
@@ -976,7 +980,7 @@ section: LRC
 <text x="847" y="83" text-anchor="middle" fill="#fde68a" style="font-size:11px" font-weight="800">LP2</text>
 </g>
 <!-- Global parity -->
-<g class="sc-in" style="--d:.28s">
+<g v-click class="sc-in" style="--d:.08s">
 <rect x="250" y="175" width="100" height="50" rx="10" fill="rgba(167,139,250,0.2)" stroke="#a78bfa" stroke-width="2"/>
 <text x="300" y="205" text-anchor="middle" fill="#ddd6fe" style="font-size:13px" font-weight="800">GP1</text>
 <rect x="570" y="175" width="100" height="50" rx="10" fill="rgba(167,139,250,0.2)" stroke="#a78bfa" stroke-width="2"/>
@@ -984,7 +988,7 @@ section: LRC
 <text x="460" y="205" text-anchor="middle" fill="#93a6bd" style="font-size:12px">2 global parity</text>
 </g>
 <!-- Repair callout -->
-<g class="sc-in" style="--d:.4s">
+<g v-click class="sc-in" style="--d:.1s">
 <rect x="200" y="245" width="520" height="42" rx="10" fill="rgba(52,211,153,0.1)" stroke="#34d399"/>
 <text x="460" y="272" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="700">D3 repair: 5 peer data + 1 local parity = 6 reads</text>
 </g>
@@ -992,9 +996,9 @@ section: LRC
 <!--
 <div dir="rtl" lang="fa">
 
-⁨Local Reconstruction Codes⁩ دوازده ⁨data shard⁩ را به دو گروه شش‌تایی می‌شکند؛ هر گروه یک پاریتی محلی دارد و دو پاریتی سراسری هم اضافه می‌شود. برای تعمیر ⁨D3⁩ فقط پنج همسایهٔ داده به‌علاوهٔ پاریتی محلی همان گروه لازم است—شش خواندن.
+⁨Local Reconstruction Codes⁩ را با کلیک‌ها بسازید. گروه اول با پاریتی محلی از ابتدا دیده می‌شود—⁨D3⁩ قرمز است چون قرار است تعمیر شود. کلیک اول گروه دوم و ⁨LP2⁩ را می‌آورد؛ کلیک دوم دو پاریتی سراسری ⁨GP1⁩ و ⁨GP2⁩ را اضافه می‌کند.
 
-در مثال استاندارد ⁨RS(12+4)⁩ منبع، تعمیر تک‌قطعه معمولاً دوازده خواندن می‌خواهد. پاریتی محلی تعمیر رایج تک‌⁨shard⁩ را ارزان‌تر می‌کند، چون لازم نیست کل نوار را از راه دور بخوانید. اسلاید بعد نشان می‌دهد این صرفه‌جویی با چه مصالحه‌ای همراه است.
+با کلیک سوم هزینهٔ تعمیر روشن می‌شود: برای ⁨D3⁩ فقط پنج همسایهٔ داده به‌علاوهٔ پاریتی محلی همان گروه—شش خواندن، نه دوازده. در مثال استاندارد ⁨RS(12+4)⁩ تعمیر تک‌قطعه معمولاً دوازده خواندن می‌خواهد. اسلاید بعد مصالحه را نشان می‌دهد.
 
 </div>
 -->

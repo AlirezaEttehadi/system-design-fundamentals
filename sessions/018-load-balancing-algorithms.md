@@ -171,16 +171,19 @@ section: Taxonomy
 <li class="item" style="font-size: 1.05rem; padding: 0.45rem 0.8rem 0.45rem 2.2rem !important">Does not react to live load</li>
 <li class="item" style="font-size: 1.05rem; padding: 0.45rem 0.8rem 0.45rem 2.2rem !important">Examples: Round Robin, Random</li>
 </ul>
-<svg viewBox="0 0 320 70" class="sc-svg mt-2">
-<circle cx="60" cy="35" r="18" fill="rgba(165,180,252,0.15)" stroke="#a5b4fc" stroke-width="2" />
-<text x="60" y="40" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="800">A</text>
-<circle cx="160" cy="35" r="18" fill="rgba(165,180,252,0.15)" stroke="#a5b4fc" stroke-width="2" />
-<text x="160" y="40" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="800">B</text>
-<circle cx="260" cy="35" r="18" fill="rgba(165,180,252,0.15)" stroke="#a5b4fc" stroke-width="2" />
-<text x="260" y="40" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="800">C</text>
-<path d="M82 28 Q110 0 138 28" fill="none" stroke="#5eead4" stroke-width="2" marker-end="url(#arr)" />
-<path d="M182 28 Q210 0 238 28" fill="none" stroke="#5eead4" stroke-width="2" />
-<path d="M242 48 Q160 78 78 48" fill="none" stroke="#5eead4" stroke-width="2" stroke-dasharray="4 3" />
+<svg viewBox="0 0 320 84" class="sc-svg mt-2">
+<defs>
+<marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
+</defs>
+<circle cx="60" cy="40" r="18" fill="rgba(165,180,252,0.15)" stroke="#a5b4fc" stroke-width="2" />
+<text x="60" y="45" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="800">A</text>
+<circle cx="160" cy="40" r="18" fill="rgba(165,180,252,0.15)" stroke="#a5b4fc" stroke-width="2" />
+<text x="160" y="45" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="800">B</text>
+<circle cx="260" cy="40" r="18" fill="rgba(165,180,252,0.15)" stroke="#a5b4fc" stroke-width="2" />
+<text x="260" y="45" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="800">C</text>
+<path d="M82 33 Q110 8 138 33" fill="none" stroke="#5eead4" stroke-width="2" marker-end="url(#arr)" />
+<path d="M182 33 Q210 8 238 33" fill="none" stroke="#5eead4" stroke-width="2" marker-end="url(#arr)" />
+<path d="M242 53 Q160 78 78 53" fill="none" stroke="#5eead4" stroke-width="2" stroke-dasharray="4 3" />
 </svg>
 </div>
 
@@ -1239,13 +1242,13 @@ section: Synthesis
 
 <div class="sc-chips mt-2 flex-wrap justify-center" style="gap: 0.45rem">
 <span v-click class="sc-chip teal sc-step"><span class="n">1</span> Health Check</span>
-<span v-click class="muted" style="font-size: 1.2rem">→</span>
+<span class="muted" style="font-size: 1.2rem">→</span>
 <span v-click class="sc-chip gold sc-step"><span class="n">2</span> Choose Nearby Zone</span>
-<span v-click class="muted" style="font-size: 1.2rem">→</span>
+<span class="muted" style="font-size: 1.2rem">→</span>
 <span v-click class="sc-chip sc-step"><span class="n">3</span> Sample Two Backends</span>
-<span v-click class="muted" style="font-size: 1.2rem">→</span>
+<span class="muted" style="font-size: 1.2rem">→</span>
 <span v-click class="sc-chip good sc-step"><span class="n">4</span> Pick Lower Load</span>
-<span v-click class="muted" style="font-size: 1.2rem">→</span>
+<span class="muted" style="font-size: 1.2rem">→</span>
 <span v-click class="sc-chip sc-step" style="border-color: rgba(251,113,133,0.45); color: #fda4af"><span class="n">5</span> Apply Slow Start</span>
 </div>
 

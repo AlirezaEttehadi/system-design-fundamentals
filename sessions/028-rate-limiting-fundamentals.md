@@ -335,13 +335,13 @@ section: Lifecycle
 
 <div class="sc-chips mt-3" style="gap: 0.45rem; flex-wrap: wrap">
 <span v-click class="sc-chip teal sc-step" style="font-size: 0.85rem"><span class="n">1</span> Derive Key</span>
-<span v-click class="muted" style="font-size: 1.1rem">→</span>
+<span class="muted" style="font-size: 1.1rem">→</span>
 <span v-click class="sc-chip gold sc-step" style="font-size: 0.85rem"><span class="n">2</span> Load State</span>
-<span v-click class="muted" style="font-size: 1.1rem">→</span>
+<span class="muted" style="font-size: 1.1rem">→</span>
 <span v-click class="sc-chip sc-step" style="font-size: 0.85rem; border-color: rgba(165,180,252,0.5); color: #c7d2fe"><span class="n">3</span> Evaluate</span>
-<span v-click class="muted" style="font-size: 1.1rem">→</span>
+<span class="muted" style="font-size: 1.1rem">→</span>
 <span v-click class="sc-chip good sc-step" style="font-size: 0.85rem"><span class="n">4</span> Atomic Update</span>
-<span v-click class="muted" style="font-size: 1.1rem">→</span>
+<span class="muted" style="font-size: 1.1rem">→</span>
 <span v-click class="sc-chip sc-step" style="font-size: 0.85rem; border-color: rgba(251,113,133,0.45); color: #fda4af"><span class="n">5</span> Headers</span>
 </div>
 

@@ -554,7 +554,7 @@ section: Topologies
 <div class="sc-card-sub mt-2" style="font-size: 0.74rem; line-height: 1.35">One enterprise IdP for all internal and SaaS apps.</div>
 <svg viewBox="0 0 260 78" class="sc-svg mt-2">
 <circle cx="130" cy="28" r="16" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="1.3" />
-<text x="130" y="32" text-anchor="middle" fill="#99f6e4" style="font-size: 10px" font-weight="800">IdP</text>
+<text x="130" y="32" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="800">IdP</text>
 <rect x="20" y="52" width="50" height="20" rx="5" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1" />
 <rect x="105" y="52" width="50" height="20" rx="5" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1" />
 <rect x="190" y="52" width="50" height="20" rx="5" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1" />
@@ -568,13 +568,13 @@ section: Topologies
 <div class="sc-card-sub mt-2" style="font-size: 0.74rem; line-height: 1.35">One multitenant app trusts Okta, Azure AD, Google Workspace per tenant.</div>
 <svg viewBox="0 0 260 78" class="sc-svg mt-2">
 <rect x="95" y="8" width="70" height="22" rx="6" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="1.2" />
-<text x="130" y="23" text-anchor="middle" fill="#fde68a" style="font-size: 10px" font-weight="800">SaaS App</text>
+<text x="130" y="23" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="800">SaaS App</text>
 <rect x="10" y="48" width="60" height="22" rx="5" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1" />
-<text x="40" y="63" text-anchor="middle" fill="#99f6e4" style="font-size: 9px" font-weight="700">Okta</text>
+<text x="40" y="63" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">Okta</text>
 <rect x="100" y="48" width="60" height="22" rx="5" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1" />
-<text x="130" y="63" text-anchor="middle" fill="#99f6e4" style="font-size: 9px" font-weight="700">Azure</text>
+<text x="130" y="63" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">Azure</text>
 <rect x="190" y="48" width="60" height="22" rx="5" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1" />
-<text x="220" y="63" text-anchor="middle" fill="#99f6e4" style="font-size: 9px" font-weight="700">Google</text>
+<text x="220" y="63" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">Google</text>
 </svg>
 </div>
 <div class="sc-card sc-in" style="--d:.24s; padding: 0.65rem 0.75rem">

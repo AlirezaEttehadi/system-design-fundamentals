@@ -321,13 +321,13 @@ section: Login Flow
 
 <div class="sc-chips mt-3" style="gap: 0.4rem; flex-wrap: wrap; justify-content: center">
 <span v-click class="sc-chip teal sc-step" style="font-size: 0.78rem"><span class="n">1</span> Submit Credentials</span>
-<span v-click class="muted" style="font-size: 1rem">→</span>
+<span class="muted" style="font-size: 1rem">→</span>
 <span v-click class="sc-chip gold sc-step" style="font-size: 0.78rem"><span class="n">2</span> Account State &amp; Lock</span>
-<span v-click class="muted" style="font-size: 1rem">→</span>
+<span class="muted" style="font-size: 1rem">→</span>
 <span v-click class="sc-chip sc-step" style="font-size: 0.78rem; border-color: rgba(165,180,252,0.5); color: #c7d2fe"><span class="n">3</span> Hash Verify</span>
-<span v-click class="muted" style="font-size: 1rem">→</span>
+<span class="muted" style="font-size: 1rem">→</span>
 <span v-click class="sc-chip sc-step" style="font-size: 0.78rem; border-color: rgba(216,180,254,0.5); color: #e9d5ff"><span class="n">4</span> MFA Challenge</span>
-<span v-click class="muted" style="font-size: 1rem">→</span>
+<span class="muted" style="font-size: 1rem">→</span>
 <span v-click class="sc-chip good sc-step" style="font-size: 0.78rem"><span class="n">5</span> Create / Rotate Session</span>
 </div>
 
@@ -372,31 +372,31 @@ section: AuthZ Models
 
 <div class="sc-lead">Real systems combine models — roles, attributes, relationships, lists, policies.</div>
 
-<div class="sc-grid-3 mt-2" style="gap: 0.55rem; grid-template-columns: repeat(5, 1fr)">
-<div class="sc-card sc-in" style="--d:.06s; padding: 0.7rem 0.6rem">
+<div class="mt-2" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem">
+<div class="sc-card sc-in" style="--d:.06s; padding: 0.7rem 0.75rem">
 <div class="sc-chip teal" style="font-size: 0.62rem; padding: 0.04rem 0.35rem">RBAC</div>
-<div class="sc-card-title mt-2" style="font-size: 0.95rem">Roles</div>
-<div class="sc-card-sub mt-1" style="font-size: 0.75rem; line-height: 1.35">editor, admin → permission sets</div>
+<div class="sc-card-title mt-2" style="font-size: 0.98rem">Roles</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.78rem; line-height: 1.35">editor, admin → permission sets</div>
 </div>
-<div class="sc-card sc-in" style="--d:.12s; padding: 0.7rem 0.6rem">
+<div class="sc-card sc-in" style="--d:.1s; padding: 0.7rem 0.75rem">
 <div class="sc-chip gold" style="font-size: 0.62rem; padding: 0.04rem 0.35rem">ABAC</div>
-<div class="sc-card-title mt-2" style="font-size: 0.95rem">Attributes</div>
-<div class="sc-card-sub mt-1" style="font-size: 0.75rem; line-height: 1.35">dept, clearance, time, IP</div>
+<div class="sc-card-title mt-2" style="font-size: 0.98rem">Attributes</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.78rem; line-height: 1.35">dept, clearance, time, IP</div>
 </div>
-<div class="sc-card sc-in" style="--d:.18s; padding: 0.7rem 0.6rem">
+<div class="sc-card sc-in" style="--d:.14s; padding: 0.7rem 0.75rem">
 <div class="sc-chip" style="font-size: 0.62rem; padding: 0.04rem 0.35rem; border-color: rgba(165,180,252,0.5); color: #c7d2fe">ReBAC</div>
-<div class="sc-card-title mt-2" style="font-size: 0.95rem">Relationships</div>
-<div class="sc-card-sub mt-1" style="font-size: 0.75rem; line-height: 1.35">owner_of, member_of, parent</div>
+<div class="sc-card-title mt-2" style="font-size: 0.98rem">Relationships</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.78rem; line-height: 1.35">owner_of, member_of, parent</div>
 </div>
-<div class="sc-card sc-in" style="--d:.24s; padding: 0.7rem 0.6rem">
+<div class="sc-card sc-in" style="--d:.18s; padding: 0.7rem 0.75rem">
 <div class="sc-chip" style="font-size: 0.62rem; padding: 0.04rem 0.35rem; border-color: rgba(251,113,133,0.45); color: #fda4af">ACL</div>
-<div class="sc-card-title mt-2" style="font-size: 0.95rem">Per-resource</div>
-<div class="sc-card-sub mt-1" style="font-size: 0.75rem; line-height: 1.35">explicit allow/deny lists</div>
+<div class="sc-card-title mt-2" style="font-size: 0.98rem">Per-resource</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.78rem; line-height: 1.35">explicit allow/deny lists</div>
 </div>
-<div class="sc-card sc-in" style="--d:.3s; padding: 0.7rem 0.6rem">
+<div class="sc-card sc-in" style="--d:.22s; padding: 0.7rem 0.75rem; grid-column: span 2">
 <div class="sc-chip good" style="font-size: 0.62rem; padding: 0.04rem 0.35rem">Policy</div>
-<div class="sc-card-title mt-2" style="font-size: 0.95rem">OPA / Cedar</div>
-<div class="sc-card-sub mt-1" style="font-size: 0.75rem; line-height: 1.35">central policy evaluation</div>
+<div class="sc-card-title mt-2" style="font-size: 0.98rem">OPA / Cedar</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.78rem; line-height: 1.35">central policy evaluation for complex rules</div>
 </div>
 </div>
 
@@ -539,21 +539,21 @@ section: Safeguards
 </g>
 </svg>
 
-<div class="sc-grid-3 mt-2" style="gap: 0.5rem; grid-template-columns: repeat(5, 1fr)">
-<div class="sc-card sc-in" style="--d:.1s; padding: 0.55rem 0.5rem">
-<div style="font-size: 0.82rem; font-weight: 700; color: #99f6e4; line-height: 1.3">Authenticate at edge, authorize at operation</div>
+<div class="mt-2" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem">
+<div class="sc-card sc-in" style="--d:.1s; padding: 0.6rem 0.7rem">
+<div style="font-size: 0.88rem; font-weight: 700; color: #99f6e4; line-height: 1.35">Authenticate at edge, authorize at operation</div>
 </div>
-<div class="sc-card sc-in" style="--d:.14s; padding: 0.55rem 0.5rem">
-<div style="font-size: 0.82rem; font-weight: 700; color: #fde68a; line-height: 1.3">Deny by default</div>
+<div class="sc-card sc-in" style="--d:.12s; padding: 0.6rem 0.7rem">
+<div style="font-size: 0.88rem; font-weight: 700; color: #fde68a; line-height: 1.35">Deny by default</div>
 </div>
-<div class="sc-card sc-in" style="--d:.18s; padding: 0.55rem 0.5rem">
-<div style="font-size: 0.82rem; font-weight: 700; color: #c7d2fe; line-height: 1.3">Validate on every request</div>
+<div class="sc-card sc-in" style="--d:.14s; padding: 0.6rem 0.7rem">
+<div style="font-size: 0.88rem; font-weight: 700; color: #c7d2fe; line-height: 1.35">Validate on every request</div>
 </div>
-<div class="sc-card sc-in" style="--d:.22s; padding: 0.55rem 0.5rem">
-<div style="font-size: 0.82rem; font-weight: 700; color: #e9d5ff; line-height: 1.3">Step-up authentication</div>
+<div class="sc-card sc-in" style="--d:.16s; padding: 0.6rem 0.7rem">
+<div style="font-size: 0.88rem; font-weight: 700; color: #e9d5ff; line-height: 1.35">Step-up authentication</div>
 </div>
-<div class="sc-card sc-in" style="--d:.26s; padding: 0.55rem 0.5rem">
-<div style="font-size: 0.82rem; font-weight: 700; color: #a7f3d0; line-height: 1.3">Revocation design</div>
+<div class="sc-card sc-in" style="--d:.18s; padding: 0.6rem 0.7rem; grid-column: span 2">
+<div style="font-size: 0.88rem; font-weight: 700; color: #a7f3d0; line-height: 1.35">Revocation design</div>
 </div>
 </div>
 

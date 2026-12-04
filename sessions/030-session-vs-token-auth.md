@@ -125,21 +125,21 @@ section: Core Problem
 </g>
 </svg>
 
-<div class="mt-3 sc-in" style="--d:.28s; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.55rem">
-<div class="sc-card" style="padding: 0.7rem 0.5rem; text-align: center; min-height: 3.1rem; display: flex; align-items: center; justify-content: center">
-<div style="font-size: 0.8rem; font-weight: 700; color: #99f6e4; line-height: 1.25">Identity<br>proof</div>
+<div class="mt-3 sc-in" style="--d:.28s; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem">
+<div class="sc-card" style="padding: 0.7rem 0.65rem; text-align: center; min-height: 3.1rem; display: flex; align-items: center; justify-content: center">
+<div style="font-size: 0.88rem; font-weight: 700; color: #99f6e4; line-height: 1.3">Identity proof</div>
 </div>
-<div class="sc-card" style="padding: 0.7rem 0.5rem; text-align: center; min-height: 3.1rem; display: flex; align-items: center; justify-content: center">
-<div style="font-size: 0.8rem; font-weight: 700; color: #fde68a; line-height: 1.25">Expiry</div>
+<div class="sc-card" style="padding: 0.7rem 0.65rem; text-align: center; min-height: 3.1rem; display: flex; align-items: center; justify-content: center">
+<div style="font-size: 0.88rem; font-weight: 700; color: #fde68a; line-height: 1.3">Expiry</div>
 </div>
-<div class="sc-card" style="padding: 0.7rem 0.5rem; text-align: center; min-height: 3.1rem; display: flex; align-items: center; justify-content: center">
-<div style="font-size: 0.8rem; font-weight: 700; color: #fda4af; line-height: 1.25">Theft<br>prevention</div>
+<div class="sc-card" style="padding: 0.7rem 0.65rem; text-align: center; min-height: 3.1rem; display: flex; align-items: center; justify-content: center">
+<div style="font-size: 0.88rem; font-weight: 700; color: #fda4af; line-height: 1.3">Theft prevention</div>
 </div>
-<div class="sc-card" style="padding: 0.7rem 0.5rem; text-align: center; min-height: 3.1rem; display: flex; align-items: center; justify-content: center">
-<div style="font-size: 0.8rem; font-weight: 700; color: #c7d2fe; line-height: 1.25">Client<br>suitability</div>
+<div class="sc-card" style="padding: 0.7rem 0.65rem; text-align: center; min-height: 3.1rem; display: flex; align-items: center; justify-content: center">
+<div style="font-size: 0.88rem; font-weight: 700; color: #c7d2fe; line-height: 1.3">Client suitability</div>
 </div>
-<div class="sc-card" style="padding: 0.7rem 0.5rem; text-align: center; min-height: 3.1rem; display: flex; align-items: center; justify-content: center">
-<div style="font-size: 0.8rem; font-weight: 700; color: #a7f3d0; line-height: 1.25">Instant<br>revocation</div>
+<div class="sc-card" style="padding: 0.7rem 0.65rem; text-align: center; min-height: 3.1rem; display: flex; align-items: center; justify-content: center; grid-column: span 2">
+<div style="font-size: 0.88rem; font-weight: 700; color: #a7f3d0; line-height: 1.3">Instant revocation</div>
 </div>
 </div>
 

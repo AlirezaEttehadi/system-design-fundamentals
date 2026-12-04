@@ -509,12 +509,15 @@ section: Prefix
 
 <div v-click class="sc-card mt-2" style="padding: 0.45rem 0.85rem">
 <svg viewBox="0 0 880 54" class="sc-svg">
+<defs>
+<marker id="prefix-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
+</defs>
 <rect x="20" y="8" width="200" height="38" rx="9" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc" />
 <text x="120" y="33" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Country</text>
-<path d="M220 27 H260" stroke="#5eead4" stroke-width="2" />
+<path d="M220 27 H255" stroke="#5eead4" stroke-width="2" marker-end="url(#prefix-arr)" />
 <rect x="260" y="8" width="200" height="38" rx="9" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
 <text x="360" y="33" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">City</text>
-<path d="M460 27 H500" stroke="#5eead4" stroke-width="2" />
+<path d="M460 27 H495" stroke="#5eead4" stroke-width="2" marker-end="url(#prefix-arr)" />
 <rect x="500" y="8" width="200" height="38" rx="9" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
 <text x="600" y="33" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="800">Date</text>
 <text x="780" y="33" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">skip → scatter</text>
@@ -804,7 +807,7 @@ section: Strategy
 </div>
 <div v-click class="sc-card good" style="padding: 0.55rem 0.7rem">
 <div class="sc-chip good" style="font-size: 0.62rem">Before CREATE INDEX</div>
-<svg viewBox="0 0 360 150" class="sc-svg mt-1">
+<svg viewBox="0 0 360 168" class="sc-svg mt-1">
 <rect x="40" y="8" width="280" height="28" rx="7" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
 <text x="180" y="27" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">1 · Hot query?</text>
 <path d="M180 36 V48" stroke="#64748b" />
