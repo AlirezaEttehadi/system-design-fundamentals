@@ -1,0 +1,969 @@
+---
+theme: default
+title: Hexagonal Architecture
+info: |
+  Hexagonal Architecture — System Design Fundamentals, Session 83.
+  A Persian-narrated educational video covering Ports and Adapters:
+  the order-service problem, core vs ports vs adapters, driving and
+  driven sides, the dependency rule, end-to-end request flow,
+  composition root, testing by boundary, swapping adapters, costs,
+  common mistakes, related styles, and when the pattern fits.
+  All slide text is English; speaker notes are Persian.
+highlighter: shiki
+colorSchema: dark
+transition: fade
+clickAnimation: fade-in
+lineNumbers: false
+drawings:
+  persist: false
+canvasWidth: 980
+aspectRatio: 16/9
+fonts:
+  sans: Outfit
+  serif: Fraunces
+  mono: JetBrains Mono
+presenter: true
+record: dev
+twoslash: false
+wakeLock: true
+duration: 14min
+timer: countdown
+defaults:
+  layout: default
+seoMeta:
+  ogTitle: Hexagonal Architecture
+  ogDescription: Keep business logic at the center — Ports and Adapters
+layout: cover
+class: sc text-left
+---
+
+<div class="flex items-center gap-8 h-full">
+<div style="flex: 0 0 48%">
+<div class="sc-kicker">System Design Fundamentals · Session 83</div>
+<h1 style="font-size: 2.45rem; line-height: 1.05">Hexagonal<br><span style="color:#99f6e4">Architecture</span></h1>
+<div class="mt-4 text-xl muted leading-snug">Keep Business Logic at the Center</div>
+<div class="mt-5">
+<span class="sc-chip gold" style="font-size: 0.78rem; padding: 0.18rem 0.7rem">Ports and Adapters</span>
+</div>
+</div>
+<div style="flex: 1">
+<svg viewBox="0 0 460 320" class="sc-svg">
+  <g class="sc-in" style="--d:.08s">
+    <polygon points="230,28 372,110 372,210 230,292 88,210 88,110" fill="rgba(165,180,252,0.08)" stroke="#a5b4fc" stroke-width="2" />
+  </g>
+  <g class="sc-in" style="--d:.2s">
+    <circle cx="230" cy="160" r="58" fill="rgba(244,193,74,0.16)" stroke="#f4c14a" stroke-width="2.4" />
+    <text x="230" y="154" text-anchor="middle" fill="#fde68a" style="font-size:15px" font-weight="800">Core</text>
+    <text x="230" y="176" text-anchor="middle" fill="#93a6bd" style="font-size:12px">business rules</text>
+  </g>
+  <g class="sc-in" style="--d:.32s">
+    <rect x="28" y="42" width="72" height="36" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+    <text x="64" y="65" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">HTTP</text>
+    <rect x="360" y="42" width="72" height="36" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+    <text x="396" y="65" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">CLI</text>
+    <rect x="28" y="242" width="72" height="36" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+    <text x="64" y="265" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">DB</text>
+    <rect x="360" y="242" width="72" height="36" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+    <text x="396" y="265" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">Stripe</text>
+  </g>
+</svg>
+</div>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+سلام و خوش اومدید به جلسه‌ی هشتادوسوم از مجموعه‌ی ⁨System Design Fundamentals⁩. موضوع این ویدیو ⁨Hexagonal Architecture⁩ است—یا همان ⁨Ports and Adapters⁩.
+
+هدف اصلی این الگو ساده است: منطق کسب‌وکار را در مرکز نگه دارید تا به ⁨HTTP⁩، پایگاه‌داده، فریم‌ورک، و سرویس‌های خارجی وابسته نباشد. در ادامه ساختار الگو را می‌بینیم، مزایا و هزینه‌ها را بررسی می‌کنیم، و در پایان می‌پرسیم این الگو کی واقعاً می‌ارزد.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Example
+---
+
+<div class="sc-kicker">Example</div>
+
+# The Order Service: One Rule, Many Technologies
+
+<div class="sc-lead"><b>Place an Order</b> · Check stock · Charge payment · Save order</div>
+
+<svg viewBox="0 0 920 300" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <circle cx="460" cy="150" r="78" fill="rgba(244,193,74,0.16)" stroke="#f4c14a" stroke-width="2.5" />
+    <text x="460" y="140" text-anchor="middle" fill="#fde68a" style="font-size:16px" font-weight="800">Place an Order</text>
+    <text x="460" y="164" text-anchor="middle" fill="#93a6bd" style="font-size:13px">business action</text>
+  </g>
+  <g class="sc-in" style="--d:.18s">
+    <rect x="60" y="40" width="160" height="56" rx="14" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+    <text x="140" y="65" text-anchor="middle" fill="#bae6fd" style="font-size:15px" font-weight="700">HTTP</text>
+    <text x="140" y="85" text-anchor="middle" fill="#93a6bd" style="font-size:12px">request / response</text>
+    <ScArrow :x1="230" :y1="68" :x2="390" :y2="120" color="#7dd3fc" :width="2" />
+  </g>
+  <g class="sc-in" style="--d:.28s">
+    <rect x="700" y="40" width="160" height="56" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+    <text x="780" y="65" text-anchor="middle" fill="#99f6e4" style="font-size:15px" font-weight="700">SQL / ORM</text>
+    <text x="780" y="85" text-anchor="middle" fill="#93a6bd" style="font-size:12px">persist order</text>
+    <ScArrow :x1="690" :y1="68" :x2="530" :y2="120" color="#5eead4" :width="2" />
+  </g>
+  <g class="sc-in" style="--d:.38s">
+    <rect x="380" y="240" width="160" height="48" rx="14" fill="rgba(251,113,133,0.12)" stroke="#fb7185" />
+    <text x="460" y="270" text-anchor="middle" fill="#fda4af" style="font-size:15px" font-weight="700">Stripe</text>
+    <ScArrow :x1="460" :y1="228" :x2="460" :y2="240" color="#fb7185" :width="2" />
+  </g>
+  <g class="sc-in" style="--d:.48s">
+    <text x="300" y="150" text-anchor="middle" fill="#93a6bd" style="font-size:13px">Check stock</text>
+    <text x="620" y="150" text-anchor="middle" fill="#93a6bd" style="font-size:13px">Charge · Save</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+برای ملموس شدن موضوع، یک سرویس سفارش در فروشگاه آنلاین را در نظر بگیرید. کار کسب‌وکاری ساده است: «سفارش ثبت کن»—موجودی را چک کن، پرداخت بگیر، سفارش را ذخیره کن.
+
+اما اطراف همین کار ساده، فناوری‌های مختلفی نشسته: ورودی از ⁨HTTP⁩ می‌آید، ذخیره‌سازی با ⁨SQL⁩ یا ⁨ORM⁩ انجام می‌شود، و پرداخت از طریق ⁨Stripe⁩. سؤال این است: منطق کسب‌وکار کجا می‌ماند وقتی این فناوری‌ها دورش جمع می‌شوند؟
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Problem
+---
+
+<div class="sc-kicker">Problem</div>
+
+# When Business Logic Gets Tangled
+
+<div class="sc-lead">One handler. Many technical concerns. Rules buried in the middle.</div>
+
+<svg viewBox="0 0 920 300" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <rect x="120" y="20" width="680" height="260" rx="18" fill="rgba(248,113,113,0.06)" stroke="rgba(248,113,113,0.4)" stroke-width="2" />
+    <text x="460" y="50" text-anchor="middle" fill="#fda4af" style="font-size:14px" font-weight="800">Order handler</text>
+  </g>
+  <g class="sc-in" style="--d:.16s">
+    <rect x="150" y="70" width="180" height="48" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+    <text x="240" y="100" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="700">HTTP request handling</text>
+    <rect x="360" y="70" width="180" height="48" rx="12" fill="rgba(244,193,74,0.18)" stroke="#f4c14a" stroke-width="2" />
+    <text x="450" y="100" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">Pricing decision</text>
+    <rect x="570" y="70" width="180" height="48" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+    <text x="660" y="100" text-anchor="middle" fill="#99f6e4" style="font-size:14px" font-weight="700">SQL query</text>
+  </g>
+  <g class="sc-in" style="--d:.28s">
+    <rect x="150" y="145" width="180" height="48" rx="12" fill="rgba(251,113,133,0.12)" stroke="#fb7185" />
+    <text x="240" y="175" text-anchor="middle" fill="#fda4af" style="font-size:14px" font-weight="700">Payment SDK</text>
+    <rect x="360" y="145" width="180" height="48" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+    <text x="450" y="175" text-anchor="middle" fill="#99f6e4" style="font-size:14px" font-weight="700">ORM write</text>
+    <rect x="570" y="145" width="180" height="48" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+    <text x="660" y="175" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="700">JSON response</text>
+  </g>
+  <g class="sc-in" style="--d:.4s">
+    <text x="460" y="240" text-anchor="middle" fill="#93a6bd" style="font-size:14px">Business rules buried among infrastructure concerns</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+مشکل از جایی شروع می‌شود که یک هندلر همه‌چیز را با هم مخلوط می‌کند: ورودی ⁨HTTP⁩ را می‌خواند، موجودی را با ⁨SQL⁩ چک می‌کند، ⁨SDK⁩ پرداخت را صدا می‌زند، با ⁨ORM⁩ ذخیره می‌کند، و پاسخ ⁨JSON⁩ می‌سازد.
+
+در میان این کارها، تصمیم‌های واقعی کسب‌وکار—مثل قیمت‌گذاری یا تخفیف—زیر لایه‌ی فناوری گم می‌شود. خواندن کد سخت می‌شود چون نمی‌دانید کجا «قانون» است و کجا «جزئیات فنی».
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Cost
+---
+
+<div class="sc-kicker">Cost of Coupling</div>
+
+# The Cost of Coupling
+
+<div class="sc-lead">Tangled handlers make change and testing expensive.</div>
+
+<div class="sc-grid-3 mt-3" style="gap:0.85rem">
+  <div class="sc-card bad" style="padding:1.1rem 1rem">
+    <div class="sc-card-title" style="font-size:1.15rem; color:#fda4af">Harder to test</div>
+    <div class="sc-card-sub mt-2" style="font-size:0.95rem">A discount rule may need infrastructure and a payment fake just to run.</div>
+  </div>
+  <div class="sc-card bad" style="padding:1.1rem 1rem">
+    <div class="sc-card-title" style="font-size:1.15rem; color:#fda4af">Harder to change providers</div>
+    <div class="sc-card-sub mt-2" style="font-size:0.95rem">Swapping a payment vendor can spread through business logic.</div>
+  </div>
+  <div class="sc-card bad" style="padding:1.1rem 1rem">
+    <div class="sc-card-title" style="font-size:1.15rem; color:#fda4af">Duplicated rules</div>
+    <div class="sc-card-sub mt-2" style="font-size:0.95rem">A second entry point—such as a queue—can copy the same rules.</div>
+  </div>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+این درهم‌تنیدگی سه هزینه‌ی مشخص دارد. اول، تست سخت می‌شود: برای آزمودن یک قانون تخفیف ممکن است زیرساخت واقعی و یک ⁨fake⁩ پرداخت لازم باشد. دوم، تعویض فراهم‌کننده—مثلاً سرویس پرداخت—در منطق کسب‌وکار پخش می‌شود.
+
+سوم، اگر نقطه‌ی ورود دومی مثل صف پیام اضافه کنید، قوانین دوباره کپی می‌شوند. نتیجه این است که تغییر فناوری و گسترش کانال‌های ورودی، پرهزینه و پرریسک می‌شود.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Idea
+---
+
+<div class="sc-kicker">Core Idea</div>
+
+# The Core Idea: Ports and Adapters
+
+<div class="sc-lead"><b>Application Core</b> · Ports · Adapters · The hexagon is a metaphor</div>
+
+<svg viewBox="0 0 920 300" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <polygon points="460,36 590,110 590,190 460,264 330,190 330,110" fill="rgba(165,180,252,0.08)" stroke="#a5b4fc" stroke-width="2" />
+    <circle cx="460" cy="150" r="52" fill="rgba(244,193,74,0.18)" stroke="#f4c14a" stroke-width="2.4" />
+    <text x="460" y="145" text-anchor="middle" fill="#fde68a" style="font-size:15px" font-weight="800">Application</text>
+    <text x="460" y="166" text-anchor="middle" fill="#fde68a" style="font-size:15px" font-weight="800">Core</text>
+  </g>
+  <g class="sc-in" style="--d:.2s">
+    <text x="460" y="95" text-anchor="middle" fill="#c7d2fe" style="font-size:12px" font-weight="700">Ports</text>
+  </g>
+  <g class="sc-in" style="--d:.3s">
+    <rect x="40" y="50" width="130" height="48" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+    <text x="105" y="80" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="700">REST API</text>
+    <ScArrow :x1="180" :y1="74" :x2="330" :y2="120" color="#7dd3fc" :width="2" />
+    <rect x="40" y="200" width="130" height="48" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+    <text x="105" y="230" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="700">CLI</text>
+    <ScArrow :x1="180" :y1="224" :x2="330" :y2="180" color="#7dd3fc" :width="2" />
+  </g>
+  <g class="sc-in" style="--d:.4s">
+    <rect x="750" y="50" width="130" height="48" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+    <text x="815" y="80" text-anchor="middle" fill="#99f6e4" style="font-size:14px" font-weight="700">Postgres</text>
+    <ScArrow :x1="740" :y1="74" :x2="590" :y2="120" color="#5eead4" :width="2" />
+    <rect x="750" y="200" width="130" height="48" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+    <text x="815" y="230" text-anchor="middle" fill="#99f6e4" style="font-size:14px" font-weight="700">Email</text>
+    <ScArrow :x1="740" :y1="224" :x2="590" :y2="180" color="#5eead4" :width="2" />
+  </g>
+  <g class="sc-in" style="--d:.5s">
+    <text x="460" y="292" text-anchor="middle" fill="#93a6bd" style="font-size:13px">The hexagon is a metaphor — six sides have no special meaning</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+⁨Hexagonal Architecture⁩—که به آن ⁨Ports and Adapters⁩ هم می‌گویند—را ⁨Alistair Cockburn⁩ در سال ۲۰۰۵ معرفی کرد. ایده‌ی مرکزی این است: هسته‌ی اپلیکیشن را جدا کنید و با جهان بیرون فقط از طریق درگاه‌ها و آداپترها حرف بزند.
+
+هسته قوانین کسب‌وکار را نگه می‌دارد؛ ⁨Port⁩ها قراردادهای مرزی‌اند؛ ⁨Adapter⁩ها فناوری‌های جایگزین‌پذیر مثل ⁨REST API⁩، ⁨CLI⁩، ⁨Postgres⁩ یا ایمیل هستند. شکل شش‌ضلعی فقط استعاره است—شش ضلع معنای خاصی ندارند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Core
+---
+
+<div class="sc-kicker">Application Core</div>
+
+# What Belongs in the Core?
+
+<div class="sc-lead"><b>Domain Model</b> + <b>Use Cases</b> · Plain application code · No frameworks inside</div>
+
+<svg viewBox="0 0 920 300" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <rect x="80" y="20" width="420" height="260" rx="18" fill="rgba(244,193,74,0.10)" stroke="#f4c14a" stroke-width="2.2" />
+    <text x="290" y="55" text-anchor="middle" fill="#fde68a" style="font-size:16px" font-weight="800">Application Core</text>
+    <rect x="110" y="80" width="170" height="160" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" />
+    <text x="195" y="115" text-anchor="middle" fill="#c7d2fe" style="font-size:14px" font-weight="800">Domain Model</text>
+    <text x="195" y="150" text-anchor="middle" fill="#bae6fd" style="font-size:13px">Order</text>
+    <text x="195" y="175" text-anchor="middle" fill="#bae6fd" style="font-size:13px">OrderItem</text>
+    <text x="195" y="200" text-anchor="middle" fill="#bae6fd" style="font-size:13px">Customer</text>
+    <rect x="300" y="80" width="170" height="160" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+    <text x="385" y="115" text-anchor="middle" fill="#99f6e4" style="font-size:14px" font-weight="800">Use Cases</text>
+    <text x="385" y="155" text-anchor="middle" fill="#a7f3d0" style="font-size:13px">PlaceOrder</text>
+    <text x="385" y="180" text-anchor="middle" fill="#a7f3d0" style="font-size:13px">CancelOrder</text>
+  </g>
+  <g class="sc-in" style="--d:.24s">
+    <rect x="560" y="40" width="300" height="220" rx="18" fill="rgba(16,27,43,0.85)" stroke="#2a3f5c" stroke-width="1.8" />
+    <text x="710" y="80" text-anchor="middle" fill="#93a6bd" style="font-size:14px" font-weight="800">Keep outside</text>
+    <text x="710" y="125" text-anchor="middle" fill="#fda4af" style="font-size:14px">Framework annotations</text>
+    <text x="710" y="160" text-anchor="middle" fill="#fda4af" style="font-size:14px">Database imports</text>
+    <text x="710" y="195" text-anchor="middle" fill="#fda4af" style="font-size:14px">Vendor SDKs</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+هسته دو بخش دارد. ⁨Domain Model⁩ مفاهیم و قوانین کسب‌وکار را نگه می‌دارد—مثل ⁨Order⁩، ⁨OrderItem⁩ و ⁨Customer⁩. ⁨Use Case⁩ها کارهای اپلیکیشن را توصیف می‌کنند—مثل ⁨PlaceOrder⁩ یا ⁨CancelOrder⁩.
+
+نکته‌ی مهم: هسته کد معمولی اپلیکیشن است، نه جایی برای ⁨import⁩ پایگاه‌داده، حاشیه‌نویسی فریم‌ورک، یا ⁨SDK⁩ فروشنده. فناوری‌ها بیرون می‌مانند تا قوانین کسب‌وکار مستقل بمانند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Ports
+---
+
+<div class="sc-kicker">Ports</div>
+
+# Ports: Contracts in Business Language
+
+<div class="sc-lead">Interfaces owned by the core · What the core needs or offers</div>
+
+<svg viewBox="0 0 920 300" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <circle cx="460" cy="150" r="70" fill="rgba(244,193,74,0.16)" stroke="#f4c14a" stroke-width="2.4" />
+    <text x="460" y="145" text-anchor="middle" fill="#fde68a" style="font-size:16px" font-weight="800">Core</text>
+    <text x="460" y="168" text-anchor="middle" fill="#93a6bd" style="font-size:12px">owns the ports</text>
+  </g>
+  <g class="sc-in" style="--d:.2s">
+    <rect x="80" y="50" width="200" height="56" rx="14" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" stroke-width="2" />
+    <text x="180" y="84" text-anchor="middle" fill="#c7d2fe" style="font-size:15px" font-weight="700">OrderRepository</text>
+    <ScArrow :x1="290" :y1="78" :x2="400" :y2="120" color="#a5b4fc" :width="2" />
+  </g>
+  <g class="sc-in" style="--d:.3s">
+    <rect x="640" y="50" width="200" height="56" rx="14" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" stroke-width="2" />
+    <text x="740" y="84" text-anchor="middle" fill="#c7d2fe" style="font-size:15px" font-weight="700">PaymentGateway</text>
+    <ScArrow :x1="630" :y1="78" :x2="520" :y2="120" color="#a5b4fc" :width="2" />
+  </g>
+  <g class="sc-in" style="--d:.4s">
+    <rect x="360" y="240" width="200" height="48" rx="14" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" stroke-width="2" />
+    <text x="460" y="270" text-anchor="middle" fill="#c7d2fe" style="font-size:15px" font-weight="700">Notifier</text>
+    <ScArrow :x1="460" :y1="220" :x2="460" :y2="240" color="#a5b4fc" :width="2" />
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+⁨Port⁩ یک رابط است که به هسته تعلق دارد و به زبان کسب‌وکار نوشته می‌شود—نه به زبان فناوری. مثال‌ها: ⁨OrderRepository⁩، ⁨PaymentGateway⁩، ⁨Notifier⁩.
+
+هر ⁨Port⁩ می‌گوید هسته به چه چیزی نیاز دارد یا چه چیزی ارائه می‌دهد؛ نمی‌گوید «چطور با ⁨Postgres⁩ حرف بزن» یا «چطور ⁨Stripe API⁩ را صدا بزن». فناوری پشت آداپتر می‌ماند؛ قرارداد در مرکز می‌ماند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Driving
+---
+
+<div class="sc-kicker">Driving / Inbound</div>
+
+# Driving Side: How Work Enters
+
+<div class="sc-lead">Several adapters · One use case · Business decisions stay in the core</div>
+
+<svg viewBox="0 0 920 300" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <rect x="40" y="30" width="150" height="48" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+    <text x="115" y="60" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="700">REST Controller</text>
+    <rect x="40" y="100" width="150" height="48" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+    <text x="115" y="130" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="700">Kafka Consumer</text>
+    <rect x="40" y="170" width="150" height="48" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+    <text x="115" y="200" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="700">CLI</text>
+    <rect x="40" y="240" width="150" height="48" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+    <text x="115" y="270" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="700">Test</text>
+  </g>
+  <g class="sc-in" style="--d:.2s">
+    <ScArrow :x1="200" :y1="54" :x2="320" :y2="140" color="#7dd3fc" :width="2" />
+    <ScArrow :x1="200" :y1="124" :x2="320" :y2="148" color="#7dd3fc" :width="2" />
+    <ScArrow :x1="200" :y1="194" :x2="320" :y2="156" color="#7dd3fc" :width="2" />
+    <ScArrow :x1="200" :y1="264" :x2="320" :y2="164" color="#7dd3fc" :width="2" />
+  </g>
+  <g class="sc-in" style="--d:.32s">
+    <rect x="330" y="110" width="160" height="80" rx="14" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" stroke-width="2" />
+    <text x="410" y="145" text-anchor="middle" fill="#c7d2fe" style="font-size:14px" font-weight="700">Driving port</text>
+    <text x="410" y="168" text-anchor="middle" fill="#93a6bd" style="font-size:12px">inbound contract</text>
+  </g>
+  <g class="sc-in" style="--d:.44s">
+    <ScArrow :x1="500" :y1="150" :x2="580" :y2="150" color="#f4c14a" :width="2.4" />
+    <circle cx="700" cy="150" r="70" fill="rgba(244,193,74,0.16)" stroke="#f4c14a" stroke-width="2.4" />
+    <text x="700" y="140" text-anchor="middle" fill="#fde68a" style="font-size:16px" font-weight="800">PlaceOrder</text>
+    <text x="700" y="164" text-anchor="middle" fill="#93a6bd" style="font-size:12px">use case</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+سمت ⁨Driving⁩ یا ⁨Inbound⁩ جایی است که کار وارد سیستم می‌شود. ⁨REST Controller⁩، ⁨Kafka Consumer⁩، ⁨CLI⁩ و حتی تست می‌توانند همان ⁨Use Case⁩ یعنی ⁨PlaceOrder⁩ را از طریق یک ⁨driving port⁩ راه بیندازند.
+
+آداپترهای ورودی وظیفه‌شان پارس کردن ورودی، چک کردن قالب، و نگاشت نتیجه است. تصمیم‌های کسب‌وکار داخل هسته می‌مانند—نه داخل کنترلر یا مصرف‌کننده‌ی صف.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Driven
+---
+
+<div class="sc-kicker">Driven / Outbound</div>
+
+# Driven Side: How the Core Uses the Outside World
+
+<div class="sc-lead">Core calls business-named ports · Adapters implement the technology</div>
+
+<svg viewBox="0 0 920 300" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <circle cx="160" cy="150" r="70" fill="rgba(244,193,74,0.16)" stroke="#f4c14a" stroke-width="2.4" />
+    <text x="160" y="145" text-anchor="middle" fill="#fde68a" style="font-size:16px" font-weight="800">Core</text>
+    <text x="160" y="168" text-anchor="middle" fill="#93a6bd" style="font-size:12px">calls ports</text>
+  </g>
+  <g class="sc-in" style="--d:.2s">
+    <rect x="320" y="30" width="200" height="52" rx="12" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" stroke-width="2" />
+    <text x="420" y="62" text-anchor="middle" fill="#c7d2fe" style="font-size:14px" font-weight="700">OrderRepository</text>
+    <rect x="320" y="124" width="200" height="52" rx="12" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" stroke-width="2" />
+    <text x="420" y="156" text-anchor="middle" fill="#c7d2fe" style="font-size:14px" font-weight="700">PaymentGateway</text>
+    <rect x="320" y="218" width="200" height="52" rx="12" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" stroke-width="2" />
+    <text x="420" y="250" text-anchor="middle" fill="#c7d2fe" style="font-size:14px" font-weight="700">Notifier</text>
+    <ScArrow :x1="240" :y1="120" :x2="310" :y2="56" color="#a5b4fc" :width="2" />
+    <ScArrow :x1="240" :y1="150" :x2="310" :y2="150" color="#a5b4fc" :width="2" />
+    <ScArrow :x1="240" :y1="180" :x2="310" :y2="244" color="#a5b4fc" :width="2" />
+  </g>
+  <g class="sc-in" style="--d:.36s">
+    <rect x="640" y="30" width="200" height="52" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+    <text x="740" y="62" text-anchor="middle" fill="#99f6e4" style="font-size:14px" font-weight="700">Postgres</text>
+    <rect x="640" y="124" width="200" height="52" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+    <text x="740" y="156" text-anchor="middle" fill="#99f6e4" style="font-size:14px" font-weight="700">Stripe</text>
+    <rect x="640" y="218" width="200" height="52" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+    <text x="740" y="250" text-anchor="middle" fill="#99f6e4" style="font-size:14px" font-weight="700">Email service</text>
+    <ScArrow :x1="530" :y1="56" :x2="630" :y2="56" color="#5eead4" :width="2" />
+    <ScArrow :x1="530" :y1="150" :x2="630" :y2="150" color="#5eead4" :width="2" />
+    <ScArrow :x1="530" :y1="244" :x2="630" :y2="244" color="#5eead4" :width="2" />
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+سمت ⁨Driven⁩ یا ⁨Outbound⁩ جایی است که هسته برای کار با دنیای بیرون از ⁨Port⁩ استفاده می‌کند. هسته ⁨OrderRepository⁩، ⁨PaymentGateway⁩ و ⁨Notifier⁩ را صدا می‌زند—نه ⁨SQL⁩ یا ⁨Stripe SDK⁩ را مستقیم.
+
+آداپترها این قراردادها را پیاده‌سازی می‌کنند: ذخیره‌ی سفارش با ⁨Postgres⁩، پرداخت با ⁨Stripe⁩، اعلان با سرویس ایمیل. آداپتر جزئیات فناوری را مدیریت می‌کند و نتیجه‌ای برمی‌گرداند که هسته می‌فهمد.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Dependencies
+---
+
+<div class="sc-kicker">Dependency Rule</div>
+
+# The Dependency Rule
+
+<div class="sc-lead"><b>Dependencies point inward</b> · Runtime call ≠ source dependency</div>
+
+<div class="sc-grid-2 mt-2" style="gap:0.9rem">
+  <div class="sc-card" style="padding:1rem 1.1rem">
+    <div class="sc-card-title" style="font-size:1.1rem; color:#99f6e4">Runtime call</div>
+    <div class="sc-card-sub mt-2" style="font-size:1rem; color:#eaf0f8">Core → port → adapter</div>
+    <svg viewBox="0 0 400 120" class="sc-svg mt-3">
+      <rect x="20" y="40" width="90" height="44" rx="10" fill="rgba(244,193,74,0.16)" stroke="#f4c14a" />
+      <text x="65" y="68" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="700">Core</text>
+      <ScArrow :x1="120" :y1="62" :x2="155" :y2="62" color="#f4c14a" :width="2" />
+      <rect x="165" y="40" width="90" height="44" rx="10" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" />
+      <text x="210" y="68" text-anchor="middle" fill="#c7d2fe" style="font-size:13px" font-weight="700">Port</text>
+      <ScArrow :x1="265" :y1="62" :x2="300" :y2="62" color="#5eead4" :width="2" />
+      <rect x="310" y="40" width="70" height="44" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+      <text x="345" y="68" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="700">Adapter</text>
+    </svg>
+  </div>
+  <div class="sc-card" style="padding:1rem 1.1rem">
+    <div class="sc-card-title" style="font-size:1.1rem; color:#bae6fd">Source dependency</div>
+    <div class="sc-card-sub mt-2" style="font-size:1rem; color:#eaf0f8">Adapter → core-owned port</div>
+    <svg viewBox="0 0 400 120" class="sc-svg mt-3">
+      <rect x="20" y="40" width="90" height="44" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+      <text x="65" y="68" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="700">Adapter</text>
+      <ScArrow :x1="120" :y1="62" :x2="200" :y2="62" color="#a5b4fc" :width="2" />
+      <rect x="210" y="40" width="160" height="44" rx="10" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" />
+      <text x="290" y="68" text-anchor="middle" fill="#c7d2fe" style="font-size:13px" font-weight="700">Core-owned port</text>
+    </svg>
+  </div>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+اینجا نقطه‌ای است که خیلی‌ها گیج می‌شوند. در زمان اجرا، هسته ⁨Port⁩ را صدا می‌زند و کار به آداپتر می‌رسد. اما در وابستگی کد منبع، آداپتر به رابط متعلق به هسته وابسته است—هسته آداپتر بتنی را ⁨import⁩ نمی‌کند.
+
+این همان ⁨Dependency Inversion Principle⁩ است: هسته قرارداد را تعریف می‌کند؛ بیرون قرارداد را پیاده‌سازی می‌کند. وابستگی‌های منبع به‌سمت داخل اشاره می‌کنند، حتی وقتی جریان فراخوانی در زمان اجرا به‌سمت بیرون می‌رود.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Walkthrough
+---
+
+<div class="sc-kicker">Walkthrough</div>
+
+# One Request, End to End
+
+<div class="sc-lead"><code>POST /orders</code> → PlaceOrder → charge · save → <code>201 Created</code></div>
+
+<svg viewBox="0 0 920 300" class="sc-svg mt-1">
+  <g v-click class="sc-in" style="--d:.06s">
+    <rect x="20" y="110" width="110" height="70" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+    <text x="75" y="140" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="700">Customer</text>
+    <text x="75" y="160" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="700">App</text>
+  </g>
+  <g v-click class="sc-in" style="--d:.06s">
+    <ScArrow :x1="140" :y1="145" :x2="180" :y2="145" color="#7dd3fc" :width="2" label="POST /orders" :ly="-14" :labelSize="11" />
+    <rect x="190" y="100" width="130" height="90" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+    <text x="255" y="135" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="700">REST Adapter</text>
+    <text x="255" y="158" text-anchor="middle" fill="#93a6bd" style="font-size:12px">Validate JSON</text>
+  </g>
+  <g v-click class="sc-in" style="--d:.06s">
+    <ScArrow :x1="330" :y1="145" :x2="380" :y2="145" color="#f4c14a" :width="2" />
+    <circle cx="460" cy="145" r="55" fill="rgba(244,193,74,0.16)" stroke="#f4c14a" stroke-width="2.2" />
+    <text x="460" y="135" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">PlaceOrder</text>
+    <text x="460" y="156" text-anchor="middle" fill="#93a6bd" style="font-size:11px">Check rules</text>
+  </g>
+  <g v-click class="sc-in" style="--d:.06s">
+    <ScArrow :x1="460" :y1="200" :x2="460" :y2="230" color="#5eead4" :width="2" />
+    <rect x="360" y="235" width="200" height="48" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+    <text x="460" y="265" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="700">PaymentGateway.charge()</text>
+    <text x="700" y="265" fill="#93a6bd" style="font-size:12px">→ Stripe Adapter</text>
+  </g>
+  <g v-click class="sc-in" style="--d:.06s">
+    <rect x="600" y="100" width="140" height="90" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+    <text x="670" y="135" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="700">OrderRepository</text>
+    <text x="670" y="158" text-anchor="middle" fill="#93a6bd" style="font-size:12px">.save()</text>
+    <text x="670" y="178" text-anchor="middle" fill="#93a6bd" style="font-size:11px">→ Postgres</text>
+    <ScArrow :x1="515" :y1="145" :x2="590" :y2="145" color="#5eead4" :width="2" />
+  </g>
+  <g v-click class="sc-in" style="--d:.06s">
+    <ScArrow :x1="190" :y1="160" :x2="140" :y2="160" color="#34d399" :width="2" dashed />
+    <text x="75" y="210" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="700">201 Created</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+یک درخواست کامل را دنبال کنیم. اپ مشتری ⁨POST /orders⁩ می‌فرستد. آداپتر ⁨REST⁩ ⁨JSON⁩ را اعتبارسنجی و نگاشت می‌کند، بعد ⁨PlaceOrder⁩ را صدا می‌زند. هسته سفارش را می‌سازد و قوانین کسب‌وکار را چک می‌کند.
+
+سپس ⁨PaymentGateway.charge()⁩ را صدا می‌زند—پیاده‌سازی‌اش آداپتر ⁨Stripe⁩ است—و ⁨OrderRepository.save()⁩ که آداپتر ⁨Postgres⁩ آن را انجام می‌دهد. در نهایت آداپتر ⁨REST⁩ پاسخ ⁨201 Created⁩ را قالب‌بندی می‌کند. ⁨HTTP⁩، ⁨Stripe⁩ و ⁨SQL⁩ در لبه می‌مانند؛ هسته فقط با ⁨Port⁩ها حرف می‌زند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Wiring
+---
+
+<div class="sc-kicker">Composition Root</div>
+
+# Wiring at the Composition Root
+
+<div class="sc-lead">Startup chooses adapters · Same core · Different wiring</div>
+
+<div class="sc-grid-2 mt-2" style="gap:0.9rem">
+  <div class="sc-card" style="padding:1.1rem">
+    <div class="sc-card-title" style="font-size:1.15rem; color:#99f6e4">Production</div>
+    <div class="sc-card-sub mt-2" style="font-size:1rem">Postgres + Stripe</div>
+    <div class="mt-4 sc-list" style="font-size:0.95rem">
+      <div class="item">Wire real repository adapter</div>
+      <div class="item">Wire Stripe payment adapter</div>
+      <div class="item">Pass both into the core</div>
+    </div>
+  </div>
+  <div class="sc-card" style="padding:1.1rem">
+    <div class="sc-card-title" style="font-size:1.15rem; color:#fde68a">Test</div>
+    <div class="sc-card-sub mt-2" style="font-size:1rem">In-memory repository + fake payment gateway</div>
+    <div class="mt-4 sc-list" style="font-size:0.95rem">
+      <div class="item">Swap in substitutes</div>
+      <div class="item">Same use cases</div>
+      <div class="item">No real DB or Stripe</div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-3 sc-card" style="padding:0.75rem 1.1rem; text-align:center">
+  <span style="color:#c7d2fe; font-weight:700">Composition root</span>
+  <span class="muted" style="margin:0 0.6rem">·</span>
+  <span class="muted">DI frameworks can automate wiring — the principle does not require one</span>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+در شروع برنامه—⁨composition root⁩—آداپترهای بتنی انتخاب می‌شوند و به هسته پاس داده می‌شوند. در پروداکشن معمولاً ⁨Postgres⁩ و ⁨Stripe⁩؛ در تست، مخزن درون‌حافظه و درگاه پرداخت جعلی.
+
+فریم‌ورک‌های ⁨Dependency Injection⁩ می‌توانند این سیم‌کشی را خودکار کنند، ولی اصل الگو به فریم‌ورک وابسته نیست. مهم این است که هسته ثابت بماند و فقط سیم‌کشی عوض شود.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Structure
+---
+
+<div class="sc-kicker">Structure</div>
+
+# Structure Helps; Boundaries Enforce
+
+<div class="sc-lead">Folders clarify intent · Lint rules or architecture tests enforce direction</div>
+
+<svg viewBox="0 0 920 280" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <rect x="60" y="40" width="200" height="180" rx="16" fill="rgba(244,193,74,0.10)" stroke="#f4c14a" />
+    <text x="160" y="90" text-anchor="middle" fill="#fde68a" style="font-size:16px" font-weight="800">domain/</text>
+    <text x="160" y="120" text-anchor="middle" fill="#93a6bd" style="font-size:13px">concepts &amp; rules</text>
+  </g>
+  <g class="sc-in" style="--d:.18s">
+    <rect x="300" y="40" width="200" height="180" rx="16" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" />
+    <text x="400" y="90" text-anchor="middle" fill="#c7d2fe" style="font-size:16px" font-weight="800">application/</text>
+    <text x="400" y="120" text-anchor="middle" fill="#93a6bd" style="font-size:13px">use cases · ports</text>
+  </g>
+  <g class="sc-in" style="--d:.28s">
+    <rect x="540" y="40" width="200" height="180" rx="16" fill="rgba(94,234,212,0.10)" stroke="#5eead4" />
+    <text x="640" y="90" text-anchor="middle" fill="#99f6e4" style="font-size:16px" font-weight="800">adapters/</text>
+    <text x="640" y="120" text-anchor="middle" fill="#93a6bd" style="font-size:13px">REST · DB · Stripe</text>
+  </g>
+  <g class="sc-in" style="--d:.4s">
+    <ScArrow :x1="740" :y1="160" :x2="520" :y2="160" color="#f4c14a" :width="2.2" />
+    <ScArrow :x1="500" :y1="160" :x2="280" :y2="160" color="#f4c14a" :width="2.2" />
+    <text x="510" y="250" text-anchor="middle" fill="#93a6bd" style="font-size:13px">Lint rule or architecture test → block domain/application importing adapters/</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+یک چیدمان پوشه‌ی اجباری وجود ندارد؛ ساختار باید وابستگی‌ها را قابل‌فهم کند. یک چیدمان رایج ⁨domain/⁩، ⁨application/⁩ و ⁨adapters/⁩ است—ولی این فقط کمک بصری است.
+
+پوشه به‌تنهایی مرز را اجبار نمی‌کند. منبع اشاره می‌کند که با قانون ⁨lint⁩ یا تست معماری می‌توان جلوی ⁨import⁩ شدن ⁨adapters/⁩ از داخل ⁨domain/⁩ یا ⁨application/⁩ را گرفت. ساختار کمک می‌کند؛ مرز با ابزار اجبار می‌شود.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Testing
+---
+
+<div class="sc-kicker">Testing</div>
+
+# Testing by Boundary
+
+<table class="sc-table mt-2" style="font-size:0.88rem">
+  <thead>
+    <tr>
+      <th>Layer</th>
+      <th>Focus</th>
+      <th>Collaborators</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Domain tests</td>
+      <td>Business rules</td>
+      <td>Plain objects</td>
+    </tr>
+    <tr>
+      <td>Use case tests</td>
+      <td>Workflows</td>
+      <td>Fake driven adapters</td>
+    </tr>
+    <tr>
+      <td>Adapter tests</td>
+      <td>SQL, API calls, mapping</td>
+      <td>Real database or provider test environment</td>
+    </tr>
+    <tr>
+      <td>End-to-end tests</td>
+      <td>Critical full flows</td>
+      <td>Real adapters</td>
+    </tr>
+  </tbody>
+</table>
+
+<!--
+<div dir="rtl" lang="fa">
+
+جدا کردن هسته تست متمرکز می‌سازد. برای قوانین دامنه—مثلاً تخفیف روی سفارش بالای صد دلار—به سرور وب در حال اجرا، پایگاه‌داده، یا ⁨sandbox⁩ پرداخت نیاز ندارید؛ اشیای ساده کافی‌اند. تست ⁨Use Case⁩ با آداپترهای ⁨fake⁩ سمت ⁨driven⁩ جریان را می‌آزماید.
+
+آداپترها هنوز به تست خودشان نیاز دارند: ⁨SQL⁩، فراخوانی ⁨API⁩، و نگاشت. و تعداد کمی جریان حیاتی باید ⁨end-to-end⁩ با آداپترهای واقعی بررسی شوند. هدف این نیست که همه‌ی تست‌ها سبک شوند؛ هدف این است که هر لایه تمرکز درست داشته باشد.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Flexibility
+---
+
+<div class="sc-kicker">Flexibility</div>
+
+# Add or Swap Adapters
+
+<div class="sc-lead"><b>Core unchanged</b> · New entry points · Replace providers · Delay infrastructure decisions</div>
+
+<svg viewBox="0 0 920 280" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <circle cx="460" cy="140" r="58" fill="rgba(244,193,74,0.16)" stroke="#f4c14a" stroke-width="2.4" />
+    <text x="460" y="135" text-anchor="middle" fill="#fde68a" style="font-size:15px" font-weight="800">Core</text>
+    <text x="460" y="156" text-anchor="middle" fill="#93a6bd" style="font-size:12px">unchanged</text>
+  </g>
+  <g class="sc-in" style="--d:.2s">
+    <rect x="40" y="40" width="140" height="48" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+    <text x="110" y="70" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="700">REST</text>
+    <rect x="40" y="110" width="140" height="48" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+    <text x="110" y="140" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="700">GraphQL</text>
+    <rect x="40" y="180" width="140" height="48" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+    <text x="110" y="210" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="700">Partner Queue</text>
+    <ScArrow :x1="190" :y1="64" :x2="400" :y2="120" color="#7dd3fc" :width="1.8" />
+    <ScArrow :x1="190" :y1="134" :x2="400" :y2="140" color="#7dd3fc" :width="1.8" />
+    <ScArrow :x1="190" :y1="204" :x2="400" :y2="160" color="#7dd3fc" :width="1.8" />
+  </g>
+  <g class="sc-in" style="--d:.34s">
+    <rect x="620" y="70" width="140" height="48" rx="12" fill="rgba(248,113,113,0.10)" stroke="#f87171" stroke-dasharray="5 4" />
+    <text x="690" y="100" text-anchor="middle" fill="#fda4af" style="font-size:13px" font-weight="700">Stripe</text>
+    <text x="690" y="155" text-anchor="middle" fill="#93a6bd" style="font-size:18px">↓</text>
+    <rect x="620" y="170" width="140" height="48" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+    <text x="690" y="200" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="700">New Provider</text>
+    <ScArrow :x1="520" :y1="140" :x2="610" :y2="140" color="#5eead4" :width="2" />
+    <text x="690" y="250" text-anchor="middle" fill="#93a6bd" style="font-size:12px">same PaymentGateway port</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+وقتی مرزها درست باشد، افزودن نقطه‌ی ورود جدید—مثلاً ⁨GraphQL⁩ کنار ⁨REST⁩، یا صف شریک تجاری—بدون دست زدن به هسته ممکن است: همان ⁨Port⁩ را پیاده‌سازی می‌کنید و سیم‌کشی شروع را عوض می‌کنید.
+
+تعویض پرداخت از ⁨Stripe⁩ به فراهم‌کننده‌ی جدید هم پشت همان ⁨PaymentGateway⁩ انجام می‌شود. منبع حتی اشاره می‌کند که تیم می‌تواند هسته را بسازد و تست کند قبل از انتخاب پایگاه‌داده—تصمیم زیرساخت را به تأخیر بیندازد.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Costs
+---
+
+<div class="sc-kicker">Trade-offs</div>
+
+# The Costs of the Pattern
+
+<div class="sc-lead">Useful isolation has a price — weigh it honestly.</div>
+
+<div class="sc-grid-3 mt-3" style="gap:0.85rem">
+  <div class="sc-card" style="padding:1.15rem 1rem">
+    <div class="sc-card-title" style="font-size:1.2rem; color:#fde68a">More code</div>
+    <div class="sc-card-sub mt-2" style="font-size:0.98rem">Interfaces and adapters add files and indirection layers.</div>
+  </div>
+  <div class="sc-card" style="padding:1.15rem 1rem">
+    <div class="sc-card-title" style="font-size:1.2rem; color:#fde68a">More mapping</div>
+    <div class="sc-card-sub mt-2" style="font-size:0.98rem">Domain, database, and API models may each need translation.</div>
+  </div>
+  <div class="sc-card" style="padding:1.15rem 1rem">
+    <div class="sc-card-title" style="font-size:1.2rem; color:#fde68a">More indirection</div>
+    <div class="sc-card-sub mt-2" style="font-size:0.98rem">Readers may follow interfaces to find the real implementations.</div>
+  </div>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+الگو بی‌هزینه نیست. رابط‌ها و آداپترها کد بیشتری می‌سازند. ممکن است مدل دامنه، مدل پایگاه‌داده، و مدل ⁨API⁩ به نگاشت نیاز داشته باشند. و خواننده‌ی کد گاهی باید از پشت رابط به پیاده‌سازی برسد—غیرمستقیم‌بودن بیشتر.
+
+در اپلیکیشنی که منطق کسب‌وکار کمی دارد، این هزینه‌ها ممکن است از فایده بیشتر باشند. بعداً می‌بینیم کی الگو می‌ارزد و کی بهتر است انتخابی‌تر عمل کنید.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Mistakes
+---
+
+<div class="sc-kicker">Common Mistakes</div>
+
+# Letting Technology Shape the Core
+
+<div class="sc-grid-2 mt-2" style="gap:0.85rem">
+  <div class="sc-card bad" style="padding:1rem">
+    <div class="sc-card-title" style="font-size:1.05rem; color:#fda4af">Technology leaks in</div>
+    <div class="mt-3 sc-list cons" style="font-size:0.92rem">
+      <div class="item">ORM entity in the domain</div>
+      <div class="item">HTTP / vendor types in use cases</div>
+      <div class="item">Technology-named port: <code>ExecuteSqlQuery</code></div>
+    </div>
+  </div>
+  <div class="sc-card good" style="padding:1rem">
+    <div class="sc-card-title" style="font-size:1.05rem; color:#a7f3d0">Clean boundary</div>
+    <div class="mt-3 sc-list pros" style="font-size:0.92rem">
+      <div class="item">Plain domain model</div>
+      <div class="item">Business-named ports</div>
+      <div class="item">Example: <code>OrderRepository</code></div>
+    </div>
+  </div>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+اشتباه رایج این است که فناوری به داخل هسته نشت کند: مدل دامنه با حاشیه‌نویسی ⁨ORM⁩، یا نوع خطای ⁨HTTP⁩ و فروشنده داخل ⁨Use Case⁩. حتی نام ⁨Port⁩ هم مهم است—⁨ExecuteSqlQuery⁩ مرز بدی است چون فناوری را در قرارداد قفل می‌کند.
+
+بهتر است مدل دامنه ساده بماند و ⁨Port⁩ها به نیاز کسب‌وکار نام‌گذاری شوند—مثل ⁨OrderRepository⁩. قرارداد باید بگوید «چه نیازی داریم»، نه «با چه ابزاری».
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Mistakes
+---
+
+<div class="sc-kicker">Common Mistakes</div>
+
+# Too Many Boundaries, or Too Few
+
+<div class="sc-grid-2 mt-2" style="gap:0.85rem">
+  <div class="sc-card bad" style="padding:1rem">
+    <div class="sc-card-title" style="font-size:1.05rem; color:#fda4af">Too many</div>
+    <div class="sc-card-sub mt-2" style="font-size:0.95rem">One interface per method?</div>
+    <div class="mt-3 muted" style="font-size:0.92rem">Hard to navigate · Little real isolation gained</div>
+    <div class="mt-3" style="font-size:0.95rem; color:#a7f3d0; font-weight:700">Group ports by responsibility</div>
+  </div>
+  <div class="sc-card bad" style="padding:1rem">
+    <div class="sc-card-title" style="font-size:1.05rem; color:#fda4af">Too few</div>
+    <div class="sc-card-sub mt-2" style="font-size:0.95rem">Business rules in adapters?</div>
+    <div class="mt-3 muted" style="font-size:0.92rem">Rules duplicated across REST, queue, CLI</div>
+    <div class="mt-3" style="font-size:0.95rem; color:#a7f3d0; font-weight:700">Keep adapters thin</div>
+  </div>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+دو قطب اشتباه دیگر هم هست. اول، مرز زیاد: ساختن یک رابط جدا برای هر متد، کد را سخت‌خوان می‌کند بدون اینکه جداسازی معناداری اضافه کند. بهتر است ⁨Port⁩ها را بر اساس مسئولیت گروه‌بندی کنید.
+
+دوم، مرز کم: گذاشتن قوانین کسب‌وکار داخل آداپتر ⁨REST⁩، صف، یا ⁨CLI⁩ باعث تکرار می‌شود. تصمیم‌ها باید در هسته بمانند و آداپترها نازک بمانند—فقط ترجمه بین بیرون و داخل.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Related
+---
+
+<div class="sc-kicker">Related Ideas</div>
+
+# Related Ideas, Different Questions
+
+<div class="sc-grid-3 mt-2" style="gap:0.7rem">
+  <div class="sc-card" style="padding:0.9rem 0.85rem; text-align:center">
+    <div class="sc-card-title" style="font-size:1rem; color:#c7d2fe">Hexagonal (2005)</div>
+    <div class="sc-card-sub mt-2" style="font-size:0.9rem">Ports and adapters</div>
+  </div>
+  <div class="sc-card" style="padding:0.9rem 0.85rem; text-align:center">
+    <div class="sc-card-title" style="font-size:1rem; color:#bae6fd">Onion (2008)</div>
+    <div class="sc-card-sub mt-2" style="font-size:0.9rem">Concentric rings</div>
+  </div>
+  <div class="sc-card" style="padding:0.9rem 0.85rem; text-align:center">
+    <div class="sc-card-title" style="font-size:1rem; color:#99f6e4">Clean (2012)</div>
+    <div class="sc-card-sub mt-2" style="font-size:0.9rem">Named circles and layers</div>
+  </div>
+</div>
+
+<div class="mt-3 sc-card" style="padding:0.85rem 1.1rem; text-align:center">
+  <span style="color:#fde68a; font-weight:700">Shared idea:</span>
+  <span class="muted"> Business logic inside · Dependencies point inward</span>
+</div>
+
+<div class="mt-2 sc-card" style="padding:0.75rem 1.1rem; text-align:center; border-color:rgba(125,211,252,0.35)">
+  <span style="color:#bae6fd; font-weight:700">Architecture inside a service ≠ deployment shape</span>
+  <span class="muted"> — a microservice can use hexagonal architecture internally</span>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+⁨Hexagonal⁩ در ۲۰۰۵، ⁨Onion⁩ در ۲۰۰۸، و ⁨Clean Architecture⁩ در ۲۰۱۲ دیاگرام‌های متفاوتی دارند—درگاه و آداپتر، حلقه‌های هم‌مرکز، یا لایه‌های نام‌گذاری‌شده—اما ایده‌ی مشترک یکی است: منطق کسب‌وکار داخل، وابستگی‌ها به‌سمت داخل.
+
+و یک تمایز مهم: معماری داخل یک سرویس با شکل استقرار یکی نیست. ⁨Hexagonal Architecture⁩ انتخاب بین مونولیت و میکروسرویس نیست؛ یک میکروسرویس هم می‌تواند داخل خودش از این الگو استفاده کند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Takeaway
+---
+
+<div class="sc-kicker">When It Fits</div>
+
+# When It Fits — and the Takeaway
+
+<div class="sc-grid-2 mt-2" style="gap:0.85rem">
+  <div class="sc-card good" style="padding:1rem">
+    <div class="sc-card-title" style="font-size:1.1rem; color:#a7f3d0">Good fit</div>
+    <div class="mt-3 sc-list pros" style="font-size:0.92rem">
+      <div class="item">Meaningful business rules</div>
+      <div class="item">Changeable external systems</div>
+      <div class="item">Multiple entry points</div>
+    </div>
+  </div>
+  <div class="sc-card" style="padding:1rem">
+    <div class="sc-card-title" style="font-size:1.1rem; color:#fde68a">Use selectively</div>
+    <div class="mt-3 sc-list" style="font-size:0.92rem">
+      <div class="item">Simple CRUD</div>
+      <div class="item">Small scripts</div>
+      <div class="item">Short-lived prototypes</div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-3 sc-card" style="padding:0.95rem 1.1rem; text-align:center">
+  <div style="font-size:1.05rem; color:#eaf0f8; font-weight:700">Which rules should survive a change of adapter?</div>
+  <div class="mt-2 muted" style="font-size:0.92rem">Core · Ports · Adapters · Inward dependencies · Focused tests · Honest trade-offs</div>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+الگو وقتی می‌ارزد که قوانین کسب‌وکار معنادار دارید، سیستم‌های بیرونی ممکن است عوض شوند، یا چند نقطه‌ی ورود دارید. برای ⁨CRUD⁩ ساده، اسکریپت‌های کوچک، یا نمونه‌ی کوتاه‌عمر، سربار ممکن است به‌صرفه نباشد—و می‌توانید مرز قوی را فقط دور منطق پیچیده‌ی دامنه بگذارید و مسیرهای ساده را ساده نگه دارید.
+
+سؤال پایانی این است: کدام قوانین باید از تعویض آداپتر جان سالم به در ببرند؟ اگر جواب روشن باشد، می‌دانید چه چیزی را در هسته محافظت کنید—و این همان هدف مرکزی الگوست: جدا نگه داشتن قوانین کسب‌وکار از تغییرات فناوری.
+
+</div>
+-->
