@@ -56,8 +56,7 @@ class: sc text-left
 <rect x="40" y="30" width="100" height="56" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.6" />
 <text x="90" y="56" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">User</text>
 <text x="90" y="74" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">uploads video</text>
-<path d="M140 58 H200" stroke="#fb7185" stroke-width="2.2" />
-<polygon points="200,53 212,58 200,63" fill="#fb7185" />
+<ScArrow :x1="140" :y1="58" :x2="200" :y2="58" color="#fb7185" :width="2.2" />
 <rect x="212" y="20" width="180" height="76" rx="14" fill="rgba(248,113,113,0.1)" stroke="#f87171" stroke-width="1.6" />
 <text x="302" y="48" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="800">Request waits on</text>
 <text x="302" y="70" text-anchor="middle" fill="#fda4af" style="font-size: 12px">transcode · thumbs · checks</text>
@@ -112,8 +111,7 @@ section: Pattern
 <text x="110" y="156" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">sends task message</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M190 140 H270" stroke="#d8b4fe" stroke-width="2.6" />
-<polygon points="270,135 282,140 270,145" fill="#d8b4fe" />
+<ScArrow :x1="190" :y1="140" :x2="270" :y2="140" color="#d8b4fe" :width="2.6" flow />
 <text x="230" y="122" text-anchor="middle" fill="#e9d5ff" style="font-size: 12px" font-weight="700">enqueue</text>
 <rect x="290" y="70" width="280" height="140" rx="18" fill="rgba(216,180,254,0.12)" stroke="#d8b4fe" stroke-width="1.8" />
 <text x="430" y="108" text-anchor="middle" fill="#e9d5ff" style="font-size: 16px" font-weight="800">Message Queue</text>
@@ -124,8 +122,7 @@ section: Pattern
 <rect x="495" y="150" width="40" height="28" rx="5" fill="rgba(216,180,254,0.2)" stroke="#d8b4fe" stroke-dasharray="4 3" />
 </g>
 <g class="sc-in" style="--d:.28s">
-<path d="M570 140 H650" stroke="#34d399" stroke-width="2.6" />
-<polygon points="650,135 662,140 650,145" fill="#34d399" />
+<ScArrow :x1="570" :y1="140" :x2="650" :y2="140" color="#34d399" :width="2.6" flow />
 <text x="610" y="122" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">deliver</text>
 <rect x="670" y="90" width="210" height="100" rx="16" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.8" />
 <text x="775" y="130" text-anchor="middle" fill="#a7f3d0" style="font-size: 16px" font-weight="800">Consumer</text>
@@ -163,12 +160,11 @@ section: Contrast
 <text x="230" y="28" text-anchor="middle" fill="#e9d5ff" style="font-size: 14px" font-weight="800">Queue — work distribution</text>
 <rect x="40" y="50" width="110" height="54" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.5" />
 <text x="95" y="82" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Producer</text>
-<path d="M150 77 H210" stroke="#d8b4fe" stroke-width="2.2" />
-<polygon points="210,72 222,77 210,82" fill="#d8b4fe" />
+<ScArrow :x1="150" :y1="77" :x2="210" :y2="77" color="#d8b4fe" :width="2.2" flow />
 <rect x="230" y="48" width="140" height="58" rx="12" fill="rgba(216,180,254,0.14)" stroke="#d8b4fe" stroke-width="1.6" />
 <text x="300" y="82" text-anchor="middle" fill="#e9d5ff" style="font-size: 14px" font-weight="800">Queue</text>
-<path d="M300 106 V130" stroke="#34d399" stroke-width="2" />
-<polygon points="295,130 300,142 305,130" fill="#34d399" />
+<ScArrow :x1="575" :y1="104" :x2="300" :y2="130" color="#34d399" :width="2" flow />
+<ScArrow :x1="575" :y1="104" :x2="785" :y2="170" color="#34d399" :width="2" flow />
 <text x="300" y="162" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">one message → one worker</text>
 <rect x="70" y="180" width="100" height="50" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
 <text x="120" y="210" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Worker A</text>
@@ -183,16 +179,12 @@ section: Contrast
 <text x="690" y="28" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Pub/Sub — fan-out</text>
 <rect x="520" y="50" width="110" height="54" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.5" />
 <text x="575" y="82" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Publisher</text>
-<path d="M630 77 H690" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="690,72 702,77 690,82" fill="#5eead4" />
+<ScArrow :x1="630" :y1="77" :x2="690" :y2="77" color="#5eead4" :width="2.2" flow />
 <rect x="710" y="48" width="150" height="58" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.6" />
 <text x="785" y="82" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Topic</text>
-<path d="M745 106 V145 H580" stroke="#7dd3fc" stroke-width="1.8" />
-<path d="M785 106 V145" stroke="#7dd3fc" stroke-width="1.8" />
-<path d="M825 106 V145 H900" stroke="#7dd3fc" stroke-width="1.8" />
-<polygon points="575,145 580,157 585,145" fill="#7dd3fc" />
-<polygon points="780,145 785,157 790,145" fill="#7dd3fc" />
-<polygon points="895,145 900,157 905,145" fill="#7dd3fc" />
+<ScArrow :points="[[745,106],[745,145],[570,145],[570,170]]" color="#7dd3fc" :width="1.8" flow />
+
+<ScArrow :points="[[825,106],[825,145],[875,145],[875,170]]" color="#7dd3fc" :width="1.8" flow />
 <rect x="520" y="170" width="100" height="46" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="570" y="198" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">Sub A</text>
 <rect x="735" y="170" width="100" height="46" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
@@ -231,21 +223,18 @@ section: Lifecycle
 <text x="85" y="94" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">1 · sends</text>
 </g>
 <g v-click class="sc-in" style="--d:.1s">
-<path d="M150 75 H210" stroke="#d8b4fe" stroke-width="2.2" />
-<polygon points="210,70 222,75 210,80" fill="#d8b4fe" />
+<ScArrow :x1="150" :y1="75" :x2="210" :y2="75" color="#d8b4fe" :width="2.2" flow />
 <rect x="230" y="30" width="200" height="90" rx="14" fill="rgba(216,180,254,0.12)" stroke="#d8b4fe" stroke-width="1.6" />
 <text x="330" y="62" text-anchor="middle" fill="#e9d5ff" style="font-size: 14px" font-weight="800">Broker</text>
 <text x="330" y="86" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">2 · stores durably</text>
 <text x="330" y="106" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">disk / replicas</text>
 </g>
 <g v-click class="sc-in" style="--d:.14s">
-<path d="M230 95 H150" stroke="#f4c14a" stroke-width="2" stroke-dasharray="5 3" />
-<polygon points="150,90 138,95 150,100" fill="#f4c14a" />
+<ScArrow :x1="230" :y1="95" :x2="150" :y2="95" color="#f4c14a" :width="2" dashed />
 <text x="190" y="120" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">3 · confirm</text>
 </g>
 <g v-click class="sc-in" style="--d:.18s">
-<path d="M430 75 H500" stroke="#34d399" stroke-width="2.2" />
-<polygon points="500,70 512,75 500,80" fill="#34d399" />
+<ScArrow :x1="430" :y1="75" :x2="500" :y2="75" color="#34d399" :width="2.2" flow />
 <rect x="520" y="30" width="180" height="90" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.6" />
 <text x="610" y="62" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">Consumer</text>
 <text x="610" y="86" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">4 · receives</text>
@@ -254,15 +243,13 @@ section: Lifecycle
 <g v-click class="sc-in" style="--d:.22s">
 <rect x="740" y="40" width="150" height="70" rx="12" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.5" />
 <text x="815" y="72" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="800">6 · process</text>
-<path d="M700 75 H740" stroke="#a5b4fc" stroke-width="2" />
-<polygon points="740,70 752,75 740,80" fill="#a5b4fc" />
+<ScArrow :x1="700" :y1="75" :x2="740" :y2="75" color="#a5b4fc" :width="2" flow />
 </g>
 <g v-click class="sc-in" style="--d:.28s">
 <rect x="200" y="170" width="520" height="110" rx="16" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" stroke-width="1.5" />
 <text x="460" y="210" text-anchor="middle" fill="#99f6e4" style="font-size: 15px" font-weight="800">7 · Acknowledge → message removed</text>
 <text x="460" y="240" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">Example: Amazon SQS deletes the message on acknowledgment</text>
-<path d="M610 120 V170" stroke="#5eead4" stroke-width="2" stroke-dasharray="5 3" />
-<polygon points="605,170 610,182 615,170" fill="#5eead4" />
+<ScArrow :x1="610" :y1="120" :x2="610" :y2="170" color="#5eead4" :width="2" dashed />
 </g>
 </svg>
 <!--
@@ -292,8 +279,7 @@ section: Failure
 <rect x="40" y="40" width="200" height="90" rx="14" fill="rgba(216,180,254,0.12)" stroke="#d8b4fe" stroke-width="1.6" />
 <text x="140" y="78" text-anchor="middle" fill="#e9d5ff" style="font-size: 15px" font-weight="800">Queue</text>
 <text x="140" y="104" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">message in flight</text>
-<path d="M240 85 H320" stroke="#34d399" stroke-width="2.2" />
-<polygon points="320,80 332,85 320,90" fill="#34d399" />
+<ScArrow :x1="240" :y1="85" :x2="320" :y2="85" color="#34d399" :width="2.2" flow />
 <rect x="340" y="40" width="220" height="90" rx="14" fill="rgba(248,113,113,0.1)" stroke="#f87171" stroke-width="1.6" />
 <text x="450" y="75" text-anchor="middle" fill="#fecaca" style="font-size: 15px" font-weight="800">Consumer A</text>
 <text x="450" y="100" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="700">crashes before ack</text>
@@ -304,8 +290,7 @@ section: Failure
 <text x="300" y="210" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">RabbitMQ: connection closes → message can be requeued</text>
 </g>
 <g v-click class="sc-in" style="--d:.22s">
-<path d="M240 100 C280 130, 560 130, 600 100" stroke="#d8b4fe" stroke-width="2.2" fill="none" stroke-dasharray="6 4" />
-<polygon points="600,95 612,100 600,105" fill="#d8b4fe" />
+<ScArrow :points="[[240,100],[280,130],[560,130],[620,85]]" color="#d8b4fe" :width="2.2" dashed flow />
 <rect x="620" y="40" width="250" height="90" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.6" />
 <text x="745" y="75" text-anchor="middle" fill="#a7f3d0" style="font-size: 15px" font-weight="800">Consumer B</text>
 <text x="745" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">receives same message</text>
@@ -346,12 +331,9 @@ section: Scale
 <text x="130" y="158" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">separate messages</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M220 110 H300" stroke="#34d399" stroke-width="2.2" />
-<polygon points="300,105 312,110 300,115" fill="#34d399" />
-<path d="M220 140 H300" stroke="#34d399" stroke-width="2.2" />
-<polygon points="300,135 312,140 300,145" fill="#34d399" />
-<path d="M220 170 H300" stroke="#34d399" stroke-width="2.2" />
-<polygon points="300,165 312,170 300,175" fill="#34d399" />
+<ScArrow :x1="220" :y1="110" :x2="320" :y2="110" color="#34d399" :width="2.2" flow />
+<ScArrow :x1="220" :y1="140" :x2="320" :y2="140" color="#34d399" :width="2.2" flow />
+<ScArrow :x1="220" :y1="170" :x2="320" :y2="170" color="#34d399" :width="2.2" flow />
 <rect x="320" y="50" width="140" height="55" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
 <text x="390" y="82" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">Worker 1</text>
 <rect x="320" y="120" width="140" height="55" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
@@ -398,8 +380,7 @@ section: Prefetch
 <rect x="40" y="70" width="160" height="140" rx="16" fill="rgba(216,180,254,0.12)" stroke="#d8b4fe" stroke-width="1.7" />
 <text x="120" y="120" text-anchor="middle" fill="#e9d5ff" style="font-size: 15px" font-weight="800">Queue</text>
 <text x="120" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">batch fetch</text>
-<path d="M200 140 H280" stroke="#5eead4" stroke-width="2.4" />
-<polygon points="280,135 292,140 280,145" fill="#5eead4" />
+<ScArrow :x1="200" :y1="140" :x2="280" :y2="140" color="#5eead4" :width="2.4" flow />
 <text x="240" y="122" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">prefetch</text>
 </g>
 <g class="sc-in" style="--d:.18s">
@@ -453,16 +434,14 @@ section: Spikes
 <text x="100" y="140" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">was 100/s</text>
 </g>
 <g v-click class="sc-in" style="--d:.14s">
-<path d="M160 85 H230" stroke="#d8b4fe" stroke-width="2.4" />
-<polygon points="230,80 242,85 230,90" fill="#d8b4fe" />
+<ScArrow :x1="160" :y1="85" :x2="230" :y2="85" color="#d8b4fe" :width="2.4" flow />
 <rect x="250" y="40" width="220" height="120" rx="16" fill="rgba(216,180,254,0.14)" stroke="#d8b4fe" stroke-width="1.7" />
 <text x="360" y="80" text-anchor="middle" fill="#e9d5ff" style="font-size: 15px" font-weight="800">Queue buffers excess</text>
 <text x="360" y="108" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">load leveling</text>
 <rect x="280" y="125" width="160" height="20" rx="4" fill="rgba(216,180,254,0.35)" />
 </g>
 <g v-click class="sc-in" style="--d:.22s">
-<path d="M470 100 H540" stroke="#34d399" stroke-width="2.4" />
-<polygon points="540,95 552,100 540,105" fill="#34d399" />
+<ScArrow :x1="470" :y1="100" :x2="540" :y2="100" color="#34d399" :width="2.4" flow />
 <rect x="560" y="50" width="200" height="100" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.6" />
 <text x="660" y="90" text-anchor="middle" fill="#a7f3d0" style="font-size: 15px" font-weight="800">Fulfillment</text>
 <text x="660" y="116" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">steady 1,000/s</text>
@@ -548,8 +527,7 @@ section: DLQ
 <text x="100" y="152" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">poison msg</text>
 </g>
 <g v-click class="sc-in" style="--d:.14s">
-<path d="M170 135 H230" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="230,130 242,135 230,140" fill="#f4c14a" />
+<ScArrow :x1="170" :y1="135" :x2="230" :y2="135" color="#f4c14a" :width="2.2" flow />
 <rect x="250" y="55" width="280" height="160" rx="16" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="390" y="95" text-anchor="middle" fill="#fde68a" style="font-size: 15px" font-weight="800">Retry attempts</text>
 <rect x="280" y="115" width="70" height="40" rx="8" fill="rgba(251,113,133,0.15)" stroke="#fb7185" />
@@ -561,8 +539,7 @@ section: DLQ
 <text x="390" y="185" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">retry limit reached</text>
 </g>
 <g v-click class="sc-in" style="--d:.22s">
-<path d="M530 135 H600" stroke="#fb7185" stroke-width="2.4" />
-<polygon points="600,130 612,135 600,140" fill="#fb7185" />
+<ScArrow :x1="530" :y1="135" :x2="600" :y2="135" color="#fb7185" :width="2.4" />
 <rect x="620" y="70" width="260" height="130" rx="16" fill="rgba(251,113,133,0.12)" stroke="#fb7185" stroke-width="1.7" />
 <text x="750" y="115" text-anchor="middle" fill="#fda4af" style="font-size: 16px" font-weight="800">Dead-Letter Queue</text>
 <text x="750" y="145" text-anchor="middle" fill="#d5e0ee" style="font-size: 13px">investigate · fix cause</text>
@@ -606,9 +583,9 @@ section: Order
 <text x="232" y="61" text-anchor="middle" fill="#e9d5ff" style="font-size: 13px" font-weight="800">M3</text>
 </g>
 <g v-click class="sc-in" style="--d:.14s">
-<path d="M72 74 V100" stroke="#34d399" stroke-width="1.8" />
-<path d="M152 74 V128" stroke="#34d399" stroke-width="1.8" />
-<path d="M232 74 V100" stroke="#34d399" stroke-width="1.8" />
+<ScArrow :x1="72" :y1="74" :x2="72" :y2="100" color="#34d399" :width="1.8" flow />
+<ScArrow :x1="152" :y1="74" :x2="152" :y2="128" color="#34d399" :width="1.8" flow />
+<ScArrow :x1="232" :y1="74" :x2="232" :y2="100" color="#34d399" :width="1.8" flow />
 <rect x="28" y="104" width="88" height="42" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
 <text x="72" y="130" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Worker A</text>
 <rect x="108" y="132" width="88" height="42" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
@@ -669,8 +646,7 @@ section: Groups
 <text x="240" y="220" text-anchor="middle" fill="#99f6e4" style="font-size: 11px">B3</text>
 </g>
 <g v-click class="sc-in" style="--d:.18s">
-<path d="M320 185 H400" stroke="#d8b4fe" stroke-width="2.2" />
-<polygon points="400,180 412,185 400,190" fill="#d8b4fe" />
+<ScArrow :x1="320" :y1="185" :x2="400" :y2="185" color="#d8b4fe" :width="2.2" flow />
 <rect x="420" y="40" width="220" height="100" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.5" />
 <text x="530" y="78" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">Group A in order</text>
 <text x="530" y="108" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">A1 → A2 → A3</text>
@@ -717,8 +693,7 @@ section: Design
 <text x="160" y="200" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">video · image · report</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M280 150 H340" stroke="#d8b4fe" stroke-width="2.4" />
-<polygon points="340,145 352,150 340,155" fill="#d8b4fe" />
+<ScArrow :x1="280" :y1="150" :x2="340" :y2="150" color="#d8b4fe" :width="2.4" flow />
 <text x="310" y="132" text-anchor="middle" fill="#e9d5ff" style="font-size: 12px" font-weight="700">reference</text>
 <rect x="360" y="50" width="280" height="200" rx="16" fill="rgba(216,180,254,0.12)" stroke="#d8b4fe" stroke-width="1.6" />
 <text x="500" y="95" text-anchor="middle" fill="#e9d5ff" style="font-size: 16px" font-weight="800">Small message</text>

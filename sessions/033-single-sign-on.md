@@ -71,10 +71,10 @@ class: sc text-left
 <text x="352" y="240" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">local session</text>
 </g>
 <g class="sc-in" style="--d:.34s">
-<path d="M118 54 L162 110" stroke="#5eead4" stroke-width="1.6" stroke-dasharray="4 3" />
-<path d="M302 54 L258 110" stroke="#5eead4" stroke-width="1.6" stroke-dasharray="4 3" />
-<path d="M118 226 L162 150" stroke="#5eead4" stroke-width="1.6" stroke-dasharray="4 3" />
-<path d="M302 226 L258 150" stroke="#5eead4" stroke-width="1.6" stroke-dasharray="4 3" />
+<ScArrow :x1="118" :y1="54" :x2="162" :y2="110" color="#5eead4" :width="1.6" dashed />
+<ScArrow :x1="302" :y1="54" :x2="258" :y2="110" color="#5eead4" :width="1.6" dashed />
+<ScArrow :x1="118" :y1="226" :x2="162" :y2="150" color="#5eead4" :width="1.6" dashed />
+<ScArrow :x1="302" :y1="226" :x2="258" :y2="150" color="#5eead4" :width="1.6" dashed />
 </g>
 <g class="sc-in" style="--d:.48s">
 <rect x="70" y="255" width="280" height="22" rx="8" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" stroke-width="1.2" />
@@ -139,8 +139,8 @@ section: Problem
 <text x="37" y="48" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">A</text>
 <rect x="274" y="28" width="58" height="32" rx="7" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.2" />
 <text x="303" y="48" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">B</text>
-<path d="M66 44 H140" stroke="#5eead4" stroke-width="1.3" />
-<path d="M200 44 H274" stroke="#5eead4" stroke-width="1.3" />
+<ScArrow :x1="66" :y1="44" :x2="140" :y2="44" color="#5eead4" :width="1.3" />
+<ScArrow :x1="200" :y1="44" :x2="274" :y2="44" color="#5eead4" :width="1.3" />
 </svg>
 </div>
 </div>
@@ -241,8 +241,7 @@ section: Session Lifecycle
 <text x="120" y="80" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">credentials + MFA</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M230 55 H270" stroke="#93a6bd" stroke-width="2" />
-<polygon points="270,50 282,55 270,60" fill="#93a6bd" />
+<ScArrow :x1="230" :y1="55" :x2="270" :y2="55" color="#93a6bd" :width="2" />
 </g>
 <g class="sc-in" style="--d:.22s">
 <rect x="290" y="16" width="200" height="78" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.5" />
@@ -251,8 +250,7 @@ section: Session Lifecycle
 <text x="390" y="80" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">signed assertion</text>
 </g>
 <g class="sc-in" style="--d:.3s">
-<path d="M500 55 H540" stroke="#93a6bd" stroke-width="2" />
-<polygon points="540,50 552,55 540,60" fill="#93a6bd" />
+<ScArrow :x1="500" :y1="55" :x2="540" :y2="55" color="#93a6bd" :width="2" />
 </g>
 <g class="sc-in" style="--d:.36s">
 <rect x="560" y="16" width="200" height="78" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.5" />
@@ -370,8 +368,7 @@ section: SLO
 <text x="100" y="116" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">triggers logout</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M180 100 H250" stroke="#fb7185" stroke-width="2" />
-<polygon points="250,95 262,100 250,105" fill="#fb7185" />
+<ScArrow :x1="180" :y1="100" :x2="250" :y2="100" color="#fb7185" :width="2" />
 </g>
 <g class="sc-in" style="--d:.22s">
 <circle cx="340" cy="100" r="46" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="2" />
@@ -379,9 +376,9 @@ section: SLO
 <text x="340" y="116" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">kill IdP session</text>
 </g>
 <g class="sc-in" style="--d:.32s">
-<path d="M386 78 L470 40" stroke="#f4c14a" stroke-width="1.6" />
-<path d="M386 100 L470 100" stroke="#f4c14a" stroke-width="1.6" />
-<path d="M386 122 L470 160" stroke="#f4c14a" stroke-width="1.6" />
+<ScArrow :x1="386" :y1="78" :x2="470" :y2="40" color="#f4c14a" :width="1.6" flow />
+<ScArrow :x1="386" :y1="100" :x2="470" :y2="100" color="#f4c14a" :width="1.6" />
+<ScArrow :x1="386" :y1="122" :x2="470" :y2="160" color="#f4c14a" :width="1.6" flow />
 </g>
 <g class="sc-in" style="--d:.4s">
 <rect x="480" y="14" width="130" height="48" rx="10" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.4" />
@@ -431,13 +428,13 @@ section: Logout Channels
 <svg viewBox="0 0 340 70" class="sc-svg mt-2">
 <rect x="8" y="18" width="70" height="34" rx="8" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.2" />
 <text x="43" y="40" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">IdP</text>
-<path d="M84 35 H108" stroke="#93a6bd" stroke-width="1.4" />
+<ScArrow :x1="84" :y1="35" :x2="108" :y2="35" color="#93a6bd" :width="1.4" />
 <rect x="112" y="18" width="60" height="34" rx="8" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.2" />
 <text x="142" y="40" text-anchor="middle" fill="#c7d2fe" style="font-size: 11px" font-weight="700">SP1</text>
-<path d="M178 35 H202" stroke="#93a6bd" stroke-width="1.4" />
+<ScArrow :x1="178" :y1="35" :x2="202" :y2="35" color="#93a6bd" :width="1.4" />
 <rect x="206" y="18" width="60" height="34" rx="8" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.2" />
 <text x="236" y="40" text-anchor="middle" fill="#c7d2fe" style="font-size: 11px" font-weight="700">SP2</text>
-<path d="M272 35 H296" stroke="#93a6bd" stroke-width="1.4" />
+<ScArrow :x1="272" :y1="35" :x2="296" :y2="35" color="#93a6bd" :width="1.4" />
 <rect x="300" y="22" width="28" height="26" rx="6" fill="rgba(251,113,133,0.15)" stroke="#fb7185" stroke-width="1.2" />
 <text x="314" y="40" text-anchor="middle" fill="#fecaca" style="font-size: 14px" font-weight="800">✗</text>
 </svg>
@@ -454,9 +451,9 @@ section: Logout Channels
 <svg viewBox="0 0 340 70" class="sc-svg mt-2">
 <circle cx="50" cy="35" r="22" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="1.4" />
 <text x="50" y="39" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="800">IdP</text>
-<path d="M78 28 L118 18" stroke="#5eead4" stroke-width="1.4" />
-<path d="M78 35 L118 35" stroke="#5eead4" stroke-width="1.4" />
-<path d="M78 42 L118 52" stroke="#5eead4" stroke-width="1.4" />
+<ScArrow :x1="78" :y1="28" :x2="118" :y2="18" color="#5eead4" :width="1.4" flow />
+<ScArrow :x1="78" :y1="35" :x2="118" :y2="35" color="#5eead4" :width="1.4" />
+<ScArrow :x1="78" :y1="42" :x2="118" :y2="52" color="#5eead4" :width="1.4" flow />
 <rect x="122" y="6" width="70" height="24" rx="6" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.1" />
 <text x="157" y="22" text-anchor="middle" fill="#a7f3d0" style="font-size: 10px" font-weight="700">RP POST</text>
 <rect x="122" y="34" width="70" height="24" rx="6" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.1" />
@@ -558,8 +555,8 @@ section: Topologies
 <rect x="20" y="52" width="50" height="20" rx="5" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1" />
 <rect x="105" y="52" width="50" height="20" rx="5" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1" />
 <rect x="190" y="52" width="50" height="20" rx="5" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1" />
-<path d="M130 44 V52" stroke="#5eead4" stroke-width="1.1" />
-<path d="M45 52 V44 H215 V52" fill="none" stroke="#5eead4" stroke-width="1.1" />
+<ScArrow :x1="130" :y1="44" :x2="130" :y2="52" color="#5eead4" :width="1.1" flow />
+<ScArrow :points="[[45,52],[45,44],[215,44],[215,52]]" color="#5eead4" :width="1.1" flow />
 </svg>
 </div>
 <div class="sc-card sc-in" style="--d:.16s; padding: 0.65rem 0.75rem; border-color: rgba(244,193,74,0.45)">
@@ -588,8 +585,8 @@ section: Topologies
 <text x="130" y="52" text-anchor="middle" fill="#c7d2fe" style="font-size: 10px" font-weight="800">Broker</text>
 <rect x="190" y="34" width="50" height="28" rx="8" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.2" />
 <text x="215" y="52" text-anchor="middle" fill="#fde68a" style="font-size: 10px" font-weight="800">App</text>
-<path d="M70 39 H95" stroke="#93a6bd" stroke-width="1.1" />
-<path d="M165 48 H190" stroke="#93a6bd" stroke-width="1.1" />
+<ScArrow :x1="70" :y1="39" :x2="95" :y2="39" color="#93a6bd" :width="1.1" />
+<ScArrow :x1="165" :y1="48" :x2="190" :y2="48" color="#93a6bd" :width="1.1" />
 </svg>
 </div>
 </div>
@@ -641,8 +638,7 @@ section: Tenant Routing
 <text x="110" y="58" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">who is the tenant?</text>
 </g>
 <g class="sc-in" style="--d:.42s">
-<path d="M210 44 H250" stroke="#93a6bd" stroke-width="2" />
-<polygon points="250,39 262,44 250,49" fill="#93a6bd" />
+<ScArrow :x1="210" :y1="44" :x2="250" :y2="44" color="#93a6bd" :width="2" />
 </g>
 <g class="sc-in" style="--d:.48s">
 <rect x="270" y="14" width="220" height="60" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.5" />
@@ -650,8 +646,7 @@ section: Tenant Routing
 <text x="380" y="58" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">domain · slug · issuer</text>
 </g>
 <g class="sc-in" style="--d:.54s">
-<path d="M500 44 H540" stroke="#93a6bd" stroke-width="2" />
-<polygon points="540,39 552,44 540,49" fill="#93a6bd" />
+<ScArrow :x1="500" :y1="44" :x2="540" :y2="44" color="#93a6bd" :width="2" />
 </g>
 <g class="sc-in" style="--d:.6s">
 <rect x="560" y="14" width="340" height="60" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.5" />

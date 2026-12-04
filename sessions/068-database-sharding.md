@@ -57,16 +57,15 @@ class: sc text-left
 <text x="230" y="36" text-anchor="middle" fill="#fecaca" style="font-size: 14px" font-weight="800">Monolith DB</text>
 <text x="230" y="54" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">all data · all writes</text>
 </g>
-<path d="M230 68 V88" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="230" :y1="68" :x2="230" :y2="88" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.14s">
 <rect x="155" y="88" width="150" height="40" rx="10" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="230" y="113" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Shard Router</text>
 </g>
-<path d="M180 128 V148" stroke="#5eead4" stroke-width="2" />
-<path d="M230 128 V148" stroke="#5eead4" stroke-width="2" />
-<path d="M280 128 V148" stroke="#5eead4" stroke-width="2" />
-<path d="M180 148 H280" stroke="#5eead4" stroke-width="2" />
 <g class="sc-in" style="--d:.24s">
+<ScArrow :x1="230" :y1="128" :x2="87" :y2="160" color="#5eead4" :width="2.2" flow />
+<ScArrow :x1="230" :y1="128" :x2="230" :y2="160" color="#5eead4" :width="2.2" flow />
+<ScArrow :x1="230" :y1="128" :x2="373" :y2="160" color="#5eead4" :width="2.2" flow />
 <rect x="28" y="160" width="118" height="90" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="87" y="198" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Shard 1</text>
 <text x="87" y="220" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">slice A</text>
@@ -110,7 +109,7 @@ section: Problem
 <svg viewBox="0 0 360 120" class="sc-svg mt-2">
 <rect x="20" y="30" width="90" height="55" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="65" y="62" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">App</text>
-<path d="M110 58 H150" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="110" :y1="58" :x2="150" :y2="58" color="#fb7185" :width="2" />
 <rect x="150" y="18" width="190" height="80" rx="12" fill="rgba(251,113,133,0.12)" stroke="#fb7185" />
 <text x="245" y="52" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="800">Single Primary</text>
 <text x="245" y="74" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">at capacity</text>
@@ -121,12 +120,12 @@ section: Problem
 <svg viewBox="0 0 360 120" class="sc-svg mt-2">
 <rect x="10" y="40" width="70" height="40" rx="8" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="45" y="65" text-anchor="middle" fill="#bae6fd" style="font-size: 11px" font-weight="700">App</text>
-<path d="M80 60 H115" stroke="#f4c14a" stroke-width="2" />
+<ScArrow :x1="80" :y1="60" :x2="115" :y2="60" color="#f4c14a" :width="2" />
 <rect x="115" y="38" width="70" height="44" rx="8" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="150" y="65" text-anchor="middle" fill="#fde68a" style="font-size: 10px" font-weight="700">Router</text>
-<path d="M185 50 H215" stroke="#5eead4" stroke-width="1.6" />
-<path d="M185 60 H215" stroke="#5eead4" stroke-width="1.6" />
-<path d="M185 70 H215" stroke="#5eead4" stroke-width="1.6" />
+<ScArrow :x1="185" :y1="50" :x2="215" :y2="50" color="#5eead4" :width="1.6" />
+<ScArrow :x1="185" :y1="60" :x2="215" :y2="60" color="#5eead4" :width="1.6" />
+<ScArrow :x1="185" :y1="70" :x2="215" :y2="70" color="#5eead4" :width="1.6" />
 <rect x="215" y="18" width="44" height="32" rx="6" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="237" y="38" text-anchor="middle" fill="#99f6e4" style="font-size: 9px" font-weight="700">S1</text>
 <rect x="270" y="44" width="44" height="32" rx="6" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
@@ -169,11 +168,10 @@ section: Concept
 <rect x="260" y="8" width="400" height="48" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.8" />
 <text x="460" y="38" text-anchor="middle" fill="#bae6fd" style="font-size: 15px" font-weight="800">100M users total</text>
 </g>
-<path d="M320 56 V78" stroke="#5eead4" stroke-width="2" />
-<path d="M400 56 V78" stroke="#5eead4" stroke-width="2" />
-<path d="M520 56 V78" stroke="#5eead4" stroke-width="2" />
-<path d="M600 56 V78" stroke="#5eead4" stroke-width="2" />
-<path d="M320 78 H600" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="460" :y1="56" :x2="135" :y2="90" color="#5eead4" :width="2" flow />
+<ScArrow :x1="460" :y1="56" :x2="350" :y2="90" color="#5eead4" :width="2" flow />
+<ScArrow :x1="460" :y1="56" :x2="565" :y2="90" color="#5eead4" :width="2" flow />
+<ScArrow :x1="460" :y1="56" :x2="780" :y2="90" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.18s">
 <rect x="40" y="90" width="190" height="70" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="135" y="120" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Shard 1</text>
@@ -298,9 +296,8 @@ section: Architecture
 <text x="240" y="36" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">Shard 1 · Users 1–50M</text>
 <rect x="120" y="52" width="160" height="50" rx="10" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="200" y="82" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Primary</text>
-<path d="M160 102 V118" stroke="#5eead4" stroke-width="2" />
-<path d="M240 102 V118" stroke="#5eead4" stroke-width="2" />
-<path d="M160 118 H240" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="200" :y1="102" :x2="135" :y2="128" color="#5eead4" :width="2" flow />
+<ScArrow :x1="200" :y1="102" :x2="285" :y2="128" color="#5eead4" :width="2" flow />
 <rect x="70" y="128" width="130" height="44" rx="8" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="135" y="155" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">Replica</text>
 <rect x="220" y="128" width="130" height="44" rx="8" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
@@ -311,9 +308,8 @@ section: Architecture
 <text x="680" y="36" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">Shard 2 · Users 50M–100M</text>
 <rect x="560" y="52" width="160" height="50" rx="10" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="640" y="82" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Primary</text>
-<path d="M600 102 V118" stroke="#5eead4" stroke-width="2" />
-<path d="M680 102 V118" stroke="#5eead4" stroke-width="2" />
-<path d="M600 118 H680" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="640" :y1="102" :x2="575" :y2="128" color="#5eead4" :width="2" flow />
+<ScArrow :x1="640" :y1="102" :x2="725" :y2="128" color="#5eead4" :width="2" flow />
 <rect x="510" y="128" width="130" height="44" rx="8" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="575" y="155" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">Replica</text>
 <rect x="660" y="128" width="130" height="44" rx="8" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
@@ -352,15 +348,14 @@ section: Shard Key
 <text x="150" y="55" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">User record</text>
 <text x="150" y="80" text-anchor="middle" fill="#fde68a" style="font-size: 12px" class="sc-mono">user_id = 123</text>
 </g>
-<path d="M260 65 H340" stroke="#f4c14a" stroke-width="2" />
-<polygon points="340,60 352,65 340,70" fill="#f4c14a" />
+<ScArrow :x1="260" :y1="65" :x2="340" :y2="65" color="#f4c14a" :width="2" flow />
 <g class="sc-in" style="--d:.14s">
 <rect x="360" y="35" width="160" height="60" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="440" y="70" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Router</text>
 </g>
-<path d="M520 50 H590" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" />
-<path d="M520 65 H590" stroke="#5eead4" stroke-width="2.5" />
-<path d="M520 80 H590" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" />
+<ScArrow :x1="520" :y1="50" :x2="590" :y2="50" color="#94a3b8" :width="1.5" dashed />
+<ScArrow :x1="520" :y1="65" :x2="590" :y2="65" color="#5eead4" />
+<ScArrow :x1="520" :y1="80" :x2="590" :y2="80" color="#94a3b8" :width="1.5" dashed />
 <g class="sc-in" style="--d:.24s">
 <rect x="600" y="10" width="100" height="36" rx="8" fill="rgba(42,63,92,0.5)" stroke="#2a3f5c" />
 <text x="650" y="33" text-anchor="middle" fill="#64748b" style="font-size: 11px">Shard 1</text>
@@ -425,8 +420,7 @@ section: Range
 <text x="620" y="55" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Shard 3</text>
 <text x="620" y="80" text-anchor="middle" fill="#93a6bd" style="font-size: 12px" class="sc-mono">2M+1 → 3M</text>
 </g>
-<path d="M720 75 H780" stroke="#f4c14a" stroke-width="2" />
-<polygon points="780,70 792,75 780,80" fill="#f4c14a" />
+<ScArrow :x1="720" :y1="75" :x2="780" :y2="75" color="#f4c14a" :width="2" flow />
 <g class="sc-in" style="--d:.3s">
 <rect x="800" y="45" width="100" height="60" rx="10" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" />
 <text x="850" y="70" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">Range</text>
@@ -477,9 +471,9 @@ section: Hot Shard
 <text x="540" y="85" text-anchor="middle" fill="#fb7185" style="font-size: 13px" font-weight="700">HOT SHARD</text>
 <text x="540" y="110" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">all new signups</text>
 </g>
-<path d="M700 40 H780" stroke="#fb7185" stroke-width="2" />
-<path d="M700 80 H780" stroke="#fb7185" stroke-width="2" />
-<path d="M700 120 H780" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="700" :y1="40" :x2="780" :y2="40" color="#fb7185" :width="2" />
+<ScArrow :x1="700" :y1="80" :x2="780" :y2="80" color="#fb7185" :width="2" />
+<ScArrow :x1="700" :y1="120" :x2="780" :y2="120" color="#fb7185" :width="2" />
 <g class="sc-in" style="--d:.28s">
 <rect x="780" y="25" width="120" height="110" rx="12" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
 <text x="840" y="60" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="800">New writes</text>
@@ -523,21 +517,18 @@ section: Hash
 <rect x="20" y="120" width="70" height="28" rx="8" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="55" y="139" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" class="sc-mono">1003</text>
 </g>
-<path d="M90 40 H150" stroke="#f4c14a" stroke-width="1.6" />
-<path d="M90 90 H150" stroke="#f4c14a" stroke-width="1.6" />
-<path d="M90 134 H150" stroke="#f4c14a" stroke-width="1.6" />
+<ScArrow :x1="90" :y1="40" :x2="150" :y2="40" color="#f4c14a" :width="1.6" />
+<ScArrow :x1="90" :y1="90" :x2="150" :y2="90" color="#f4c14a" :width="1.6" />
+<ScArrow :x1="90" :y1="134" :x2="150" :y2="134" color="#f4c14a" :width="1.6" />
 <g class="sc-in" style="--d:.14s">
 <rect x="150" y="50" width="220" height="55" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="260" y="75" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">hash(key) % 4</text>
 <text x="260" y="95" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">e.g. hash(12345) % 4 → Shard 1</text>
 </g>
-<path d="M370 60 H430" stroke="#5eead4" stroke-width="1.6" />
-<path d="M370 78 H430" stroke="#5eead4" stroke-width="1.6" />
-<path d="M370 96 H430" stroke="#5eead4" stroke-width="1.6" />
-<path d="M400 60 V20" stroke="#5eead4" stroke-width="1.6" />
-<path d="M400 96 V140" stroke="#5eead4" stroke-width="1.6" />
-<path d="M400 20 H450" stroke="#5eead4" stroke-width="1.6" />
-<path d="M400 140 H450" stroke="#5eead4" stroke-width="1.6" />
+<ScArrow :x1="370" :y1="65" :x2="450" :y2="23" color="#5eead4" :width="1.6" flow />
+<ScArrow :x1="370" :y1="77" :x2="450" :y2="68" color="#5eead4" :width="1.6" flow />
+<ScArrow :x1="370" :y1="90" :x2="450" :y2="113" color="#5eead4" :width="1.6" flow />
+<ScArrow :x1="370" :y1="77" :x2="580" :y2="68" color="#5eead4" :width="1.6" flow />
 <g class="sc-in" style="--d:.24s">
 <rect x="450" y="5" width="100" height="36" rx="8" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="500" y="28" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">Shard 0</text>
@@ -588,8 +579,7 @@ section: Directory
 <text x="120" y="75" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Request</text>
 <text x="120" y="95" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Customer A</text>
 </g>
-<path d="M200 80 H270" stroke="#f4c14a" stroke-width="2" />
-<polygon points="270,75 282,80 270,85" fill="#f4c14a" />
+<ScArrow :x1="200" :y1="80" :x2="270" :y2="80" color="#f4c14a" :width="2" flow />
 <g class="sc-in" style="--d:.14s">
 <rect x="290" y="20" width="280" height="120" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.8" />
 <text x="430" y="50" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">Directory Service</text>
@@ -597,8 +587,7 @@ section: Directory
 <text x="430" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 12px" class="sc-mono">B → Shard 7</text>
 <text x="430" y="122" text-anchor="middle" fill="#93a6bd" style="font-size: 12px" class="sc-mono">C → Shard 2</text>
 </g>
-<path d="M570 80 H640" stroke="#5eead4" stroke-width="2" />
-<polygon points="640,75 652,80 640,85" fill="#5eead4" />
+<ScArrow :x1="570" :y1="80" :x2="640" :y2="80" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.24s">
 <rect x="660" y="45" width="220" height="70" rx="12" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
 <text x="770" y="75" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Shard 3</text>
@@ -635,13 +624,13 @@ section: Directory Cost
 <svg viewBox="0 0 920 120" class="sc-svg mt-1">
 <rect x="40" y="30" width="120" height="55" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="100" y="62" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="700">Query</text>
-<path d="M160 58 H230" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="160" :y1="58" :x2="230" :y2="58" color="#fb7185" :width="2" />
 <g class="sc-in" style="--d:.1s">
 <rect x="230" y="15" width="280" height="85" rx="14" fill="rgba(251,113,133,0.14)" stroke="#fb7185" stroke-width="2" />
 <text x="370" y="48" text-anchor="middle" fill="#fecaca" style="font-size: 14px" font-weight="800">Directory · Choke Point</text>
 <text x="370" y="72" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">latency · SPOF · consistency risk</text>
 </g>
-<path d="M510 58 H580" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="510" :y1="58" :x2="580" :y2="58" color="#5eead4" :width="2" />
 <rect x="580" y="30" width="120" height="55" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="640" y="62" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700">Shards</text>
 </svg>
@@ -755,7 +744,7 @@ section: Routing
 <text x="170" y="18" text-anchor="middle" fill="#93a6bd" style="font-size: 11px" class="sc-mono">user_id = 123</text>
 <rect x="10" y="28" width="70" height="40" rx="8" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="45" y="53" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">Router</text>
-<path d="M80 48 H130" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="80" :y1="48" :x2="130" :y2="48" color="#5eead4" :width="2" />
 <rect x="130" y="28" width="80" height="40" rx="8" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
 <text x="170" y="53" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">Shard 1</text>
 <rect x="230" y="28" width="50" height="40" rx="8" fill="rgba(42,63,92,0.4)" stroke="#2a3f5c" />
@@ -770,9 +759,9 @@ section: Routing
 <text x="170" y="18" text-anchor="middle" fill="#93a6bd" style="font-size: 11px" class="sc-mono">signup_date = today</text>
 <rect x="10" y="28" width="70" height="40" rx="8" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="45" y="53" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">Router</text>
-<path d="M80 38 H130" stroke="#fb7185" stroke-width="1.5" />
-<path d="M80 48 H130" stroke="#fb7185" stroke-width="1.5" />
-<path d="M80 58 H130" stroke="#fb7185" stroke-width="1.5" />
+<ScArrow :x1="80" :y1="38" :x2="130" :y2="38" color="#fb7185" :width="1.5" />
+<ScArrow :x1="80" :y1="48" :x2="130" :y2="48" color="#fb7185" :width="1.5" />
+<ScArrow :x1="80" :y1="58" :x2="130" :y2="58" color="#fb7185" :width="1.5" />
 <rect x="130" y="20" width="55" height="28" rx="6" fill="rgba(251,113,133,0.12)" stroke="#fb7185" />
 <text x="157" y="38" text-anchor="middle" fill="#fecaca" style="font-size: 10px">S1</text>
 <rect x="200" y="35" width="55" height="28" rx="6" fill="rgba(251,113,133,0.12)" stroke="#fb7185" />
@@ -870,11 +859,9 @@ section: Aggregations
 <rect x="380" y="20" width="140" height="55" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="450" y="52" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">Shard 3 · Top 100</text>
 </g>
-<path d="M110 75 V95" stroke="#f4c14a" stroke-width="2" />
-<path d="M280 75 V95" stroke="#f4c14a" stroke-width="2" />
-<path d="M450 75 V95" stroke="#f4c14a" stroke-width="2" />
-<path d="M110 95 H450" stroke="#f4c14a" stroke-width="2" />
-<path d="M280 95 V110" stroke="#f4c14a" stroke-width="2" />
+<ScArrow :x1="110" :y1="75" :x2="560" :y2="65" color="#f4c14a" :width="2" flow />
+<ScArrow :x1="280" :y1="75" :x2="560" :y2="65" color="#f4c14a" :width="2" flow />
+<ScArrow :x1="450" :y1="75" :x2="560" :y2="65" color="#f4c14a" :width="2" flow />
 <g class="sc-in" style="--d:.22s">
 <rect x="560" y="15" width="320" height="100" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="720" y="50" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Router merges 300</text>
@@ -915,11 +902,9 @@ section: Pagination
 <text x="470" y="45" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">Shard 3</text>
 <text x="470" y="65" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">fetch top 200</text>
 </g>
-<path d="M110 85 V105" stroke="#f4c14a" stroke-width="2" />
-<path d="M290 85 V105" stroke="#f4c14a" stroke-width="2" />
-<path d="M470 85 V105" stroke="#f4c14a" stroke-width="2" />
-<path d="M110 105 H470" stroke="#f4c14a" stroke-width="2" />
-<path d="M290 105 V120" stroke="#f4c14a" stroke-width="2" />
+<ScArrow :x1="110" :y1="85" :x2="580" :y2="70" color="#f4c14a" :width="2" flow />
+<ScArrow :x1="290" :y1="85" :x2="580" :y2="70" color="#f4c14a" :width="2" flow />
+<ScArrow :x1="470" :y1="85" :x2="580" :y2="70" color="#f4c14a" :width="2" flow />
 <g class="sc-in" style="--d:.2s">
 <rect x="580" y="20" width="300" height="100" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="730" y="55" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Merge buffer · 600 rows</text>
@@ -1057,8 +1042,8 @@ section: Resharding
 <rect x="300" y="40" width="80" height="55" rx="8" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="340" y="72" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">S4</text>
 </g>
-<path d="M390 55 H450" stroke="#f4c14a" stroke-width="2" stroke-dasharray="5 3" />
-<path d="M390 75 H450" stroke="#f4c14a" stroke-width="2" stroke-dasharray="5 3" />
+<ScArrow :x1="390" :y1="55" :x2="450" :y2="55" color="#f4c14a" :width="2" dashed />
+<ScArrow :x1="390" :y1="75" :x2="450" :y2="75" color="#f4c14a" :width="2" dashed />
 <text x="420" y="40" text-anchor="middle" fill="#fde68a" style="font-size: 11px">copy</text>
 <g class="sc-in" style="--d:.18s">
 <rect x="460" y="40" width="80" height="55" rx="8" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
@@ -1217,7 +1202,7 @@ section: Ops
 <svg viewBox="0 0 920 70" class="sc-svg mt-2">
 <rect x="40" y="15" width="400" height="45" rx="10" fill="rgba(94,234,212,0.1)" stroke="#5eead4" />
 <text x="240" y="42" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700">Cluster avg looks healthy</text>
-<path d="M440 38 H500" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="440" :y1="38" :x2="500" :y2="38" color="#fb7185" :width="2" />
 <rect x="500" y="10" width="380" height="55" rx="10" fill="rgba(251,113,133,0.12)" stroke="#fb7185" />
 <text x="690" y="42" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="700">Zoom in: one shard 100% disk · schema drift</text>
 </svg>
@@ -1295,13 +1280,13 @@ section: Summary
 <svg viewBox="0 0 920 55" class="sc-svg mt-2">
 <rect x="20" y="10" width="160" height="35" rx="8" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="100" y="32" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">Shard Key</text>
-<path d="M180 28 H220" stroke="#94a3b8" stroke-width="2" />
+<ScArrow :x1="180" :y1="28" :x2="220" :y2="28" color="#94a3b8" :width="2" />
 <rect x="220" y="10" width="180" height="35" rx="8" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
 <text x="310" y="32" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">Single-Shard Routing</text>
-<path d="M400 28 H440" stroke="#94a3b8" stroke-width="2" />
+<ScArrow :x1="400" :y1="28" :x2="440" :y2="28" color="#94a3b8" :width="2" />
 <rect x="440" y="10" width="160" height="35" rx="8" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
 <text x="520" y="32" text-anchor="middle" fill="#bae6fd" style="font-size: 11px" font-weight="700">Replication HA</text>
-<path d="M600 28 H640" stroke="#94a3b8" stroke-width="2" />
+<ScArrow :x1="600" :y1="28" :x2="640" :y2="28" color="#94a3b8" :width="2" />
 <rect x="640" y="10" width="160" height="35" rx="8" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
 <text x="720" y="32" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">Scalable Writes</text>
 </svg>

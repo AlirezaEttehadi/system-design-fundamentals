@@ -53,9 +53,7 @@ class: sc text-left
 </div>
 <div style="flex: 1">
 <svg viewBox="0 0 460 280" class="sc-svg">
-<defs>
-<marker id="cov-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.06s">
 <rect x="16" y="24" width="100" height="46" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
 <text x="66" y="52" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">users</text>
@@ -66,10 +64,10 @@ class: sc text-left
 <rect x="16" y="204" width="100" height="46" rx="10" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd"/>
 <text x="66" y="232" text-anchor="middle" fill="#e9d5ff" style="font-size:12px" font-weight="800">items</text>
 </g>
-<path d="M116 47 H170" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
-<path d="M116 107 H170" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
-<path d="M116 167 H170" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
-<path d="M116 227 H170" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
+<ScArrow :x1="116" :y1="47" :x2="170" :y2="47" color="#5eead4" :width="2" flow />
+<ScArrow :x1="116" :y1="107" :x2="170" :y2="107" color="#5eead4" :width="2" flow />
+<ScArrow :x1="116" :y1="167" :x2="170" :y2="167" color="#5eead4" :width="2" flow />
+<ScArrow :x1="116" :y1="227" :x2="170" :y2="227" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.2s">
 <rect x="174" y="70" width="260" height="140" rx="16" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2"/>
 <text x="304" y="120" text-anchor="middle" fill="#a7f3d0" style="font-size:15px" font-weight="800">Read-Optimized Copy</text>
@@ -104,9 +102,7 @@ section: Baseline
 <div class="sc-lead" style="font-size: 0.86rem">Single source of truth: each fact stored in exactly one place</div>
 
 <svg viewBox="0 0 920 230" class="sc-svg mt-1">
-<defs>
-<marker id="fk1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.06s">
 <rect x="40" y="30" width="180" height="88" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.8"/>
 <text x="130" y="58" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">users</text>
@@ -122,14 +118,14 @@ section: Baseline
 <text x="790" y="58" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="800">products</text>
 <text x="790" y="82" text-anchor="middle" fill="#93a6bd" style="font-size:12px" class="sc-mono">id · name · price</text>
 </g>
-<path d="M220 74 H370" stroke="#5eead4" stroke-width="2" marker-end="url(#fk1)"/>
-<path d="M460 118 V148" stroke="#c4b5fd" stroke-width="2"/>
+<ScArrow :x1="220" :y1="74" :x2="370" :y2="74" color="#5eead4" :width="2" flow />
+<ScArrow :x1="460" :y1="118" :x2="460" :y2="148" color="#c4b5fd" :width="2" flow />
 <g class="sc-in" style="--d:.26s">
 <rect x="340" y="148" width="240" height="70" rx="14" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd" stroke-width="1.8"/>
 <text x="460" y="178" text-anchor="middle" fill="#e9d5ff" style="font-size:14px" font-weight="800">order_items</text>
 <text x="460" y="200" text-anchor="middle" fill="#93a6bd" style="font-size:12px" class="sc-mono">id · order_id · product_id · quantity</text>
 </g>
-<path d="M580 183 H790 V118" stroke="#7dd3fc" stroke-width="2" fill="none" marker-end="url(#fk1)"/>
+<ScArrow :points="[[580,183],[790,183],[790,118]]" color="#7dd3fc" :width="2" flow />
 </svg>
 <!--
 <div dir="rtl" lang="fa">
@@ -208,12 +204,10 @@ section: Join Cost
 <rect x="470" y="20" width="130" height="50" rx="10" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd"/>
 <text x="535" y="50" text-anchor="middle" fill="#e9d5ff" style="font-size:13px" font-weight="800">products</text>
 </g>
-<path d="M85 70 V100" stroke="#fb7185" stroke-width="1.8"/>
-<path d="M235 70 V100" stroke="#fb7185" stroke-width="1.8"/>
-<path d="M385 70 V100" stroke="#fb7185" stroke-width="1.8"/>
-<path d="M535 70 V100" stroke="#fb7185" stroke-width="1.8"/>
-<path d="M85 100 H535" stroke="#fb7185" stroke-width="1.8"/>
-<path d="M310 100 V120" stroke="#fb7185" stroke-width="1.8"/>
+<ScArrow :points="[[85,70],[85,110],[310,110],[310,120]]" color="#fb7185" :width="1.8" dashed />
+<ScArrow :points="[[235,70],[235,110],[310,110]]" color="#fb7185" :width="1.8" dashed />
+<ScArrow :points="[[385,70],[385,110],[310,110]]" color="#fb7185" :width="1.8" dashed />
+<ScArrow :points="[[535,70],[535,110],[310,110]]" color="#fb7185" :width="1.8" dashed />
 <g class="sc-in" style="--d:.18s">
 <rect x="180" y="120" width="260" height="42" rx="10" fill="rgba(251,113,133,0.14)" stroke="#fb7185"/>
 <text x="310" y="147" text-anchor="middle" fill="#fecaca" style="font-size:13px" font-weight="800">Order History UI</text>
@@ -271,10 +265,10 @@ section: Distributed
 <rect x="630" y="100" width="180" height="46" rx="10" fill="rgba(94,234,212,0.14)" stroke="#5eead4"/>
 <text x="720" y="128" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="700">orders</text>
 </g>
-<path d="M340 105 H580" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="8 6"/>
+<ScArrow :x1="340" :y1="105" :x2="580" :y2="105" color="#fb7185" dashed />
 <g class="sc-in" style="--d:.26s">
 <circle cx="460" cy="105" r="28" fill="rgba(251,113,133,0.2)" stroke="#fb7185" stroke-width="2"/>
-<path d="M445 90 L475 120 M475 90 L445 120" stroke="#fecaca" stroke-width="3"/>
+<ScArrow :points="[[445,90],[475,120],[475,90],[445,120]]" color="#fecaca" :width="3" />
 </g>
 <text x="460" y="195" text-anchor="middle" fill="#93a6bd" style="font-size:13px">Cross-network joins are slow or unsupported</text>
 </svg>
@@ -311,11 +305,11 @@ section: Definition
 <svg viewBox="0 0 360 100" class="sc-svg mt-2">
 <rect x="10" y="28" width="70" height="36" rx="8" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="45" y="51" text-anchor="middle" fill="#bae6fd" style="font-size:11px" font-weight="700">Request</text>
-<path d="M80 46 H115" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="80" :y1="46" :x2="115" :y2="46" color="#94a3b8" :width="2" />
 <rect x="115" y="18" width="130" height="56" rx="10" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
 <text x="180" y="42" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="800">Join base</text>
 <text x="180" y="60" text-anchor="middle" fill="#93a6bd" style="font-size:11px">tables</text>
-<path d="M245 46 H280" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="245" :y1="46" :x2="280" :y2="46" color="#94a3b8" :width="2" />
 <rect x="280" y="28" width="70" height="36" rx="8" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="315" y="51" text-anchor="middle" fill="#99f6e4" style="font-size:11px" font-weight="700">Result</text>
 </svg>
@@ -325,11 +319,10 @@ section: Definition
 <svg viewBox="0 0 360 100" class="sc-svg mt-2">
 <rect x="10" y="28" width="70" height="36" rx="8" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="45" y="51" text-anchor="middle" fill="#bae6fd" style="font-size:11px" font-weight="700">Request</text>
-<path d="M80 46 H130" stroke="#34d399" stroke-width="2"/>
+<ScArrow :x1="80" :y1="46" :x2="130" :y2="46" color="#34d399" :width="2" />
 <rect x="130" y="18" width="150" height="56" rx="10" fill="rgba(52,211,153,0.14)" stroke="#34d399"/>
 <text x="205" y="42" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="800">Read-optimized</text>
 <text x="205" y="60" text-anchor="middle" fill="#93a6bd" style="font-size:11px">copy directly</text>
-<path d="M280 46 H280" stroke="#34d399" stroke-width="2"/>
 </svg>
 </div>
 </div>
@@ -425,7 +418,7 @@ section: Columns
 <rect x="200" y="20" width="140" height="70" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="270" y="48" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">orders</text>
 <text x="270" y="70" text-anchor="middle" fill="#93a6bd" style="font-size:11px" class="sc-mono">user_id</text>
-<path d="M160 55 H200" stroke="#fb7185" stroke-width="2"/>
+<ScArrow :x1="160" :y1="55" :x2="200" :y2="55" color="#fb7185" :width="2" />
 <text x="180" y="115" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">join required</text>
 </svg>
 </div>
@@ -471,7 +464,7 @@ section: Snapshots
 <svg viewBox="0 0 340 56" class="sc-svg mt-2">
 <rect x="10" y="10" width="140" height="36" rx="8" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
 <text x="80" y="33" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">Priya Patel → Sharma</text>
-<path d="M150 28 H190" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="150" :y1="28" :x2="190" :y2="28" color="#5eead4" :width="2" />
 <rect x="190" y="10" width="140" height="36" rx="8" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="260" y="33" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">orders updated</text>
 </svg>
@@ -483,7 +476,7 @@ section: Snapshots
 <svg viewBox="0 0 340 56" class="sc-svg mt-2">
 <rect x="10" y="10" width="140" height="36" rx="8" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
 <text x="80" y="33" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">catalog: $60 now</text>
-<path d="M150 28 H190" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+<ScArrow :x1="150" :y1="28" :x2="190" :y2="28" color="#64748b" :width="2" dashed />
 <rect x="190" y="10" width="140" height="36" rx="8" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="260" y="33" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">invoice: $50 frozen</text>
 </svg>
@@ -534,7 +527,7 @@ section: Aggregates
 <text x="240" y="48" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="800">Post card</text>
 <text x="240" y="72" text-anchor="middle" fill="#93a6bd" style="font-size:12px" class="sc-mono">comment_count = 2,048,391</text>
 </g>
-<path d="M400 53 H470" stroke="#34d399" stroke-width="2"/>
+<ScArrow :x1="400" :y1="53" :x2="470" :y2="53" color="#34d399" :width="2" />
 <g class="sc-in" style="--d:.3s">
 <rect x="470" y="18" width="370" height="70" rx="14" fill="rgba(52,211,153,0.14)" stroke="#34d399"/>
 <text x="655" y="48" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">Atomic +1 / −1</text>
@@ -571,8 +564,7 @@ section: Summaries
 <rect x="70" y="100" width="300" height="18" rx="4" fill="rgba(251,113,133,0.2)"/>
 <rect x="70" y="125" width="300" height="18" rx="4" fill="rgba(251,113,133,0.15)"/>
 </g>
-<path d="M400 92 H480" stroke="#5eead4" stroke-width="2.5"/>
-<polygon points="488,92 476,86 476,98" fill="#5eead4"/>
+<ScArrow :x1="400" :y1="92" :x2="480" :y2="92" color="#5eead4" flow />
 <g class="sc-in" style="--d:.2s">
 <rect x="500" y="35" width="380" height="115" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
 <text x="690" y="70" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">daily_sales_summary</text>
@@ -657,20 +649,15 @@ section: Query Tables
 <div class="sc-lead" style="font-size: 0.86rem">Wide-column stores (e.g. Cassandra) do not support joins</div>
 
 <svg viewBox="0 0 920 200" class="sc-svg mt-1">
-<defs>
-<marker id="denorm-t" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-<marker id="denorm-g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#f4c14a"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.08s">
 <rect x="30" y="65" width="160" height="70" rx="12" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="110" y="95" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">New message</text>
 <text x="110" y="115" text-anchor="middle" fill="#93a6bd" style="font-size:11px">one logical write</text>
 </g>
-<path d="M190 100 H250" stroke="#5eead4" stroke-width="2"/>
-<path d="M250 100 V55" stroke="#5eead4" stroke-width="2"/>
-<path d="M250 100 V145" stroke="#f4c14a" stroke-width="2"/>
-<path d="M250 55 H310" stroke="#5eead4" stroke-width="2" marker-end="url(#denorm-t)"/>
-<path d="M250 145 H310" stroke="#f4c14a" stroke-width="2" marker-end="url(#denorm-g)"/>
+<ScArrow :x1="190" :y1="100" :x2="250" :y2="100" color="#5eead4" :width="2" flow />
+<ScArrow :points="[[250,100],[250,55],[310,55]]" color="#5eead4" :width="2" flow />
+<ScArrow :points="[[250,100],[250,145],[310,145]]" color="#f4c14a" :width="2" flow />
 <g class="sc-in" style="--d:.18s">
 <rect x="310" y="20" width="270" height="70" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="445" y="48" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">Table 1</text>
@@ -719,7 +706,7 @@ section: Write Amplification
 <text x="140" y="75" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">1 profile edit</text>
 <text x="140" y="95" text-anchor="middle" fill="#93a6bd" style="font-size:12px">display name change</text>
 </g>
-<path d="M240 80 H300" stroke="#fb7185" stroke-width="2.5"/>
+<ScArrow :x1="240" :y1="80" :x2="300" :y2="80" color="#fb7185" />
 <g class="sc-in" style="--d:.2s">
 <rect x="300" y="20" width="580" height="120" rx="16" fill="rgba(251,113,133,0.1)" stroke="#fb7185"/>
 <text x="590" y="55" text-anchor="middle" fill="#fecaca" style="font-size:15px" font-weight="800">Millions of post row updates</text>
@@ -848,24 +835,24 @@ section: Async Sync
 <rect x="10" y="40" width="130" height="60" rx="12" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="75" y="75" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="800">Write source</text>
 </g>
-<path d="M140 70 H175" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="140" :y1="70" :x2="175" :y2="70" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.12s">
 <rect x="175" y="40" width="150" height="60" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="250" y="65" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">CDC / Outbox</text>
 <text x="250" y="83" text-anchor="middle" fill="#93a6bd" style="font-size:11px">publish event</text>
 </g>
-<path d="M325 70 H360" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="325" :y1="70" :x2="360" :y2="70" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.2s">
 <rect x="360" y="40" width="140" height="60" rx="12" fill="rgba(168,85,247,0.14)" stroke="#c4b5fd"/>
 <text x="430" y="75" text-anchor="middle" fill="#e9d5ff" style="font-size:12px" font-weight="800">Broker</text>
 </g>
-<path d="M500 70 H535" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="500" :y1="70" :x2="535" :y2="70" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.28s">
 <rect x="535" y="40" width="150" height="60" rx="12" fill="rgba(94,234,212,0.14)" stroke="#5eead4"/>
 <text x="610" y="65" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="800">Worker</text>
 <text x="610" y="83" text-anchor="middle" fill="#93a6bd" style="font-size:11px">background</text>
 </g>
-<path d="M685 70 H720" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="685" :y1="70" :x2="720" :y2="70" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.36s">
 <rect x="720" y="40" width="185" height="60" rx="12" fill="rgba(52,211,153,0.14)" stroke="#34d399"/>
 <text x="812" y="75" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="800">Update copies</text>
@@ -915,12 +902,12 @@ section: Safety
 <rect x="80" y="18" width="200" height="58" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
 <text x="180" y="52" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Source of truth</text>
 </g>
-<path d="M280 47 H360" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="280" :y1="47" :x2="360" :y2="47" color="#5eead4" :width="2" />
 <g class="sc-in" style="--d:.32s">
 <rect x="360" y="18" width="200" height="58" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="460" y="52" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">Scanner job</text>
 </g>
-<path d="M560 47 H640" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="560" :y1="47" :x2="640" :y2="47" color="#5eead4" :width="2" />
 <g class="sc-in" style="--d:.4s">
 <rect x="640" y="18" width="200" height="58" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
 <text x="740" y="42" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">Heal drift</text>
@@ -1061,13 +1048,13 @@ section: When
 <text x="160" y="58" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">1. Better index</text>
 <text x="160" y="80" text-anchor="middle" fill="#93a6bd" style="font-size:12px">cheapest first</text>
 </g>
-<path d="M280 65 H320" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="280" :y1="65" :x2="320" :y2="65" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.14s">
 <rect x="320" y="25" width="260" height="80" rx="14" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="450" y="58" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="800">2. Rewrite / EXPLAIN</text>
 <text x="450" y="80" text-anchor="middle" fill="#93a6bd" style="font-size:12px">fix the plan</text>
 </g>
-<path d="M580 65 H620" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="580" :y1="65" :x2="620" :y2="65" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.22s">
 <rect x="620" y="25" width="260" height="80" rx="14" fill="rgba(94,234,212,0.14)" stroke="#5eead4"/>
 <text x="750" y="58" text-anchor="middle" fill="#99f6e4" style="font-size:14px" font-weight="800">3. Cache</text>
@@ -1127,7 +1114,7 @@ section: Summary
 <svg viewBox="0 0 920 55" class="sc-svg mt-2">
 <rect x="60" y="10" width="360" height="35" rx="8" fill="rgba(94,234,212,0.14)" stroke="#5eead4"/>
 <text x="240" y="32" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">Faster reads</text>
-<path d="M420 28 H500" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="420" :y1="28" :x2="500" :y2="28" color="#94a3b8" :width="2" />
 <rect x="500" y="10" width="360" height="35" rx="8" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="680" y="32" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">Consistency maintenance</text>
 </svg>

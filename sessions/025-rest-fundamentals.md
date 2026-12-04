@@ -339,16 +339,14 @@ section: Safety
 <text x="85" y="98" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">cyan</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M160 70 H250" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="250,65 262,70 250,75" fill="#5eead4" />
+<ScArrow :x1="160" :y1="70" :x2="250" :y2="70" color="#5eead4" :width="2.2" flow />
 <rect x="270" y="25" width="300" height="90" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.7" />
 <text x="420" y="55" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800">POST /orders</text>
 <text x="420" y="80" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-family="var(--slidev-font-mono)">Idempotency-Key: ord-7f3a</text>
 <text x="420" y="100" text-anchor="middle" fill="#fda4af" style="font-size: 12px">timeout / drop</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M160 210 H250" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="250,205 262,210 250,215" fill="#f4c14a" />
+<ScArrow :x1="160" :y1="210" :x2="250" :y2="210" color="#f4c14a" :width="2.2" flow />
 <rect x="20" y="180" width="130" height="70" rx="14" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.6" />
 <text x="85" y="222" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">Retry</text>
 <rect x="270" y="170" width="300" height="90" rx="14" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" stroke-width="1.7" />
@@ -356,8 +354,7 @@ section: Safety
 <text x="420" y="230" text-anchor="middle" fill="#93a6bd" style="font-size: 12px" font-family="var(--slidev-font-mono)">Idempotency-Key: ord-7f3a</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M580 215 H650" stroke="#34d399" stroke-width="2.2" />
-<polygon points="650,210 662,215 650,220" fill="#34d399" />
+<ScArrow :x1="580" :y1="215" :x2="650" :y2="215" color="#34d399" :width="2.2" flow />
 <rect x="670" y="160" width="230" height="110" rx="16" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.8" />
 <text x="785" y="205" text-anchor="middle" fill="#a7f3d0" style="font-size: 15px" font-weight="800">Cached response</text>
 <text x="785" y="232" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">no duplicate order</text>
@@ -655,7 +652,7 @@ section: Pagination
 <g v-click class="sc-in" style="--d:.08s">
 <rect x="260" y="45" width="160" height="40" rx="10" fill="rgba(244,193,74,0.15)" stroke="#f4c14a" stroke-width="1.4" />
 <text x="340" y="71" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">new insert at top</text>
-<path d="M430 65 H500" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="430" :y1="65" :x2="500" :y2="65" color="#fb7185" :width="2" />
 </g>
 <g v-click class="sc-in" style="--d:.08s">
 <text x="700" y="28" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">Page 2 after shift</text>
@@ -860,15 +857,13 @@ section: Caching
 <text x="100" y="155" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">browser cache</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M180 135 H250" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="250,130 262,135 250,140" fill="#5eead4" />
+<ScArrow :x1="180" :y1="135" :x2="250" :y2="135" color="#5eead4" :width="2.2" flow />
 <rect x="270" y="80" width="170" height="110" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.7" />
 <text x="355" y="120" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">CDN / Proxy</text>
 <text x="355" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">shared cache</text>
 </g>
 <g class="sc-in" style="--d:.24s">
-<path d="M450 135 H520" stroke="#a5b4fc" stroke-width="2.2" />
-<polygon points="520,130 532,135 520,140" fill="#a5b4fc" />
+<ScArrow :x1="450" :y1="135" :x2="520" :y2="135" color="#a5b4fc" :width="2.2" flow />
 <rect x="540" y="80" width="170" height="110" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.7" />
 <text x="625" y="120" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800">Origin</text>
 <text x="625" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">API server</text>
@@ -910,7 +905,7 @@ section: Caching
 <text x="140" y="82" text-anchor="middle" fill="#93a6bd" style="font-size: 12px" font-family="var(--slidev-font-mono)">/orders/123</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M250 65 H320" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="250" :y1="65" :x2="320" :y2="65" color="#5eead4" :width="2" />
 <rect x="330" y="20" width="280" height="90" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.6" />
 <text x="470" y="55" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800">200 OK</text>
 <text x="470" y="82" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-family="var(--slidev-font-mono)">ETag: "w/hash-v1"</text>
@@ -921,7 +916,7 @@ section: Caching
 <text x="170" y="192" text-anchor="middle" fill="#93a6bd" style="font-size: 12px" font-family="var(--slidev-font-mono)">If-None-Match: "w/hash-v1"</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M310 175 H390" stroke="#34d399" stroke-width="2" />
+<ScArrow :x1="310" :y1="175" :x2="390" :y2="175" color="#34d399" :width="2" />
 <rect x="400" y="140" width="480" height="90" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.7" />
 <text x="640" y="175" text-anchor="middle" fill="#a7f3d0" style="font-size: 16px" font-weight="800">3 · 304 Not Modified</text>
 <text x="640" y="205" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">Zero body payload · bandwidth saved</text>
@@ -958,7 +953,7 @@ section: Concurrency
 <text x="790" y="53" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">Agent B · ETag v1</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M130 85 V120" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="130" :y1="85" :x2="130" :y2="120" color="#5eead4" :width="2" flow />
 <rect x="40" y="125" width="280" height="70" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.6" />
 <text x="180" y="155" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="800">PUT + If-Match: "v1"</text>
 <text x="180" y="178" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Success → ETag "v2"</text>
@@ -969,7 +964,7 @@ section: Concurrency
 <text x="460" y="178" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-family="var(--slidev-font-mono)">state: v2</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M790 85 V120" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="790" :y1="85" :x2="790" :y2="120" color="#fb7185" :width="2" />
 <rect x="600" y="125" width="290" height="70" rx="12" fill="rgba(251,113,133,0.12)" stroke="#fb7185" stroke-width="1.6" />
 <text x="745" y="155" text-anchor="middle" fill="#fda4af" style="font-size: 13px" font-weight="800">PUT + If-Match: "v1"</text>
 <text x="745" y="178" text-anchor="middle" fill="#fda4af" style="font-size: 12px">412 Precondition Failed</text>

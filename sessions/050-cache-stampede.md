@@ -63,19 +63,19 @@ class: sc text-left
 <text x="52" y="209" text-anchor="middle" fill="#bae6fd" style="font-size: 11px" font-weight="800">Req</text>
 </g>
 <g class="sc-in" style="--d:.12s">
-<path d="M96 54 H150" stroke="#fb7185" stroke-width="1.8" />
-<path d="M96 104 H150" stroke="#fb7185" stroke-width="1.8" />
-<path d="M96 154 H150" stroke="#fb7185" stroke-width="1.8" />
-<path d="M96 204 H150" stroke="#fb7185" stroke-width="1.8" />
+<ScArrow :x1="96" :y1="54" :x2="150" :y2="54" color="#fb7185" :width="1.8" />
+<ScArrow :x1="96" :y1="104" :x2="150" :y2="104" color="#fb7185" :width="1.8" />
+<ScArrow :x1="96" :y1="154" :x2="150" :y2="154" color="#fb7185" :width="1.8" />
+<ScArrow :x1="96" :y1="204" :x2="150" :y2="204" color="#fb7185" :width="1.8" />
 <rect x="156" y="95" width="100" height="70" rx="12" fill="rgba(251,113,133,0.12)" stroke="#fb7185" stroke-width="1.8" />
 <text x="206" y="126" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="800">MISS</text>
 <text x="206" y="146" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">product:42</text>
 </g>
 <g class="sc-in" style="--d:.2s">
-<path d="M266 110 H320" stroke="#fb7185" stroke-width="1.8" />
-<path d="M266 130 H320" stroke="#fb7185" stroke-width="1.8" />
-<path d="M266 150 H320" stroke="#fb7185" stroke-width="1.8" />
-<path d="M266 170 H320" stroke="#fb7185" stroke-width="1.8" />
+<ScArrow :x1="266" :y1="110" :x2="320" :y2="110" color="#fb7185" :width="1.8" />
+<ScArrow :x1="266" :y1="130" :x2="320" :y2="130" color="#fb7185" :width="1.8" />
+<ScArrow :x1="266" :y1="150" :x2="320" :y2="150" color="#fb7185" :width="1.8" />
+<ScArrow :x1="266" :y1="170" :x2="320" :y2="170" color="#fb7185" :width="1.8" />
 <rect x="328" y="95" width="130" height="70" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.8" />
 <text x="393" y="126" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Database</text>
 <text x="393" y="146" text-anchor="middle" fill="#fda4af" style="font-size: 11px" font-weight="700">N × same query</text>
@@ -204,28 +204,24 @@ section: Vicious Cycle
 <text x="73" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">concurrent rebuilds</text>
 </g>
 <g class="sc-in" style="--d:.08s">
-<path d="M148 84 H188" stroke="#93a6bd" stroke-width="2" />
-<polygon points="188,79 200,84 188,89" fill="#93a6bd" />
+<ScArrow :x1="148" :y1="84" :x2="188" :y2="84" color="#93a6bd" :width="2" />
 <rect x="208" y="50" width="130" height="68" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="273" y="80" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="800">DB slows</text>
 <text x="273" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">duplicate QPS</text>
 </g>
 <g class="sc-in" style="--d:.12s">
-<path d="M348 84 H388" stroke="#93a6bd" stroke-width="2" />
-<polygon points="388,79 400,84 388,89" fill="#93a6bd" />
+<ScArrow :x1="348" :y1="84" :x2="388" :y2="84" color="#93a6bd" :width="2" />
 <rect x="408" y="50" width="140" height="68" rx="12" fill="rgba(251,113,133,0.12)" stroke="#fb7185" />
 <text x="478" y="80" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="800">Rebuild longer</text>
 <text x="478" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">window widens</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M558 84 H598" stroke="#93a6bd" stroke-width="2" />
-<polygon points="598,79 610,84 598,89" fill="#93a6bd" />
+<ScArrow :x1="558" :y1="84" :x2="598" :y2="84" color="#93a6bd" :width="2" />
 <rect x="618" y="50" width="140" height="68" rx="12" fill="rgba(248,113,113,0.14)" stroke="#f87171" />
 <text x="688" y="80" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="800">More join</text>
 <text x="688" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">pool + retries</text>
 </g>
-<path d="M688 128 C688 155, 73 155, 73 118" fill="none" stroke="#fb7185" stroke-width="1.8" stroke-dasharray="5 4" />
-<polygon points="68,118 73,106 78,118" fill="#fb7185" />
+<ScArrow :points="[[688,128],[688,155],[73,155],[73,118]]" color="#fb7185" :width="1.8" dashed />
 </svg>
 
 <table v-click class="sc-table mt-2" style="font-size: 0.7rem">
@@ -289,27 +285,22 @@ section: Locking
 <text x="265" y="98" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">key lock</text>
 </g>
 <g class="sc-in" style="--d:.14s">
-<path d="M140 45 H190" stroke="#34d399" stroke-width="2" />
-<polygon points="190,40 200,45 190,50" fill="#34d399" />
+<ScArrow :x1="140" :y1="45" :x2="190" :y2="45" color="#34d399" :width="2" flow />
 <text x="165" y="36" fill="#a7f3d0" style="font-size: 11px" font-weight="700">acquire</text>
-<path d="M140 115 H190" stroke="#fb7185" stroke-width="2" stroke-dasharray="4 3" />
-<polygon points="190,110 200,115 190,120" fill="#fb7185" />
+<ScArrow :x1="140" :y1="115" :x2="190" :y2="115" color="#fb7185" :width="2" dashed />
 <text x="165" y="140" fill="#fecaca" style="font-size: 11px" font-weight="700">wait</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M340 70 H400" stroke="#f4c14a" stroke-width="2" />
-<polygon points="400,65 412,70 400,75" fill="#f4c14a" />
+<ScArrow :x1="340" :y1="70" :x2="400" :y2="70" color="#f4c14a" :width="2" flow />
 <rect x="420" y="40" width="110" height="60" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="475" y="75" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">DB rebuild</text>
-<path d="M540 70 H590" stroke="#5eead4" stroke-width="2" />
-<polygon points="590,65 602,70 590,75" fill="#5eead4" />
+<ScArrow :x1="540" :y1="70" :x2="590" :y2="70" color="#5eead4" :width="2" flow />
 <rect x="610" y="40" width="120" height="60" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="670" y="65" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Cache SET</text>
 <text x="670" y="85" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">then unlock</text>
 </g>
 <g v-click class="sc-in" style="--d:.1s">
-<path d="M670 100 V155 H75 V115" fill="none" stroke="#34d399" stroke-width="1.8" stroke-dasharray="5 3" />
-<polygon points="75,110 70,120 80,120" fill="#34d399" />
+<ScArrow :points="[[670,100],[670,155],[75,155],[75,115]]" color="#34d399" :width="1.8" dashed />
 <text x="400" y="178" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Req 2 re-reads cache → HIT</text>
 <rect x="760" y="120" width="140" height="50" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
 <text x="830" y="150" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="800">1 rebuild only</text>
@@ -357,19 +348,17 @@ section: Coalescing
 <g class="sc-in" style="--d:.1s">
 <rect x="220" y="55" width="280" height="130" rx="14" fill="rgba(94,234,212,0.08)" stroke="#5eead4" stroke-width="1.8" />
 <text x="360" y="82" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">App process · single-flight map</text>
-<path d="M140 51 H210" stroke="#34d399" stroke-width="2" />
-<polygon points="210,46 220,51 210,56" fill="#34d399" />
+<ScArrow :x1="140" :y1="51" :x2="210" :y2="51" color="#34d399" :width="2" flow />
 <text x="175" y="40" fill="#a7f3d0" style="font-size: 11px" font-weight="700">starts</text>
-<path d="M140 111 H210" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="4 3" />
-<path d="M140 171 H210" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="4 3" />
+<ScArrow :x1="140" :y1="111" :x2="210" :y2="111" color="#7dd3fc" :width="2" dashed />
+<ScArrow :x1="140" :y1="171" :x2="210" :y2="171" color="#7dd3fc" :width="2" dashed />
 <text x="175" y="132" fill="#bae6fd" style="font-size: 11px" font-weight="700">join</text>
 <rect x="260" y="100" width="200" height="55" rx="10" fill="rgba(94,234,212,0.16)" stroke="#5eead4" />
 <text x="360" y="125" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">1 in-flight future</text>
 <text x="360" y="145" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">key = product:42</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M510 120 H580" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="580,115 592,120 580,125" fill="#f4c14a" />
+<ScArrow :x1="510" :y1="120" :x2="580" :y2="120" color="#f4c14a" :width="2.2" flow />
 <rect x="600" y="85" width="140" height="70" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="670" y="115" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">One DB read</text>
 <text x="670" y="135" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">shared result</text>
@@ -417,11 +406,9 @@ section: SWR
 <text x="810" y="93" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="800">Hard miss</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M560 70 V40" stroke="#5eead4" stroke-width="1.8" />
-<polygon points="555,40 560,28 565,40" fill="#5eead4" />
+<ScArrow :x1="560" :y1="70" :x2="560" :y2="40" color="#5eead4" :width="1.8" flow />
 <text x="560" y="22" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">Serve stale now</text>
-<path d="M620 106 V145" stroke="#f4c14a" stroke-width="1.8" />
-<polygon points="615,145 620,157 625,145" fill="#f4c14a" />
+<ScArrow :x1="620" :y1="106" :x2="620" :y2="145" color="#f4c14a" :width="1.8" flow />
 <text x="620" y="175" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">Background refresh (one rebuild)</text>
 </g>
 </svg>
@@ -466,11 +453,10 @@ section: Early Refresh
 <svg viewBox="0 0 360 70" class="sc-svg mt-2">
 <rect x="10" y="18" width="90" height="36" rx="8" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
 <text x="55" y="41" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">Worker</text>
-<path d="M110 36 H160" stroke="#5eead4" stroke-width="2" />
-<polygon points="160,31 172,36 160,41" fill="#5eead4" />
+<ScArrow :x1="110" :y1="36" :x2="160" :y2="36" color="#5eead4" :width="2" flow />
 <rect x="180" y="18" width="90" height="36" rx="8" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
 <text x="225" y="41" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">Cache</text>
-<path d="M280 36 H320" stroke="#f4c14a" stroke-width="2" stroke-dasharray="4 3" />
+<ScArrow :x1="280" :y1="36" :x2="320" :y2="36" color="#f4c14a" :width="2" dashed />
 <rect x="300" y="8" width="50" height="20" rx="6" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="325" y="22" text-anchor="middle" fill="#fde68a" style="font-size: 9px" font-weight="700">DB</text>
 </svg>
@@ -526,11 +512,10 @@ section: Jitter · Warm
 <svg viewBox="0 0 340 80" class="sc-svg mt-2">
 <rect x="10" y="20" width="80" height="40" rx="8" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
 <text x="50" y="44" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">Worker</text>
-<path d="M100 40 H150" stroke="#5eead4" stroke-width="2" />
-<polygon points="150,35 162,40 150,45" fill="#5eead4" />
+<ScArrow :x1="100" :y1="40" :x2="150" :y2="40" color="#5eead4" :width="2" flow />
 <rect x="170" y="20" width="80" height="40" rx="8" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
 <text x="210" y="44" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">Warm</text>
-<path d="M270 40 H300" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="4 3" />
+<ScArrow :x1="270" :y1="40" :x2="300" :y2="40" color="#7dd3fc" :width="2" dashed />
 <rect x="280" y="10" width="50" height="24" rx="6" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="305" y="26" text-anchor="middle" fill="#bae6fd" style="font-size: 9px" font-weight="700">Users</text>
 </svg>
@@ -689,17 +674,14 @@ section: Protect Deps
 <g class="sc-in" style="--d:.08s">
 <rect x="40" y="25" width="140" height="55" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="110" y="57" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">App</text>
-<path d="M190 52 H250" stroke="#fb7185" stroke-width="2" />
-<polygon points="250,47 262,52 250,57" fill="#fb7185" />
+<ScArrow :x1="190" :y1="52" :x2="250" :y2="52" color="#fb7185" :width="2" flow />
 <rect x="270" y="25" width="160" height="55" rx="10" fill="rgba(168,85,247,0.14)" stroke="#c4b5fd" />
 <text x="350" y="48" text-anchor="middle" fill="#e9d5ff" style="font-size: 12px" font-weight="800">Circuit / limit</text>
 <text x="350" y="66" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">rebuild gate</text>
-<path d="M440 52 H500" stroke="#f4c14a" stroke-width="2" />
-<polygon points="500,47 512,52 500,57" fill="#f4c14a" />
+<ScArrow :x1="440" :y1="52" :x2="500" :y2="52" color="#f4c14a" :width="2" flow />
 <rect x="520" y="25" width="140" height="55" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="590" y="57" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Database</text>
-<path d="M350 90 H350 90" />
-<path d="M350 80 V95 H750" stroke="#34d399" stroke-width="1.8" stroke-dasharray="5 3" />
+<ScArrow :points="[[350,80],[350,95],[750,95]]" color="#34d399" :width="1.8" dashed />
 <rect x="760" y="70" width="120" height="32" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
 <text x="820" y="91" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">Fallback</text>
 </g>

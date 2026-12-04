@@ -62,9 +62,9 @@ class: sc text-left
 <text x="230" y="75" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="800">Op 3</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M70 98 L150 150" stroke="#5eead4" stroke-width="1.6" stroke-dasharray="4 3" />
-<path d="M150 78 L180 150" stroke="#5eead4" stroke-width="1.6" stroke-dasharray="4 3" />
-<path d="M230 98 L210 150" stroke="#5eead4" stroke-width="1.6" stroke-dasharray="4 3" />
+<ScArrow :x1="70" :y1="98" :x2="150" :y2="150" color="#5eead4" :width="1.6" dashed />
+<ScArrow :x1="150" :y1="78" :x2="180" :y2="150" color="#5eead4" :width="1.6" dashed />
+<ScArrow :x1="230" :y1="98" :x2="210" :y2="150" color="#5eead4" :width="1.6" dashed />
 </g>
 <g class="sc-in" style="--d:.28s">
 <rect x="90" y="150" width="200" height="70" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="2" />
@@ -113,7 +113,7 @@ section: Problem
 <rect x="200" y="18" width="130" height="48" rx="8" fill="rgba(148,163,184,0.12)" stroke="#64748b" stroke-dasharray="4 3" />
 <text x="265" y="40" text-anchor="middle" fill="#94a3b8" style="font-size: 12px" font-weight="700">Bob +$100</text>
 <text x="265" y="56" text-anchor="middle" fill="#64748b" style="font-size: 10px">never ran</text>
-<path d="M145 42 H190" stroke="#f87171" stroke-width="2" stroke-dasharray="5 4" />
+<ScArrow :x1="145" :y1="42" :x2="190" :y2="42" color="#f87171" :width="2" dashed />
 <text x="170" y="90" text-anchor="middle" fill="#fecaca" style="font-size: 11px" font-weight="700">Server crash</text>
 </svg>
 </div>
@@ -162,21 +162,20 @@ section: Basics
 <rect x="20" y="20" width="100" height="40" rx="10" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
 <text x="70" y="45" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">BEGIN</text>
 </g>
-<path d="M125 40 H175" stroke="#94a3b8" stroke-width="2" />
+<ScArrow :x1="125" :y1="40" :x2="175" :y2="40" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.12s">
 <rect x="180" y="12" width="140" height="56" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="250" y="35" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="800">Read / Write</text>
 <text x="250" y="54" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">SQL statements</text>
 </g>
-<path d="M325 40 H370" stroke="#94a3b8" stroke-width="2" />
+<ScArrow :x1="325" :y1="40" :x2="370" :y2="40" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.2s">
 <circle cx="395" cy="40" r="16" fill="rgba(244,193,74,0.18)" stroke="#f4c14a" />
 <text x="395" y="45" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="800">?</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M395 60 V90" stroke="#94a3b8" stroke-width="1.6" />
-<path d="M300 90 H395" stroke="#34d399" stroke-width="1.6" />
-<path d="M395 90 H430" stroke="#f87171" stroke-width="1.6" />
+<ScArrow :points="[[395,60],[395,90],[285,90],[285,100]]" color="#34d399" :width="1.6" flow />
+<ScArrow :points="[[395,60],[395,100]]" color="#f87171" :width="1.6" dashed />
 <rect x="220" y="100" width="130" height="44" rx="10" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
 <text x="285" y="127" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="800">COMMIT</text>
 <rect x="360" y="100" width="70" height="44" rx="10" fill="rgba(248,113,113,0.14)" stroke="#f87171" />
@@ -229,14 +228,14 @@ section: Atomicity
 <text x="100" y="80" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">Run Statements</text>
 <text x="100" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">debit + credit</text>
 </g>
-<path d="M185 85 H235" stroke="#94a3b8" stroke-width="2" />
+<ScArrow :x1="185" :y1="85" :x2="235" :y2="85" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.12s">
 <rect x="240" y="50" width="140" height="70" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="310" y="80" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">Committed?</text>
 <text x="310" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">decision point</text>
 </g>
-<path d="M385 70 H430" stroke="#34d399" stroke-width="2" />
-<path d="M385 100 H430" stroke="#f87171" stroke-width="2" />
+<ScArrow :x1="385" :y1="70" :x2="430" :y2="70" color="#34d399" :width="2" />
+<ScArrow :x1="385" :y1="100" :x2="430" :y2="100" color="#f87171" :width="2" />
 <g v-click class="sc-in" style="--d:.08s">
 <rect x="435" y="30" width="220" height="55" rx="10" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
 <text x="545" y="52" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="800">Yes → All applied</text>
@@ -340,13 +339,13 @@ section: Isolation
 <circle cx="110" cy="120" r="16" fill="rgba(168,85,247,0.2)" stroke="#c4b5fd" />
 <text x="80" y="150" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">Clients</text>
 </g>
-<path d="M130 70 H220" stroke="#94a3b8" stroke-width="1.8" />
+<ScArrow :x1="130" :y1="70" :x2="220" :y2="70" color="#94a3b8" :width="1.8" />
 <g class="sc-in" style="--d:.12s">
 <rect x="225" y="35" width="200" height="90" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8" />
 <text x="325" y="75" text-anchor="middle" fill="#99f6e4" style="font-size: 15px" font-weight="800">DB Engine</text>
 <text x="325" y="98" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">concurrency control</text>
 </g>
-<path d="M430 70 H510" stroke="#94a3b8" stroke-width="1.8" />
+<ScArrow :x1="430" :y1="70" :x2="510" :y2="70" color="#94a3b8" :width="1.8" />
 <g v-click class="sc-in" style="--d:.08s">
 <rect x="515" y="20" width="180" height="36" rx="8" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" />
 <text x="605" y="43" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">Tx line 1</text>
@@ -676,8 +675,8 @@ section: Mechanisms
 <text x="260" y="33" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">Tx B holds R2</text>
 <text x="80" y="70" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">waits for R2</text>
 <text x="260" y="70" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">waits for R1</text>
-<path d="M140 28 H195" stroke="#f87171" stroke-width="1.6" stroke-dasharray="4 3" />
-<path d="M200 55 H140 55" stroke="#f87171" stroke-width="1.6" stroke-dasharray="4 3" />
+<ScArrow :x1="140" :y1="28" :x2="195" :y2="28" color="#f87171" :width="1.6" dashed />
+<ScArrow :points="[[200,55],[140,55],[55,55]]" color="#f87171" :width="1.6" dashed />
 <text x="170" y="100" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">Cycle → abort one Tx</text>
 </svg>
 </div>
@@ -715,14 +714,14 @@ section: Mechanisms
 <text x="160" y="82" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" class="sc-mono">v1 (Tx 100)</text>
 <text x="160" y="104" text-anchor="middle" fill="#fde68a" style="font-size: 12px" class="sc-mono">v2 (Tx 105)</text>
 </g>
-<path d="M290 80 H350" stroke="#94a3b8" stroke-width="2" />
+<ScArrow :x1="290" :y1="80" :x2="350" :y2="80" color="#94a3b8" :width="2" />
 <g v-click class="sc-in" style="--d:.08s">
 <rect x="355" y="25" width="220" height="110" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="465" y="60" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Readers</text>
 <text x="465" y="85" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">consistent snapshot</text>
 <text x="465" y="108" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">point-in-time view</text>
 </g>
-<path d="M585 80 H645" stroke="#94a3b8" stroke-width="2" />
+<ScArrow :x1="585" :y1="80" :x2="645" :y2="80" color="#94a3b8" :width="2" />
 <g v-click class="sc-in" style="--d:.1s">
 <rect x="650" y="25" width="230" height="110" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="765" y="60" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Writers</text>
@@ -762,13 +761,13 @@ section: Durability
 <text x="120" y="65" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">COMMIT OK</text>
 <text x="120" y="85" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">client confirmed</text>
 </g>
-<path d="M220 70 H280" stroke="#94a3b8" stroke-width="2" />
+<ScArrow :x1="220" :y1="70" :x2="280" :y2="70" color="#94a3b8" :width="2" />
 <g v-click class="sc-in" style="--d:.08s">
 <rect x="285" y="35" width="180" height="70" rx="12" fill="rgba(251,113,133,0.14)" stroke="#fb7185" />
 <text x="375" y="65" text-anchor="middle" fill="#fecaca" style="font-size: 14px" font-weight="800">Power crash</text>
 <text x="375" y="85" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">immediate outage</text>
 </g>
-<path d="M475 70 H535" stroke="#94a3b8" stroke-width="2" />
+<ScArrow :x1="475" :y1="70" :x2="535" :y2="70" color="#94a3b8" :width="2" />
 <g v-click class="sc-in" style="--d:.1s">
 <rect x="540" y="35" width="340" height="70" rx="12" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
 <text x="710" y="65" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">Restart · committed state intact</text>
@@ -824,8 +823,8 @@ section: Durability
 <rect x="220" y="20" width="140" height="50" rx="10" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="290" y="50" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">WAL log</text>
 </g>
-<path d="M110 70 V100" stroke="#94a3b8" stroke-width="1.6" />
-<path d="M290 70 V100" stroke="#94a3b8" stroke-width="1.6" />
+<ScArrow :points="[[110,70],[110,105],[200,105]]" color="#94a3b8" :width="1.6" dashed />
+<ScArrow :points="[[290,70],[290,105],[200,105]]" color="#94a3b8" :width="1.6" dashed />
 <g v-click class="sc-in" style="--d:.08s">
 <rect x="40" y="105" width="320" height="40" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="200" y="130" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Flush WAL → confirm client</text>
@@ -907,8 +906,9 @@ section: Distributed
 <rect x="300" y="10" width="320" height="48" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="460" y="40" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">Application · transfer $100</text>
 </g>
-<path d="M380 58 V85" stroke="#94a3b8" stroke-width="1.8" />
-<path d="M540 58 V85" stroke="#94a3b8" stroke-width="1.8" />
+<ScArrow :x1="460" :y1="58" :x2="380" :y2="85" color="#94a3b8" :width="1.8" flow />
+<ScArrow :x1="460" :y1="58" :x2="540" :y2="85" color="#94a3b8" :width="1.8" flow />
+
 <g class="sc-in" style="--d:.12s">
 <rect x="120" y="90" width="260" height="70" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="250" y="120" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Shard A · Alice</text>
@@ -954,13 +954,13 @@ section: Distributed
 <text x="760" y="143" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="800">Shard B</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M400 44 L200 120" stroke="#5eead4" stroke-width="1.6" />
-<path d="M520 44 L720 120" stroke="#5eead4" stroke-width="1.6" />
+<ScArrow :x1="400" :y1="44" :x2="200" :y2="120" color="#5eead4" :width="1.6" flow />
+<ScArrow :x1="520" :y1="44" :x2="720" :y2="120" color="#5eead4" :width="1.6" flow />
 <text x="460" y="75" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">Phase 1 · Prepare? → Yes (locks held)</text>
 </g>
 <g v-click class="sc-in" style="--d:.1s">
-<path d="M420 44 L220 120" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4 3" />
-<path d="M500 44 L700 120" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4 3" />
+<ScArrow :x1="420" :y1="44" :x2="220" :y2="120" color="#34d399" :width="1.6" dashed />
+<ScArrow :x1="500" :y1="44" :x2="700" :y2="120" color="#34d399" :width="1.6" dashed />
 <text x="460" y="98" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Phase 2 · Log decision · broadcast Commit</text>
 </g>
 </svg>
@@ -1004,13 +1004,13 @@ section: Distributed
 <text x="140" y="65" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="800">1 · Debit Alice</text>
 <text x="140" y="85" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">local Tx · success</text>
 </g>
-<path d="M255 70 H305" stroke="#94a3b8" stroke-width="2" />
+<ScArrow :x1="255" :y1="70" :x2="305" :y2="70" color="#94a3b8" :width="2" />
 <g v-click class="sc-in" style="--d:.08s">
 <rect x="310" y="35" width="220" height="70" rx="12" fill="rgba(248,113,113,0.14)" stroke="#f87171" />
 <text x="420" y="65" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="800">2 · Credit Bob</text>
 <text x="420" y="85" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">local Tx · fails</text>
 </g>
-<path d="M535 70 H585" stroke="#f87171" stroke-width="2" />
+<ScArrow :x1="535" :y1="70" :x2="585" :y2="70" color="#f87171" :width="2" />
 <g v-click class="sc-in" style="--d:.1s">
 <rect x="590" y="35" width="300" height="70" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="740" y="65" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Compensate · Refund Alice</text>

@@ -51,16 +51,14 @@ class: sc text-left
 </div>
 <div style="flex: 1">
 <svg viewBox="0 0 460 280" class="sc-svg">
-<defs>
-<marker id="cov-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.06s">
 <rect x="40" y="18" width="380" height="44" rx="10" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" stroke-width="2"/>
 <text x="230" y="45" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800" class="sc-mono">/logs/2026/05/24/app.log</text>
 </g>
-<path d="M120 62 V95" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
-<path d="M230 62 V95" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
-<path d="M340 62 V95" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
+<ScArrow :x1="120" :y1="62" :x2="120" :y2="98" color="#5eead4" :width="2" flow />
+<ScArrow :x1="230" :y1="62" :x2="230" :y2="98" color="#5eead4" :width="2" flow />
+<ScArrow :x1="340" :y1="62" :x2="340" :y2="98" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.16s">
 <rect x="55" y="98" width="70" height="36" rx="8" fill="rgba(244,193,74,0.2)" stroke="#f4c14a"/>
 <text x="90" y="121" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">B0</text>
@@ -69,9 +67,9 @@ class: sc text-left
 <rect x="275" y="98" width="70" height="36" rx="8" fill="rgba(244,193,74,0.2)" stroke="#f4c14a"/>
 <text x="310" y="121" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">B2</text>
 </g>
-<path d="M90 134 V168" stroke="#94a3b8" stroke-width="1.5"/>
-<path d="M200 134 V168" stroke="#94a3b8" stroke-width="1.5"/>
-<path d="M310 134 V168" stroke="#94a3b8" stroke-width="1.5"/>
+<ScArrow :x1="90" :y1="134" :x2="90" :y2="170" color="#94a3b8" :width="1.5" dashed />
+<ScArrow :x1="200" :y1="134" :x2="200" :y2="170" color="#94a3b8" :width="1.5" dashed />
+<ScArrow :x1="310" :y1="134" :x2="310" :y2="170" color="#94a3b8" :width="1.5" dashed />
 <g class="sc-in" style="--d:.26s">
 <rect x="20" y="170" width="200" height="90" rx="12" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.6"/>
 <text x="120" y="195" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="800">Rack 1</text>
@@ -137,8 +135,7 @@ section: Problem
 <text x="180" y="42" text-anchor="middle" fill="#fecaca" style="font-size:13px" font-weight="800">Overloaded single server</text>
 <text x="180" y="62" text-anchor="middle" fill="#93a6bd" style="font-size:11px">disk · bus · NIC · SPOF</text>
 </g>
-<path d="M340 48 H420" stroke="#5eead4" stroke-width="2.2"/>
-<polygon points="420,43 432,48 420,53" fill="#5eead4"/>
+<ScArrow :x1="340" :y1="48" :x2="420" :y2="48" color="#5eead4" :width="2.2" flow />
 <g class="sc-in" style="--d:.36s">
 <rect x="440" y="15" width="440" height="65" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="660" y="42" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">Distributed cluster</text>
@@ -193,8 +190,7 @@ section: Definition
 <text x="130" y="45" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="800">Client view</text>
 <text x="130" y="65" text-anchor="middle" fill="#93a6bd" style="font-size:11px" class="sc-mono">/data/… folders</text>
 </g>
-<path d="M240 50 H300" stroke="#5eead4" stroke-width="2"/>
-<polygon points="300,45 312,50 300,55" fill="#5eead4"/>
+<ScArrow :x1="240" :y1="50" :x2="300" :y2="50" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.18s">
 <rect x="320" y="15" width="560" height="70" rx="12" fill="rgba(94,234,212,0.1)" stroke="#5eead4"/>
 <text x="600" y="40" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="800">Blocks distributed under the hood</text>
@@ -233,25 +229,22 @@ section: Architecture
 </div>
 
 <svg viewBox="0 0 920 155" class="sc-svg mt-2">
-<defs>
-<marker id="arch-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#f4c14a"/></marker>
-<marker id="arch-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.2s">
 <rect x="30" y="50" width="130" height="55" rx="10" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" stroke-width="2"/>
 <text x="95" y="82" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="800">Client</text>
 </g>
-<path d="M170 70 H250" stroke="#f4c14a" stroke-width="2" marker-end="url(#arch-a)"/>
+<ScArrow :x1="170" :y1="70" :x2="250" :y2="70" color="#f4c14a" :width="2" flow />
 <text x="210" y="58" text-anchor="middle" fill="#fde68a" style="font-size:10px">metadata</text>
 <g class="sc-in" style="--d:.28s">
 <rect x="260" y="40" width="160" height="70" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="2"/>
 <text x="340" y="70" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">NameNode</text>
 <text x="340" y="90" text-anchor="middle" fill="#93a6bd" style="font-size:11px">locations only</text>
 </g>
-<path d="M95 105 V130 H520" stroke="#5eead4" stroke-width="2" fill="none"/>
-<path d="M520 130 V100" stroke="#5eead4" stroke-width="2" marker-end="url(#arch-b)"/>
-<path d="M650 130 V100" stroke="#5eead4" stroke-width="2" marker-end="url(#arch-b)"/>
-<path d="M780 130 V100" stroke="#5eead4" stroke-width="2" marker-end="url(#arch-b)"/>
+<ScArrow :points="[[95,105],[95,130],[520,130]]" color="#5eead4" :width="2" flow />
+<ScArrow :x1="520" :y1="130" :x2="520" :y2="100" color="#5eead4" :width="2" flow />
+<ScArrow :x1="650" :y1="130" :x2="650" :y2="100" color="#5eead4" :width="2" flow />
+<ScArrow :x1="780" :y1="130" :x2="780" :y2="100" color="#5eead4" :width="2" flow />
 <text x="200" y="122" fill="#99f6e4" style="font-size:10px">direct data streams</text>
 <g class="sc-in" style="--d:.36s">
 <rect x="460" y="40" width="100" height="55" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
@@ -312,7 +305,7 @@ section: Blocks
 <text x="75" y="55" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="800">1 GB file</text>
 <text x="75" y="75" text-anchor="middle" fill="#93a6bd" style="font-size:11px">8 × 128 MB</text>
 </g>
-<path d="M140 60 H175" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="140" :y1="60" :x2="175" :y2="60" color="#5eead4" :width="2" />
 <g v-click class="sc-in" style="--d:.14s">
 <rect x="180" y="30" width="70" height="55" rx="8" fill="rgba(244,193,74,0.2)" stroke="#f4c14a"/>
 <text x="215" y="55" text-anchor="middle" fill="#fde68a" style="font-size:11px" font-weight="700">B0</text>
@@ -382,14 +375,14 @@ section: NameNode
 <text x="170" y="55" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="800">In-memory namespace</text>
 <text x="170" y="80" text-anchor="middle" fill="#93a6bd" style="font-size:12px">fast lookups</text>
 </g>
-<path d="M310 65 H370" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="310" :y1="65" :x2="370" :y2="65" color="#5eead4" :width="2" />
 <g class="sc-in" style="--d:.3s">
 <rect x="380" y="15" width="220" height="45" rx="10" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="490" y="43" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="700">Edit Log (append)</text>
 <rect x="380" y="70" width="220" height="45" rx="10" fill="rgba(94,234,212,0.14)" stroke="#5eead4"/>
 <text x="490" y="98" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="700">Fsimage (checkpoint)</text>
 </g>
-<path d="M610 65 H670" stroke="#f4c14a" stroke-width="2"/>
+<ScArrow :x1="610" :y1="65" :x2="670" :y2="65" color="#f4c14a" :width="2" />
 <g class="sc-in" style="--d:.38s">
 <rect x="680" y="25" width="200" height="80" rx="12" fill="rgba(251,146,60,0.12)" stroke="#fb923c"/>
 <text x="780" y="55" text-anchor="middle" fill="#fdba74" style="font-size:13px" font-weight="800">Restart recovery</text>
@@ -440,9 +433,9 @@ section: Block Reports
 <rect x="280" y="20" width="100" height="50" rx="8" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="330" y="50" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">DN C</text>
 </g>
-<path d="M90 70 V95 H520 V70" stroke="#f4c14a" stroke-width="1.8" fill="none"/>
-<path d="M210 70 V85" stroke="#f4c14a" stroke-width="1.8"/>
-<path d="M330 70 V85" stroke="#f4c14a" stroke-width="1.8"/>
+<ScArrow :points="[[90,70],[90,95],[520,95],[520,70]]" color="#f4c14a" :width="1.8" flow />
+<ScArrow :x1="210" :y1="70" :x2="210" :y2="85" color="#f4c14a" :width="1.8" flow />
+<ScArrow :x1="330" :y1="70" :x2="330" :y2="85" color="#f4c14a" :width="1.8" flow />
 <text x="300" y="110" fill="#fde68a" style="font-size:11px">block reports ↑</text>
 <g class="sc-in" style="--d:.28s">
 <rect x="540" y="20" width="340" height="70" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
@@ -486,20 +479,19 @@ section: Read
 <rect x="20" y="20" width="90" height="40" rx="8" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="65" y="45" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">Client</text>
 </g>
-<path d="M115 40 H175" stroke="#f4c14a" stroke-width="2"/>
+<ScArrow :x1="115" :y1="40" :x2="175" :y2="40" color="#f4c14a" :width="2" />
 <text x="145" y="28" text-anchor="middle" fill="#fde68a" style="font-size:9px">lookup</text>
 <g class="sc-in" style="--d:.18s">
 <rect x="180" y="15" width="110" height="50" rx="8" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="235" y="45" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">NameNode</text>
 </g>
-<path d="M65 60 V100 H160" stroke="#5eead4" stroke-width="2" fill="none"/>
-<path d="M160 100 V130" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :points="[[65,60],[65,100],[160,100],[160,135]]" color="#5eead4" :width="2" flow />
 <text x="100" y="90" fill="#99f6e4" style="font-size:9px">stream</text>
 <g class="sc-in" style="--d:.26s">
 <rect x="120" y="135" width="80" height="40" rx="8" fill="rgba(94,234,212,0.14)" stroke="#5eead4"/>
 <text x="160" y="160" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">DN A</text>
 </g>
-<path d="M210 155 H250" stroke="#fb7185" stroke-width="2" stroke-dasharray="4 3"/>
+<ScArrow :x1="210" :y1="155" :x2="250" :y2="155" color="#fb7185" :width="2" dashed />
 <text x="230" y="145" text-anchor="middle" fill="#fecaca" style="font-size:9px">fail</text>
 <g class="sc-in" style="--d:.34s">
 <rect x="260" y="135" width="80" height="40" rx="8" fill="rgba(94,234,212,0.14)" stroke="#5eead4"/>
@@ -531,35 +523,32 @@ section: Write
 <div class="sc-lead" style="font-size: 0.86rem">Client transmits each byte <b style="color:#fde68a">once</b> · acknowledgments flow backward</div>
 
 <svg viewBox="0 0 920 125" class="sc-svg mt-1">
-<defs>
-<marker id="pipe-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-<marker id="pipe-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#f4c14a"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.06s">
 <rect x="20" y="35" width="110" height="50" rx="10" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" stroke-width="2"/>
 <text x="75" y="65" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">Client</text>
 </g>
-<path d="M140 55 H200" stroke="#5eead4" stroke-width="2.5" marker-end="url(#pipe-a)"/>
+<ScArrow :x1="140" :y1="55" :x2="200" :y2="55" color="#5eead4" flow />
 <text x="170" y="42" text-anchor="middle" fill="#99f6e4" style="font-size:10px">data</text>
 <g v-click class="sc-in" style="--d:.12s">
 <rect x="210" y="30" width="130" height="60" rx="10" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="2"/>
 <text x="275" y="55" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">DataNode 1</text>
 <text x="275" y="74" text-anchor="middle" fill="#93a6bd" style="font-size:10px">store + forward</text>
 </g>
-<path d="M350 55 H410" stroke="#5eead4" stroke-width="2.5" marker-end="url(#pipe-a)"/>
+<ScArrow :x1="350" :y1="55" :x2="410" :y2="55" color="#5eead4" flow />
 <g v-click class="sc-in" style="--d:.2s">
 <rect x="420" y="30" width="130" height="60" rx="10" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="2"/>
 <text x="485" y="55" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">DataNode 2</text>
 <text x="485" y="74" text-anchor="middle" fill="#93a6bd" style="font-size:10px">store + forward</text>
 </g>
-<path d="M560 55 H620" stroke="#5eead4" stroke-width="2.5" marker-end="url(#pipe-a)"/>
+<ScArrow :x1="560" :y1="55" :x2="620" :y2="55" color="#5eead4" flow />
 <g v-click class="sc-in" style="--d:.28s">
 <rect x="630" y="30" width="130" height="60" rx="10" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="2"/>
 <text x="695" y="55" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">DataNode 3</text>
 <text x="695" y="74" text-anchor="middle" fill="#93a6bd" style="font-size:10px">store</text>
 </g>
-<path d="M695 95 H275" stroke="#f4c14a" stroke-width="1.8" stroke-dasharray="5 3" fill="none" marker-end="url(#pipe-b)"/>
-<path d="M275 95 H75" stroke="#f4c14a" stroke-width="1.8" stroke-dasharray="5 3" fill="none" marker-end="url(#pipe-b)"/>
+<ScArrow :x1="695" :y1="95" :x2="275" :y2="95" color="#f4c14a" :width="1.8" dashed />
+<ScArrow :x1="275" :y1="95" :x2="75" :y2="95" color="#f4c14a" :width="1.8" dashed />
 <text x="480" y="118" text-anchor="middle" fill="#fde68a" style="font-size:11px">ACKs: 3 → 2 → 1 → Client</text>
 </svg>
 
@@ -615,7 +604,7 @@ section: Rack Awareness
 <text x="110" y="92" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">Node A</text>
 <text x="110" y="108" text-anchor="middle" fill="#93a6bd" style="font-size:10px">Copy 1</text>
 </g>
-<path d="M200 95 H240" stroke="#fb923c" stroke-width="2.5"/>
+<ScArrow :x1="200" :y1="95" :x2="240" :y2="95" color="#fb923c" />
 <text x="220" y="82" text-anchor="middle" fill="#fdba74" style="font-size:9px">1×</text>
 <g class="sc-in" style="--d:.2s">
 <rect x="250" y="20" width="170" height="160" rx="14" fill="rgba(251,146,60,0.1)" stroke="#fb923c" stroke-width="1.8"/>
@@ -671,7 +660,7 @@ section: Failure
 <text x="220" y="85" text-anchor="middle" fill="#99f6e4" style="font-size:10px">HB</text>
 <circle cx="300" cy="55" r="8" fill="rgba(148,163,184,0.4)" stroke="#64748b"/>
 <text x="300" y="85" text-anchor="middle" fill="#94a3b8" style="font-size:10px">miss</text>
-<path d="M320 55 H480" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 4"/>
+<ScArrow :x1="320" :y1="55" :x2="480" :y2="55" color="#fb7185" :width="2" dashed />
 <text x="400" y="42" text-anchor="middle" fill="#fecaca" style="font-size:11px" font-weight="700">~10 min timer</text>
 <rect x="490" y="30" width="140" height="50" rx="10" fill="rgba(251,113,133,0.14)" stroke="#fb7185"/>
 <text x="560" y="60" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="800">Mark dead</text>
@@ -733,7 +722,7 @@ section: Integrity
 <text x="235" y="64" text-anchor="middle" fill="#93a6bd" style="font-size:9px">Σ</text>
 <text x="290" y="55" fill="#93a6bd" style="font-size:18px">…</text>
 </g>
-<path d="M320 50 H400" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="320" :y1="50" :x2="400" :y2="50" color="#5eead4" :width="2" />
 <g class="sc-in" style="--d:.28s">
 <rect x="410" y="20" width="470" height="60" rx="12" fill="rgba(94,234,212,0.1)" stroke="#5eead4"/>
 <text x="645" y="45" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">Scanner · bit-rot defense for archival blocks</text>
@@ -782,8 +771,8 @@ section: HA
 <rect x="40" y="85" width="140" height="45" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
 <text x="110" y="112" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">Standby NN</text>
 </g>
-<path d="M190 45 H250" stroke="#f4c14a" stroke-width="2"/>
-<path d="M190 105 H250" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="4 3"/>
+<ScArrow :x1="190" :y1="45" :x2="250" :y2="45" color="#f4c14a" :width="2" />
+<ScArrow :x1="190" :y1="105" :x2="250" :y2="105" color="#7dd3fc" :width="2" dashed />
 <g class="sc-in" style="--d:.28s">
 <rect x="260" y="30" width="90" height="40" rx="8" fill="rgba(94,234,212,0.14)" stroke="#5eead4"/>
 <text x="305" y="55" text-anchor="middle" fill="#99f6e4" style="font-size:11px" font-weight="700">JN 1</text>
@@ -849,8 +838,8 @@ section: Scale
 <text x="310" y="48" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">NN 2 · /warehouse</text>
 <text x="310" y="68" text-anchor="middle" fill="#93a6bd" style="font-size:11px">namespace slice</text>
 </g>
-<path d="M120 90 V105 H560" stroke="#5eead4" stroke-width="1.8" fill="none"/>
-<path d="M310 90 V105" stroke="#5eead4" stroke-width="1.8"/>
+<ScArrow :points="[[120,90],[120,105],[560,105]]" color="#5eead4" :width="1.8" flow />
+<ScArrow :x1="310" :y1="90" :x2="310" :y2="105" color="#5eead4" :width="1.8" flow />
 <g class="sc-in" style="--d:.3s">
 <rect x="420" y="20" width="460" height="70" rx="12" fill="rgba(94,234,212,0.1)" stroke="#5eead4"/>
 <text x="650" y="50" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">Shared DataNode pool</text>
@@ -902,8 +891,7 @@ section: Small Files
 <text x="220" y="40" text-anchor="middle" fill="#fecaca" style="font-size:13px" font-weight="800">30 GB metadata</text>
 <text x="220" y="58" text-anchor="middle" fill="#93a6bd" style="font-size:11px">weighs down a few hundred GB of data</text>
 </g>
-<path d="M420 45 H480" stroke="#5eead4" stroke-width="2"/>
-<polygon points="480,40 492,45 480,50" fill="#5eead4"/>
+<ScArrow :x1="420" :y1="45" :x2="480" :y2="45" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.32s">
 <rect x="500" y="15" width="380" height="60" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
 <text x="690" y="40" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">Consolidate into large containers</text>
@@ -958,8 +946,7 @@ section: Consistency
 <rect x="240" y="40" width="80" height="45" rx="8" fill="rgba(244,193,74,0.2)" stroke="#f4c14a" stroke-width="2"/>
 <text x="280" y="68" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">B2+</text>
 </g>
-<path d="M320 62 H370" stroke="#5eead4" stroke-width="2"/>
-<polygon points="370,57 382,62 370,67" fill="#5eead4"/>
+<ScArrow :x1="320" :y1="62" :x2="370" :y2="62" color="#5eead4" :width="2" flow />
 <text x="350" y="50" fill="#a7f3d0" style="font-size:10px">append</text>
 <g class="sc-in" style="--d:.2s">
 <rect x="80" y="120" width="260" height="50" rx="10" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
@@ -1052,7 +1039,7 @@ section: Locality
 <text x="140" y="48" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Scheduler</text>
 <text x="140" y="68" text-anchor="middle" fill="#93a6bd" style="font-size:11px">place tasks by block map</text>
 </g>
-<path d="M250 55 H310" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="250" :y1="55" :x2="310" :y2="55" color="#5eead4" :width="2" />
 <g class="sc-in" style="--d:.18s">
 <rect x="320" y="15" width="160" height="80" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="400" y="42" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="800">DN A + task</text>
@@ -1065,7 +1052,7 @@ section: Locality
 <text x="590" y="62" text-anchor="middle" fill="#93a6bd" style="font-size:11px">local disk read</text>
 <text x="590" y="80" text-anchor="middle" fill="#a7f3d0" style="font-size:11px">count errors</text>
 </g>
-<path d="M680 55 H740" stroke="#f4c14a" stroke-width="2"/>
+<ScArrow :x1="680" :y1="55" :x2="740" :y2="55" color="#f4c14a" :width="2" />
 <g class="sc-in" style="--d:.34s">
 <rect x="750" y="25" width="130" height="60" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
 <text x="815" y="50" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="800">Σ result</text>
@@ -1169,8 +1156,7 @@ section: Cloud
 <text x="180" y="45" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Coupled cluster</text>
 <text x="180" y="65" text-anchor="middle" fill="#93a6bd" style="font-size:11px">storage + compute together</text>
 </g>
-<path d="M340 50 H420" stroke="#5eead4" stroke-width="2.2"/>
-<polygon points="420,45 432,50 420,55" fill="#5eead4"/>
+<ScArrow :x1="340" :y1="50" :x2="420" :y2="50" color="#5eead4" :width="2.2" flow />
 <g class="sc-in" style="--d:.32s">
 <rect x="440" y="15" width="200" height="70" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
 <text x="540" y="45" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="800">Compute layer</text>
@@ -1270,10 +1256,10 @@ section: Summary
 <svg viewBox="0 0 920 70" class="sc-svg mt-2">
 <rect x="20" y="10" width="140" height="48" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
 <text x="90" y="40" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">Client</text>
-<path d="M170 34 H210" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="170" :y1="34" :x2="210" :y2="34" color="#94a3b8" :width="2" />
 <rect x="210" y="10" width="180" height="48" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
 <text x="300" y="40" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">NameNode HA</text>
-<path d="M400 34 H440" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="400" :y1="34" :x2="440" :y2="34" color="#94a3b8" :width="2" />
 <rect x="440" y="10" width="460" height="48" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="670" y="40" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">Rack-aware DataNodes · pipelines · replicas</text>
 </svg>

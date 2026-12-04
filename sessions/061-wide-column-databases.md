@@ -58,15 +58,13 @@ class: sc text-left
 <text x="81" y="156" text-anchor="middle" fill="#93a6bd" style="font-size:11px" class="sc-mono">conversation_id</text>
 </g>
 <g class="sc-in" style="--d:.14s">
-<path d="M156 140 H200" stroke="#5eead4" stroke-width="2"/>
-<polygon points="200,135 212,140 200,145" fill="#5eead4"/>
+<ScArrow :x1="156" :y1="140" :x2="200" :y2="140" color="#5eead4" :width="2" flow />
 <rect x="220" y="95" width="120" height="90" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8"/>
 <text x="280" y="130" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">Node</text>
 <text x="280" y="152" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">assignment</text>
 </g>
 <g class="sc-in" style="--d:.22s">
-<path d="M350 140 H390" stroke="#f4c14a" stroke-width="2"/>
-<polygon points="390,135 402,140 390,145" fill="#f4c14a"/>
+<ScArrow :x1="350" :y1="140" :x2="390" :y2="140" color="#f4c14a" :width="2" flow />
 <rect x="410" y="55" width="78" height="36" rx="8" fill="rgba(244,193,74,0.16)" stroke="#f4c14a"/>
 <text x="449" y="78" text-anchor="middle" fill="#fde68a" style="font-size:11px" font-weight="700">10:03</text>
 <rect x="410" y="100" width="78" height="36" rx="8" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
@@ -112,7 +110,7 @@ section: Problem
 <text x="45" y="65" text-anchor="middle" fill="#fecaca" style="font-size:11px" font-weight="700">writes</text>
 <rect x="10" y="82" width="70" height="28" rx="6" fill="rgba(251,113,133,0.2)" stroke="#fb7185"/>
 <text x="45" y="101" text-anchor="middle" fill="#fecaca" style="font-size:11px" font-weight="700">writes</text>
-<path d="M90 60 H140" stroke="#fb7185" stroke-width="2"/>
+<ScArrow :x1="90" :y1="60" :x2="140" :y2="60" color="#fb7185" :width="2" />
 <rect x="150" y="30" width="220" height="60" rx="12" fill="rgba(251,113,133,0.14)" stroke="#fb7185" stroke-width="1.8"/>
 <text x="260" y="55" text-anchor="middle" fill="#fecaca" style="font-size:13px" font-weight="800">One primary</text>
 <text x="260" y="76" text-anchor="middle" fill="#fda4af" style="font-size:11px">capacity wall · TB growth</text>
@@ -123,7 +121,7 @@ section: Problem
 <svg viewBox="0 0 400 120" class="sc-svg mt-2">
 <rect x="10" y="46" width="70" height="28" rx="6" fill="rgba(52,211,153,0.2)" stroke="#34d399"/>
 <text x="45" y="65" text-anchor="middle" fill="#a7f3d0" style="font-size:11px" font-weight="700">writes</text>
-<path d="M90 60 H130" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="90" :y1="60" :x2="130" :y2="60" color="#5eead4" :width="2" />
 <rect x="140" y="12" width="78" height="40" rx="8" fill="rgba(94,234,212,0.14)" stroke="#5eead4"/>
 <text x="179" y="37" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">P1</text>
 <rect x="235" y="40" width="78" height="40" rx="8" fill="rgba(94,234,212,0.14)" stroke="#5eead4"/>
@@ -164,13 +162,13 @@ section: Origins
 <g class="sc-in" style="--d:.04s">
 <rect x="20" y="18" width="160" height="36" rx="10" fill="rgba(244,193,74,0.16)" stroke="#f4c14a"/>
 <text x="100" y="42" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Bigtable · 2006</text>
-<path d="M190 36 H230" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="190" :y1="36" :x2="230" :y2="36" color="#94a3b8" :width="2" />
 <rect x="240" y="18" width="140" height="36" rx="10" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="310" y="42" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">HBase</text>
-<path d="M390 36 H430" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="390" :y1="36" :x2="430" :y2="36" color="#94a3b8" :width="2" />
 <rect x="440" y="12" width="220" height="48" rx="12" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="2"/>
 <text x="550" y="42" text-anchor="middle" fill="#99f6e4" style="font-size:14px" font-weight="800">Cassandra · focus</text>
-<path d="M670 36 H710" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="670" :y1="36" :x2="710" :y2="36" color="#94a3b8" :width="2" />
 <rect x="720" y="18" width="180" height="36" rx="10" fill="rgba(168,85,247,0.14)" stroke="#c4b5fd"/>
 <text x="810" y="42" text-anchor="middle" fill="#e9d5ff" style="font-size:13px" font-weight="800">ScyllaDB</text>
 </g>
@@ -292,8 +290,7 @@ section: Model
 <rect x="20" y="20" width="160" height="100" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
 <text x="100" y="55" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="800">hash(PK)</text>
 <text x="100" y="80" text-anchor="middle" fill="#93a6bd" style="font-size:11px">→ Node N</text>
-<path d="M190 70 H240" stroke="#5eead4" stroke-width="2"/>
-<polygon points="240,65 252,70 240,75" fill="#5eead4"/>
+<ScArrow :x1="190" :y1="70" :x2="240" :y2="70" color="#5eead4" :width="2" flow />
 <rect x="260" y="15" width="640" height="115" rx="14" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c"/>
 <text x="280" y="42" fill="#fde68a" style="font-size:12px" font-weight="800">Partition conversation_id = C-77 · chronological order</text>
 <rect x="280" y="55" width="170" height="55" rx="8" fill="rgba(94,234,212,0.14)" stroke="#5eead4"/>
@@ -385,7 +382,7 @@ section: Query-First
 <svg viewBox="0 0 360 70" class="sc-svg mt-2">
 <rect x="10" y="15" width="90" height="40" rx="8" fill="rgba(251,113,133,0.14)" stroke="#fb7185"/>
 <text x="55" y="40" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">entities</text>
-<path d="M110 35 H150" stroke="#94a3b8" stroke-width="1.6"/>
+<ScArrow :x1="110" :y1="35" :x2="150" :y2="35" color="#94a3b8" :width="1.6" />
 <rect x="160" y="15" width="90" height="40" rx="8" fill="rgba(251,113,133,0.14)" stroke="#fb7185"/>
 <text x="205" y="40" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">queries</text>
 </svg>
@@ -397,7 +394,7 @@ section: Query-First
 <svg viewBox="0 0 360 70" class="sc-svg mt-2">
 <rect x="10" y="15" width="90" height="40" rx="8" fill="rgba(52,211,153,0.14)" stroke="#34d399"/>
 <text x="55" y="40" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="700">queries</text>
-<path d="M110 35 H150" stroke="#5eead4" stroke-width="1.6"/>
+<ScArrow :x1="110" :y1="35" :x2="150" :y2="35" color="#5eead4" :width="1.6" />
 <rect x="160" y="15" width="90" height="40" rx="8" fill="rgba(52,211,153,0.14)" stroke="#34d399"/>
 <text x="205" y="40" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="700">tables</text>
 </svg>
@@ -436,21 +433,18 @@ section: Denorm
 <text x="100" y="95" text-anchor="middle" fill="#93a6bd" style="font-size:11px">message</text>
 </g>
 <g class="sc-in" style="--d:.08s">
-<path d="M190 78 H250" stroke="#5eead4" stroke-width="2"/>
-<polygon points="250,73 262,78 250,83" fill="#5eead4"/>
+<ScArrow :x1="190" :y1="78" :x2="250" :y2="78" color="#5eead4" :width="2" flow />
 <rect x="270" y="45" width="200" height="65" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="370" y="72" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">Logged Batch</text>
 <text x="370" y="94" text-anchor="middle" fill="#93a6bd" style="font-size:11px" class="sc-mono">BEGIN … APPLY BATCH</text>
 </g>
 <g v-click class="sc-in" style="--d:.06s">
-<path d="M480 60 H530" stroke="#5eead4" stroke-width="2"/>
-<polygon points="530,55 542,60 530,65" fill="#5eead4"/>
+<ScArrow :x1="480" :y1="60" :x2="530" :y2="60" color="#5eead4" :width="2" flow />
 <rect x="550" y="20" width="340" height="50" rx="10" fill="rgba(94,234,212,0.14)" stroke="#5eead4"/>
 <text x="720" y="50" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="700" class="sc-mono">messages_by_conversation</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M480 95 H530" stroke="#f4c14a" stroke-width="2"/>
-<polygon points="530,90 542,95 530,100" fill="#f4c14a"/>
+<ScArrow :x1="480" :y1="95" :x2="530" :y2="95" color="#f4c14a" :width="2" flow />
 <rect x="550" y="90" width="340" height="50" rx="10" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="720" y="120" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="700" class="sc-mono">messages_by_user</text>
 </g>
@@ -543,8 +537,7 @@ section: Bucketing
 <text x="120" y="115" text-anchor="middle" fill="#93a6bd" style="font-size:11px" class="sc-mono">sensor_001</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M240 82 H290" stroke="#5eead4" stroke-width="2"/>
-<polygon points="290,77 302,82 290,87" fill="#5eead4"/>
+<ScArrow :x1="240" :y1="82" :x2="290" :y2="82" color="#5eead4" :width="2" flow />
 <text x="270" y="68" text-anchor="middle" fill="#99f6e4" style="font-size:11px" font-weight="700">bucket</text>
 </g>
 <g class="sc-in" style="--d:.14s">
@@ -596,9 +589,9 @@ section: Cluster
 <text x="268" y="99" text-anchor="middle" fill="#99f6e4" style="font-size:11px" font-weight="800">N2</text>
 <circle cx="132" cy="95" r="22" fill="rgba(244,193,74,0.2)" stroke="#f4c14a" stroke-width="1.8"/>
 <text x="132" y="99" text-anchor="middle" fill="#fde68a" style="font-size:11px" font-weight="800">C</text>
-<path d="M150 105 L185 115" stroke="#f4c14a" stroke-width="1.4"/>
-<path d="M150 105 L230 115" stroke="#f4c14a" stroke-width="1.4"/>
-<path d="M150 105 L200 50" stroke="#f4c14a" stroke-width="1.4"/>
+<ScArrow :x1="150" :y1="105" :x2="185" :y2="115" color="#f4c14a" :width="1.4" flow />
+<ScArrow :x1="150" :y1="105" :x2="230" :y2="115" color="#f4c14a" :width="1.4" flow />
+<ScArrow :x1="150" :y1="105" :x2="200" :y2="50" color="#f4c14a" :width="1.4" flow />
 <text x="200" y="145" text-anchor="middle" fill="#93a6bd" style="font-size:10px">coordinator → 3 replicas</text>
 </svg>
 <div style="font-size: 0.68rem; color:#d5e0ee; line-height: 1.35">Consistent hashing ring · Gossip · any node can coordinate</div>
@@ -608,11 +601,11 @@ section: Cluster
 <svg viewBox="0 0 400 150" class="sc-svg mt-1">
 <rect x="120" y="10" width="160" height="36" rx="8" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc"/>
 <text x="200" y="33" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="800">HMaster</text>
-<path d="M200 46 V62" stroke="#94a3b8" stroke-width="1.5"/>
-<path d="M80 62 H320" stroke="#94a3b8" stroke-width="1.5"/>
-<path d="M80 62 V75" stroke="#94a3b8" stroke-width="1.5"/>
-<path d="M200 62 V75" stroke="#94a3b8" stroke-width="1.5"/>
-<path d="M320 62 V75" stroke="#94a3b8" stroke-width="1.5"/>
+<ScArrow :x1="200" :y1="46" :x2="200" :y2="62" color="#94a3b8" :width="1.5" />
+<ScArrow :x1="80" :y1="62" :x2="320" :y2="62" color="#94a3b8" :width="1.5" />
+<ScArrow :x1="80" :y1="62" :x2="80" :y2="75" color="#94a3b8" :width="1.5" />
+<ScArrow :x1="200" :y1="62" :x2="200" :y2="75" color="#94a3b8" :width="1.5" />
+<ScArrow :x1="320" :y1="62" :x2="320" :y2="75" color="#94a3b8" :width="1.5" />
 <rect x="20" y="78" width="120" height="40" rx="8" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="80" y="103" text-anchor="middle" fill="#99f6e4" style="font-size:11px" font-weight="700">Region Srv</text>
 <rect x="140" y="78" width="120" height="40" rx="8" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
@@ -703,33 +696,31 @@ section: Write Path
 <div class="sc-lead" style="font-size: 0.78rem">No read-before-write · inserts and updates are identical Upserts</div>
 
 <svg viewBox="0 0 920 175" class="sc-svg mt-1">
-<defs>
-<marker id="lsm-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.04s">
 <rect x="20" y="60" width="100" height="50" rx="10" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="70" y="90" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="800">Client</text>
 </g>
 <g v-click class="sc-in" style="--d:.04s">
-<path d="M130 45 H170" stroke="#5eead4" stroke-width="2" marker-end="url(#lsm-arr)"/>
+<ScArrow :x1="130" :y1="45" :x2="170" :y2="45" color="#5eead4" :width="2" flow />
 <rect x="180" y="20" width="150" height="50" rx="10" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="255" y="42" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">1 · Commit Log</text>
 <text x="255" y="60" text-anchor="middle" fill="#93a6bd" style="font-size:10px">sequential append</text>
 </g>
 <g v-click class="sc-in" style="--d:.04s">
-<path d="M130 115 H170" stroke="#5eead4" stroke-width="2" marker-end="url(#lsm-arr)"/>
+<ScArrow :x1="130" :y1="115" :x2="170" :y2="115" color="#5eead4" :width="2" flow />
 <rect x="180" y="90" width="150" height="50" rx="10" fill="rgba(94,234,212,0.14)" stroke="#5eead4"/>
 <text x="255" y="112" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="800">2 · Memtable</text>
 <text x="255" y="130" text-anchor="middle" fill="#93a6bd" style="font-size:10px">in-memory</text>
 </g>
 <g v-click class="sc-in" style="--d:.06s">
-<path d="M340 85 H380" stroke="#5eead4" stroke-width="2" marker-end="url(#lsm-arr)"/>
+<ScArrow :x1="340" :y1="85" :x2="380" :y2="85" color="#5eead4" :width="2" flow />
 <rect x="390" y="60" width="130" height="50" rx="10" fill="rgba(52,211,153,0.16)" stroke="#34d399"/>
 <text x="455" y="82" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="800">3 · ACK</text>
 <text x="455" y="100" text-anchor="middle" fill="#93a6bd" style="font-size:10px">to client</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M530 85 H570" stroke="#f4c14a" stroke-width="2"/>
+<ScArrow :x1="530" :y1="85" :x2="570" :y2="85" color="#f4c14a" :width="2" />
 <rect x="580" y="40" width="140" height="50" rx="10" fill="rgba(168,85,247,0.14)" stroke="#c4b5fd"/>
 <text x="650" y="62" text-anchor="middle" fill="#e9d5ff" style="font-size:12px" font-weight="800">4 · SSTable</text>
 <text x="650" y="80" text-anchor="middle" fill="#93a6bd" style="font-size:10px">immutable flush</text>
@@ -737,7 +728,7 @@ section: Write Path
 <g v-click class="sc-in" style="--d:.1s">
 <rect x="580" y="105" width="140" height="45" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
 <text x="650" y="132" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">5 · Compaction</text>
-<path d="M730 85 H745" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="730" :y1="85" :x2="745" :y2="85" color="#94a3b8" :width="2" />
 <rect x="750" y="55" width="150" height="60" rx="12" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c"/>
 <text x="825" y="82" text-anchor="middle" fill="#d5e0ee" style="font-size:12px" font-weight="700">merge + clean</text>
 <text x="825" y="100" text-anchor="middle" fill="#93a6bd" style="font-size:11px">obsolete cells</text>
@@ -771,7 +762,7 @@ section: Read Path
 <text x="75" y="90" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="800">Read req</text>
 </g>
 <g class="sc-in" style="--d:.08s">
-<path d="M140 85 H175" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="140" :y1="85" :x2="175" :y2="85" color="#5eead4" :width="2" />
 <rect x="185" y="20" width="140" height="45" rx="10" fill="rgba(94,234,212,0.16)" stroke="#5eead4"/>
 <text x="255" y="48" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="800">Memtable</text>
 <rect x="185" y="80" width="140" height="70" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
@@ -779,14 +770,14 @@ section: Read Path
 <text x="255" y="130" text-anchor="middle" fill="#93a6bd" style="font-size:10px">skip definite misses</text>
 </g>
 <g class="sc-in" style="--d:.12s">
-<path d="M335 105 H370" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="335" :y1="105" :x2="370" :y2="105" color="#5eead4" :width="2" />
 <rect x="380" y="40" width="160" height="100" rx="12" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd"/>
 <text x="460" y="75" text-anchor="middle" fill="#e9d5ff" style="font-size:12px" font-weight="800">Candidate</text>
 <text x="460" y="98" text-anchor="middle" fill="#e9d5ff" style="font-size:12px" font-weight="800">SSTables</text>
 <text x="460" y="120" text-anchor="middle" fill="#93a6bd" style="font-size:10px">partition indexes</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M550 90 H585" stroke="#f4c14a" stroke-width="2"/>
+<ScArrow :x1="550" :y1="90" :x2="585" :y2="90" color="#f4c14a" :width="2" />
 <rect x="595" y="45" width="290" height="90" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
 <text x="740" y="80" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">Merge by latest timestamp</text>
 <text x="740" y="105" text-anchor="middle" fill="#93a6bd" style="font-size:11px">caches + compaction help</text>
@@ -832,19 +823,19 @@ section: Tombstones
 <text x="110" y="65" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">Active row</text>
 </g>
 <g v-click class="sc-in" style="--d:.05s">
-<path d="M210 60 H250" stroke="#fb7185" stroke-width="2"/>
+<ScArrow :x1="210" :y1="60" :x2="250" :y2="60" color="#fb7185" :width="2" />
 <rect x="260" y="30" width="180" height="60" rx="12" fill="rgba(251,113,133,0.16)" stroke="#fb7185"/>
 <text x="350" y="55" text-anchor="middle" fill="#fecaca" style="font-size:13px" font-weight="800">Tombstone</text>
 <text x="350" y="75" text-anchor="middle" fill="#93a6bd" style="font-size:11px">delete marker</text>
 </g>
 <g v-click class="sc-in" style="--d:.06s">
-<path d="M450 60 H490" stroke="#f4c14a" stroke-width="2"/>
+<ScArrow :x1="450" :y1="60" :x2="490" :y2="60" color="#f4c14a" :width="2" />
 <rect x="500" y="30" width="180" height="60" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="590" y="55" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Grace period</text>
 <text x="590" y="75" text-anchor="middle" fill="#93a6bd" style="font-size:11px" class="sc-mono">gc_grace_seconds</text>
 </g>
 <g v-click class="sc-in" style="--d:.07s">
-<path d="M690 60 H730" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="690" :y1="60" :x2="730" :y2="60" color="#5eead4" :width="2" />
 <rect x="740" y="30" width="160" height="60" rx="12" fill="rgba(52,211,153,0.14)" stroke="#34d399"/>
 <text x="820" y="55" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">Compaction</text>
 <text x="820" y="75" text-anchor="middle" fill="#93a6bd" style="font-size:11px">purge</text>
@@ -977,8 +968,8 @@ section: Decision
 <g class="sc-in" style="--d:.04s">
 <rect x="300" y="8" width="320" height="36" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
 <text x="460" y="32" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">Extreme writes · multi-TB · fixed queries?</text>
-<path d="M300 44 V58 H160 V70" stroke="#5eead4" stroke-width="1.8" fill="none"/>
-<path d="M620 44 V58 H760 V70" stroke="#f4c14a" stroke-width="1.8" fill="none"/>
+<ScArrow :points="[[300,44],[300,58],[160,58],[160,70]]" color="#5eead4" :width="1.8" flow />
+<ScArrow :points="[[620,44],[620,58],[760,58],[760,70]]" color="#f4c14a" :width="1.8" flow />
 <rect x="40" y="75" width="240" height="45" rx="10" fill="rgba(52,211,153,0.14)" stroke="#34d399"/>
 <text x="160" y="103" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="800">Wide-Column</text>
 <rect x="640" y="75" width="240" height="45" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>

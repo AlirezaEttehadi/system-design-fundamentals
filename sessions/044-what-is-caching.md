@@ -56,15 +56,13 @@ class: sc text-left
 <text x="75" y="162" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">request</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M140 145 H195" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="195,140 207,145 195,150" fill="#5eead4" />
+<ScArrow :x1="140" :y1="145" :x2="195" :y2="145" color="#5eead4" :width="2.2" flow />
 <rect x="215" y="100" width="120" height="90" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8" />
 <text x="275" y="138" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Cache</text>
 <text x="275" y="160" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">fast copies</text>
 </g>
 <g class="sc-in" style="--d:.24s">
-<path d="M345 145 H395" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="395,140 407,145 395,150" fill="#f4c14a" />
+<ScArrow :x1="345" :y1="145" :x2="395" :y2="145" color="#f4c14a" :width="2.2" flow />
 <rect x="415" y="110" width="50" height="70" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.8" />
 <text x="440" y="142" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="800">DB</text>
 <text x="440" y="160" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">source</text>
@@ -110,12 +108,11 @@ section: Problem
 <text x="95" y="214" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">Clients</text>
 </g>
 <g class="sc-in" style="--d:.14s">
-<path d="M170 68 H520" stroke="#fb7185" stroke-width="2" />
-<path d="M170 138 H520" stroke="#fb7185" stroke-width="2" />
-<path d="M170 208 H520" stroke="#fb7185" stroke-width="2" />
-<polygon points="520,63 532,68 520,73" fill="#fb7185" />
-<polygon points="520,133 532,138 520,143" fill="#fb7185" />
-<polygon points="520,203 532,208 520,213" fill="#fb7185" />
+<ScArrow :x1="170" :y1="68" :x2="520" :y2="68" color="#fb7185" :width="2" />
+<ScArrow :x1="170" :y1="138" :x2="520" :y2="138" color="#fb7185" :width="2" />
+<ScArrow :x1="170" :y1="208" :x2="520" :y2="208" color="#fb7185" :width="2" />
+
+
 <text x="340" y="52" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="700">GET product:42</text>
 <text x="340" y="122" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="700">GET product:42</text>
 <text x="340" y="192" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="700">GET product:42</text>
@@ -161,22 +158,18 @@ section: Hits & Misses
 
 <!-- Hit path -->
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M150 125 H270" stroke="#34d399" stroke-width="2.4" />
-<polygon points="270,120 282,125 270,130" fill="#34d399" />
-<path d="M270 155 H160" stroke="#34d399" stroke-width="2.4" />
-<polygon points="160,150 148,155 160,160" fill="#34d399" />
+<ScArrow :x1="150" :y1="125" :x2="270" :y2="125" color="#34d399" :width="2.4" flow />
+<ScArrow :x1="270" :y1="155" :x2="160" :y2="155" color="#34d399" :width="2.4" flow />
 <rect x="160" y="40" width="220" height="44" rx="10" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
 <text x="270" y="68" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">HIT · return cached value · skip DB</text>
 </g>
 
 <!-- Miss path -->
 <g v-click class="sc-in" style="--d:.1s">
-<path d="M150 155 C200 230 420 230 480 155" fill="none" stroke="#fb7185" stroke-width="2.2" />
-<path d="M420 140 H710" stroke="#fb7185" stroke-width="2.2" />
-<polygon points="710,135 722,140 710,145" fill="#fb7185" />
-<path d="M710 160 H480" stroke="#f4c14a" stroke-width="2.2" stroke-dasharray="6 4" />
-<polygon points="480,155 468,160 480,165" fill="#f4c14a" />
-<path d="M280 170 C250 230 180 230 150 170" fill="none" stroke="#fb7185" stroke-width="2.2" />
+<ScArrow :points="[[150,155],[200,230],[420,230],[480,155]]" color="#fb7185" :width="2.2" />
+<ScArrow :x1="420" :y1="140" :x2="710" :y2="140" color="#fb7185" :width="2.2" />
+<ScArrow :x1="710" :y1="160" :x2="480" :y2="160" color="#f4c14a" :width="2.2" dashed />
+<ScArrow :points="[[280,170],[250,230],[180,230],[150,170]]" color="#fb7185" :width="2.2" />
 <rect x="430" y="210" width="340" height="56" rx="10" fill="rgba(251,113,133,0.12)" stroke="#fb7185" />
 <text x="600" y="234" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="800">MISS · fetch from DB · store copy · return</text>
 <text x="600" y="254" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">next requests for the same key can hit</text>
@@ -211,22 +204,19 @@ section: Miss Payoff
 <text x="120" y="112" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">check + DB + store</text>
 </g>
 <g class="sc-in" style="--d:.14s">
-<path d="M220 95 H280" stroke="#93a6bd" stroke-width="2" />
-<polygon points="280,90 292,95 280,100" fill="#93a6bd" />
+<ScArrow :x1="220" :y1="95" :x2="280" :y2="95" color="#93a6bd" :width="2" />
 <rect x="300" y="50" width="140" height="90" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2" />
 <text x="370" y="88" text-anchor="middle" fill="#a7f3d0" style="font-size: 15px" font-weight="800">2 · HIT</text>
 <text x="370" y="112" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">from cache</text>
 </g>
 <g class="sc-in" style="--d:.2s">
-<path d="M460 95 H520" stroke="#93a6bd" stroke-width="2" />
-<polygon points="520,90 532,95 520,100" fill="#93a6bd" />
+<ScArrow :x1="460" :y1="95" :x2="520" :y2="95" color="#93a6bd" :width="2" />
 <rect x="540" y="50" width="140" height="90" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2" />
 <text x="610" y="88" text-anchor="middle" fill="#a7f3d0" style="font-size: 15px" font-weight="800">3 · HIT</text>
 <text x="610" y="112" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">from cache</text>
 </g>
 <g class="sc-in" style="--d:.26s">
-<path d="M700 95 H760" stroke="#93a6bd" stroke-width="2" />
-<polygon points="760,90 772,95 760,100" fill="#93a6bd" />
+<ScArrow :x1="700" :y1="95" :x2="760" :y2="95" color="#93a6bd" :width="2" />
 <rect x="780" y="50" width="100" height="90" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2" />
 <text x="830" y="88" text-anchor="middle" fill="#a7f3d0" style="font-size: 15px" font-weight="800">…</text>
 <text x="830" y="112" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">more hits</text>
@@ -345,15 +335,13 @@ section: Backend Sizing
 <text x="170" y="104" text-anchor="middle" fill="#eaf0f8" style="font-size: 22px" font-weight="800" class="sc-mono">10M req/s</text>
 </g>
 <g class="sc-in" style="--d:.12s">
-<path d="M320 80 H380" stroke="#93a6bd" stroke-width="2" />
-<polygon points="380,75 392,80 380,85" fill="#93a6bd" />
+<ScArrow :x1="320" :y1="80" :x2="380" :y2="80" color="#93a6bd" :width="2" />
 <rect x="400" y="30" width="220" height="100" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
 <text x="510" y="72" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="700">95% hits</text>
 <text x="510" y="104" text-anchor="middle" fill="#eaf0f8" style="font-size: 22px" font-weight="800" class="sc-mono">9.5M /s</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M640 80 H700" stroke="#93a6bd" stroke-width="2" />
-<polygon points="700,75 712,80 700,85" fill="#93a6bd" />
+<ScArrow :x1="640" :y1="80" :x2="700" :y2="80" color="#93a6bd" :width="2" />
 <rect x="720" y="30" width="160" height="100" rx="14" fill="rgba(251,113,133,0.14)" stroke="#fb7185" stroke-width="2" />
 <text x="800" y="72" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="700">5% misses</text>
 <text x="800" y="104" text-anchor="middle" fill="#fecaca" style="font-size: 20px" font-weight="800" class="sc-mono">500K /s</text>
@@ -392,25 +380,25 @@ section: Layers
 <text x="95" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">client-side</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M180 130 H210" stroke="#2a3f5c" stroke-width="2" stroke-dasharray="5 4" />
+<ScArrow :x1="180" :y1="130" :x2="210" :y2="130" color="#2a3f5c" :width="2" dashed />
 <rect x="220" y="90" width="130" height="80" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" />
 <text x="285" y="125" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800">CDN</text>
 <text x="285" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">edge</text>
 </g>
 <g class="sc-in" style="--d:.14s">
-<path d="M360 130 H390" stroke="#2a3f5c" stroke-width="2" stroke-dasharray="5 4" />
+<ScArrow :x1="360" :y1="130" :x2="390" :y2="130" color="#2a3f5c" :width="2" dashed />
 <rect x="400" y="90" width="150" height="80" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="475" y="118" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">App memory</text>
 <text x="475" y="140" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">process-local</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M560 130 H590" stroke="#2a3f5c" stroke-width="2" stroke-dasharray="5 4" />
+<ScArrow :x1="560" :y1="130" :x2="590" :y2="130" color="#2a3f5c" :width="2" dashed />
 <rect x="600" y="90" width="150" height="80" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="675" y="118" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Distributed</text>
 <text x="675" y="140" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">Redis / Memcached</text>
 </g>
 <g class="sc-in" style="--d:.22s">
-<path d="M760 130 H790" stroke="#2a3f5c" stroke-width="2" stroke-dasharray="5 4" />
+<ScArrow :x1="760" :y1="130" :x2="790" :y2="130" color="#2a3f5c" :width="2" dashed />
 <rect x="800" y="90" width="100" height="80" rx="14" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
 <text x="850" y="125" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="800">DB</text>
 <text x="850" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">internal</text>
@@ -711,7 +699,7 @@ section: TTL
 <rect x="40" y="50" width="420" height="36" rx="10" fill="rgba(94,234,212,0.18)" stroke="#5eead4" />
 <text x="250" y="74" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700">Valid · TTL = 5 minutes (product example)</text>
 <text x="700" y="74" text-anchor="middle" fill="#93a6bd" style="font-size: 13px" font-weight="600">Expired</text>
-<line x1="460" y1="40" x2="460" y2="100" stroke="#f4c14a" stroke-width="2" stroke-dasharray="4 3" />
+<ScArrow :x1="460" :y1="40" :x2="460" :y2="100" color="#f4c14a" :width="2" dashed />
 <text x="460" y="32" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">expires</text>
 </g>
 <g class="sc-in" style="--d:.14s">

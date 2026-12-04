@@ -53,7 +53,7 @@ class: sc text-left
 <g class="sc-in" style="--d:.08s">
 <rect x="16" y="36" width="180" height="150" rx="16" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8" />
 <rect x="58" y="62" width="96" height="52" rx="10" fill="rgba(21,35,56,0.95)" stroke="#99f6e4" stroke-width="1.6" />
-<path d="M88 88 H124" stroke="#99f6e4" stroke-width="3" stroke-linecap="round"/>
+<ScArrow :x1="88" :y1="88" :x2="124" :y2="88" color="#99f6e4" :width="3" />
 <circle cx="132" cy="88" r="7" fill="none" stroke="#99f6e4" stroke-width="2.4"/>
 <text x="106" y="140" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Server Session</text>
 <text x="106" y="162" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">stateful anchor</text>
@@ -107,8 +107,7 @@ section: Core Problem
 <text x="85" y="80" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">browser / app</text>
 </g>
 <g class="sc-in" style="--d:.14s">
-<path d="M160 55 H250" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="250,50 262,55 250,60" fill="#5eead4" />
+<ScArrow :x1="160" :y1="55" :x2="250" :y2="55" color="#5eead4" :width="2.2" flow />
 <text x="205" y="42" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">login once</text>
 </g>
 <g class="sc-in" style="--d:.22s">
@@ -117,8 +116,7 @@ section: Core Problem
 <text x="345" y="80" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">issues proof</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M160 120 H430" stroke="#f4c14a" stroke-width="2" stroke-dasharray="6 5" />
-<polygon points="430,115 442,120 430,125" fill="#f4c14a" />
+<ScArrow :x1="160" :y1="120" :x2="430" :y2="120" color="#f4c14a" :width="2" dashed />
 <text x="295" y="110" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">Req 1 · 2 · 3 → Who is this?</text>
 <rect x="460" y="95" width="200" height="50" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="560" y="126" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">Present proof each call</text>
@@ -176,8 +174,7 @@ section: Sessions
 <text x="60" y="120" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">cookie ticket</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M120 105 H170" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="170,100 182,105 170,110" fill="#5eead4" />
+<ScArrow :x1="120" :y1="105" :x2="170" :y2="105" color="#5eead4" :width="2.2" flow />
 </g>
 <g class="sc-in" style="--d:.22s">
 <rect x="190" y="70" width="100" height="70" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.8" />
@@ -185,8 +182,7 @@ section: Sessions
 <text x="240" y="120" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">lookup</text>
 </g>
 <g class="sc-in" style="--d:.3s">
-<path d="M300 105 H350" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="350,100 362,105 350,110" fill="#f4c14a" />
+<ScArrow :x1="300" :y1="105" :x2="350" :y2="105" color="#f4c14a" :width="2.2" flow />
 </g>
 <g class="sc-in" style="--d:.36s">
 <rect x="370" y="70" width="60" height="70" rx="14" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="1.8" />
@@ -353,8 +349,7 @@ section: Tokens
 <text x="57" y="75" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Client</text>
 </g>
 <g class="sc-in" style="--d:.14s">
-<path d="M115 70 H155" stroke="#5eead4" stroke-width="2" />
-<polygon points="155,65 167,70 155,75" fill="#5eead4" />
+<ScArrow :x1="115" :y1="70" :x2="155" :y2="70" color="#5eead4" :width="2" flow />
 </g>
 <g class="sc-in" style="--d:.2s">
 <rect x="175" y="40" width="120" height="60" rx="12" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.6" />
@@ -362,8 +357,7 @@ section: Tokens
 <text x="235" y="86" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">signs JWT</text>
 </g>
 <g class="sc-in" style="--d:.28s">
-<path d="M305 70 H350" stroke="#f4c14a" stroke-width="2" />
-<polygon points="350,65 362,70 350,75" fill="#f4c14a" />
+<ScArrow :x1="305" :y1="70" :x2="350" :y2="70" color="#f4c14a" :width="2" flow />
 <text x="330" y="55" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">Bearer</text>
 </g>
 <g class="sc-in" style="--d:.34s">
@@ -372,8 +366,7 @@ section: Tokens
 <text x="425" y="86" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">verify key</text>
 </g>
 <g class="sc-in" style="--d:.42s">
-<path d="M490 70 H535" stroke="#34d399" stroke-width="2" />
-<polygon points="535,65 547,70 535,75" fill="#34d399" />
+<ScArrow :x1="490" :y1="70" :x2="535" :y2="70" color="#34d399" :width="2" flow />
 </g>
 <g class="sc-in" style="--d:.48s">
 <rect x="555" y="30" width="350" height="80" rx="12" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-width="1.6" />
@@ -498,12 +491,11 @@ section: Lifecycles
 <g class="sc-in" style="--d:.28s">
 <rect x="20" y="35" width="200" height="50" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="120" y="66" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Access · short TTL</text>
-<path d="M230 60 H290" stroke="#93a6bd" stroke-width="2" stroke-dasharray="5 4" />
+<ScArrow :x1="230" :y1="60" :x2="290" :y2="60" color="#93a6bd" :width="2" dashed />
 <text x="260" y="48" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">expires</text>
 <rect x="300" y="35" width="220" height="50" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.6" />
 <text x="410" y="66" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Refresh · rotate</text>
-<path d="M530 60 H590" stroke="#34d399" stroke-width="2" />
-<polygon points="590,55 602,60 590,65" fill="#34d399" />
+<ScArrow :x1="530" :y1="60" :x2="590" :y2="60" color="#34d399" :width="2" flow />
 <rect x="610" y="35" width="290" height="50" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.6" />
 <text x="755" y="66" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="800">New access (+ new refresh)</text>
 </g>
@@ -672,8 +664,7 @@ section: Hybrid / BFF
 <text x="100" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">HttpOnly session</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M190 82 H245" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="245,77 257,82 245,87" fill="#5eead4" />
+<ScArrow :x1="190" :y1="82" :x2="245" :y2="82" color="#5eead4" :width="2.2" flow />
 </g>
 <g v-click class="sc-in" style="--d:.08s">
 <rect x="265" y="45" width="200" height="75" rx="14" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="1.8" />
@@ -681,8 +672,7 @@ section: Hybrid / BFF
 <text x="365" y="96" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">holds / refreshes tokens</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M475 82 H530" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="530,77 542,82 530,87" fill="#f4c14a" />
+<ScArrow :x1="475" :y1="82" :x2="530" :y2="82" color="#f4c14a" :width="2.2" flow />
 </g>
 <g v-click class="sc-in" style="--d:.08s">
 <rect x="550" y="35" width="340" height="95" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.8" />

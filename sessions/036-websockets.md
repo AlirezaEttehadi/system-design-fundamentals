@@ -57,10 +57,10 @@ class: sc text-left
 <text x="68" y="147" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">send / receive</text>
 </g>
 <g class="sc-in" style="--d:.2s">
-<path d="M128 118 H292" stroke="#5eead4" stroke-width="2.4" />
-<path d="M128 142 H292" stroke="#f4c14a" stroke-width="2.4" />
-<polygon points="292,113 304,118 292,123" fill="#5eead4" />
-<polygon points="128,137 116,142 128,147" fill="#f4c14a" />
+<ScArrow :x1="128" :y1="118" :x2="292" :y2="118" color="#5eead4" :width="2.4" flow />
+<ScArrow :x1="128" :y1="142" :x2="292" :y2="142" color="#f4c14a" :width="2.4" flow />
+
+
 <text x="210" y="108" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">full-duplex</text>
 <text x="210" y="168" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">one open pipe</text>
 </g>
@@ -134,8 +134,8 @@ section: Problem
 <text x="560" y="22" fill="#93a6bd" style="font-size: 11px" font-weight="700">Persistent pipe</text>
 <rect x="500" y="48" width="80" height="40" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="540" y="73" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">Client</text>
-<path d="M590 62 H700" stroke="#5eead4" stroke-width="2.2" />
-<path d="M590 78 H700" stroke="#f4c14a" stroke-width="2.2" />
+<ScArrow :x1="590" :y1="62" :x2="700" :y2="62" color="#5eead4" :width="2.2" flow />
+<ScArrow :x1="700" :y1="78" :x2="590" :y2="78" color="#f4c14a" :width="2.2" dashed />
 <rect x="700" y="48" width="80" height="40" rx="10" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" />
 <text x="740" y="73" text-anchor="middle" fill="#c7d2fe" style="font-size: 12px" font-weight="700">Server</text>
 <text x="800" y="110" fill="#99f6e4" style="font-size: 11px" font-weight="600">open · push either way</text>
@@ -238,12 +238,10 @@ Sec-WebSocket-Accept: s3pPLMBi…
 <svg viewBox="0 0 920 115" class="sc-svg mt-1 sc-in" style="--d:.28s">
 <rect x="20" y="20" width="160" height="50" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="100" y="50" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="700">HTTP GET</text>
-<path d="M190 45 H250" stroke="#5eead4" stroke-width="2" />
-<polygon points="250,40 262,45 250,50" fill="#5eead4" />
+<ScArrow :x1="190" :y1="45" :x2="250" :y2="45" color="#5eead4" :width="2" flow />
 <rect x="270" y="20" width="200" height="50" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="370" y="50" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">101 Switching</text>
-<path d="M480 45 H540" stroke="#5eead4" stroke-width="2" />
-<polygon points="540,40 552,45 540,50" fill="#5eead4" />
+<ScArrow :x1="480" :y1="45" :x2="540" :y2="45" color="#5eead4" :width="2" flow />
 <rect x="560" y="20" width="340" height="50" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="730" y="42" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700">Framed WebSocket</text>
 <text x="730" y="60" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">same TCP socket · ws:// or wss://</text>
@@ -278,7 +276,7 @@ section: Frames
 <rect x="20" y="30" width="120" height="70" rx="12" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="1.8" />
 <text x="80" y="60" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Header</text>
 <text x="80" y="82" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">2–14 B</text>
-<path d="M150 65 H190" stroke="#93a6bd" stroke-width="2" />
+<ScArrow :x1="150" :y1="65" :x2="190" :y2="65" color="#93a6bd" :width="2" />
 <rect x="200" y="20" width="220" height="90" rx="12" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.8" />
 <text x="310" y="60" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800">Payload</text>
 <text x="310" y="82" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">text / binary data</text>
@@ -333,8 +331,7 @@ section: Single Server
 <text x="90" y="72" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">Alice</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M150 65 H230" stroke="#5eead4" stroke-width="2" />
-<polygon points="230,60 242,65 230,70" fill="#5eead4" />
+<ScArrow :x1="150" :y1="65" :x2="230" :y2="65" color="#5eead4" :width="2" flow />
 <rect x="250" y="20" width="420" height="150" rx="16" fill="rgba(165,180,252,0.1)" stroke="#a5b4fc" stroke-width="1.8" />
 <text x="460" y="48" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800">WebSocket Server</text>
 <rect x="280" y="70" width="180" height="70" rx="10" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" />
@@ -345,8 +342,7 @@ section: Single Server
 <text x="565" y="118" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">validate · store</text>
 </g>
 <g class="sc-in" style="--d:.28s">
-<path d="M670 65 H750" stroke="#f4c14a" stroke-width="2" />
-<polygon points="750,60 762,65 750,70" fill="#f4c14a" />
+<ScArrow :x1="670" :y1="65" :x2="750" :y2="65" color="#f4c14a" :width="2" flow />
 <rect x="770" y="40" width="100" height="55" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="820" y="72" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">Bob</text>
 </g>
@@ -385,13 +381,13 @@ section: Scale-Out
 <text x="65" y="120" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Alice</text>
 </g>
 <g class="sc-in" style="--d:.14s">
-<path d="M120 115 H170" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="120" :y1="115" :x2="180" :y2="115" color="#5eead4" :width="2" flow />
 <rect x="180" y="85" width="120" height="60" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="240" y="120" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">LB</text>
 </g>
 <g class="sc-in" style="--d:.22s">
-<path d="M310 100 H360" stroke="#5eead4" stroke-width="1.8" />
-<path d="M310 130 H360" stroke="#93a6bd" stroke-width="1.4" stroke-dasharray="4 3" />
+<ScArrow :x1="310" :y1="100" :x2="370" :y2="70" color="#5eead4" :width="1.8" flow />
+<ScArrow :x1="310" :y1="130" :x2="360" :y2="130" color="#93a6bd" :width="1.4" dashed />
 <rect x="370" y="30" width="150" height="80" rx="12" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" />
 <text x="445" y="60" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="800">Server 1</text>
 <text x="445" y="82" text-anchor="middle" fill="#99f6e4" style="font-size: 11px">Alice socket ✓</text>
@@ -403,7 +399,7 @@ section: Scale-Out
 <text x="445" y="230" text-anchor="middle" fill="#c7d2fe" style="font-size: 12px">Server 3 · Bob ✓</text>
 </g>
 <g class="sc-in" style="--d:.38s">
-<path d="M310 225 H170" stroke="#f4c14a" stroke-width="1.6" stroke-dasharray="4 3" />
+<ScArrow :x1="310" :y1="225" :x2="170" :y2="225" color="#f4c14a" :width="1.6" dashed />
 <rect x="20" y="200" width="90" height="50" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="65" y="230" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Bob</text>
 </g>
@@ -442,13 +438,13 @@ section: Registry
 <svg viewBox="0 0 440 210" class="sc-svg sc-in" style="--d:.08s">
 <rect x="20" y="20" width="100" height="45" rx="10" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" />
 <text x="70" y="47" text-anchor="middle" fill="#c7d2fe" style="font-size: 12px" font-weight="700">Server 1</text>
-<path d="M130 42 H180" stroke="#f4c14a" stroke-width="1.8" />
+<ScArrow :x1="130" :y1="42" :x2="180" :y2="42" color="#f4c14a" :width="1.8" />
 <rect x="190" y="15" width="140" height="55" rx="10" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="260" y="38" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="800">Redis</text>
 <text x="260" y="56" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">user → server</text>
-<path d="M260 80 V110" stroke="#93a6bd" stroke-width="1.6" />
-<path d="M70 75 V150" stroke="#5eead4" stroke-width="1.6" stroke-dasharray="4 3" />
-<path d="M70 150 H300" stroke="#5eead4" stroke-width="1.6" stroke-dasharray="4 3" />
+<ScArrow :x1="260" :y1="80" :x2="260" :y2="110" color="#93a6bd" :width="1.6" />
+<ScArrow :x1="70" :y1="75" :x2="70" :y2="150" color="#5eead4" :width="1.6" dashed />
+<ScArrow :x1="70" :y1="150" :x2="300" :y2="150" color="#5eead4" :width="1.6" dashed />
 <rect x="310" y="130" width="110" height="50" rx="10" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" />
 <text x="365" y="160" text-anchor="middle" fill="#c7d2fe" style="font-size: 12px" font-weight="700">Server 3</text>
 <text x="220" y="195" text-anchor="middle" fill="#99f6e4" style="font-size: 11px">lookup → direct hop</text>
@@ -496,14 +492,14 @@ section: Pub/Sub
 <g class="sc-in" style="--d:.08s">
 <rect x="20" y="30" width="80" height="40" rx="9" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="60" y="55" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">Clients</text>
-<path d="M110 50 H155" stroke="#5eead4" stroke-width="1.8" />
+<ScArrow :x1="110" :y1="50" :x2="155" :y2="50" color="#5eead4" :width="1.8" />
 <rect x="165" y="25" width="90" height="50" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="210" y="55" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">LB</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M265 40 H310" stroke="#a5b4fc" stroke-width="1.5" />
-<path d="M265 55 H310" stroke="#a5b4fc" stroke-width="1.5" />
-<path d="M265 70 H310" stroke="#a5b4fc" stroke-width="1.5" />
+<ScArrow :x1="265" :y1="40" :x2="310" :y2="40" color="#a5b4fc" :width="1.5" />
+<ScArrow :x1="265" :y1="55" :x2="310" :y2="55" color="#a5b4fc" :width="1.5" />
+<ScArrow :x1="265" :y1="70" :x2="310" :y2="70" color="#a5b4fc" :width="1.5" />
 <rect x="320" y="10" width="100" height="36" rx="8" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" />
 <text x="370" y="33" text-anchor="middle" fill="#c7d2fe" style="font-size: 12px" font-weight="700">Server 1</text>
 <rect x="320" y="54" width="100" height="36" rx="8" fill="rgba(165,180,252,0.1)" stroke="#a5b4fc" />
@@ -512,8 +508,8 @@ section: Pub/Sub
 <text x="370" y="121" text-anchor="middle" fill="#c7d2fe" style="font-size: 12px" font-weight="700">Server 3</text>
 </g>
 <g class="sc-in" style="--d:.28s">
-<path d="M430 28 H500" stroke="#f4c14a" stroke-width="1.8" />
-<path d="M430 116 H500" stroke="#f4c14a" stroke-width="1.8" />
+<ScArrow :x1="430" :y1="28" :x2="500" :y2="28" color="#f4c14a" :width="1.8" />
+<ScArrow :x1="430" :y1="116" :x2="500" :y2="116" color="#f4c14a" :width="1.8" />
 <text x="465" y="20" fill="#fde68a" style="font-size: 10px" font-weight="700">publish</text>
 <text x="465" y="145" fill="#fde68a" style="font-size: 10px" font-weight="700">subscribe</text>
 <rect x="510" y="40" width="200" height="80" rx="14" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="1.8" />
@@ -521,8 +517,7 @@ section: Pub/Sub
 <text x="610" y="98" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">channel per user / room</text>
 </g>
 <g class="sc-in" style="--d:.4s">
-<path d="M720 80 H780" stroke="#34d399" stroke-width="2" />
-<polygon points="780,75 792,80 780,85" fill="#34d399" />
+<ScArrow :x1="720" :y1="80" :x2="780" :y2="80" color="#34d399" :width="2" flow />
 <rect x="800" y="55" width="100" height="50" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="850" y="85" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">Bob</text>
 </g>
@@ -563,7 +558,7 @@ section: Brokers
 <div class="sc-card-sub mt-2" style="font-size: 0.78rem; line-height: 1.4">Ultra-low latency. Messages are not stored. If Server 3 is not subscribed at publish time, the message is lost.</div>
 <svg viewBox="0 0 340 70" class="sc-svg mt-2">
 <circle cx="40" cy="35" r="16" fill="rgba(244,193,74,0.2)" stroke="#f4c14a" />
-<path d="M60 35 H160" stroke="#f4c14a" stroke-width="2" />
+<ScArrow :x1="60" :y1="35" :x2="160" :y2="35" color="#f4c14a" :width="2" />
 <text x="110" y="25" text-anchor="middle" fill="#fde68a" style="font-size: 10px">broadcast now</text>
 <circle cx="180" cy="35" r="16" fill="rgba(251,113,133,0.15)" stroke="#fb7185" />
 <text x="250" y="40" fill="#fecaca" style="font-size: 11px">no replay</text>
@@ -622,21 +617,21 @@ section: Ops
 <text x="120" y="80" text-anchor="middle" fill="#d5e0ee" style="font-size: 11px">Deregister from LB</text>
 <text x="120" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">no fresh sockets</text>
 </g>
-<path d="M230 75 H270" stroke="#93a6bd" stroke-width="2" class="sc-in" style="--d:.28s" />
+<ScArrow :x1="230" :y1="75" :x2="270" :y2="75" color="#93a6bd" :width="2" />
 <g class="sc-in" style="--d:.34s">
 <rect x="280" y="25" width="220" height="100" rx="12" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" />
 <text x="390" y="55" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="800">2 · Drain</text>
 <text x="390" y="80" text-anchor="middle" fill="#d5e0ee" style="font-size: 11px">Natural close / batched</text>
 <text x="390" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">Close frames</text>
 </g>
-<path d="M510 75 H550" stroke="#93a6bd" stroke-width="2" class="sc-in" style="--d:.4s" />
+<ScArrow :x1="510" :y1="75" :x2="550" :y2="75" color="#93a6bd" :width="2" />
 <g class="sc-in" style="--d:.46s">
 <rect x="560" y="25" width="200" height="100" rx="12" fill="rgba(94,234,212,0.1)" stroke="#5eead4" />
 <text x="660" y="55" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="800">3 · Migrate</text>
 <text x="660" y="80" text-anchor="middle" fill="#d5e0ee" style="font-size: 11px">Clients land on</text>
 <text x="660" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">healthy servers</text>
 </g>
-<path d="M770 75 H810" stroke="#93a6bd" stroke-width="2" class="sc-in" style="--d:.52s" />
+<ScArrow :x1="770" :y1="75" :x2="810" :y2="75" color="#93a6bd" :width="2" />
 <g class="sc-in" style="--d:.58s">
 <rect x="820" y="40" width="80" height="70" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
 <text x="860" y="80" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="800">Stop</text>
@@ -670,20 +665,20 @@ section: Failures
 <text x="100" y="75" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="800">Client drops</text>
 <text x="100" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">Wi-Fi · sleep · idle</text>
 </g>
-<path d="M190 85 H240" stroke="#93a6bd" stroke-width="2" class="sc-in" style="--d:.14s" />
+<ScArrow :x1="190" :y1="85" :x2="240" :y2="85" color="#93a6bd" :width="2" />
 <g class="sc-in" style="--d:.2s">
 <rect x="250" y="40" width="180" height="90" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="340" y="75" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Reconnect ANY</text>
 <text x="340" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">re-auth · re-subscribe</text>
 </g>
-<path d="M440 85 H490" stroke="#93a6bd" stroke-width="2" class="sc-in" style="--d:.26s" />
+<ScArrow :x1="440" :y1="85" :x2="490" :y2="85" color="#93a6bd" :width="2" />
 <g class="sc-in" style="--d:.32s">
 <rect x="500" y="30" width="200" height="110" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="600" y="65" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Shared store</text>
 <text x="600" y="90" text-anchor="middle" fill="#d5e0ee" style="font-size: 11px">history · unread</text>
 <text x="600" y="112" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">profile · last msg ID</text>
 </g>
-<path d="M710 85 H760" stroke="#34d399" stroke-width="2" class="sc-in" style="--d:.38s" />
+<ScArrow :x1="710" :y1="85" :x2="760" :y2="85" color="#34d399" :width="2" />
 <g class="sc-in" style="--d:.44s">
 <rect x="770" y="40" width="130" height="90" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
 <text x="835" y="85" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="800">Resume</text>
@@ -736,7 +731,7 @@ finalDelay = delay + random_jitter
 </div>
 <svg viewBox="0 0 440 210" class="sc-svg sc-in" style="--d:.2s">
 <text x="20" y="24" fill="#fecaca" style="font-size: 12px" font-weight="700">Synchronized spike</text>
-<path d="M20 160 L80 160 L100 40 L120 160 L400 160" fill="none" stroke="#fb7185" stroke-width="2.2" />
+<ScArrow :points="[[20,160],[80,160],[100,40],[120,160],[400,160]]" color="#fb7185" :width="2.2" />
 <text x="20" y="195" fill="#99f6e4" style="font-size: 12px" font-weight="700">With jitter</text>
 <path d="M20 175 Q80 150 140 130 T260 110 T400 95" fill="none" stroke="#5eead4" stroke-width="2.2" />
 </svg>
@@ -768,17 +763,17 @@ section: Infra
 <svg viewBox="0 0 920 120" class="sc-svg mt-1 sc-in" style="--d:.08s">
 <rect x="20" y="30" width="120" height="55" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="80" y="62" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="700">Client</text>
-<path d="M150 55 H195" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="150" :y1="55" :x2="195" :y2="55" color="#5eead4" :width="2" />
 <rect x="205" y="30" width="110" height="55" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="260" y="62" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">CDN</text>
-<path d="M325 55 H370" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="325" :y1="55" :x2="370" :y2="55" color="#5eead4" :width="2" />
 <rect x="380" y="30" width="140" height="55" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="450" y="55" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">Nginx / Envoy</text>
 <text x="450" y="72" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">Upgrade · timeouts</text>
-<path d="M530 55 H575" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="530" :y1="55" :x2="575" :y2="55" color="#5eead4" :width="2" />
 <rect x="585" y="30" width="100" height="55" rx="10" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" />
 <text x="635" y="62" text-anchor="middle" fill="#c7d2fe" style="font-size: 12px" font-weight="700">ALB</text>
-<path d="M695 55 H740" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="695" :y1="55" :x2="740" :y2="55" color="#5eead4" :width="2" />
 <rect x="750" y="30" width="150" height="55" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
 <text x="825" y="62" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">App Server</text>
 </svg>

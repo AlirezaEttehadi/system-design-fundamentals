@@ -54,14 +54,12 @@ class: sc text-left
 </div>
 <div style="flex: 1">
 <svg viewBox="0 0 460 280" class="sc-svg">
-<defs>
-<marker id="ec-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.06s">
 <rect x="150" y="18" width="160" height="48" rx="12" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" stroke-width="2"/>
 <text x="230" y="48" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="800">Object</text>
 </g>
-<path d="M230 66 V92" stroke="#5eead4" stroke-width="2" marker-end="url(#ec-a)"/>
+<ScArrow :x1="230" :y1="66" :x2="230" :y2="92" color="#5eead4" :width="2" flow />
 <!-- data shards -->
 <g class="sc-in" style="--d:.18s">
 <rect x="28" y="100" width="52" height="42" rx="8" fill="rgba(94,234,212,0.16)" stroke="#5eead4"/>
@@ -101,12 +99,12 @@ class: sc text-left
 <text x="390" y="212" text-anchor="middle" fill="#93a6bd" style="font-size:11px" font-weight="700">S6</text>
 <text x="390" y="232" text-anchor="middle" fill="#ddd6fe" style="font-size:12px" font-weight="700">P2</text>
 </g>
-<path d="M54 142 V175" stroke="#5eead4" stroke-width="1.5" opacity="0.6"/>
-<path d="M116 142 V175" stroke="#5eead4" stroke-width="1.5" opacity="0.6"/>
-<path d="M178 142 V175" stroke="#5eead4" stroke-width="1.5" opacity="0.6"/>
-<path d="M240 142 V175" stroke="#5eead4" stroke-width="1.5" opacity="0.6"/>
-<path d="M312 142 V175" stroke="#a78bfa" stroke-width="1.5" opacity="0.6"/>
-<path d="M374 142 V175" stroke="#a78bfa" stroke-width="1.5" opacity="0.6"/>
+<ScArrow :x1="54" :y1="142" :x2="54" :y2="180" color="#5eead4" :width="1.5" flow />
+<ScArrow :x1="116" :y1="142" :x2="116" :y2="180" color="#5eead4" :width="1.5" flow />
+<ScArrow :x1="178" :y1="142" :x2="178" :y2="180" color="#5eead4" :width="1.5" flow />
+<ScArrow :x1="240" :y1="142" :x2="240" :y2="180" color="#5eead4" :width="1.5" flow />
+<ScArrow :x1="312" :y1="142" :x2="312" :y2="180" color="#a78bfa" :width="1.5" dashed />
+<ScArrow :x1="374" :y1="142" :x2="374" :y2="180" color="#a78bfa" :width="1.5" dashed />
 </svg>
 </div>
 </div>
@@ -244,8 +242,8 @@ section: Recovery
 <rect x="40" y="20" width="220" height="160" rx="16" fill="rgba(251,113,133,0.08)" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="150" y="55" text-anchor="middle" fill="#fecaca" style="font-size:15px" font-weight="800">Disk 1</text>
 <text x="150" y="100" text-anchor="middle" fill="#fb7185" style="font-size:18px" font-weight="800">A missing</text>
-<line x1="70" y1="40" x2="210" y2="160" stroke="#fb7185" stroke-width="2" opacity="0.45"/>
-<line x1="210" y1="40" x2="70" y2="160" stroke="#fb7185" stroke-width="2" opacity="0.45"/>
+<ScArrow :x1="70" :y1="40" :x2="210" :y2="160" color="#fb7185" :width="2" />
+<ScArrow :x1="210" :y1="40" :x2="70" :y2="160" color="#fb7185" :width="2" />
 </g>
 <!-- Disk 2 -->
 <g class="sc-in" style="--d:.14s">
@@ -368,10 +366,8 @@ section: Erasure
 <text x="170" y="235" text-anchor="middle" fill="#93a6bd" style="font-size:13px">detect corruption → treat as erasure</text>
 </g>
 <!-- Arrows -->
-<path d="M310 85 H400" stroke="#5eead4" stroke-width="2"/>
-<path d="M310 215 H400" stroke="#5eead4" stroke-width="2"/>
-<path d="M400 85 V215" stroke="#5eead4" stroke-width="2"/>
-<path d="M400 150 H470" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :points="[[310,85],[450,85],[450,150],[480,150]]" color="#5eead4" :width="2" flow />
+<ScArrow :points="[[310,215],[450,215],[450,150],[480,150]]" color="#5eead4" :width="2" flow />
 <!-- Converge -->
 <g class="sc-in" style="--d:.3s">
 <rect x="480" y="105" width="380" height="90" rx="16" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2"/>
@@ -406,7 +402,7 @@ section: Reed–Solomon
 <line x1="40" y1="200" x2="400" y2="200" stroke="#2a3f5c" stroke-width="2"/>
 <line x1="40" y1="200" x2="40" y2="20" stroke="#2a3f5c" stroke-width="2"/>
 <!-- line -->
-<line x1="70" y1="170" x2="360" y2="50" stroke="#5eead4" stroke-width="2.5" opacity="0.7"/>
+<ScArrow :x1="70" :y1="170" :x2="360" :y2="50" color="#5eead4" flow />
 <!-- 4 points -->
 <g class="sc-in" style="--d:.1s">
 <circle cx="100" cy="158" r="8" fill="#5eead4"/>
@@ -464,7 +460,7 @@ section: Example
 <text x="130" y="120" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="800">[3, 7, 2, 5]</text>
 <text x="130" y="150" text-anchor="middle" fill="#93a6bd" style="font-size:12px">degree-3 polynomial</text>
 </g>
-<path d="M240 130 H290" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="240" :y1="130" :x2="290" :y2="130" color="#5eead4" :width="2" />
 <!-- Eval points -->
 <g class="sc-in" style="--d:.18s">
 <rect x="300" y="40" width="70" height="55" rx="10" fill="rgba(94,234,212,0.16)" stroke="#5eead4"/>
@@ -483,7 +479,7 @@ section: Example
 <text x="505" y="163" text-anchor="middle" fill="#fecaca" style="font-size:13px" font-weight="800">P(5)</text>
 <text x="505" y="210" text-anchor="middle" fill="#fb7185" style="font-size:11px" font-weight="700">missing</text>
 </g>
-<path d="M650 100 H700" stroke="#34d399" stroke-width="2"/>
+<ScArrow :x1="650" :y1="100" :x2="700" :y2="100" color="#34d399" :width="2" />
 <!-- Result -->
 <g class="sc-in" style="--d:.32s">
 <rect x="710" y="70" width="180" height="120" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2"/>
@@ -520,19 +516,19 @@ section: Write Path
 <text x="95" y="105" text-anchor="middle" fill="#93a6bd" style="font-size:12px">split</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M180 85 H215" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="180" :y1="85" :x2="215" :y2="85" color="#5eead4" :width="2" />
 <rect x="220" y="40" width="160" height="90" rx="12" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="2"/>
 <text x="300" y="75" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">6 × 10 MB data</text>
 <text x="300" y="100" text-anchor="middle" fill="#93a6bd" style="font-size:12px">encode</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M390 85 H425" stroke="#a78bfa" stroke-width="2"/>
+<ScArrow :x1="390" :y1="85" :x2="425" :y2="85" color="#a78bfa" :width="2" />
 <rect x="430" y="40" width="170" height="90" rx="12" fill="rgba(167,139,250,0.16)" stroke="#a78bfa" stroke-width="2"/>
 <text x="515" y="75" text-anchor="middle" fill="#ddd6fe" style="font-size:13px" font-weight="800">+ 3 × 10 MB parity</text>
 <text x="515" y="100" text-anchor="middle" fill="#93a6bd" style="font-size:12px">place</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M610 85 H645" stroke="#f4c14a" stroke-width="2"/>
+<ScArrow :x1="610" :y1="85" :x2="645" :y2="85" color="#f4c14a" :width="2" />
 <rect x="650" y="40" width="240" height="90" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2"/>
 <text x="770" y="75" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">9 separate servers</text>
 <text x="770" y="100" text-anchor="middle" fill="#93a6bd" style="font-size:12px">locations + checksums</text>
@@ -575,7 +571,7 @@ section: Write Cost
 <svg viewBox="0 0 400 120" class="sc-svg mt-3">
 <rect x="20" y="30" width="80" height="50" rx="10" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="60" y="60" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">Write</text>
-<path d="M110 55 H145" stroke="#93a6bd" stroke-width="2"/>
+<ScArrow :x1="110" :y1="55" :x2="145" :y2="55" color="#93a6bd" :width="2" />
 <rect x="150" y="20" width="60" height="36" rx="8" fill="rgba(94,234,212,0.16)" stroke="#5eead4"/>
 <text x="180" y="43" text-anchor="middle" fill="#99f6e4" style="font-size:11px" font-weight="700">A</text>
 <rect x="230" y="20" width="60" height="36" rx="8" fill="rgba(94,234,212,0.16)" stroke="#5eead4"/>
@@ -590,7 +586,7 @@ section: Write Cost
 <svg viewBox="0 0 420 120" class="sc-svg mt-3">
 <rect x="10" y="30" width="70" height="50" rx="10" fill="rgba(167,139,250,0.16)" stroke="#a78bfa"/>
 <text x="45" y="60" text-anchor="middle" fill="#ddd6fe" style="font-size:12px" font-weight="700">Encode</text>
-<path d="M90 55 H115" stroke="#93a6bd" stroke-width="2"/>
+<ScArrow :x1="90" :y1="55" :x2="115" :y2="55" color="#93a6bd" :width="2" />
 <rect x="120" y="25" width="28" height="28" rx="5" fill="rgba(94,234,212,0.2)" stroke="#5eead4"/>
 <rect x="152" y="25" width="28" height="28" rx="5" fill="rgba(94,234,212,0.2)" stroke="#5eead4"/>
 <rect x="184" y="25" width="28" height="28" rx="5" fill="rgba(94,234,212,0.2)" stroke="#5eead4"/>
@@ -642,7 +638,7 @@ section: Healthy Reads
 <text x="110" y="152" text-anchor="middle" fill="#93a6bd" style="font-size:11px">lookup D1–D6</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M200 135 H240" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="200" :y1="135" :x2="240" :y2="135" color="#5eead4" :width="2" />
 <!-- six data shards -->
 <rect x="250" y="30" width="55" height="45" rx="8" fill="rgba(94,234,212,0.18)" stroke="#5eead4"/>
 <text x="277" y="58" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="800">D1</text>
@@ -665,13 +661,13 @@ section: Healthy Reads
 <text x="407" y="195" text-anchor="middle" fill="#6d829b" style="font-size:11px">P3</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M445 100 H490" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="445" :y1="100" :x2="490" :y2="100" color="#5eead4" :width="2" />
 <rect x="500" y="70" width="140" height="80" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="2"/>
 <text x="570" y="105" text-anchor="middle" fill="#99f6e4" style="font-size:14px" font-weight="800">Join</text>
 <text x="570" y="128" text-anchor="middle" fill="#93a6bd" style="font-size:12px">no decoding</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M650 110 H690" stroke="#34d399" stroke-width="2"/>
+<ScArrow :x1="650" :y1="110" :x2="690" :y2="110" color="#34d399" :width="2" />
 <rect x="700" y="70" width="190" height="80" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2"/>
 <text x="795" y="105" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">Original file</text>
 <text x="795" y="128" text-anchor="middle" fill="#93a6bd" style="font-size:12px">systematic code</text>
@@ -798,7 +794,7 @@ section: Repair Cost
 <rect x="30" y="30" width="100" height="55" rx="10" fill="rgba(94,234,212,0.16)" stroke="#5eead4"/>
 <text x="80" y="55" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">1 surviving</text>
 <text x="80" y="72" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">copy</text>
-<path d="M140 58 H190" stroke="#34d399" stroke-width="2"/>
+<ScArrow :x1="140" :y1="58" :x2="190" :y2="58" color="#34d399" :width="2" />
 <rect x="200" y="30" width="100" height="55" rx="10" fill="rgba(52,211,153,0.14)" stroke="#34d399"/>
 <text x="250" y="62" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">write 1</text>
 <text x="200" y="130" text-anchor="middle" fill="#a7f3d0" style="font-size:22px" font-weight="800">1 read</text>
@@ -813,7 +809,7 @@ section: Repair Cost
 <rect x="135" y="20" width="36" height="32" rx="5" fill="rgba(94,234,212,0.2)" stroke="#5eead4"/>
 <rect x="175" y="20" width="36" height="32" rx="5" fill="rgba(94,234,212,0.2)" stroke="#5eead4"/>
 <rect x="215" y="20" width="36" height="32" rx="5" fill="rgba(167,139,250,0.25)" stroke="#a78bfa"/>
-<path d="M140 60 V85" stroke="#fb7185" stroke-width="2"/>
+<ScArrow :x1="140" :y1="60" :x2="140" :y2="85" color="#fb7185" :width="2" />
 <rect x="90" y="90" width="100" height="36" rx="8" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
 <text x="140" y="113" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">decode → write 1</text>
 <text x="200" y="150" text-anchor="middle" fill="#fecaca" style="font-size:22px" font-weight="800">6 reads</text>
@@ -1081,8 +1077,8 @@ section: Placement
 <text x="460" y="135" text-anchor="middle" fill="#fb7185" style="font-size:12px" font-weight="800">D4</text>
 <rect x="510" y="105" width="60" height="50" rx="8" fill="rgba(251,113,133,0.12)" stroke="#fb7185" opacity="0.5"/>
 <text x="540" y="135" text-anchor="middle" fill="#fb7185" style="font-size:12px" font-weight="800">P2</text>
-<line x1="360" y1="70" x2="550" y2="210" stroke="#fb7185" stroke-width="2" opacity="0.35"/>
-<line x1="550" y1="70" x2="360" y2="210" stroke="#fb7185" stroke-width="2" opacity="0.35"/>
+<ScArrow :x1="360" :y1="70" :x2="550" :y2="210" color="#fb7185" :width="2" />
+<ScArrow :x1="550" :y1="70" :x2="360" :y2="210" color="#fb7185" :width="2" />
 </g>
 <!-- Zone C -->
 <g class="sc-in" style="--d:.3s">
@@ -1139,7 +1135,7 @@ section: System Reality
 <rect x="40" y="30" width="150" height="80" rx="12" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="115" y="65" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">Metadata index</text>
 <text x="115" y="90" text-anchor="middle" fill="#93a6bd" style="font-size:11px">locations · checksums</text>
-<path d="M200 70 H240" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="200" :y1="70" :x2="240" :y2="70" color="#5eead4" :width="2" />
 <rect x="250" y="25" width="50" height="35" rx="6" fill="rgba(94,234,212,0.2)" stroke="#5eead4"/>
 <rect x="310" y="25" width="50" height="35" rx="6" fill="rgba(94,234,212,0.2)" stroke="#5eead4"/>
 <rect x="250" y="75" width="50" height="35" rx="6" fill="rgba(167,139,250,0.25)" stroke="#a78bfa"/>
@@ -1172,23 +1168,21 @@ section: Hot / Cold
 
 <svg viewBox="0 0 920 280" class="sc-svg mt-1">
 <!-- lifecycle arrow -->
-<defs>
-<marker id="life-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.08s">
 <rect x="40" y="70" width="220" height="120" rx="16" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="2"/>
 <text x="150" y="115" text-anchor="middle" fill="#bae6fd" style="font-size:16px" font-weight="800">Hot / new</text>
 <text x="150" y="145" text-anchor="middle" fill="#eaf0f8" style="font-size:14px" font-weight="600">replication</text>
 <text x="150" y="170" text-anchor="middle" fill="#93a6bd" style="font-size:12px">frequent reads · changes</text>
 </g>
-<path d="M280 130 H340" stroke="#5eead4" stroke-width="2.5" marker-end="url(#life-a)"/>
+<ScArrow :x1="280" :y1="130" :x2="340" :y2="130" color="#5eead4" flow />
 <g class="sc-in" style="--d:.18s">
 <rect x="350" y="70" width="220" height="120" rx="16" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2"/>
 <text x="460" y="115" text-anchor="middle" fill="#fde68a" style="font-size:16px" font-weight="800">Background</text>
 <text x="460" y="145" text-anchor="middle" fill="#eaf0f8" style="font-size:14px" font-weight="600">conversion</text>
 <text x="460" y="170" text-anchor="middle" fill="#93a6bd" style="font-size:12px">encode safely first</text>
 </g>
-<path d="M590 130 H650" stroke="#5eead4" stroke-width="2.5" marker-end="url(#life-a)"/>
+<ScArrow :x1="590" :y1="130" :x2="650" :y2="130" color="#5eead4" flow />
 <g class="sc-in" style="--d:.28s">
 <rect x="660" y="70" width="220" height="120" rx="16" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="2"/>
 <text x="770" y="115" text-anchor="middle" fill="#99f6e4" style="font-size:16px" font-weight="800">Warm / cold</text>
@@ -1336,7 +1330,7 @@ section: Synthesis
 <rect x="345" y="20" width="55" height="40" rx="8" fill="rgba(167,139,250,0.2)" stroke="#a78bfa"/>
 <text x="372" y="45" text-anchor="middle" fill="#ddd6fe" style="font-size:12px" font-weight="800">P2</text>
 </g>
-<path d="M112 70 V100" stroke="#34d399" stroke-width="2"/>
+<ScArrow :x1="112" :y1="70" :x2="112" :y2="100" color="#34d399" :width="2" flow />
 <g class="sc-in" style="--d:.22s">
 <rect x="70" y="105" width="140" height="50" rx="12" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="2"/>
 <text x="140" y="135" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">Repaired D2</text>

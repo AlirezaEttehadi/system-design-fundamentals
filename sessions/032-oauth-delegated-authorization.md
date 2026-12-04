@@ -56,7 +56,7 @@ class: sc text-left
 <rect x="16" y="28" width="180" height="150" rx="16" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8" />
 <path d="M106 52 L126 61 L126 84 Q126 104 106 118 Q86 104 86 84 L86 61 Z" fill="none" stroke="#99f6e4" stroke-width="2.4"/>
 <rect x="98" y="78" width="16" height="14" rx="2" fill="none" stroke="#99f6e4" stroke-width="2"/>
-<path d="M106 78 V72 Q106 66 112 66 Q118 66 118 72" fill="none" stroke="#99f6e4" stroke-width="2"/>
+<ScArrow :points="[[106,78],[106,72],[106,66],[112,66],[118,66],[118,72]]" color="#99f6e4" :width="2" flow />
 <text x="106" y="142" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">User Password</text>
 <text x="106" y="162" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">stays with the owner</text>
 </g>
@@ -66,7 +66,7 @@ class: sc text-left
 <g class="sc-in" style="--d:.32s">
 <rect x="224" y="28" width="180" height="150" rx="16" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.8" />
 <circle cx="314" cy="78" r="22" fill="none" stroke="#fde68a" stroke-width="2.4"/>
-<path d="M314 68 V88 M304 78 H324" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/>
+<ScArrow :points="[[314,68],[314,88],[304,78],[324,78]]" color="#fde68a" :width="2.4" />
 <rect x="332" y="74" width="28" height="8" rx="2" fill="#fde68a"/>
 <text x="314" y="142" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">Scoped Key</text>
 <text x="314" y="162" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">delegated to Client</text>
@@ -134,8 +134,7 @@ section: Problem
 <text x="155" y="60" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">master keys leave the user</text>
 </g>
 <g class="sc-in" style="--d:.38s">
-<path d="M310 44 H360" stroke="#93a6bd" stroke-width="2" />
-<polygon points="360,39 372,44 360,49" fill="#93a6bd" />
+<ScArrow :x1="310" :y1="44" :x2="360" :y2="44" color="#93a6bd" :width="2" />
 </g>
 <g class="sc-in" style="--d:.46s">
 <rect x="380" y="12" width="520" height="64" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.5" />
@@ -256,16 +255,13 @@ section: Roles
 <g class="sc-in" style="--d:.32s">
 <rect x="20" y="18" width="160" height="56" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.5" />
 <text x="100" y="52" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Owner</text>
-<path d="M190 46 H230" stroke="#93a6bd" stroke-width="1.8" />
-<polygon points="230,41 242,46 230,51" fill="#93a6bd" />
+<ScArrow :x1="190" :y1="46" :x2="230" :y2="46" color="#93a6bd" :width="1.8" />
 <rect x="250" y="18" width="160" height="56" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.5" />
 <text x="330" y="52" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Client</text>
-<path d="M420 46 H460" stroke="#93a6bd" stroke-width="1.8" />
-<polygon points="460,41 472,46 460,51" fill="#93a6bd" />
+<ScArrow :x1="420" :y1="46" :x2="460" :y2="46" color="#93a6bd" :width="1.8" />
 <rect x="480" y="18" width="190" height="56" rx="12" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.5" />
 <text x="575" y="52" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="800">Auth Server</text>
-<path d="M680 46 H720" stroke="#93a6bd" stroke-width="1.8" />
-<polygon points="720,41 732,46 720,51" fill="#93a6bd" />
+<ScArrow :x1="680" :y1="46" :x2="720" :y2="46" color="#93a6bd" :width="1.8" />
 <rect x="740" y="18" width="160" height="56" rx="12" fill="rgba(251,113,133,0.12)" stroke="#fb7185" stroke-width="1.5" />
 <text x="820" y="52" text-anchor="middle" fill="#fda4af" style="font-size: 13px" font-weight="800">API</text>
 </g>
@@ -308,10 +304,9 @@ section: Auth Code + PKCE
 <!-- phase labels -->
 <g class="sc-in" style="--d:.12s">
 <text x="20" y="78" fill="#93a6bd" style="font-size: 11px" font-weight="700">1 Auth Req</text>
-<path d="M95 58 V68" stroke="#5eead4" stroke-width="1.5" />
-<path d="M95 68 H265" stroke="#5eead4" stroke-width="1.8" />
-<path d="M265 68 H495" stroke="#5eead4" stroke-width="1.8" />
-<polygon points="495,63 507,68 495,73" fill="#5eead4" />
+<ScArrow :x1="95" :y1="58" :x2="95" :y2="68" color="#5eead4" :width="1.5" flow />
+<ScArrow :x1="95" :y1="68" :x2="265" :y2="68" color="#5eead4" :width="1.8" flow />
+<ScArrow :x1="265" :y1="68" :x2="495" :y2="68" color="#5eead4" :width="1.8" flow />
 </g>
 <g class="sc-in" style="--d:.18s">
 <text x="20" y="112" fill="#93a6bd" style="font-size: 11px" font-weight="700">2 Consent</text>
@@ -320,21 +315,18 @@ section: Auth Code + PKCE
 </g>
 <g class="sc-in" style="--d:.24s">
 <text x="20" y="152" fill="#93a6bd" style="font-size: 11px" font-weight="700">3 Code</text>
-<path d="M495 128 H265" stroke="#f4c14a" stroke-width="1.8" />
-<path d="M265 128 H95" stroke="#f4c14a" stroke-width="1.8" />
-<polygon points="95,123 83,128 95,133" fill="#f4c14a" />
+<ScArrow :x1="495" :y1="128" :x2="265" :y2="128" color="#f4c14a" :width="1.8" flow />
+<ScArrow :x1="265" :y1="128" :x2="95" :y2="128" color="#f4c14a" :width="1.8" flow />
 <text x="300" y="146" fill="#fde68a" style="font-size: 11px" font-weight="700">auth code + state</text>
 </g>
 <g class="sc-in" style="--d:.3s">
 <text x="20" y="188" fill="#93a6bd" style="font-size: 11px" font-weight="700">4 Token</text>
-<path d="M265 158 H495" stroke="#34d399" stroke-width="2" />
-<polygon points="495,153 507,158 495,163" fill="#34d399" />
+<ScArrow :x1="265" :y1="158" :x2="495" :y2="158" color="#34d399" :width="2" flow />
 <text x="360" y="182" fill="#a7f3d0" style="font-size: 11px" font-weight="700">code + code_verifier</text>
 </g>
 <g class="sc-in" style="--d:.36s">
 <text x="20" y="228" fill="#93a6bd" style="font-size: 11px" font-weight="700">5 API</text>
-<path d="M265 198 H745" stroke="#fb7185" stroke-width="2" />
-<polygon points="745,193 757,198 745,203" fill="#fb7185" />
+<ScArrow :x1="265" :y1="198" :x2="745" :y2="198" color="#fb7185" :width="2" />
 <text x="520" y="222" fill="#fda4af" style="font-size: 11px" font-weight="700">Bearer Access Token</text>
 </g>
 </svg>
@@ -671,13 +663,11 @@ section: BFF
 <rect x="40" y="18" width="200" height="70" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.5" />
 <text x="140" y="48" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Browser</text>
 <text x="140" y="70" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">Session Cookie only</text>
-<path d="M250 53 H300" stroke="#5eead4" stroke-width="2" />
-<polygon points="300,48 312,53 300,58" fill="#5eead4" />
+<ScArrow :x1="250" :y1="53" :x2="300" :y2="53" color="#5eead4" :width="2" flow />
 <rect x="320" y="18" width="240" height="70" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.5" />
 <text x="440" y="48" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">BFF</text>
 <text x="440" y="70" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">holds Access + Refresh</text>
-<path d="M570 53 H620" stroke="#f4c14a" stroke-width="2" />
-<polygon points="620,48 632,53 620,58" fill="#f4c14a" />
+<ScArrow :x1="570" :y1="53" :x2="620" :y2="53" color="#f4c14a" :width="2" flow />
 <rect x="640" y="18" width="240" height="70" rx="14" fill="rgba(251,113,133,0.12)" stroke="#fb7185" stroke-width="1.5" />
 <text x="760" y="48" text-anchor="middle" fill="#fda4af" style="font-size: 13px" font-weight="800">APIs</text>
 <text x="760" y="70" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">Bearer from BFF</text>

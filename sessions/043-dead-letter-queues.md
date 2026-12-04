@@ -55,19 +55,17 @@ class: sc text-left
 <rect x="20" y="30" width="130" height="60" rx="12" fill="rgba(216,180,254,0.14)" stroke="#d8b4fe" />
 <text x="85" y="55" text-anchor="middle" fill="#e9d5ff" style="font-size: 13px" font-weight="800">Orders queue</text>
 <text x="85" y="75" text-anchor="middle" fill="#fda4af" style="font-size: 11px">product_id=???</text>
-<path d="M160 60 H220" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="220,55 232,60 220,65" fill="#f4c14a" />
+<ScArrow :x1="160" :y1="60" :x2="220" :y2="60" color="#f4c14a" :width="2.2" flow />
 <rect x="240" y="30" width="140" height="60" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
 <text x="310" y="55" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="800">Consumer</text>
 <text x="310" y="75" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">order processing</text>
 </g>
 <g v-click class="sc-in" style="--d:.1s">
-<path d="M310 100 V130" stroke="#fb7185" stroke-width="2.2" />
+<ScArrow :x1="310" :y1="100" :x2="310" :y2="130" color="#fb7185" :width="2.2" />
 <rect x="200" y="135" width="220" height="44" rx="10" fill="rgba(251,113,133,0.14)" stroke="#fb7185" />
 <text x="310" y="162" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">Fail · leave unacked</text>
-<path d="M200 157 H120" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 4" />
-<path d="M120 157 V90" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 4" />
-<polygon points="115,90 125,90 120,78" fill="#fb7185" />
+<ScArrow :x1="200" :y1="157" :x2="120" :y2="157" color="#fb7185" :width="2" dashed />
+<ScArrow :x1="120" :y1="157" :x2="120" :y2="90" color="#fb7185" :width="2" dashed />
 <text x="155" y="120" fill="#fda4af" style="font-size: 11px" font-weight="700">redeliver</text>
 </g>
 <g v-click class="sc-in" style="--d:.12s">
@@ -118,22 +116,19 @@ section: Quarantine
 <text x="105" y="162" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">healthy + poison</text>
 </g>
 <g class="sc-in" style="--d:.12s">
-<path d="M190 145 H260" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="260,140 272,145 260,150" fill="#5eead4" />
+<ScArrow :x1="190" :y1="145" :x2="260" :y2="145" color="#5eead4" :width="2.2" flow />
 <rect x="280" y="100" width="170" height="90" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.8" />
 <text x="365" y="140" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">Worker</text>
 <text x="365" y="162" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">process · decide</text>
 </g>
 <g v-click class="sc-in" style="--d:.1s">
-<path d="M460 125 H540" stroke="#34d399" stroke-width="2.4" />
-<polygon points="540,120 552,125 540,130" fill="#34d399" />
+<ScArrow :x1="460" :y1="125" :x2="540" :y2="125" color="#34d399" :width="2.4" flow />
 <rect x="560" y="40" width="320" height="70" rx="14" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="1.8" />
 <text x="720" y="70" text-anchor="middle" fill="#a7f3d0" style="font-size: 15px" font-weight="800">Success path</text>
 <text x="720" y="92" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">process · ACK · continue</text>
 </g>
 <g v-click class="sc-in" style="--d:.12s">
-<path d="M460 165 H540" stroke="#fb7185" stroke-width="2.4" />
-<polygon points="540,160 552,165 540,170" fill="#fb7185" />
+<ScArrow :x1="460" :y1="165" :x2="540" :y2="165" color="#fb7185" :width="2.4" />
 <rect x="560" y="150" width="320" height="100" rx="14" fill="rgba(251,113,133,0.14)" stroke="#fb7185" stroke-width="1.8" />
 <text x="720" y="185" text-anchor="middle" fill="#fda4af" style="font-size: 15px" font-weight="800">Quarantine · DLQ</text>
 <text x="720" y="210" text-anchor="middle" fill="#d5e0ee" style="font-size: 12px">attempt threshold exhausted</text>
@@ -235,24 +230,25 @@ section: Failures
 <g class="sc-in" style="--d:.06s">
 <rect x="360" y="10" width="200" height="48" rx="12" fill="rgba(216,180,254,0.14)" stroke="#d8b4fe" />
 <text x="460" y="40" text-anchor="middle" fill="#e9d5ff" style="font-size: 14px" font-weight="800">Error evaluation</text>
-<path d="M460 58 V78" stroke="#93a6bd" stroke-width="2" />
+<ScArrow :x1="460" :y1="58" :x2="460" :y2="78" color="#93a6bd" :width="2" />
 </g>
 <g v-click class="sc-in" style="--d:.1s">
-<path d="M460 78 L180 110" stroke="#f4c14a" stroke-width="2" />
+<ScArrow :x1="460" :y1="78" :x2="180" :y2="110" color="#f4c14a" :width="2" flow />
 <rect x="40" y="115" width="280" height="100" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="180" y="145" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">Transient</text>
 <text x="180" y="170" text-anchor="middle" fill="#d5e0ee" style="font-size: 12px">DB timeout · HTTP 503</text>
 <text x="180" y="192" text-anchor="middle" fill="#d5e0ee" style="font-size: 12px">lock contention</text>
-<path d="M180 215 V240" stroke="#f4c14a" stroke-width="2" />
+<ScArrow :x1="460" :y1="215" :x2="180" :y2="240" color="#f4c14a" :width="2" flow />
+<ScArrow :x1="460" :y1="215" :x2="740" :y2="240" color="#f4c14a" :width="2" flow />
 <text x="180" y="262" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">→ delayed retry</text>
 </g>
 <g v-click class="sc-in" style="--d:.12s">
-<path d="M460 78 L740 110" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="460" :y1="78" :x2="740" :y2="110" color="#fb7185" :width="2" />
 <rect x="600" y="115" width="280" height="100" rx="14" fill="rgba(251,113,133,0.14)" stroke="#fb7185" />
 <text x="740" y="145" text-anchor="middle" fill="#fda4af" style="font-size: 14px" font-weight="800">Permanent</text>
 <text x="740" y="170" text-anchor="middle" fill="#d5e0ee" style="font-size: 12px">bad schema · invalid rules</text>
 <text x="740" y="192" text-anchor="middle" fill="#d5e0ee" style="font-size: 12px">serialization errors</text>
-<path d="M740 215 V240" stroke="#fb7185" stroke-width="2" />
+
 <text x="740" y="262" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="700">→ DLQ immediately</text>
 </g>
 <g v-click class="sc-in" style="--d:.14s">
@@ -291,16 +287,16 @@ section: Backoff
 <text x="460" y="28" text-anchor="middle" fill="#e9d5ff" style="font-size: 13px" font-weight="700">Exponential backoff</text>
 <rect x="60" y="50" width="70" height="36" rx="8" fill="rgba(244,193,74,0.18)" stroke="#f4c14a" />
 <text x="95" y="73" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">1s</text>
-<path d="M140 68 H190" stroke="#93a6bd" stroke-width="1.8" />
+<ScArrow :x1="140" :y1="68" :x2="190" :y2="68" color="#93a6bd" :width="1.8" />
 <rect x="200" y="50" width="70" height="36" rx="8" fill="rgba(244,193,74,0.18)" stroke="#f4c14a" />
 <text x="235" y="73" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">2s</text>
-<path d="M280 68 H330" stroke="#93a6bd" stroke-width="1.8" />
+<ScArrow :x1="280" :y1="68" :x2="330" :y2="68" color="#93a6bd" :width="1.8" />
 <rect x="340" y="50" width="70" height="36" rx="8" fill="rgba(244,193,74,0.18)" stroke="#f4c14a" />
 <text x="375" y="73" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">4s</text>
-<path d="M420 68 H470" stroke="#93a6bd" stroke-width="1.8" />
+<ScArrow :x1="420" :y1="68" :x2="470" :y2="68" color="#93a6bd" :width="1.8" />
 <rect x="480" y="50" width="70" height="36" rx="8" fill="rgba(244,193,74,0.18)" stroke="#f4c14a" />
 <text x="515" y="73" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">8s</text>
-<path d="M560 68 H640" stroke="#93a6bd" stroke-width="1.8" stroke-dasharray="5 4" />
+<ScArrow :x1="560" :y1="68" :x2="640" :y2="68" color="#93a6bd" :width="1.8" dashed />
 <text x="700" y="73" fill="#93a6bd" style="font-size: 12px">… then DLQ</text>
 </g>
 <g v-click class="sc-in" style="--d:.1s">
@@ -355,7 +351,7 @@ section: Delayed retry
 <text x="460" y="50" text-anchor="middle" fill="#e9d5ff" style="font-size: 14px" font-weight="800">RabbitMQ</text>
 <rect x="345" y="75" width="230" height="44" rx="10" fill="rgba(21,35,56,0.9)" stroke="#2a3f5c" />
 <text x="460" y="102" text-anchor="middle" fill="#d5e0ee" style="font-size: 12px">Retry queue + TTL</text>
-<path d="M460 130 V155" stroke="#d8b4fe" stroke-width="2" />
+<ScArrow :x1="460" :y1="130" :x2="460" :y2="155" color="#d8b4fe" :width="2" flow />
 <rect x="345" y="160" width="230" height="44" rx="10" fill="rgba(251,113,133,0.12)" stroke="#fb7185" />
 <text x="460" y="187" text-anchor="middle" fill="#fda4af" style="font-size: 12px">TTL expires → DLX</text>
 <text x="460" y="235" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">back to main exchange</text>
@@ -365,10 +361,10 @@ section: Delayed retry
 <text x="760" y="50" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">Kafka</text>
 <rect x="645" y="75" width="230" height="36" rx="8" fill="rgba(21,35,56,0.9)" stroke="#2a3f5c" />
 <text x="760" y="98" text-anchor="middle" fill="#d5e0ee" style="font-size: 11px">orders.retry.1m</text>
-<path d="M760 118 V138" stroke="#34d399" stroke-width="2" />
+<ScArrow :x1="760" :y1="118" :x2="760" :y2="138" color="#34d399" :width="2" flow />
 <rect x="645" y="140" width="230" height="36" rx="8" fill="rgba(21,35,56,0.9)" stroke="#2a3f5c" />
 <text x="760" y="163" text-anchor="middle" fill="#d5e0ee" style="font-size: 11px">orders.retry.10m</text>
-<path d="M760 183 V203" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="760" :y1="183" :x2="760" :y2="203" color="#fb7185" :width="2" />
 <rect x="645" y="205" width="230" height="40" rx="8" fill="rgba(251,113,133,0.14)" stroke="#fb7185" />
 <text x="760" y="230" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="700">orders.DLQ</text>
 </g>
@@ -551,8 +547,7 @@ section: Recovery
 <text x="160" y="195" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">bugs · dependency outage</text>
 </g>
 <g v-click class="sc-in" style="--d:.1s">
-<path d="M295 130 H345" stroke="#5eead4" stroke-width="2.4" />
-<polygon points="345,125 357,130 345,135" fill="#5eead4" />
+<ScArrow :x1="295" :y1="130" :x2="345" :y2="130" color="#5eead4" :width="2.4" flow />
 <rect x="365" y="40" width="240" height="180" rx="16" fill="rgba(94,234,212,0.1)" stroke="#5eead4" />
 <text x="485" y="80" text-anchor="middle" fill="#99f6e4" style="font-size: 28px" font-weight="800">2</text>
 <text x="485" y="120" text-anchor="middle" fill="#99f6e4" style="font-size: 16px" font-weight="800">Fix</text>
@@ -561,8 +556,7 @@ section: Recovery
 <text x="485" y="201" text-anchor="middle" fill="#d5e0ee" style="font-size: 12px">Wait for dependency</text>
 </g>
 <g v-click class="sc-in" style="--d:.12s">
-<path d="M620 130 H670" stroke="#34d399" stroke-width="2.4" />
-<polygon points="670,125 682,130 670,135" fill="#34d399" />
+<ScArrow :x1="620" :y1="130" :x2="670" :y2="130" color="#34d399" :width="2.4" flow />
 <rect x="690" y="40" width="200" height="180" rx="16" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
 <text x="790" y="85" text-anchor="middle" fill="#a7f3d0" style="font-size: 28px" font-weight="800">3</text>
 <text x="790" y="125" text-anchor="middle" fill="#a7f3d0" style="font-size: 16px" font-weight="800">Replay</text>
@@ -642,22 +636,19 @@ section: Prune
 <text x="160" y="105" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">order still pending?</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M280 85 H340" stroke="#93a6bd" stroke-width="2" />
-<polygon points="340,80 352,85 340,90" fill="#93a6bd" />
+<ScArrow :x1="280" :y1="85" :x2="340" :y2="85" color="#93a6bd" :width="2" />
 <rect x="360" y="30" width="220" height="110" rx="14" fill="rgba(216,180,254,0.12)" stroke="#d8b4fe" />
 <text x="470" y="70" text-anchor="middle" fill="#e9d5ff" style="font-size: 14px" font-weight="800">Validate relevance</text>
 <text x="470" y="98" text-anchor="middle" fill="#d5e0ee" style="font-size: 12px">cancelled? stock gone?</text>
 <text x="470" y="120" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">window expired?</text>
 </g>
 <g v-click class="sc-in" style="--d:.1s">
-<path d="M590 70 H650" stroke="#34d399" stroke-width="2" />
-<polygon points="650,65 662,70 650,75" fill="#34d399" />
+<ScArrow :x1="590" :y1="70" :x2="650" :y2="70" color="#34d399" :width="2" flow />
 <rect x="670" y="25" width="210" height="55" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
 <text x="775" y="58" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="800">Replay if still valid</text>
 </g>
 <g v-click class="sc-in" style="--d:.12s">
-<path d="M590 115 H650" stroke="#fb7185" stroke-width="2" />
-<polygon points="650,110 662,115 650,120" fill="#fb7185" />
+<ScArrow :x1="590" :y1="115" :x2="650" :y2="115" color="#fb7185" :width="2" />
 <rect x="670" y="100" width="210" height="55" rx="12" fill="rgba(251,113,133,0.12)" stroke="#fb7185" />
 <text x="775" y="133" text-anchor="middle" fill="#fda4af" style="font-size: 13px" font-weight="800">Discard if obsolete</text>
 </g>
@@ -694,18 +685,18 @@ section: Ordering
 <text x="200" y="30" text-anchor="middle" fill="#e9d5ff" style="font-size: 13px" font-weight="700">Intended FIFO</text>
 <rect x="40" y="50" width="150" height="44" rx="10" fill="rgba(216,180,254,0.2)" stroke="#d8b4fe" />
 <text x="115" y="77" text-anchor="middle" fill="#e9d5ff" style="font-size: 13px" font-weight="800">OrderCreated</text>
-<path d="M200 72 H240" stroke="#93a6bd" stroke-width="2" />
+<ScArrow :x1="200" :y1="72" :x2="240" :y2="72" color="#93a6bd" :width="2" />
 <rect x="250" y="50" width="150" height="44" rx="10" fill="rgba(216,180,254,0.2)" stroke="#d8b4fe" />
 <text x="325" y="77" text-anchor="middle" fill="#e9d5ff" style="font-size: 13px" font-weight="800">OrderPaid</text>
 </g>
 <g v-click class="sc-in" style="--d:.1s">
-<path d="M115 105 V140" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="115" :y1="105" :x2="115" :y2="140" color="#fb7185" :width="2" />
 <rect x="30" y="145" width="170" height="55" rx="10" fill="rgba(251,113,133,0.14)" stroke="#fb7185" />
 <text x="115" y="170" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="800">Fails → DLQ</text>
 <text x="115" y="188" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">quarantined</text>
 </g>
 <g v-click class="sc-in" style="--d:.12s">
-<path d="M325 105 V140" stroke="#34d399" stroke-width="2" />
+<ScArrow :x1="325" :y1="105" :x2="325" :y2="140" color="#34d399" :width="2" flow />
 <rect x="250" y="145" width="170" height="55" rx="10" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
 <text x="335" y="170" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="800">Succeeds</text>
 <text x="335" y="188" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">main stream</text>

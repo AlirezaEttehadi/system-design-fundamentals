@@ -68,20 +68,20 @@ class: sc text-left
 <text x="390" y="234" text-anchor="middle" fill="#99f6e4" style="font-size: 9px" font-weight="700">São Paulo</text>
 </g>
 <g class="sc-in" style="--d:.24s">
-<path d="M110 85 L215 135" stroke="#5eead4" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.7" />
-<path d="M370 85 L265 135" stroke="#5eead4" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.7" />
-<path d="M110 215 L215 165" stroke="#5eead4" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.7" />
-<path d="M370 215 L265 165" stroke="#5eead4" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.7" />
+<ScArrow :x1="110" :y1="85" :x2="215" :y2="135" color="#5eead4" :width="1.4" dashed />
+<ScArrow :x1="370" :y1="85" :x2="265" :y2="135" color="#5eead4" :width="1.4" dashed />
+<ScArrow :x1="110" :y1="215" :x2="215" :y2="165" color="#5eead4" :width="1.4" dashed />
+<ScArrow :x1="370" :y1="215" :x2="265" :y2="165" color="#5eead4" :width="1.4" dashed />
 </g>
 <g class="sc-in" style="--d:.32s">
 <circle cx="50" cy="40" r="8" fill="rgba(125,211,252,0.3)" stroke="#7dd3fc" />
 <circle cx="430" cy="40" r="8" fill="rgba(125,211,252,0.3)" stroke="#7dd3fc" />
 <circle cx="50" cy="260" r="8" fill="rgba(125,211,252,0.3)" stroke="#7dd3fc" />
 <circle cx="430" cy="260" r="8" fill="rgba(125,211,252,0.3)" stroke="#7dd3fc" />
-<path d="M58 44 L72 55" stroke="#7dd3fc" stroke-width="1.3" />
-<path d="M422 44 L408 55" stroke="#7dd3fc" stroke-width="1.3" />
-<path d="M58 256 L72 245" stroke="#7dd3fc" stroke-width="1.3" />
-<path d="M422 256 L408 245" stroke="#7dd3fc" stroke-width="1.3" />
+<ScArrow :x1="58" :y1="44" :x2="72" :y2="55" color="#7dd3fc" :width="1.3" flow />
+<ScArrow :x1="422" :y1="44" :x2="408" :y2="55" color="#7dd3fc" :width="1.3" flow />
+<ScArrow :x1="58" :y1="256" :x2="72" :y2="245" color="#7dd3fc" :width="1.3" flow />
+<ScArrow :x1="422" :y1="256" :x2="408" :y2="245" color="#7dd3fc" :width="1.3" flow />
 </g>
 </svg>
 </div>
@@ -130,8 +130,7 @@ section: Latency
 <text x="140" y="75" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">identical assets</text>
 </g>
 <g class="sc-in" style="--d:.14s">
-<path d="M250 60 H340" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="340,55 352,60 340,65" fill="#5eead4" />
+<ScArrow :x1="250" :y1="60" :x2="340" :y2="60" color="#5eead4" :width="2.2" flow />
 </g>
 <g class="sc-in" style="--d:.18s">
 <rect x="360" y="25" width="220" height="70" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
@@ -139,8 +138,7 @@ section: Latency
 <text x="470" y="75" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">cache near users</text>
 </g>
 <g class="sc-in" style="--d:.24s">
-<path d="M590 60 H680" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="680,55 692,60 680,65" fill="#f4c14a" />
+<ScArrow :x1="590" :y1="60" :x2="680" :y2="60" color="#f4c14a" :width="2.2" flow />
 </g>
 <g class="sc-in" style="--d:.28s">
 <rect x="700" y="25" width="180" height="70" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
@@ -191,8 +189,7 @@ section: Architecture
 <circle cx="120" cy="45" r="14" fill="rgba(125,211,252,0.2)" stroke="#7dd3fc" />
 </g>
 <g class="sc-in" style="--d:.12s">
-<path d="M80 62 V78" stroke="#5eead4" stroke-width="1.8" />
-<polygon points="75,78 80,88 85,78" fill="#5eead4" />
+<ScArrow :x1="80" :y1="62" :x2="80" :y2="78" color="#5eead4" :width="1.8" flow />
 </g>
 <g class="sc-in" style="--d:.16s">
 <rect x="30" y="92" width="860" height="48" rx="12" fill="rgba(94,234,212,0.1)" stroke="#5eead4" />
@@ -203,8 +200,7 @@ section: Architecture
 <text x="820" y="121" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">…</text>
 </g>
 <g class="sc-in" style="--d:.22s">
-<path d="M460 140 V155" stroke="#f4c14a" stroke-width="1.8" />
-<polygon points="455,155 460,165 465,155" fill="#f4c14a" />
+<ScArrow :x1="460" :y1="140" :x2="460" :y2="155" color="#f4c14a" :width="1.8" flow />
 </g>
 <g class="sc-in" style="--d:.26s">
 <rect x="310" y="168" width="300" height="24" rx="8" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
@@ -256,8 +252,7 @@ section: Hit vs Miss
 <text x="90" y="52" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Client</text>
 </g>
 <g class="sc-in" style="--d:.14s">
-<path d="M160 48 H220" stroke="#5eead4" stroke-width="2" />
-<polygon points="220,43 232,48 220,53" fill="#5eead4" />
+<ScArrow :x1="160" :y1="48" :x2="220" :y2="48" color="#5eead4" :width="2" flow />
 </g>
 <g class="sc-in" style="--d:.18s">
 <rect x="240" y="20" width="160" height="55" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
@@ -265,8 +260,7 @@ section: Hit vs Miss
 <text x="320" y="60" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">HIT or MISS?</text>
 </g>
 <g class="sc-in" style="--d:.22s">
-<path d="M410 48 H490" stroke="#f4c14a" stroke-width="2" stroke-dasharray="5 4" />
-<polygon points="490,43 502,48 490,53" fill="#f4c14a" />
+<ScArrow :x1="410" :y1="48" :x2="490" :y2="48" color="#f4c14a" :width="2" dashed />
 <text x="450" y="36" text-anchor="middle" fill="#fde68a" style="font-size: 10px">miss only</text>
 </g>
 <g class="sc-in" style="--d:.26s">
@@ -405,8 +399,7 @@ section: Validation
 <text x="100" y="84" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">TTL expired</text>
 </g>
 <g class="sc-in" style="--d:.12s">
-<path d="M190 70 H280" stroke="#7dd3fc" stroke-width="2" />
-<polygon points="280,65 292,70 280,75" fill="#7dd3fc" />
+<ScArrow :x1="190" :y1="70" :x2="280" :y2="70" color="#7dd3fc" :width="2" flow />
 <text x="235" y="55" text-anchor="middle" fill="#bae6fd" style="font-size: 10px">If-None-Match</text>
 </g>
 <g class="sc-in" style="--d:.16s">
@@ -414,10 +407,10 @@ section: Validation
 <text x="380" y="75" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Origin</text>
 </g>
 <g class="sc-in" style="--d:.22s">
-<path d="M470 55 H560" stroke="#a7f3d0" stroke-width="2" />
-<path d="M470 85 H560" stroke="#fda4af" stroke-width="2" />
-<polygon points="560,50 572,55 560,60" fill="#a7f3d0" />
-<polygon points="560,80 572,85 560,90" fill="#fda4af" />
+<ScArrow :x1="470" :y1="55" :x2="560" :y2="55" color="#a7f3d0" :width="2" />
+<ScArrow :x1="470" :y1="85" :x2="560" :y2="85" color="#fda4af" :width="2" />
+
+
 </g>
 <g class="sc-in" style="--d:.26s">
 <rect x="580" y="20" width="310" height="50" rx="10" fill="rgba(52,211,153,0.1)" stroke="#34d399" />
@@ -512,8 +505,7 @@ section: Routing
 <text x="130" y="50" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Client</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M210 45 H290" stroke="#f4c14a" stroke-width="2" />
-<polygon points="290,40 302,45 290,50" fill="#f4c14a" />
+<ScArrow :x1="210" :y1="45" :x2="290" :y2="45" color="#f4c14a" :width="2" flow />
 <text x="250" y="32" text-anchor="middle" fill="#fde68a" style="font-size: 10px">DNS / Anycast</text>
 </g>
 <g class="sc-in" style="--d:.2s">
@@ -523,8 +515,7 @@ section: Routing
 <text x="375" y="69" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">Far PoP</text>
 </g>
 <g class="sc-in" style="--d:.26s">
-<path d="M450 29 H520" stroke="#5eead4" stroke-width="2" />
-<polygon points="520,24 532,29 520,34" fill="#5eead4" />
+<ScArrow :x1="450" :y1="29" :x2="520" :y2="29" color="#5eead4" :width="2" flow />
 <rect x="540" y="15" width="300" height="55" rx="10" fill="rgba(94,234,212,0.1)" stroke="#5eead4" />
 <text x="690" y="48" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700">Serve from local edge cache</text>
 </g>
@@ -617,12 +608,11 @@ section: Origin Shield
 <text x="310" y="43" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">PoP …</text>
 </g>
 <g class="sc-in" style="--d:.12s">
-<path d="M70 56 V90" stroke="#5eead4" stroke-width="1.6" />
-<path d="M190 56 V90" stroke="#5eead4" stroke-width="1.6" />
-<path d="M310 56 V90" stroke="#5eead4" stroke-width="1.6" />
-<path d="M70 90 H310" stroke="#5eead4" stroke-width="1.6" />
-<path d="M190 90 V105" stroke="#5eead4" stroke-width="1.6" />
-<polygon points="185,105 190,115 195,105" fill="#5eead4" />
+<ScArrow :x1="70" :y1="56" :x2="70" :y2="90" color="#5eead4" :width="1.6" flow />
+<ScArrow :x1="190" :y1="56" :x2="190" :y2="90" color="#5eead4" :width="1.6" flow />
+<ScArrow :x1="310" :y1="56" :x2="310" :y2="90" color="#5eead4" :width="1.6" flow />
+<ScArrow :x1="70" :y1="90" :x2="310" :y2="90" color="#5eead4" :width="1.6" flow />
+<ScArrow :x1="190" :y1="90" :x2="190" :y2="105" color="#5eead4" :width="1.6" flow />
 </g>
 <g class="sc-in" style="--d:.18s">
 <rect x="90" y="120" width="200" height="50" rx="12" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" stroke-width="1.8" />
@@ -630,8 +620,7 @@ section: Origin Shield
 <text x="190" y="160" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">mid-tier cache</text>
 </g>
 <g class="sc-in" style="--d:.24s">
-<path d="M300 145 H400" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="400,140 412,145 400,150" fill="#f4c14a" />
+<ScArrow :x1="300" :y1="145" :x2="400" :y2="145" color="#f4c14a" :width="2.2" flow />
 <text x="350" y="132" text-anchor="middle" fill="#fde68a" style="font-size: 10px">1 fetch</text>
 </g>
 <g class="sc-in" style="--d:.28s">
@@ -793,8 +782,7 @@ section: Large Files
 <text x="140" y="74" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">Range: bytes=0-1M</text>
 </g>
 <g class="sc-in" style="--d:.12s">
-<path d="M250 60 H330" stroke="#5eead4" stroke-width="2" />
-<polygon points="330,55 342,60 330,65" fill="#5eead4" />
+<ScArrow :x1="250" :y1="60" :x2="330" :y2="60" color="#5eead4" :width="2" flow />
 </g>
 <g class="sc-in" style="--d:.16s">
 <rect x="350" y="30" width="220" height="60" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
@@ -802,8 +790,7 @@ section: Large Files
 <text x="460" y="74" text-anchor="middle" fill="#a7f3d0" style="font-size: 10px">206 Partial Content</text>
 </g>
 <g class="sc-in" style="--d:.22s">
-<path d="M580 60 H660" stroke="#f4c14a" stroke-width="2" stroke-dasharray="4 3" />
-<polygon points="660,55 672,60 660,65" fill="#f4c14a" />
+<ScArrow :x1="580" :y1="60" :x2="660" :y2="60" color="#f4c14a" :width="2" dashed />
 </g>
 <g class="sc-in" style="--d:.26s">
 <rect x="680" y="30" width="200" height="60" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />

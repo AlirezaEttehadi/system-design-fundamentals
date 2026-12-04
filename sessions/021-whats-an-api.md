@@ -62,11 +62,9 @@ class: sc text-left
 <ScGlyph kind="app" :x="83" :y="140" :scale="0.78" label="Client" :labelSize="13" />
 </g>
 <g class="sc-in" style="--d:.25s">
-<path d="M158 130 H250" stroke="#5eead4" stroke-width="2.4" />
-<polygon points="250,125 262,130 250,135" fill="#5eead4" />
+<ScArrow :x1="158" :y1="130" :x2="250" :y2="130" color="#5eead4" :width="2.4" flow />
 <text x="205" y="118" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700">Request</text>
-<path d="M262 180 H158" stroke="#a5b4fc" stroke-width="2.4" />
-<polygon points="158,175 146,180 158,185" fill="#a5b4fc" />
+<ScArrow :x1="262" :y1="180" :x2="158" :y2="180" color="#a5b4fc" :width="2.4" flow />
 <text x="210" y="206" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="700">Response</text>
 </g>
 <g class="sc-in" style="--d:.4s">
@@ -114,10 +112,10 @@ section: Motivation
 </g>
 
 <g class="sc-in" style="--d:.2s">
-<path d="M390 105 L220 70" stroke="#5eead4" stroke-width="2" />
-<path d="M460 105 L460 55" stroke="#f4c14a" stroke-width="2" />
-<path d="M530 105 L700 70" stroke="#a5b4fc" stroke-width="2" />
-<path d="M460 195 L460 235" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="390" :y1="105" :x2="220" :y2="70" color="#5eead4" :width="2" flow />
+<ScArrow :x1="460" :y1="105" :x2="460" :y2="55" color="#f4c14a" :width="2" flow />
+<ScArrow :x1="530" :y1="105" :x2="700" :y2="70" color="#a5b4fc" :width="2" flow />
+<ScArrow :x1="460" :y1="195" :x2="460" :y2="235" color="#fb7185" :width="2" />
 </g>
 
 <g class="sc-in" style="--d:.32s">
@@ -227,10 +225,10 @@ section: Roles
 </g>
 
 <g class="sc-in" style="--d:.22s">
-<path d="M230 46 H360" stroke="#5eead4" stroke-width="2.2" />
-<path d="M230 110 H360" stroke="#5eead4" stroke-width="2.2" />
-<path d="M230 174 H360" stroke="#5eead4" stroke-width="2.2" />
-<path d="M230 238 H360" stroke="#5eead4" stroke-width="2.2" />
+<ScArrow :x1="230" :y1="46" :x2="360" :y2="46" color="#5eead4" :width="2.2" />
+<ScArrow :x1="230" :y1="110" :x2="360" :y2="110" color="#5eead4" :width="2.2" />
+<ScArrow :x1="230" :y1="174" :x2="360" :y2="174" color="#5eead4" :width="2.2" />
+<ScArrow :x1="230" :y1="238" :x2="360" :y2="238" color="#5eead4" :width="2.2" />
 <text x="295" y="28" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Request</text>
 </g>
 
@@ -241,8 +239,7 @@ section: Roles
 </g>
 
 <g class="sc-in" style="--d:.5s">
-<path d="M570 140 H700" stroke="#f4c14a" stroke-width="2.4" />
-<polygon points="700,135 712,140 700,145" fill="#f4c14a" />
+<ScArrow :x1="570" :y1="140" :x2="700" :y2="140" color="#f4c14a" :width="2.4" flow />
 <text x="640" y="126" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Response</text>
 <rect x="720" y="95" width="180" height="90" rx="16" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" stroke-width="1.8" />
 <text x="810" y="140" text-anchor="middle" fill="#fde68a" style="font-size: 16px" font-weight="800">Result</text>
@@ -616,8 +613,7 @@ section: Design
 <text x="110" y="160" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">sees only the contract</text>
 </g>
 <g class="sc-in" style="--d:.22s">
-<path d="M200 137 H290" stroke="#5eead4" stroke-width="2.4" />
-<polygon points="290,132 302,137 290,142" fill="#5eead4" />
+<ScArrow :x1="200" :y1="137" :x2="290" :y2="137" color="#5eead4" :width="2.4" flow />
 <text x="245" y="122" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">GET /recommendations</text>
 </g>
 <g class="sc-in" style="--d:.34s">

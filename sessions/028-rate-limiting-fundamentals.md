@@ -55,16 +55,15 @@ class: sc text-left
 <text x="75" y="152" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">incoming</text>
 </g>
 <g class="sc-in" style="--d:.2s">
-<path d="M140 135 H195" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="195,130 207,135 195,140" fill="#5eead4" />
+<ScArrow :x1="140" :y1="135" :x2="195" :y2="135" color="#5eead4" :width="2.2" flow />
 <rect x="215" y="100" width="100" height="70" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.8" />
 <text x="265" y="132" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Limiter</text>
 <text x="265" y="152" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">governor</text>
 </g>
 <g class="sc-in" style="--d:.34s">
-<path d="M325 115 H360" stroke="#34d399" stroke-width="2" />
-<path d="M325 135 H360" stroke="#f4c14a" stroke-width="2" />
-<path d="M325 155 H360" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="325" :y1="115" :x2="360" :y2="115" color="#34d399" :width="2" />
+<ScArrow :x1="325" :y1="135" :x2="360" :y2="135" color="#f4c14a" :width="2" />
+<ScArrow :x1="325" :y1="155" :x2="360" :y2="155" color="#fb7185" :width="2" />
 <rect x="365" y="88" width="45" height="28" rx="8" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="1.4" />
 <text x="387" y="107" text-anchor="middle" fill="#a7f3d0" style="font-size: 10px" font-weight="700">Allow</text>
 <rect x="365" y="122" width="45" height="28" rx="8" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="1.4" />
@@ -211,11 +210,7 @@ section: Layers
 <div class="sc-lead">Early coarse filters + deep domain-aware budgets.</div>
 
 <svg viewBox="0 0 920 318" class="sc-svg mt-1">
-<defs>
-<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-<path d="M0 0 L10 5 L0 10 z" fill="#5eead4" />
-</marker>
-</defs>
+
 <g class="sc-in" style="--d:.06s">
 <rect x="20" y="20" width="160" height="78" rx="14" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.6" />
 <text x="100" y="48" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">1 · Client SDK</text>
@@ -223,28 +218,28 @@ section: Layers
 <text x="100" y="88" text-anchor="middle" fill="#fda4af" style="font-size: 10px">0 hostile protection</text>
 </g>
 <g class="sc-in" style="--d:.12s">
-<path d="M190 59 H230" stroke="#5eead4" stroke-width="2" marker-end="url(#arr)" />
+<ScArrow :x1="190" :y1="59" :x2="230" :y2="59" color="#5eead4" :width="2" flow />
 <rect x="240" y="20" width="160" height="78" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.6" />
 <text x="320" y="48" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">2 · CDN / WAF</text>
 <text x="320" y="70" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">IP / bot / DDoS</text>
 <text x="320" y="88" text-anchor="middle" fill="#fda4af" style="font-size: 10px">No business context</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M410 59 H450" stroke="#5eead4" stroke-width="2" marker-end="url(#arr)" />
+<ScArrow :x1="410" :y1="59" :x2="450" :y2="59" color="#5eead4" :width="2" flow />
 <rect x="460" y="20" width="180" height="78" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.6" />
 <text x="550" y="48" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800">3 · API Gateway</text>
 <text x="550" y="70" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">User · tenant · plan · route</text>
 <text x="550" y="88" text-anchor="middle" fill="#fda4af" style="font-size: 10px">Shallow DB cost view</text>
 </g>
 <g class="sc-in" style="--d:.24s">
-<path d="M650 59 H690" stroke="#5eead4" stroke-width="2" marker-end="url(#arr)" />
+<ScArrow :x1="650" :y1="59" :x2="690" :y2="59" color="#5eead4" :width="2" flow />
 <rect x="700" y="20" width="200" height="78" rx="14" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="800" y="48" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">4 · Service Layer</text>
 <text x="800" y="70" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">High-cost actions</text>
 <text x="800" y="88" text-anchor="middle" fill="#fda4af" style="font-size: 10px">Traffic already hit compute</text>
 </g>
 <g class="sc-in" style="--d:.32s">
-<path d="M800 110 V150" stroke="#5eead4" stroke-width="2" marker-end="url(#arr)" />
+<ScArrow :x1="800" :y1="110" :x2="800" :y2="150" color="#5eead4" :width="2" flow />
 <rect x="240" y="160" width="660" height="78" rx="14" fill="rgba(52,211,153,0.08)" stroke="#34d399" stroke-width="1.6" />
 <text x="570" y="192" text-anchor="middle" fill="#a7f3d0" style="font-size: 15px" font-weight="800">5 · Worker / Dependency</text>
 <text x="570" y="218" text-anchor="middle" fill="#d5e0ee" style="font-size: 12px">Protects DBs, model pools, 3rd-party APIs — late, but domain-aware</text>
@@ -287,8 +282,7 @@ section: State
 <text x="95" y="82" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">headers · route · body</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M180 65 H230" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="230,60 242,65 230,70" fill="#5eead4" />
+<ScArrow :x1="180" :y1="65" :x2="230" :y2="65" color="#5eead4" :width="2.2" flow />
 <rect x="250" y="20" width="170" height="90" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="335" y="52" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Extract Key</text>
 <text x="335" y="78" text-anchor="middle" fill="#d5e0ee" style="font-size: 12px" font-family="var(--slidev-font-mono)">acme:/api/search</text>
@@ -405,7 +399,7 @@ section: Algorithms
 <text x="330" y="130" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">/ 100 · OK</text>
 </g>
 <g class="sc-in" style="--d:.28s">
-<line x1="220" y1="30" x2="220" y2="180" stroke="#fb7185" stroke-width="2" stroke-dasharray="5 4" />
+<ScArrow :x1="220" :y1="30" :x2="220" :y2="180" color="#fb7185" :width="2" dashed />
 <text x="220" y="210" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="700">Boundary burst → up to 2× limit</text>
 </g>
 </svg>
@@ -604,12 +598,12 @@ section: Algorithms
 <text x="210" y="105" text-anchor="middle" fill="#d5e0ee" style="font-size: 12px">tokens</text>
 </g>
 <g class="sc-in" style="--d:.2s">
-<path d="M210 10 V35" stroke="#f4c14a" stroke-width="2" />
+<ScArrow :x1="210" :y1="10" :x2="210" :y2="35" color="#f4c14a" :width="2" flow />
 <circle cx="210" cy="8" r="5" fill="#f4c14a" />
 <text x="275" y="18" fill="#fde68a" style="font-size: 11px">refill r / sec</text>
 </g>
 <g class="sc-in" style="--d:.3s">
-<path d="M210 200 V230" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="210" :y1="200" :x2="210" :y2="230" color="#fb7185" :width="2" />
 <text x="210" y="248" text-anchor="middle" fill="#fda4af" style="font-size: 11px">burst drains · empty → reject / delay</text>
 </g>
 </svg>
@@ -668,10 +662,10 @@ section: Algorithms
 <div>
 <svg viewBox="0 0 420 250" class="sc-svg">
 <g class="sc-in" style="--d:.08s">
-<path d="M80 30 L120 30" stroke="#7dd3fc" stroke-width="2" />
-<path d="M100 30 L160 70" stroke="#7dd3fc" stroke-width="2" />
-<path d="M200 20 L180 70" stroke="#7dd3fc" stroke-width="2" />
-<path d="M240 35 L200 70" stroke="#7dd3fc" stroke-width="2" />
+<ScArrow :x1="80" :y1="30" :x2="120" :y2="30" color="#7dd3fc" :width="2" />
+<ScArrow :x1="100" :y1="30" :x2="160" :y2="70" color="#7dd3fc" :width="2" flow />
+<ScArrow :x1="200" :y1="20" :x2="180" :y2="70" color="#7dd3fc" :width="2" flow />
+<ScArrow :x1="240" :y1="35" :x2="200" :y2="70" color="#7dd3fc" :width="2" flow />
 <text x="160" y="18" fill="#bae6fd" style="font-size: 11px">bursty ingress</text>
 </g>
 <g class="sc-in" style="--d:.18s">
@@ -679,7 +673,7 @@ section: Algorithms
 <text x="210" y="125" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="700">FIFO queue</text>
 </g>
 <g class="sc-in" style="--d:.28s">
-<path d="M210 170 V210" stroke="#34d399" stroke-width="3" />
+<ScArrow :x1="210" :y1="170" :x2="210" :y2="210" color="#34d399" :width="3" flow />
 <circle cx="210" cy="220" r="6" fill="#34d399" />
 <circle cx="210" cy="238" r="4" fill="#34d399" opacity="0.6" />
 <text x="275" y="225" fill="#a7f3d0" style="font-size: 11px">constant leak tick</text>
@@ -762,7 +756,7 @@ Spend 80 → leave 20<br>
 <svg viewBox="0 0 920 110" class="sc-svg mt-3">
 <g class="sc-in" style="--d:.1s">
 <line x1="60" y1="55" x2="860" y2="55" stroke="#2a3f5c" stroke-width="3" />
-<line x1="460" y1="25" x2="460" y2="85" stroke="#fb7185" stroke-width="2" stroke-dasharray="5 4" />
+<ScArrow :x1="460" :y1="25" :x2="460" :y2="85" color="#fb7185" :width="2" dashed />
 <text x="460" y="18" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="700">12:01:00</text>
 <circle cx="380" cy="55" r="10" fill="#a5b4fc" />
 <text x="380" y="90" text-anchor="middle" fill="#c7d2fe" style="font-size: 12px">80 @ 12:00:59</text>
@@ -868,14 +862,14 @@ section: Distributed
 <text x="110" y="145" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="800">GW node B</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M190 60 H320" stroke="#5eead4" stroke-width="2" />
-<path d="M190 140 H320" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="190" :y1="60" :x2="320" :y2="60" color="#5eead4" :width="2" />
+<ScArrow :x1="190" :y1="140" :x2="320" :y2="140" color="#5eead4" :width="2" />
 <rect x="330" y="55" width="260" height="90" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.8" />
 <text x="460" y="95" text-anchor="middle" fill="#fde68a" style="font-size: 15px" font-weight="800">Shared store</text>
 <text x="460" y="118" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Redis · Memcached · DynamoDB · FoundationDB</text>
 </g>
 <g class="sc-in" style="--d:.28s">
-<path d="M600 100 H700" stroke="#34d399" stroke-width="2" />
+<ScArrow :x1="600" :y1="100" :x2="700" :y2="100" color="#34d399" :width="2" />
 <rect x="710" y="60" width="170" height="80" rx="14" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-width="1.6" />
 <text x="795" y="95" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="800">Atomic txn</text>
 <text x="795" y="118" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">INCR / Lua scripts</text>
@@ -1036,14 +1030,14 @@ section: Failures
 <text x="130" y="144" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">store unreachable</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M230 125 H300" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="230" :y1="125" :x2="300" :y2="125" color="#5eead4" :width="2" />
 <rect x="310" y="80" width="220" height="90" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="420" y="115" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">Policy check</text>
 <text x="420" y="140" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Public read vs Auth / Pay / AI</text>
 </g>
 <g class="sc-in" style="--d:.28s">
-<path d="M540 100 H600" stroke="#34d399" stroke-width="2" />
-<path d="M540 150 H600" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="540" :y1="100" :x2="600" :y2="100" color="#34d399" :width="2" />
+<ScArrow :x1="540" :y1="150" :x2="600" :y2="150" color="#fb7185" :width="2" />
 <rect x="610" y="55" width="270" height="70" rx="12" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-width="1.5" />
 <text x="745" y="85" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="800">Fail Open · allow</text>
 <text x="745" y="106" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">uptime for public reads</text>
@@ -1178,8 +1172,7 @@ section: AI
 <text x="160" y="122" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">arrival rate · start limit</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M295 105 H370" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="370,100 382,105 370,110" fill="#5eead4" />
+<ScArrow :x1="295" :y1="105" :x2="370" :y2="105" color="#5eead4" :width="2.2" flow />
 </g>
 <g class="sc-in" style="--d:.26s">
 <rect x="390" y="50" width="260" height="110" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.6" />
@@ -1187,7 +1180,7 @@ section: AI
 <text x="520" y="122" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">SSE / chunked · concurrency</text>
 </g>
 <g class="sc-in" style="--d:.34s">
-<path d="M665 105 H730" stroke="#a5b4fc" stroke-width="2.2" />
+<ScArrow :x1="665" :y1="105" :x2="730" :y2="105" color="#a5b4fc" :width="2.2" />
 <rect x="740" y="60" width="140" height="90" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.6" />
 <text x="810" y="105" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="800">Metadata</text>
 <text x="810" y="128" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">no raw prompts</text>

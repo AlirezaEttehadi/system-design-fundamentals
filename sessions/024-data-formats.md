@@ -119,15 +119,13 @@ section: Motivation
 <text x="105" y="176" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">Encode</text>
 </g>
 <g class="sc-in" style="--d:.14s">
-<path d="M190 155 H280" stroke="#5eead4" stroke-width="2.4" />
-<polygon points="280,150 292,155 280,160" fill="#5eead4" />
+<ScArrow :x1="190" :y1="155" :x2="280" :y2="155" color="#5eead4" :width="2.4" flow />
 <rect x="300" y="105" width="220" height="100" rx="16" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-width="1.8" />
 <text x="410" y="145" text-anchor="middle" fill="#a7f3d0" style="font-size: 16px" font-weight="800">Encoded message</text>
 <text x="410" y="172" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">bytes on the wire / disk</text>
 </g>
 <g class="sc-in" style="--d:.22s">
-<path d="M530 155 H620" stroke="#a5b4fc" stroke-width="2.4" />
-<polygon points="620,150 632,155 620,160" fill="#a5b4fc" />
+<ScArrow :x1="530" :y1="155" :x2="620" :y2="155" color="#a5b4fc" :width="2.4" flow />
 <rect x="640" y="110" width="150" height="90" rx="16" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.8" />
 <text x="715" y="150" text-anchor="middle" fill="#c7d2fe" style="font-size: 17px" font-weight="800">Consumer</text>
 <text x="715" y="176" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">Decode</text>
@@ -240,17 +238,17 @@ section: JSON
 <text x="210" y="47" text-anchor="middle" fill="#99f6e4" style="font-size: 15px" font-weight="700">Text characters</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M210 62 V78" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="210" :y1="62" :x2="210" :y2="78" color="#5eead4" :width="2" flow />
 <rect x="40" y="78" width="340" height="42" rx="10" fill="rgba(125,211,252,0.1)" stroke="#7dd3fc" stroke-width="1.5" />
 <text x="210" y="105" text-anchor="middle" fill="#bae6fd" style="font-size: 15px" font-weight="700">Tokens</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M210 120 V136" stroke="#7dd3fc" stroke-width="2" />
+<ScArrow :x1="210" :y1="120" :x2="210" :y2="136" color="#7dd3fc" :width="2" flow />
 <rect x="40" y="136" width="340" height="42" rx="10" fill="rgba(165,180,252,0.1)" stroke="#a5b4fc" stroke-width="1.5" />
 <text x="210" y="163" text-anchor="middle" fill="#c7d2fe" style="font-size: 15px" font-weight="700">Structure</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M210 178 V194" stroke="#a5b4fc" stroke-width="2" />
+<ScArrow :x1="210" :y1="178" :x2="210" :y2="194" color="#a5b4fc" :width="2" flow />
 <rect x="40" y="194" width="340" height="42" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.5" />
 <text x="210" y="221" text-anchor="middle" fill="#a7f3d0" style="font-size: 15px" font-weight="700">Native values</text>
 </g>
@@ -444,13 +442,12 @@ message User {<br/>
 <text x="80" y="52" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800">.proto</text>
 </g>
 <g class="sc-in" style="--d:.2s">
-<path d="M150 47 H190" stroke="#5eead4" stroke-width="2" />
-<polygon points="190,42 202,47 190,52" fill="#5eead4" />
+<ScArrow :x1="150" :y1="47" :x2="190" :y2="47" color="#5eead4" :width="2" flow />
 <rect x="210" y="20" width="140" height="55" rx="12" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.5" />
 <text x="280" y="52" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Generated code</text>
 </g>
 <g class="sc-in" style="--d:.28s">
-<path d="M280 75 V100" stroke="#34d399" stroke-width="2" />
+<ScArrow :x1="280" :y1="75" :x2="280" :y2="100" color="#34d399" :width="2" flow />
 <rect x="180" y="100" width="200" height="55" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.5" />
 <text x="280" y="132" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">Binary message</text>
 </g>
@@ -494,13 +491,13 @@ section: Protobuf
 <rect x="40" y="40" width="220" height="70" rx="14" fill="rgba(125,211,252,0.1)" stroke="#7dd3fc" stroke-width="1.6" />
 <text x="150" y="70" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">Old producer / schema</text>
 <text x="150" y="92" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">writes known fields</text>
-<path d="M260 90 H320" stroke="#7dd3fc" stroke-width="2" />
+<ScArrow :x1="260" :y1="90" :x2="320" :y2="90" color="#7dd3fc" :width="2" />
 </g>
 <g class="sc-in" style="--d:.2s">
 <rect x="660" y="40" width="220" height="70" rx="14" fill="rgba(165,180,252,0.1)" stroke="#a5b4fc" stroke-width="1.6" />
 <text x="770" y="70" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800">New consumer</text>
 <text x="770" y="92" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">ignores unknown fields</text>
-<path d="M600 130 H650" stroke="#a5b4fc" stroke-width="2" />
+<ScArrow :x1="600" :y1="130" :x2="650" :y2="130" color="#a5b4fc" :width="2" />
 </g>
 <g class="sc-in" style="--d:.28s">
 <rect x="40" y="190" width="200" height="58" rx="12" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.4" />
@@ -549,15 +546,13 @@ section: Protobuf
 <text x="115" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">producer</text>
 </g>
 <g class="sc-in" style="--d:.14s">
-<path d="M200 130 H270" stroke="#a5b4fc" stroke-width="2.2" />
-<polygon points="270,125 282,130 270,135" fill="#a5b4fc" />
+<ScArrow :x1="200" :y1="130" :x2="270" :y2="130" color="#a5b4fc" :width="2.2" flow />
 <rect x="290" y="90" width="160" height="80" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.7" />
 <text x="370" y="125" text-anchor="middle" fill="#c7d2fe" style="font-size: 15px" font-weight="800">gRPC</text>
 <text x="370" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">binary RPC</text>
 </g>
 <g class="sc-in" style="--d:.2s">
-<path d="M460 130 H530" stroke="#34d399" stroke-width="2.2" />
-<polygon points="530,125 542,130 530,135" fill="#34d399" />
+<ScArrow :x1="460" :y1="130" :x2="530" :y2="130" color="#34d399" :width="2.2" flow />
 <rect x="550" y="90" width="150" height="80" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.7" />
 <text x="625" y="125" text-anchor="middle" fill="#a7f3d0" style="font-size: 15px" font-weight="800">Service B</text>
 <text x="625" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">consumer</text>
@@ -614,8 +609,8 @@ section: Avro
 <text x="600" y="105" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">what reader expects</text>
 </g>
 <g class="sc-in" style="--d:.28s">
-<path d="M240 85 H270" stroke="#f4c14a" stroke-width="2" />
-<path d="M460 85 H490" stroke="#a5b4fc" stroke-width="2" />
+<ScArrow :x1="240" :y1="85" :x2="270" :y2="85" color="#f4c14a" :width="2" />
+<ScArrow :x1="460" :y1="85" :x2="490" :y2="85" color="#a5b4fc" :width="2" />
 <rect x="740" y="40" width="150" height="90" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.7" />
 <text x="815" y="80" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Resolved</text>
 <text x="815" y="105" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">by field name</text>
@@ -665,27 +660,24 @@ section: Avro
 <text x="100" y="150" text-anchor="middle" fill="#bae6fd" style="font-size: 15px" font-weight="800">Producer</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M175 130 H230" stroke="#f4c14a" stroke-width="2" />
-<polygon points="230,125 242,130 230,135" fill="#f4c14a" />
+<ScArrow :x1="175" :y1="130" :x2="230" :y2="130" color="#f4c14a" :width="2" flow />
 <rect x="250" y="40" width="170" height="70" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="335" y="70" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">Schema Registry</text>
 <text x="335" y="92" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">register → ID</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M175 160 H290" stroke="#34d399" stroke-width="2" />
-<polygon points="290,155 302,160 290,165" fill="#34d399" />
+<ScArrow :x1="175" :y1="160" :x2="290" :y2="160" color="#34d399" :width="2" flow />
 <rect x="310" y="140" width="200" height="70" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.6" />
 <text x="410" y="170" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">Kafka</text>
 <text x="410" y="192" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">ID + binary data</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M520 175 H600" stroke="#a5b4fc" stroke-width="2" />
-<polygon points="600,170 612,175 600,180" fill="#a5b4fc" />
+<ScArrow :x1="520" :y1="175" :x2="600" :y2="175" color="#a5b4fc" :width="2" flow />
 <rect x="620" y="110" width="140" height="70" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.6" />
 <text x="690" y="150" text-anchor="middle" fill="#c7d2fe" style="font-size: 15px" font-weight="800">Consumer</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M690 110 V90 H335 V110" stroke="#f4c14a" stroke-width="1.8" stroke-dasharray="6 4" fill="none" />
+<ScArrow :points="[[690,110],[690,90],[335,90],[335,110]]" color="#f4c14a" :width="1.8" dashed />
 <text x="520" y="78" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">resolve schema by ID</text>
 </g>
 <g class="sc-in" style="--d:.4s">
@@ -722,8 +714,7 @@ section: Avro
 <g class="sc-in" style="--d:.08s">
 <rect x="30" y="20" width="160" height="55" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.6" />
 <text x="110" y="52" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">New reader</text>
-<path d="M200 47 H250" stroke="#5eead4" stroke-width="2.4" />
-<polygon points="250,42 262,47 250,52" fill="#5eead4" />
+<ScArrow :x1="200" :y1="47" :x2="250" :y2="47" color="#5eead4" :width="2.4" flow />
 <rect x="270" y="20" width="140" height="55" rx="12" fill="rgba(125,211,252,0.1)" stroke="#7dd3fc" stroke-width="1.6" />
 <text x="340" y="52" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">Old data</text>
 <text x="215" y="95" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700">Backward</text>
@@ -731,8 +722,7 @@ section: Avro
 <g class="sc-in" style="--d:.18s">
 <rect x="30" y="125" width="160" height="55" rx="12" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.6" />
 <text x="110" y="157" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800">Old reader</text>
-<path d="M200 152 H250" stroke="#a5b4fc" stroke-width="2.4" />
-<polygon points="250,147 262,152 250,157" fill="#a5b4fc" />
+<ScArrow :x1="200" :y1="152" :x2="250" :y2="152" color="#a5b4fc" :width="2.4" flow />
 <rect x="270" y="125" width="140" height="55" rx="12" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="340" y="157" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">New data</text>
 <text x="215" y="210" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="700">Forward</text>
@@ -784,15 +774,14 @@ section: Avro
 <text x="120" y="158" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Kafka / store</text>
 </g>
 <g class="sc-in" style="--d:.14s">
-<path d="M210 140 H280" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="280,135 292,140 280,145" fill="#5eead4" />
+<ScArrow :x1="210" :y1="140" :x2="280" :y2="140" color="#5eead4" :width="2.2" flow />
 <rect x="300" y="40" width="180" height="80" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.6" />
 <text x="390" y="75" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">New consumer</text>
 <text x="390" y="98" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">reader schema v2</text>
 </g>
 <g class="sc-in" style="--d:.2s">
-<path d="M210 140 H280" stroke="#a5b4fc" stroke-width="2.2" />
-<path d="M280 160 H300" stroke="#a5b4fc" stroke-width="2.2" />
+<ScArrow :x1="210" :y1="140" :x2="280" :y2="140" color="#a5b4fc" :width="2.2" />
+<ScArrow :x1="280" :y1="160" :x2="300" :y2="160" color="#a5b4fc" :width="2.2" flow />
 <rect x="300" y="160" width="180" height="80" rx="14" fill="rgba(165,180,252,0.1)" stroke="#a5b4fc" stroke-width="1.6" />
 <text x="390" y="195" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800">Old consumer</text>
 <text x="390" y="218" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">reader schema v1</text>
@@ -888,8 +877,8 @@ section: Thrift
 <text x="130" y="160" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">one definition</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M230 120 H300" stroke="#5eead4" stroke-width="2" />
-<path d="M230 160 H300" stroke="#a5b4fc" stroke-width="2" />
+<ScArrow :x1="230" :y1="120" :x2="300" :y2="120" color="#5eead4" :width="2" />
+<ScArrow :x1="230" :y1="160" :x2="300" :y2="160" color="#a5b4fc" :width="2" />
 <rect x="310" y="40" width="220" height="90" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.6" />
 <text x="420" y="80" text-anchor="middle" fill="#99f6e4" style="font-size: 15px" font-weight="800">Generated services</text>
 <text x="420" y="105" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">RPC stubs / handlers</text>
@@ -1085,14 +1074,14 @@ section: Evolution
 <text x="140" y="82" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">no timestamp</text>
 </g>
 <g class="sc-in" style="--d:.14s">
-<path d="M250 65 H320" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="250" :y1="65" :x2="320" :y2="65" color="#5eead4" :width="2" />
 <rect x="330" y="30" width="220" height="70" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.6" />
 <text x="440" y="60" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">Queue / log</text>
 <text x="440" y="82" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">stores many versions</text>
 </g>
 <g class="sc-in" style="--d:.2s">
-<path d="M560 50 H620" stroke="#f4c14a" stroke-width="2" />
-<path d="M560 80 H620" stroke="#a5b4fc" stroke-width="2" />
+<ScArrow :x1="560" :y1="50" :x2="620" :y2="50" color="#f4c14a" :width="2" />
+<ScArrow :x1="560" :y1="80" :x2="620" :y2="80" color="#a5b4fc" :width="2" />
 <rect x="630" y="15" width="250" height="50" rx="12" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" stroke-width="1.5" />
 <text x="755" y="47" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">New consumer</text>
 <rect x="630" y="80" width="250" height="50" rx="12" fill="rgba(165,180,252,0.1)" stroke="#a5b4fc" stroke-width="1.5" />
@@ -1147,16 +1136,14 @@ section: Evolution
 <rect x="30" y="40" width="270" height="180" rx="16" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.7" />
 <text x="165" y="85" text-anchor="middle" fill="#99f6e4" style="font-size: 18px" font-weight="800">Backward</text>
 <text x="165" y="125" text-anchor="middle" fill="#d5e0ee" style="font-size: 15px">New code</text>
-<path d="M120 145 H210" stroke="#5eead4" stroke-width="2.4" />
-<polygon points="120,140 108,145 120,150" fill="#5eead4" />
+<ScArrow :x1="120" :y1="145" :x2="210" :y2="145" color="#5eead4" :width="2.4" flow />
 <text x="165" y="180" text-anchor="middle" fill="#d5e0ee" style="font-size: 15px">Old data</text>
 </g>
 <g class="sc-in" style="--d:.16s">
 <rect x="325" y="40" width="270" height="180" rx="16" fill="rgba(165,180,252,0.1)" stroke="#a5b4fc" stroke-width="1.7" />
 <text x="460" y="85" text-anchor="middle" fill="#c7d2fe" style="font-size: 18px" font-weight="800">Forward</text>
 <text x="460" y="125" text-anchor="middle" fill="#d5e0ee" style="font-size: 15px">Old code</text>
-<path d="M415 145 H505" stroke="#a5b4fc" stroke-width="2.4" />
-<polygon points="415,140 403,145 415,150" fill="#a5b4fc" />
+<ScArrow :x1="415" :y1="145" :x2="505" :y2="145" color="#a5b4fc" :width="2.4" flow />
 <text x="460" y="180" text-anchor="middle" fill="#d5e0ee" style="font-size: 15px">New data</text>
 </g>
 <g class="sc-in" style="--d:.24s">
@@ -1239,19 +1226,19 @@ section: Practice
 <text x="105" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">simple</text>
 </g>
 <g class="sc-in" style="--d:.14s">
-<path d="M190 130 H230" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="190" :y1="130" :x2="230" :y2="130" color="#5eead4" :width="2" />
 <rect x="240" y="90" width="160" height="80" rx="14" fill="rgba(125,211,252,0.1)" stroke="#7dd3fc" stroke-width="1.6" />
 <text x="320" y="120" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">2 · Document</text>
 <text x="320" y="145" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">&amp; validate schemas</text>
 </g>
 <g class="sc-in" style="--d:.2s">
-<path d="M410 130 H450" stroke="#a5b4fc" stroke-width="2" />
+<ScArrow :x1="410" :y1="130" :x2="450" :y2="130" color="#a5b4fc" :width="2" />
 <rect x="460" y="90" width="150" height="80" rx="14" fill="rgba(165,180,252,0.1)" stroke="#a5b4fc" stroke-width="1.6" />
 <text x="535" y="120" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="800">3 · Plan</text>
 <text x="535" y="145" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">upgrade order</text>
 </g>
 <g class="sc-in" style="--d:.26s">
-<path d="M620 130 H660" stroke="#f4c14a" stroke-width="2" />
+<ScArrow :x1="620" :y1="130" :x2="660" :y2="130" color="#f4c14a" :width="2" />
 <rect x="670" y="90" width="220" height="80" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="780" y="120" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">4 · Benchmark</text>
 <text x="780" y="145" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">real payloads</text>
@@ -1291,13 +1278,13 @@ section: Synthesis
 <text x="165" y="95" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">Encode</text>
 </g>
 <g class="sc-in" style="--d:.14s">
-<path d="M300 75 H370" stroke="#5eead4" stroke-width="2.2" />
+<ScArrow :x1="300" :y1="75" :x2="370" :y2="75" color="#5eead4" :width="2.2" />
 <rect x="380" y="30" width="160" height="90" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.6" />
 <text x="460" y="70" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">Message</text>
 <text x="460" y="95" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">format choice</text>
 </g>
 <g class="sc-in" style="--d:.2s">
-<path d="M550 75 H620" stroke="#a5b4fc" stroke-width="2.2" />
+<ScArrow :x1="550" :y1="75" :x2="620" :y2="75" color="#a5b4fc" :width="2.2" />
 <rect x="630" y="30" width="250" height="90" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.6" />
 <text x="755" y="70" text-anchor="middle" fill="#c7d2fe" style="font-size: 15px" font-weight="800">Consumer</text>
 <text x="755" y="95" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">Decode</text>

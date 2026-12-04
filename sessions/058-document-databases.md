@@ -361,8 +361,7 @@ section: Query
 <text x="60" y="134" fill="#d5e0ee" style="font-size:12px" class="sc-mono">status · totals</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M380 90 H440" stroke="#94a3b8" stroke-width="2"/>
-<polygon points="440,85 452,90 440,95" fill="#94a3b8"/>
+<ScArrow :x1="380" :y1="90" :x2="440" :y2="90" color="#94a3b8" :width="2" />
 <rect x="470" y="35" width="410" height="110" rx="14" fill="rgba(244,193,74,0.1)" stroke="#f4c14a"/>
 <text x="675" y="75" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">Field-level query</text>
 <text x="675" y="105" text-anchor="middle" fill="#93a6bd" style="font-size:12px">match nested fields or array values</text>
@@ -396,33 +395,31 @@ section: Aggregation
 <div class="sc-lead" style="font-size: 0.86rem">Each stage feeds the next — match, group, sort, then results.</div>
 
 <svg viewBox="0 0 920 130" class="sc-svg mt-1">
-<defs>
-<marker id="agg" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#94a3b8"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.04s">
 <rect x="16" y="36" width="140" height="56" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
 <text x="86" y="70" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">All orders</text>
 </g>
 <g v-click class="sc-in" style="--d:.06s">
-<path d="M156 64 H186" stroke="#94a3b8" stroke-width="2" marker-end="url(#agg)"/>
+<ScArrow :x1="156" :y1="64" :x2="186" :y2="64" color="#94a3b8" :width="2" />
 <rect x="186" y="36" width="130" height="56" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
 <text x="251" y="60" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">$match</text>
 <text x="251" y="78" text-anchor="middle" fill="#93a6bd" style="font-size:10px">last month only</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M316 64 H346" stroke="#94a3b8" stroke-width="2" marker-end="url(#agg)"/>
+<ScArrow :x1="316" :y1="64" :x2="346" :y2="64" color="#94a3b8" :width="2" />
 <rect x="346" y="36" width="140" height="56" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="416" y="60" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">$group</text>
 <text x="416" y="78" text-anchor="middle" fill="#93a6bd" style="font-size:10px">sum per customer</text>
 </g>
 <g v-click class="sc-in" style="--d:.1s">
-<path d="M486 64 H516" stroke="#94a3b8" stroke-width="2" marker-end="url(#agg)"/>
+<ScArrow :x1="486" :y1="64" :x2="516" :y2="64" color="#94a3b8" :width="2" />
 <rect x="516" y="36" width="130" height="56" rx="12" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd"/>
 <text x="581" y="60" text-anchor="middle" fill="#e9d5ff" style="font-size:13px" font-weight="800">$sort</text>
 <text x="581" y="78" text-anchor="middle" fill="#93a6bd" style="font-size:10px">highest spend</text>
 </g>
 <g v-click class="sc-in" style="--d:.1s">
-<path d="M646 64 H676" stroke="#94a3b8" stroke-width="2" marker-end="url(#agg)"/>
+<ScArrow :x1="646" :y1="64" :x2="676" :y2="64" color="#94a3b8" :width="2" />
 <rect x="676" y="36" width="140" height="56" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
 <text x="746" y="70" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">Results</text>
 </g>
@@ -515,8 +512,7 @@ section: Multikey
 <text x="190" y="128" text-anchor="middle" fill="#93a6bd" style="font-size:12px">one document</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M360 100 H420" stroke="#94a3b8" stroke-width="2"/>
-<polygon points="420,95 432,100 420,105" fill="#94a3b8"/>
+<ScArrow :x1="360" :y1="100" :x2="420" :y2="100" color="#94a3b8" :width="2" />
 <rect x="450" y="20" width="430" height="160" rx="14" fill="rgba(244,193,74,0.1)" stroke="#f4c14a"/>
 <text x="665" y="52" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">Multikey Index entries</text>
 <text x="520" y="90" fill="#d5e0ee" style="font-size:13px" class="sc-mono">8 → doc</text>
@@ -608,7 +604,7 @@ section: Modeling
 <text x="170" y="126" text-anchor="middle" fill="#93a6bd" style="font-size:12px">live profile</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M300 100 H360" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="5 3"/>
+<ScArrow :x1="300" :y1="100" :x2="360" :y2="100" color="#c4b5fd" :width="2" dashed />
 <text x="330" y="88" fill="#e9d5ff" style="font-size:11px" font-weight="700">ref</text>
 <rect x="360" y="20" width="520" height="160" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4"/>
 <text x="620" y="50" text-anchor="middle" fill="#99f6e4" style="font-size:14px" font-weight="800">order #1042</text>
@@ -785,8 +781,8 @@ section: Replication
 <text x="460" y="70" text-anchor="middle" fill="#93a6bd" style="font-size:11px">accepts writes</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M400 86 V110 H220 V128" stroke="#5eead4" stroke-width="2"/>
-<path d="M520 86 V110 H700 V128" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :points="[[400,86],[400,110],[220,110],[220,128]]" color="#5eead4" :width="2" flow />
+<ScArrow :points="[[520,86],[520,110],[700,110],[700,128]]" color="#5eead4" :width="2" flow />
 <text x="460" y="108" text-anchor="middle" fill="#99f6e4" style="font-size:11px" font-weight="700">Oplog replication</text>
 <rect x="120" y="128" width="200" height="64" rx="12" fill="rgba(94,234,212,0.1)" stroke="#5eead4"/>
 <text x="220" y="158" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">Secondary</text>
@@ -798,7 +794,7 @@ section: Replication
 <g v-click class="sc-in" style="--d:.08s">
 <rect x="260" y="16" width="120" height="36" rx="10" fill="rgba(251,113,133,0.14)" stroke="#fb7185"/>
 <text x="320" y="40" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">failure</text>
-<path d="M320 52 V70" stroke="#fb7185" stroke-width="2"/>
+<ScArrow :x1="320" :y1="52" :x2="320" :y2="70" color="#fb7185" :width="2" />
 <text x="460" y="205" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">election → new Primary</text>
 </g>
 </svg>
@@ -841,11 +837,11 @@ section: Consistency
 <g class="sc-in" style="--d:.08s">
 <rect x="60" y="20" width="160" height="70" rx="12" fill="rgba(52,211,153,0.14)" stroke="#34d399"/>
 <text x="140" y="60" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">Primary</text>
-<path d="M240 55 H300" stroke="#34d399" stroke-width="2"/>
+<ScArrow :x1="240" :y1="55" :x2="300" :y2="55" color="#34d399" :width="2" />
 <rect x="300" y="20" width="250" height="70" rx="12" fill="rgba(94,234,212,0.1)" stroke="#5eead4"/>
 <text x="425" y="50" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">majority ack</text>
 <text x="425" y="72" text-anchor="middle" fill="#93a6bd" style="font-size:11px">safer durable write</text>
-<path d="M570 55 H630" stroke="#f4c14a" stroke-width="2" stroke-dasharray="5 3"/>
+<ScArrow :x1="570" :y1="55" :x2="630" :y2="55" color="#f4c14a" :width="2" dashed />
 <rect x="630" y="20" width="230" height="70" rx="12" fill="rgba(244,193,74,0.1)" stroke="#f4c14a"/>
 <text x="745" y="50" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">secondary read</text>
 <text x="745" y="72" text-anchor="middle" fill="#93a6bd" style="font-size:11px">may be stale</text>
@@ -879,18 +875,18 @@ section: Sharding
 <text x="460" y="38" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">Application</text>
 </g>
 <g class="sc-in" style="--d:.08s">
-<path d="M460 54 V78" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="460" :y1="54" :x2="460" :y2="78" color="#94a3b8" :width="2" />
 <rect x="340" y="78" width="240" height="44" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
 <text x="460" y="106" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">mongos router</text>
 </g>
 <g class="sc-in" style="--d:.12s">
-<path d="M380 122 V145" stroke="#94a3b8" stroke-width="1.8"/>
-<path d="M460 122 V145" stroke="#94a3b8" stroke-width="1.8"/>
-<path d="M540 122 V145" stroke="#94a3b8" stroke-width="1.8"/>
-<path d="M220 145 H700" stroke="#94a3b8" stroke-width="1.8"/>
-<path d="M220 145 V160" stroke="#94a3b8" stroke-width="1.8"/>
-<path d="M460 145 V160" stroke="#94a3b8" stroke-width="1.8"/>
-<path d="M700 145 V160" stroke="#94a3b8" stroke-width="1.8"/>
+<ScArrow :x1="380" :y1="122" :x2="380" :y2="145" color="#94a3b8" :width="1.8" />
+<ScArrow :x1="460" :y1="122" :x2="460" :y2="145" color="#94a3b8" :width="1.8" />
+<ScArrow :x1="540" :y1="122" :x2="540" :y2="145" color="#94a3b8" :width="1.8" />
+<ScArrow :x1="220" :y1="145" :x2="700" :y2="145" color="#94a3b8" :width="1.8" />
+<ScArrow :x1="220" :y1="145" :x2="220" :y2="160" color="#94a3b8" :width="1.8" />
+<ScArrow :x1="460" :y1="145" :x2="460" :y2="160" color="#94a3b8" :width="1.8" />
+<ScArrow :x1="700" :y1="145" :x2="700" :y2="160" color="#94a3b8" :width="1.8" />
 <rect x="120" y="160" width="200" height="42" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="220" y="186" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="800">Shard A · Replica Set</text>
 <rect x="360" y="160" width="200" height="42" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
@@ -947,7 +943,7 @@ section: Routing
 <g class="sc-in" style="--d:.1s">
 <rect x="40" y="20" width="120" height="60" rx="10" fill="rgba(52,211,153,0.14)" stroke="#34d399"/>
 <text x="100" y="55" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="700">one shard</text>
-<path d="M180 50 H280" stroke="#34d399" stroke-width="2"/>
+<ScArrow :x1="180" :y1="50" :x2="280" :y2="50" color="#34d399" :width="2" />
 <text x="230" y="38" fill="#a7f3d0" style="font-size:11px">targeted</text>
 <rect x="520" y="10" width="80" height="36" rx="8" fill="rgba(251,113,133,0.14)" stroke="#fb7185"/>
 <rect x="620" y="10" width="80" height="36" rx="8" fill="rgba(251,113,133,0.14)" stroke="#fb7185"/>

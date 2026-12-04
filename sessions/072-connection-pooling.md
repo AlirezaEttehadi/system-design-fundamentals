@@ -52,9 +52,7 @@ class: sc text-left
 </div>
 <div style="flex: 1">
 <svg viewBox="0 0 460 280" class="sc-svg">
-<defs>
-<marker id="cov-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.06s">
 <rect x="12" y="36" width="88" height="36" rx="8" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="56" y="59" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">Req A</text>
@@ -65,9 +63,9 @@ class: sc text-left
 <rect x="12" y="186" width="88" height="36" rx="8" fill="rgba(125,211,252,0.1)" stroke="#64748b" stroke-dasharray="4 3"/>
 <text x="56" y="209" text-anchor="middle" fill="#93a6bd" style="font-size:12px" font-weight="700">Req …</text>
 </g>
-<path d="M100 54 H148" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
-<path d="M100 104 H148" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
-<path d="M100 154 H148" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
+<ScArrow :x1="100" :y1="54" :x2="148" :y2="54" color="#5eead4" :width="2" flow />
+<ScArrow :x1="100" :y1="104" :x2="148" :y2="104" color="#5eead4" :width="2" flow />
+<ScArrow :x1="100" :y1="154" :x2="148" :y2="154" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.18s">
 <rect x="148" y="48" width="150" height="184" rx="16" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2"/>
 <text x="223" y="78" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">Connection Pool</text>
@@ -78,7 +76,7 @@ class: sc text-left
 <rect x="168" y="178" width="110" height="28" rx="6" fill="rgba(168,85,247,0.18)" stroke="#c4b5fd"/>
 <text x="223" y="197" text-anchor="middle" fill="#e9d5ff" style="font-size:11px" font-weight="700">wait / idle / active</text>
 </g>
-<path d="M298 140 H348" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
+<ScArrow :x1="298" :y1="140" :x2="348" :y2="140" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.3s">
 <rect x="348" y="88" width="96" height="104" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2"/>
 <text x="396" y="128" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">Database</text>
@@ -139,9 +137,9 @@ section: Cost
 <text x="780" y="82" text-anchor="middle" fill="#93a6bd" style="font-size:12px">memory &amp; structures</text>
 <text x="780" y="108" text-anchor="middle" fill="#93a6bd" style="font-size:12px">client + server</text>
 </g>
-<path d="M220 80 H240" stroke="#fb7185" stroke-width="2"/>
-<path d="M440 80 H460" stroke="#fb7185" stroke-width="2"/>
-<path d="M660 80 H680" stroke="#fb7185" stroke-width="2"/>
+<ScArrow :x1="220" :y1="80" :x2="240" :y2="80" color="#fb7185" :width="2" />
+<ScArrow :x1="440" :y1="80" :x2="460" :y2="80" color="#fb7185" :width="2" />
+<ScArrow :x1="660" :y1="80" :x2="680" :y2="80" color="#fb7185" :width="2" />
 <g class="sc-in" style="--d:.34s">
 <rect x="280" y="160" width="360" height="40" rx="10" fill="rgba(52,211,153,0.1)" stroke="#34d399"/>
 <text x="460" y="186" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="700">Tiny query exec · then teardown — setup often dominates!</text>
@@ -170,15 +168,13 @@ section: Definition
 <div class="sc-lead" style="font-size: 0.86rem">A managed cache of reusable, persistent database connections</div>
 
 <svg viewBox="0 0 920 175" class="sc-svg mt-1">
-<defs>
-<marker id="bor-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.06s">
 <rect x="30" y="50" width="140" height="80" rx="14" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="100" y="85" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="800">Request</text>
 <text x="100" y="108" text-anchor="middle" fill="#93a6bd" style="font-size:12px">borrow</text>
 </g>
-<path d="M170 90 H230" stroke="#5eead4" stroke-width="2.5" marker-end="url(#bor-a)"/>
+<ScArrow :x1="170" :y1="90" :x2="230" :y2="90" color="#5eead4" flow />
 <g class="sc-in" style="--d:.14s">
 <rect x="230" y="30" width="220" height="120" rx="16" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2"/>
 <text x="340" y="65" text-anchor="middle" fill="#fde68a" style="font-size:15px" font-weight="800">Pool</text>
@@ -187,13 +183,13 @@ section: Definition
 <rect x="345" y="85" width="70" height="36" rx="8" fill="rgba(251,113,133,0.2)" stroke="#fb7185"/>
 <text x="380" y="108" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">active</text>
 </g>
-<path d="M450 90 H510" stroke="#5eead4" stroke-width="2.5" marker-end="url(#bor-a)"/>
+<ScArrow :x1="450" :y1="90" :x2="510" :y2="90" color="#5eead4" flow />
 <g class="sc-in" style="--d:.22s">
 <rect x="510" y="50" width="140" height="80" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
 <text x="580" y="85" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">Execute</text>
 <text x="580" y="108" text-anchor="middle" fill="#93a6bd" style="font-size:12px">query</text>
 </g>
-<path d="M650 90 H710" stroke="#5eead4" stroke-width="2.5" marker-end="url(#bor-a)"/>
+<ScArrow :x1="650" :y1="90" :x2="710" :y2="90" color="#5eead4" flow />
 <g class="sc-in" style="--d:.3s">
 <rect x="710" y="50" width="170" height="80" rx="14" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd"/>
 <text x="795" y="85" text-anchor="middle" fill="#e9d5ff" style="font-size:14px" font-weight="800">Return</text>
@@ -375,14 +371,14 @@ section: Exhaustion
 <rect x="234" y="112" width="48" height="28" rx="6" fill="rgba(251,113,133,0.35)" stroke="#fb7185"/>
 <rect x="292" y="112" width="48" height="28" rx="6" fill="rgba(251,113,133,0.35)" stroke="#fb7185"/>
 </g>
-<path d="M360 95 H420" stroke="#c4b5fd" stroke-width="2.5"/>
+<ScArrow :x1="360" :y1="95" :x2="420" :y2="95" color="#c4b5fd" />
 <g class="sc-in" style="--d:.16s">
 <rect x="420" y="35" width="200" height="125" rx="14" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd"/>
 <text x="520" y="70" text-anchor="middle" fill="#e9d5ff" style="font-size:13px" font-weight="800">Wait Queue</text>
 <text x="520" y="100" text-anchor="middle" fill="#93a6bd" style="font-size:12px">Request #11…</text>
 <text x="520" y="125" text-anchor="middle" fill="#93a6bd" style="font-size:12px">awaits free slot</text>
 </g>
-<path d="M620 95 H680" stroke="#fb7185" stroke-width="2.5"/>
+<ScArrow :x1="620" :y1="95" :x2="680" :y2="95" color="#fb7185" />
 <g class="sc-in" style="--d:.26s">
 <rect x="680" y="45" width="200" height="105" rx="14" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
 <text x="780" y="85" text-anchor="middle" fill="#fecaca" style="font-size:13px" font-weight="800">Timeout?</text>
@@ -430,7 +426,7 @@ section: Myth
 </div>
 
 <svg viewBox="0 0 920 95" class="sc-svg mt-2">
-<path d="M80 75 C180 70, 240 20, 340 25 C420 28, 480 55, 560 70 C640 82, 720 78, 840 85" fill="none" stroke="#5eead4" stroke-width="3"/>
+<ScArrow :points="[[80,75],[180,70],[240,20],[340,25],[420,28],[480,55],[560,70],[640,82],[720,78],[840,85]]" color="#5eead4" :width="3" flow />
 <circle cx="340" cy="25" r="7" fill="#f4c14a"/>
 <text x="340" y="14" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">sweet spot</text>
 <text x="120" y="92" fill="#93a6bd" style="font-size:11px">few conns</text>
@@ -464,14 +460,14 @@ section: Fleet
 <text x="140" y="115" text-anchor="middle" fill="#99f6e4" style="font-size:13px" class="sc-mono">× 50 pool max</text>
 <text x="140" y="142" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">= 50 DB conns</text>
 </g>
-<path d="M240 100 H300" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="240" :y1="100" :x2="300" :y2="100" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.16s">
 <rect x="300" y="40" width="260" height="120" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
 <text x="430" y="85" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">20 App Instances</text>
 <text x="430" y="115" text-anchor="middle" fill="#fde68a" style="font-size:13px" class="sc-mono">× 50 pool max</text>
 <text x="430" y="142" text-anchor="middle" fill="#fecaca" style="font-size:14px" font-weight="800">= 1,000 DB conns</text>
 </g>
-<path d="M560 100 H620" stroke="#fb7185" stroke-width="2.5"/>
+<ScArrow :x1="560" :y1="100" :x2="620" :y2="100" color="#fb7185" />
 <g class="sc-in" style="--d:.26s">
 <rect x="620" y="40" width="260" height="120" rx="14" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
 <text x="750" y="85" text-anchor="middle" fill="#fecaca" style="font-size:14px" font-weight="800">Autoscaling burst</text>
@@ -516,14 +512,14 @@ section: Serverless
 <rect x="180" y="130" width="70" height="40" rx="8" fill="rgba(125,211,252,0.1)" stroke="#64748b" stroke-dasharray="4 3"/>
 <text x="135" y="188" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">Thousands of functions</text>
 </g>
-<path d="M250 95 H320" stroke="#fb7185" stroke-width="2.5"/>
+<ScArrow :x1="250" :y1="95" :x2="320" :y2="95" color="#fb7185" />
 <text x="285" y="80" text-anchor="middle" fill="#fecaca" style="font-size:11px" font-weight="700">direct?</text>
 <g class="sc-in" style="--d:.16s">
 <rect x="320" y="50" width="220" height="90" rx="14" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="2"/>
 <text x="430" y="90" text-anchor="middle" fill="#fde68a" style="font-size:15px" font-weight="800">Connection Proxy</text>
 <text x="430" y="115" text-anchor="middle" fill="#93a6bd" style="font-size:12px">standalone multiplexer</text>
 </g>
-<path d="M540 95 H610" stroke="#5eead4" stroke-width="2.5"/>
+<ScArrow :x1="540" :y1="95" :x2="610" :y2="95" color="#5eead4" />
 <g class="sc-in" style="--d:.26s">
 <rect x="610" y="45" width="270" height="100" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2"/>
 <text x="745" y="85" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">Stable DB pool</text>
@@ -685,9 +681,7 @@ section: Lifetime
 # Why Retire Healthy Connections?
 
 <svg viewBox="0 0 920 175" class="sc-svg mt-1">
-<defs>
-<marker id="life-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <!-- timeline -->
 <line x1="60" y1="90" x2="860" y2="90" stroke="#2a3f5c" stroke-width="3"/>
 <g class="sc-in" style="--d:.06s">
@@ -704,7 +698,7 @@ section: Lifetime
 <text x="620" y="55" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">LB / firewall idle drop</text>
 <text x="620" y="125" text-anchor="middle" fill="#fecaca" style="font-size:11px">abrupt socket kill</text>
 </g>
-<path d="M390 90 H610" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 4"/>
+<ScArrow :x1="390" :y1="90" :x2="610" :y2="90" color="#fb7185" :width="2" dashed />
 </svg>
 
 <div class="sc-card mt-1" style="padding: 0.55rem 0.9rem; border-color: rgba(244,193,74,0.4)">
@@ -741,13 +735,13 @@ section: Stale
 <circle cx="210" cy="120" r="12" fill="rgba(251,113,133,0.5)" stroke="#fb7185"/>
 <text x="160" y="155" text-anchor="middle" fill="#fecaca" style="font-size:11px">look alive · are dead</text>
 </g>
-<path d="M280 100 H340" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+<ScArrow :x1="280" :y1="100" :x2="340" :y2="100" color="#94a3b8" :width="2" dashed />
 <g class="sc-in" style="--d:.14s">
 <rect x="340" y="55" width="220" height="90" rx="14" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
 <text x="450" y="95" text-anchor="middle" fill="#fecaca" style="font-size:14px" font-weight="800">DB restarted</text>
 <text x="450" y="120" text-anchor="middle" fill="#93a6bd" style="font-size:12px">old sockets orphaned</text>
 </g>
-<path d="M560 100 H620" stroke="#5eead4" stroke-width="2.5"/>
+<ScArrow :x1="560" :y1="100" :x2="620" :y2="100" color="#5eead4" />
 <g class="sc-in" style="--d:.24s">
 <rect x="620" y="40" width="260" height="120" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
 <text x="750" y="75" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">Health probes</text>
@@ -818,10 +812,10 @@ section: Txn
 <text x="300" y="60" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">One connection pinned</text>
 <rect x="70" y="80" width="100" height="40" rx="8" fill="rgba(52,211,153,0.25)" stroke="#34d399"/>
 <text x="120" y="105" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="700">BEGIN</text>
-<path d="M170 100 H230" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="170" :y1="100" :x2="230" :y2="100" color="#5eead4" :width="2" />
 <rect x="230" y="80" width="120" height="40" rx="8" fill="rgba(125,211,252,0.2)" stroke="#7dd3fc"/>
 <text x="290" y="105" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">DB work</text>
-<path d="M350 100 H410" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="350" :y1="100" :x2="410" :y2="100" color="#5eead4" :width="2" />
 <rect x="410" y="80" width="120" height="40" rx="8" fill="rgba(52,211,153,0.25)" stroke="#34d399"/>
 <text x="470" y="105" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="700">COMMIT</text>
 </g>
@@ -876,10 +870,10 @@ section: Reset
 <svg viewBox="0 0 920 75" class="sc-svg mt-3">
 <rect x="60" y="15" width="180" height="45" rx="10" fill="rgba(251,113,133,0.15)" stroke="#fb7185"/>
 <text x="150" y="43" text-anchor="middle" fill="#fecaca" style="font-size:13px" font-weight="700">Dirty return</text>
-<path d="M240 37 H310" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="240" :y1="37" :x2="310" :y2="37" color="#5eead4" :width="2" />
 <rect x="310" y="15" width="300" height="45" rx="10" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="460" y="43" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="700">Rollback + sanitize</text>
-<path d="M610 37 H680" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="610" :y1="37" :x2="680" :y2="37" color="#5eead4" :width="2" />
 <rect x="680" y="15" width="180" height="45" rx="10" fill="rgba(52,211,153,0.15)" stroke="#34d399"/>
 <text x="770" y="43" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="700">Clean idle</text>
 </svg>
@@ -1048,10 +1042,10 @@ section: Summary
 <svg viewBox="0 0 920 55" class="sc-svg mt-2">
 <rect x="40" y="10" width="200" height="35" rx="8" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
 <text x="140" y="32" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">App Fleet</text>
-<path d="M240 28 H300" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="240" :y1="28" :x2="300" :y2="28" color="#94a3b8" :width="2" />
 <rect x="300" y="10" width="280" height="35" rx="8" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="440" y="32" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">Pool / Proxy</text>
-<path d="M580 28 H640" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="580" :y1="28" :x2="640" :y2="28" color="#94a3b8" :width="2" />
 <rect x="640" y="10" width="240" height="35" rx="8" fill="rgba(52,211,153,0.14)" stroke="#34d399"/>
 <text x="760" y="32" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="700">Database</text>
 </svg>

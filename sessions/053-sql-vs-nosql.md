@@ -160,8 +160,7 @@ section: SQL
 <text x="36" y="108" fill="#d5e0ee" style="font-size: 11px" class="sc-mono">email</text>
 </g>
 <g class="sc-in" style="--d:.12s">
-<path d="M180 70 H230" stroke="#7dd3fc" stroke-width="2" />
-<polygon points="230,65 242,70 230,75" fill="#7dd3fc" />
+<ScArrow :x1="180" :y1="70" :x2="230" :y2="70" color="#7dd3fc" :width="2" flow />
 <rect x="250" y="20" width="150" height="120" rx="12" fill="rgba(125,211,252,0.1)" stroke="#7dd3fc" />
 <text x="325" y="44" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">orders</text>
 <text x="266" y="68" fill="#93a6bd" style="font-size: 11px" class="sc-mono">id (PK)</text>
@@ -298,15 +297,13 @@ section: Schema
 <text x="140" y="58" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">1 · Existing users table</text>
 <text x="140" y="80" text-anchor="middle" fill="#93a6bd" style="font-size: 11px" class="sc-mono">id · name · email</text>
 </g>
-<path d="M270 65 H310" stroke="#94a3b8" stroke-width="2" />
-<polygon points="310,60 322,65 310,70" fill="#94a3b8" />
+<ScArrow :x1="270" :y1="65" :x2="310" :y2="65" color="#94a3b8" :width="2" />
 <g v-click class="sc-in" style="--d:.06s">
 <rect x="330" y="28" width="260" height="74" rx="12" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" />
 <text x="460" y="58" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">2 · Add phone_number</text>
 <text x="460" y="80" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">column or field</text>
 </g>
-<path d="M600 65 H640" stroke="#94a3b8" stroke-width="2" />
-<polygon points="640,60 652,65 640,70" fill="#94a3b8" />
+<ScArrow :x1="600" :y1="65" :x2="640" :y2="65" color="#94a3b8" :width="2" />
 <g v-click class="sc-in" style="--d:.08s">
 <rect x="660" y="28" width="240" height="74" rx="12" fill="rgba(52,211,153,0.1)" stroke="#34d399" />
 <text x="780" y="58" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="800">3 · Deploy app changes</text>
@@ -356,15 +353,13 @@ section: Modeling
 <text x="140" y="70" text-anchor="middle" fill="#bae6fd" style="font-size: 16px" font-weight="800">Users</text>
 <text x="140" y="94" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">identity once</text>
 </g>
-<path d="M250 75 H300" stroke="#7dd3fc" stroke-width="2.2" />
-<polygon points="300,70 312,75 300,80" fill="#7dd3fc" />
+<ScArrow :x1="250" :y1="75" :x2="300" :y2="75" color="#7dd3fc" :width="2.2" flow />
 <g class="sc-in" style="--d:.1s">
 <rect x="320" y="30" width="200" height="90" rx="14" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.8" />
 <text x="420" y="70" text-anchor="middle" fill="#bae6fd" style="font-size: 16px" font-weight="800">Orders</text>
 <text x="420" y="94" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">references users</text>
 </g>
-<path d="M530 75 H580" stroke="#7dd3fc" stroke-width="2.2" />
-<polygon points="580,70 592,75 580,80" fill="#7dd3fc" />
+<ScArrow :x1="530" :y1="75" :x2="580" :y2="75" color="#7dd3fc" :width="2.2" flow />
 <g class="sc-in" style="--d:.15s">
 <rect x="600" y="30" width="200" height="90" rx="14" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.8" />
 <text x="700" y="70" text-anchor="middle" fill="#bae6fd" style="font-size: 16px" font-weight="800">Products</text>
@@ -505,8 +500,7 @@ section: Consistency
 <text x="100" y="88" text-anchor="middle" fill="#fb7185" style="font-size: 18px" font-weight="800">−$100</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M190 70 H230" stroke="#94a3b8" stroke-width="2" />
-<polygon points="230,65 242,70 230,75" fill="#94a3b8" />
+<ScArrow :x1="190" :y1="70" :x2="230" :y2="70" color="#94a3b8" :width="2" />
 <rect x="250" y="30" width="160" height="80" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
 <text x="330" y="62" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">Account B</text>
 <text x="330" y="88" text-anchor="middle" fill="#34d399" style="font-size: 18px" font-weight="800">+$100</text>
@@ -561,15 +555,13 @@ section: Consistency
 <text x="150" y="68" text-anchor="middle" fill="#e9d5ff" style="font-size: 14px" font-weight="800">1 · Write to replica A</text>
 <text x="150" y="94" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">accepted quickly</text>
 </g>
-<path d="M270 75 H320" stroke="#94a3b8" stroke-width="2" />
-<polygon points="320,70 332,75 320,80" fill="#94a3b8" />
+<ScArrow :x1="270" :y1="75" :x2="320" :y2="75" color="#94a3b8" :width="2" />
 <g v-click class="sc-in" style="--d:.08s">
 <rect x="340" y="30" width="240" height="90" rx="14" fill="rgba(251,146,60,0.12)" stroke="#fb923c" />
 <text x="460" y="68" text-anchor="middle" fill="#fdba74" style="font-size: 14px" font-weight="800">2 · Replica B differs</text>
 <text x="460" y="94" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">temporary divergence</text>
 </g>
-<path d="M590 75 H640" stroke="#94a3b8" stroke-width="2" />
-<polygon points="640,70 652,75 640,80" fill="#94a3b8" />
+<ScArrow :x1="590" :y1="75" :x2="640" :y2="75" color="#94a3b8" :width="2" />
 <g v-click class="sc-in" style="--d:.1s">
 <rect x="660" y="30" width="220" height="90" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
 <text x="770" y="68" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">3 · Replicas converge</text>
@@ -661,15 +653,13 @@ section: Scaling
 <text x="140" y="52" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">4 CPU / 16 GB</text>
 <text x="140" y="74" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">vertical start</text>
 </g>
-<path d="M260 57 H300" stroke="#94a3b8" stroke-width="2" />
-<polygon points="300,52 312,57 300,62" fill="#94a3b8" />
+<ScArrow :x1="260" :y1="57" :x2="300" :y2="57" color="#94a3b8" :width="2" />
 <g v-click class="sc-in" style="--d:.06s">
 <rect x="320" y="20" width="220" height="75" rx="12" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
 <text x="430" y="52" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">16 CPU / 128 GB</text>
 <text x="430" y="74" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">bigger machine</text>
 </g>
-<path d="M550 57 H590" stroke="#94a3b8" stroke-width="2" />
-<polygon points="590,52 602,57 590,62" fill="#94a3b8" />
+<ScArrow :x1="550" :y1="57" :x2="590" :y2="57" color="#94a3b8" :width="2" />
 <g v-click class="sc-in" style="--d:.08s">
 <rect x="610" y="20" width="280" height="75" rx="12" fill="rgba(125,211,252,0.18)" stroke="#38bdf8" />
 <text x="750" y="52" text-anchor="middle" fill="#e0f2fe" style="font-size: 13px" font-weight="800">64 CPU / 512 GB</text>
@@ -718,15 +708,13 @@ section: Scaling
 <rect x="30" y="55" width="150" height="70" rx="12" fill="rgba(125,211,252,0.1)" stroke="#7dd3fc" />
 <text x="105" y="95" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">Application</text>
 </g>
-<path d="M190 90 H240" stroke="#94a3b8" stroke-width="2" />
-<polygon points="240,85 252,90 240,95" fill="#94a3b8" />
+<ScArrow :x1="190" :y1="90" :x2="240" :y2="90" color="#94a3b8" :width="2" />
 <g v-click class="sc-in" style="--d:.08s">
 <rect x="260" y="55" width="160" height="70" rx="12" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd" />
 <text x="340" y="85" text-anchor="middle" fill="#e9d5ff" style="font-size: 13px" font-weight="800">Partition key</text>
 <text x="340" y="106" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">route the write</text>
 </g>
-<path d="M430 90 H480" stroke="#94a3b8" stroke-width="2" />
-<polygon points="480,85 492,90 480,95" fill="#94a3b8" />
+<ScArrow :x1="430" :y1="90" :x2="480" :y2="90" color="#94a3b8" :width="2" />
 <g v-click class="sc-in" style="--d:.1s">
 <rect x="500" y="18" width="95" height="48" rx="10" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd" />
 <text x="547" y="47" text-anchor="middle" fill="#e9d5ff" style="font-size: 12px" font-weight="700">Node 1</text>
@@ -736,10 +724,10 @@ section: Scaling
 <text x="767" y="47" text-anchor="middle" fill="#e9d5ff" style="font-size: 12px" font-weight="700">Node 3</text>
 <rect x="830" y="18" width="70" height="48" rx="10" fill="rgba(251,146,60,0.12)" stroke="#fb923c" />
 <text x="865" y="47" text-anchor="middle" fill="#fdba74" style="font-size: 12px" font-weight="700">Node 4</text>
-<path d="M547 66 V90" stroke="#94a3b8" stroke-width="1.5" />
-<path d="M657 66 V90" stroke="#94a3b8" stroke-width="1.5" />
-<path d="M767 66 V90" stroke="#94a3b8" stroke-width="1.5" />
-<path d="M865 42 H900 V90 H492" stroke="#94a3b8" stroke-width="1.5" fill="none" />
+<ScArrow :x1="547" :y1="66" :x2="547" :y2="90" color="#94a3b8" :width="1.5" />
+<ScArrow :x1="657" :y1="66" :x2="657" :y2="90" color="#94a3b8" :width="1.5" />
+<ScArrow :x1="767" :y1="66" :x2="767" :y2="90" color="#94a3b8" :width="1.5" />
+<ScArrow :points="[[865,42],[900,42],[900,90],[492,90]]" color="#94a3b8" :width="1.5" />
 </g>
 </svg>
 

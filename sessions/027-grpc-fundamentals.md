@@ -55,8 +55,7 @@ class: sc text-left
 <text x="90" y="150" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">stub</text>
 </g>
 <g class="sc-in" style="--d:.2s">
-<path d="M160 130 H240" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="240,125 252,130 240,135" fill="#5eead4" />
+<ScArrow :x1="160" :y1="130" :x2="240" :y2="130" color="#5eead4" :width="2.2" flow />
 <text x="200" y="118" text-anchor="middle" fill="#99f6e4" style="font-size: 11px">gRPC</text>
 </g>
 <g class="sc-in" style="--d:.32s">
@@ -103,9 +102,9 @@ section: Motivation
 <text x="460" y="74" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">orchestrates the checkout</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M380 90 L180 140" stroke="#5eead4" stroke-width="2" />
-<path d="M460 90 V140" stroke="#f4c14a" stroke-width="2" />
-<path d="M540 90 L740 140" stroke="#7dd3fc" stroke-width="2" />
+<ScArrow :x1="380" :y1="90" :x2="180" :y2="140" color="#5eead4" :width="2" flow />
+<ScArrow :x1="460" :y1="90" :x2="460" :y2="140" color="#f4c14a" :width="2" flow />
+<ScArrow :x1="540" :y1="90" :x2="740" :y2="140" color="#7dd3fc" :width="2" flow />
 </g>
 <g class="sc-in" style="--d:.28s">
 <rect x="40" y="150" width="280" height="100" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.6" />
@@ -201,8 +200,7 @@ section: RPC
 <text x="100" y="150" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Order Service</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M190 130 H250" stroke="#5eead4" stroke-width="2" />
-<polygon points="250,125 262,130 250,135" fill="#5eead4" />
+<ScArrow :x1="190" :y1="130" :x2="250" :y2="130" color="#5eead4" :width="2" flow />
 </g>
 <g class="sc-in" style="--d:.22s">
 <rect x="270" y="80" width="170" height="100" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8" />
@@ -210,9 +208,9 @@ section: RPC
 <text x="355" y="150" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">local-looking call</text>
 </g>
 <g class="sc-in" style="--d:.3s">
-<path d="M450 130 H520" stroke="#f4c14a" stroke-width="2" stroke-dasharray="6 4" />
+<ScArrow :x1="450" :y1="130" :x2="520" :y2="130" color="#f4c14a" :width="2" flow />
 <text x="485" y="112" text-anchor="middle" fill="#fde68a" style="font-size: 11px">network</text>
-<polygon points="520,125 532,130 520,135" fill="#f4c14a" />
+
 </g>
 <g class="sc-in" style="--d:.38s">
 <rect x="540" y="80" width="170" height="100" rx="14" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" stroke-width="1.8" />
@@ -220,8 +218,7 @@ section: RPC
 <text x="625" y="150" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Inventory</text>
 </g>
 <g class="sc-in" style="--d:.46s">
-<path d="M720 130 H770" stroke="#7dd3fc" stroke-width="2" />
-<polygon points="770,125 782,130 770,135" fill="#7dd3fc" />
+<ScArrow :x1="710" :y1="130" :x2="790" :y2="130" color="#7dd3fc" :width="2" dashed />
 <rect x="790" y="95" width="110" height="70" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.6" />
 <text x="845" y="137" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">Response</text>
 </g>
@@ -306,13 +303,13 @@ section: Contract
 <text x="460" y="64" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">single source of truth</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M460 80 V110" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="460" :y1="80" :x2="460" :y2="110" color="#5eead4" :width="2" flow />
 <rect x="300" y="110" width="320" height="44" rx="12" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.5" />
 <text x="460" y="138" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="700">protoc + gRPC plugin</text>
 </g>
 <g class="sc-in" style="--d:.28s">
-<path d="M380 154 L180 190" stroke="#a5b4fc" stroke-width="2" />
-<path d="M540 154 L740 190" stroke="#7dd3fc" stroke-width="2" />
+<ScArrow :x1="380" :y1="154" :x2="180" :y2="190" color="#a5b4fc" :width="2" flow />
+<ScArrow :x1="540" :y1="154" :x2="740" :y2="190" color="#7dd3fc" :width="2" flow />
 </g>
 <g class="sc-in" style="--d:.36s">
 <rect x="40" y="200" width="280" height="70" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.6" />
@@ -375,8 +372,7 @@ section: Contract
 <text x="230" y="78" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">shared identifiers stay stable</text>
 </g>
 <g class="sc-in" style="--d:.42s">
-<path d="M440 60 H500" stroke="#5eead4" stroke-width="2" />
-<polygon points="500,55 512,60 500,65" fill="#5eead4" />
+<ScArrow :x1="440" :y1="60" :x2="500" :y2="60" color="#5eead4" :width="2" flow />
 <rect x="520" y="20" width="360" height="80" rx="12" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.5" />
 <text x="700" y="55" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="700">v2 message · fields 1, 2 + 3</text>
 <text x="700" y="78" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">new number only for new field</text>
@@ -569,25 +565,25 @@ section: Wire
 <text x="100" y="70" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="800">Headers</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M170 65 H220" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="170" :y1="65" :x2="220" :y2="65" color="#5eead4" :width="2" />
 <rect x="230" y="30" width="130" height="70" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.5" />
 <text x="295" y="60" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Msg 1</text>
 <text x="295" y="82" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">response</text>
 </g>
 <g class="sc-in" style="--d:.24s">
-<path d="M370 65 H420" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="370" :y1="65" :x2="420" :y2="65" color="#5eead4" :width="2" />
 <rect x="430" y="30" width="130" height="70" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.5" />
 <text x="495" y="60" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Msg 2</text>
 <text x="495" y="82" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">response</text>
 </g>
 <g class="sc-in" style="--d:.32s">
-<path d="M570 65 H620" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="570" :y1="65" :x2="620" :y2="65" color="#5eead4" :width="2" />
 <rect x="630" y="30" width="130" height="70" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.5" />
 <text x="695" y="60" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Msg …</text>
 <text x="695" y="82" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">optional more</text>
 </g>
 <g class="sc-in" style="--d:.42s">
-<path d="M460 110 V150" stroke="#f4c14a" stroke-width="2" />
+<ScArrow :x1="460" :y1="110" :x2="460" :y2="150" color="#f4c14a" :width="2" flow />
 <rect x="250" y="160" width="420" height="90" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.7" />
 <text x="460" y="195" text-anchor="middle" fill="#fde68a" style="font-size: 15px" font-weight="800">HTTP/2 trailers</text>
 <text x="460" y="222" text-anchor="middle" fill="#d5e0ee" style="font-size: 13px" font-family="var(--slidev-font-mono)">grpc-status · optional error message</text>
@@ -624,8 +620,7 @@ section: Patterns
 <text x="160" y="128" text-anchor="middle" fill="#c7d2fe" style="font-size: 15px" font-weight="800">Client</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M250 105 H400" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="400,100 412,105 400,110" fill="#5eead4" />
+<ScArrow :x1="250" :y1="105" :x2="400" :y2="105" color="#5eead4" :width="2.2" flow />
 <text x="325" y="92" text-anchor="middle" fill="#99f6e4" style="font-size: 12px">GetOrderRequest</text>
 </g>
 <g class="sc-in" style="--d:.28s">
@@ -633,8 +628,7 @@ section: Patterns
 <text x="500" y="128" text-anchor="middle" fill="#99f6e4" style="font-size: 15px" font-weight="800">Server</text>
 </g>
 <g class="sc-in" style="--d:.38s">
-<path d="M400 145 H250" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="250,140 238,145 250,150" fill="#f4c14a" />
+<ScArrow :x1="400" :y1="145" :x2="250" :y2="145" color="#f4c14a" :width="2.2" dashed />
 <text x="325" y="172" text-anchor="middle" fill="#fde68a" style="font-size: 12px">Order</text>
 </g>
 <g class="sc-in" style="--d:.48s">
@@ -673,8 +667,7 @@ section: Patterns
 <text x="135" y="142" text-anchor="middle" fill="#c7d2fe" style="font-size: 15px" font-weight="800">Client</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M220 120 H380" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="380,115 392,120 380,125" fill="#5eead4" />
+<ScArrow :x1="220" :y1="120" :x2="380" :y2="120" color="#5eead4" :width="2.2" flow />
 <text x="300" y="105" text-anchor="middle" fill="#99f6e4" style="font-size: 12px">ListOrdersRequest</text>
 </g>
 <g class="sc-in" style="--d:.24s">
@@ -682,20 +675,17 @@ section: Patterns
 <text x="475" y="142" text-anchor="middle" fill="#99f6e4" style="font-size: 15px" font-weight="800">Server</text>
 </g>
 <g class="sc-in" style="--d:.34s">
-<path d="M400 155 H300" stroke="#f4c14a" stroke-width="2" />
-<polygon points="300,150 288,155 300,160" fill="#f4c14a" />
+<ScArrow :x1="400" :y1="155" :x2="300" :y2="155" color="#f4c14a" :width="2" dashed />
 <rect x="620" y="40" width="240" height="50" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.4" />
 <text x="740" y="72" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">Order</text>
 </g>
 <g class="sc-in" style="--d:.42s">
-<path d="M400 170 H300" stroke="#f4c14a" stroke-width="2" />
-<polygon points="300,165 288,170 300,175" fill="#f4c14a" />
+<ScArrow :x1="400" :y1="170" :x2="300" :y2="170" color="#f4c14a" :width="2" dashed />
 <rect x="620" y="110" width="240" height="50" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.4" />
 <text x="740" y="142" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">Order</text>
 </g>
 <g class="sc-in" style="--d:.5s">
-<path d="M400 185 H300" stroke="#f4c14a" stroke-width="2" />
-<polygon points="300,180 288,185 300,190" fill="#f4c14a" />
+<ScArrow :x1="400" :y1="185" :x2="300" :y2="185" color="#f4c14a" :width="2" dashed />
 <rect x="620" y="180" width="240" height="50" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.4" />
 <text x="740" y="212" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">Order</text>
 </g>
@@ -732,14 +722,11 @@ section: Patterns
 <text x="140" y="152" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">client stream</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M250 100 H420" stroke="#5eead4" stroke-width="2" />
-<polygon points="420,95 432,100 420,105" fill="#5eead4" />
+<ScArrow :x1="250" :y1="100" :x2="420" :y2="100" color="#5eead4" :width="2" flow />
 <text x="335" y="88" text-anchor="middle" fill="#99f6e4" style="font-size: 11px">Update</text>
-<path d="M250 130 H420" stroke="#5eead4" stroke-width="2" />
-<polygon points="420,125 432,130 420,135" fill="#5eead4" />
+<ScArrow :x1="250" :y1="130" :x2="420" :y2="130" color="#5eead4" :width="2" flow />
 <text x="335" y="148" text-anchor="middle" fill="#99f6e4" style="font-size: 11px">Update</text>
-<path d="M250 160 H420" stroke="#5eead4" stroke-width="2" />
-<polygon points="420,155 432,160 420,165" fill="#5eead4" />
+<ScArrow :x1="250" :y1="160" :x2="420" :y2="160" color="#5eead4" :width="2" flow />
 <text x="335" y="178" text-anchor="middle" fill="#99f6e4" style="font-size: 11px">Update</text>
 </g>
 <g class="sc-in" style="--d:.3s">
@@ -747,8 +734,7 @@ section: Patterns
 <text x="530" y="142" text-anchor="middle" fill="#99f6e4" style="font-size: 15px" font-weight="800">Server</text>
 </g>
 <g class="sc-in" style="--d:.42s">
-<path d="M620 135 H700" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="700,130 712,135 700,140" fill="#f4c14a" />
+<ScArrow :x1="620" :y1="135" :x2="700" :y2="135" color="#f4c14a" :width="2.2" dashed />
 <rect x="720" y="100" width="160" height="70" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="800" y="142" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">Summary</text>
 </g>
@@ -790,18 +776,15 @@ section: Patterns
 <text x="790" y="158" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">server</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M230 110 H680" stroke="#5eead4" stroke-width="2" />
-<polygon points="680,105 692,110 680,115" fill="#5eead4" />
+<ScArrow :x1="230" :y1="110" :x2="680" :y2="110" color="#5eead4" :width="2" flow />
 <text x="455" y="98" text-anchor="middle" fill="#99f6e4" style="font-size: 12px">Location update</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M680 140 H230" stroke="#f4c14a" stroke-width="2" />
-<polygon points="230,135 218,140 230,145" fill="#f4c14a" />
+<ScArrow :x1="680" :y1="140" :x2="230" :y2="140" color="#f4c14a" :width="2" dashed />
 <text x="455" y="162" text-anchor="middle" fill="#fde68a" style="font-size: 12px">Route change</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M230 175 H680" stroke="#7dd3fc" stroke-width="2" />
-<polygon points="680,170 692,175 680,180" fill="#7dd3fc" />
+<ScArrow :x1="230" :y1="175" :x2="680" :y2="175" color="#7dd3fc" :width="2" flow />
 <text x="455" y="198" text-anchor="middle" fill="#bae6fd" style="font-size: 12px">Location update</text>
 </g>
 <g class="sc-in" style="--d:.5s">
@@ -884,7 +867,7 @@ section: Deadlines
 <text x="130" y="94" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">waits ≤ 200 ms</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M230 75 H320" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="230" :y1="75" :x2="320" :y2="75" color="#5eead4" :width="2" />
 <rect x="330" y="40" width="260" height="70" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="460" y="72" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">Inventory (slow)</text>
 <text x="460" y="94" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">work may still be running</text>
@@ -893,7 +876,7 @@ section: Deadlines
 <rect x="80" y="160" width="760" height="24" rx="8" fill="rgba(42,63,92,0.8)" />
 <rect x="80" y="160" width="420" height="24" rx="8" fill="rgba(94,234,212,0.45)" />
 <text x="460" y="210" text-anchor="middle" fill="#d5e0ee" style="font-size: 13px">Timeline → deadline fires → DEADLINE_EXCEEDED</text>
-<line x1="500" y1="150" x2="500" y2="195" stroke="#fb7185" stroke-width="2" stroke-dasharray="4 3" />
+<ScArrow :x1="500" :y1="150" :x2="500" :y2="195" color="#fb7185" :width="2" dashed />
 <text x="500" y="140" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="700">200 ms</text>
 </g>
 </svg>
@@ -929,13 +912,13 @@ section: Deadlines
 <text x="140" y="82" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">budget: 500 ms</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M250 65 H320" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="250" :y1="65" :x2="320" :y2="65" color="#5eead4" :width="2" />
 <rect x="330" y="30" width="240" height="70" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="450" y="60" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">Order Service</text>
 <text x="450" y="82" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">used: 300 ms</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M580 65 H650" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="580" :y1="65" :x2="650" :y2="65" color="#5eead4" :width="2" />
 <rect x="660" y="30" width="220" height="70" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.6" />
 <text x="770" y="60" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Inventory</text>
 <text x="770" y="82" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">remaining: 200 ms</text>
@@ -1067,19 +1050,19 @@ section: Retries
 <text x="110" y="116" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Attempt 1</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M190 110 H240" stroke="#f4c14a" stroke-width="2" stroke-dasharray="4 3" />
+<ScArrow :x1="190" :y1="110" :x2="240" :y2="110" color="#f4c14a" :width="2" dashed />
 <text x="215" y="95" text-anchor="middle" fill="#fde68a" style="font-size: 11px">0.1s</text>
 <rect x="250" y="80" width="140" height="60" rx="12" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="1.5" />
 <text x="320" y="116" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Attempt 2</text>
 </g>
 <g class="sc-in" style="--d:.24s">
-<path d="M400 110 H450" stroke="#f4c14a" stroke-width="2" stroke-dasharray="4 3" />
+<ScArrow :x1="400" :y1="110" :x2="450" :y2="110" color="#f4c14a" :width="2" dashed />
 <text x="425" y="95" text-anchor="middle" fill="#fde68a" style="font-size: 11px">0.2s</text>
 <rect x="460" y="80" width="140" height="60" rx="12" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="1.5" />
 <text x="530" y="116" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Attempt 3</text>
 </g>
 <g class="sc-in" style="--d:.32s">
-<path d="M610 110 H660" stroke="#f4c14a" stroke-width="2" stroke-dasharray="4 3" />
+<ScArrow :x1="610" :y1="110" :x2="660" :y2="110" color="#f4c14a" :width="2" dashed />
 <text x="635" y="95" text-anchor="middle" fill="#fde68a" style="font-size: 11px">0.4s</text>
 <rect x="670" y="80" width="140" height="60" rx="12" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="1.5" />
 <text x="740" y="116" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Attempt 4</text>
@@ -1124,17 +1107,17 @@ section: Metadata
 <text x="130" y="162" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="800">Client interceptor</text>
 </g>
 <g class="sc-in" style="--d:.26s">
-<path d="M230 155 H300" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="230" :y1="155" :x2="300" :y2="155" color="#5eead4" :width="2" />
 <rect x="310" y="120" width="120" height="70" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.5" />
 <text x="370" y="162" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Call</text>
 </g>
 <g class="sc-in" style="--d:.34s">
-<path d="M440 155 H510" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="440" :y1="155" :x2="510" :y2="155" color="#5eead4" :width="2" />
 <rect x="520" y="120" width="180" height="70" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.5" />
 <text x="610" y="162" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Server interceptor</text>
 </g>
 <g class="sc-in" style="--d:.42s">
-<path d="M710 155 H760" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="710" :y1="155" :x2="760" :y2="155" color="#5eead4" :width="2" />
 <rect x="770" y="120" width="110" height="70" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.5" />
 <text x="825" y="162" text-anchor="middle" fill="#6ee7b7" style="font-size: 13px" font-weight="800">Method</text>
 </g>
@@ -1173,13 +1156,13 @@ section: Load balancing
 <text x="110" y="152" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800">Client</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M190 145 H260" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="190" :y1="145" :x2="260" :y2="145" color="#5eead4" :width="2" />
 <rect x="270" y="110" width="140" height="70" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="340" y="142" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">L4 balancer</text>
 <text x="340" y="164" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">per connection</text>
 </g>
 <g class="sc-in" style="--d:.26s">
-<path d="M410 145 H480" stroke="#fb7185" stroke-width="2.4" />
+<ScArrow :x1="410" :y1="145" :x2="480" :y2="145" color="#fb7185" :width="2.4" />
 <rect x="490" y="20" width="150" height="55" rx="10" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.6" />
 <text x="565" y="52" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="800">Inv-1 BUSY</text>
 </g>
@@ -1271,13 +1254,13 @@ section: Browsers
 <text x="130" y="150" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">limited HTTP/2 / trailers</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M230 130 H310" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="230" :y1="130" :x2="310" :y2="130" color="#5eead4" :width="2" />
 <rect x="320" y="90" width="220" height="80" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="430" y="128" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">gRPC-Web proxy</text>
 <text x="430" y="150" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">adaptation layer</text>
 </g>
 <g class="sc-in" style="--d:.28s">
-<path d="M550 130 H630" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="550" :y1="130" :x2="630" :y2="130" color="#5eead4" :width="2" />
 <rect x="640" y="90" width="240" height="80" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.6" />
 <text x="760" y="128" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">gRPC service</text>
 <text x="760" y="150" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">full protocol</text>
@@ -1319,15 +1302,15 @@ section: Hybrid
 <text x="120" y="158" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">REST + JSON</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M220 140 H290" stroke="#f4c14a" stroke-width="2" />
+<ScArrow :x1="220" :y1="140" :x2="290" :y2="140" color="#f4c14a" :width="2" />
 <rect x="300" y="85" width="240" height="110" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="420" y="125" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">Gateway</text>
 <text x="420" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">transcoding</text>
 <text x="420" y="170" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">gRPC-Gateway / Envoy</text>
 </g>
 <g class="sc-in" style="--d:.28s">
-<path d="M550 120 H620" stroke="#5eead4" stroke-width="2" />
-<path d="M550 160 H620" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="550" :y1="120" :x2="620" :y2="120" color="#5eead4" :width="2" />
+<ScArrow :x1="550" :y1="160" :x2="620" :y2="160" color="#5eead4" :width="2" />
 <rect x="630" y="50" width="250" height="70" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.5" />
 <text x="755" y="92" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Order Service (gRPC)</text>
 <rect x="630" y="150" width="250" height="70" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.5" />

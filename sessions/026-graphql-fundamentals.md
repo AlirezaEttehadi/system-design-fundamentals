@@ -54,8 +54,7 @@ class: sc text-left
 <text x="100" y="105" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">exact shape</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M170 85 H235" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="235,80 247,85 235,90" fill="#5eead4" />
+<ScArrow :x1="170" :y1="85" :x2="235" :y2="85" color="#5eead4" :width="2.2" flow />
 <text x="205" y="72" text-anchor="middle" fill="#99f6e4" style="font-size: 11px">query</text>
 </g>
 <g class="sc-in" style="--d:.28s">
@@ -64,7 +63,7 @@ class: sc text-left
 <text x="320" y="105" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">/graphql</text>
 </g>
 <g class="sc-in" style="--d:.4s">
-<path d="M320 140 V170" stroke="#7dd3fc" stroke-width="2" />
+<ScArrow :x1="320" :y1="140" :x2="320" :y2="170" color="#7dd3fc" :width="2" flow />
 <rect x="80" y="180" width="260" height="70" rx="14" fill="rgba(125,211,252,0.1)" stroke="#7dd3fc" stroke-width="1.6" />
 <text x="210" y="212" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="700">Server runtime · schema contract</text>
 <text x="210" y="235" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">response mirrors the query</text>
@@ -104,13 +103,13 @@ section: Motivation
 <text x="120" y="70" text-anchor="middle" fill="#eaf0f8" style="font-size: 12px" font-family="var(--slidev-font-mono)">GET /users/123</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M230 55 H270" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="230" :y1="55" :x2="270" :y2="55" color="#fb7185" :width="2" />
 <rect x="280" y="20" width="220" height="70" rx="12" fill="rgba(251,113,133,0.1)" stroke="#fb7185" stroke-width="1.6" />
 <text x="390" y="48" text-anchor="middle" fill="#fda4af" style="font-size: 13px" font-weight="800">2 · Posts</text>
 <text x="390" y="70" text-anchor="middle" fill="#eaf0f8" style="font-size: 12px" font-family="var(--slidev-font-mono)">GET /users/123/posts</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M510 55 H550" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="510" :y1="55" :x2="550" :y2="55" color="#fb7185" :width="2" />
 <rect x="560" y="20" width="340" height="70" rx="12" fill="rgba(251,113,133,0.1)" stroke="#fb7185" stroke-width="1.6" />
 <text x="730" y="48" text-anchor="middle" fill="#fda4af" style="font-size: 13px" font-weight="800">3..N · Comments waterfall</text>
 <text x="730" y="70" text-anchor="middle" fill="#eaf0f8" style="font-size: 12px" font-family="var(--slidev-font-mono)">GET /posts/:id/comments</text>
@@ -443,8 +442,7 @@ subscription {
 <text x="140" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">events</text>
 </g>
 <g class="sc-in" style="--d:.24s">
-<path d="M250 80 H420" stroke="#fcd34d" stroke-width="2.4" stroke-dasharray="6 4" />
-<polygon points="420,75 432,80 420,85" fill="#fcd34d" />
+<ScArrow :x1="250" :y1="80" :x2="420" :y2="80" color="#fcd34d" :width="2.4" dashed />
 <text x="335" y="65" text-anchor="middle" fill="#fde68a" style="font-size: 12px">WebSocket / SSE</text>
 </g>
 <g class="sc-in" style="--d:.32s">
@@ -491,16 +489,14 @@ section: Execution
 <text x="155" y="170" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Abstract Syntax Tree</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M290 130 H340" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="340,125 352,130 340,135" fill="#5eead4" />
+<ScArrow :x1="290" :y1="130" :x2="340" :y2="130" color="#5eead4" :width="2.2" flow />
 <rect x="360" y="60" width="250" height="140" rx="16" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" stroke-width="1.8" />
 <text x="485" y="110" text-anchor="middle" fill="#fde68a" style="font-size: 18px" font-weight="800">2 · Validate</text>
 <text x="485" y="145" text-anchor="middle" fill="#eaf0f8" style="font-size: 13px">AST ↔ Schema</text>
 <text x="485" y="170" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">early rejection</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M620 130 H670" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="670,125 682,130 670,135" fill="#5eead4" />
+<ScArrow :x1="620" :y1="130" :x2="670" :y2="130" color="#5eead4" :width="2.2" flow />
 <rect x="690" y="60" width="200" height="140" rx="16" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.8" />
 <text x="790" y="110" text-anchor="middle" fill="#a7f3d0" style="font-size: 18px" font-weight="800">3 · Execute</text>
 <text x="790" y="145" text-anchor="middle" fill="#eaf0f8" style="font-size: 13px">Walk AST</text>
@@ -543,15 +539,16 @@ section: Resolvers
 <svg viewBox="0 0 360 150" class="sc-svg mt-2">
 <rect x="120" y="8" width="120" height="36" rx="8" fill="rgba(34,211,238,0.15)" stroke="#22d3ee" />
 <text x="180" y="32" text-anchor="middle" fill="#67e8f9" style="font-size: 12px" font-weight="700">user</text>
-<path d="M180 44 V58" stroke="#5eead4" stroke-width="1.6" />
-<path d="M100 58 H260" stroke="#5eead4" stroke-width="1.6" />
-<path d="M100 58 V70" stroke="#5eead4" stroke-width="1.6" />
-<path d="M260 58 V70" stroke="#5eead4" stroke-width="1.6" />
+<ScArrow :x1="180" :y1="44" :x2="180" :y2="58" color="#5eead4" :width="1.6" flow />
+<ScArrow :x1="100" :y1="58" :x2="260" :y2="58" color="#5eead4" :width="1.6" />
+<ScArrow :x1="180" :y1="44" :x2="100" :y2="70" color="#5eead4" :width="1.6" flow />
+<ScArrow :x1="180" :y1="44" :x2="260" :y2="70" color="#5eead4" :width="1.6" flow />
+
 <rect x="40" y="70" width="120" height="32" rx="8" fill="rgba(165,180,252,0.15)" stroke="#a5b4fc" />
 <text x="100" y="91" text-anchor="middle" fill="#c7d2fe" style="font-size: 11px">name</text>
 <rect x="200" y="70" width="120" height="32" rx="8" fill="rgba(165,180,252,0.15)" stroke="#a5b4fc" />
 <text x="260" y="91" text-anchor="middle" fill="#c7d2fe" style="font-size: 11px">posts</text>
-<path d="M260 102 V114" stroke="#5eead4" stroke-width="1.6" />
+<ScArrow :x1="260" :y1="102" :x2="260" :y2="114" color="#5eead4" :width="1.6" flow />
 <rect x="200" y="114" width="120" height="28" rx="8" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="260" y="133" text-anchor="middle" fill="#bae6fd" style="font-size: 11px">title</text>
 </svg>
@@ -727,17 +724,17 @@ section: Nullability
 <text x="140" y="62" text-anchor="middle" fill="#fda4af" style="font-size: 13px" font-weight="800">commentCount: Int!</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M250 57 H310" stroke="#fb7185" stroke-width="2.2" />
+<ScArrow :x1="250" :y1="57" :x2="310" :y2="57" color="#fb7185" :width="2.2" />
 <rect x="320" y="30" width="160" height="55" rx="12" fill="rgba(251,113,133,0.12)" stroke="#fb7185" stroke-width="1.6" />
 <text x="400" y="62" text-anchor="middle" fill="#fda4af" style="font-size: 14px" font-weight="800">Post! → null</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M490 57 H550" stroke="#fb7185" stroke-width="2.2" />
+<ScArrow :x1="490" :y1="57" :x2="550" :y2="57" color="#fb7185" :width="2.2" />
 <rect x="560" y="30" width="180" height="55" rx="12" fill="rgba(251,113,133,0.12)" stroke="#fb7185" stroke-width="1.6" />
 <text x="650" y="62" text-anchor="middle" fill="#fda4af" style="font-size: 14px" font-weight="800">[Post!]! → null</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M750 57 H790" stroke="#fb7185" stroke-width="2.2" />
+<ScArrow :x1="750" :y1="57" :x2="790" :y2="57" color="#fb7185" :width="2.2" />
 <rect x="800" y="30" width="90" height="55" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="845" y="62" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="800">stop?</text>
 </g>
@@ -782,8 +779,7 @@ section: Client Cache
 <text x="170" y="190" text-anchor="middle" fill="#fda4af" style="font-size: 12px">Fails · shared /graphql</text>
 </g>
 <g class="sc-in" style="--d:.2s">
-<path d="M330 140 H400" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="400,135 412,140 400,145" fill="#5eead4" />
+<ScArrow :x1="330" :y1="140" :x2="400" :y2="140" color="#5eead4" :width="2.2" flow />
 </g>
 <g class="sc-in" style="--d:.28s">
 <rect x="430" y="40" width="460" height="200" rx="16" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-width="1.7" />
@@ -825,13 +821,13 @@ section: Persisted Queries
 <text x="140" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">server stores document</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M260 85 H310" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="260" :y1="85" :x2="310" :y2="85" color="#5eead4" :width="2" />
 <rect x="320" y="40" width="260" height="90" rx="14" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="1.6" />
 <text x="450" y="75" text-anchor="middle" fill="#67e8f9" style="font-size: 14px" font-weight="800">2 · Client sends hash</text>
 <text x="450" y="100" text-anchor="middle" fill="#eaf0f8" style="font-size: 12px" font-family="var(--slidev-font-mono)">hash: "a1b2c3d4"</text>
 </g>
 <g class="sc-in" style="--d:.24s">
-<path d="M590 85 H640" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="590" :y1="85" :x2="640" :y2="85" color="#5eead4" :width="2" />
 <rect x="650" y="40" width="240" height="90" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.6" />
 <text x="770" y="75" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">3 · CDN hit</text>
 <text x="770" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">edge cache</text>
@@ -878,19 +874,19 @@ section: Security Risk
 <text x="130" y="162" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">records</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M230 145 H270" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="230" :y1="145" :x2="270" :y2="145" color="#fb7185" :width="2" />
 <rect x="280" y="110" width="180" height="70" rx="12" fill="rgba(251,113,133,0.12)" stroke="#fb7185" stroke-width="1.5" />
 <text x="370" y="140" text-anchor="middle" fill="#fda4af" style="font-size: 16px" font-weight="800">100</text>
 <text x="370" y="162" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">records</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M470 145 H510" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="470" :y1="145" :x2="510" :y2="145" color="#fb7185" :width="2" />
 <rect x="520" y="110" width="180" height="70" rx="12" fill="rgba(251,113,133,0.14)" stroke="#fb7185" stroke-width="1.5" />
 <text x="610" y="140" text-anchor="middle" fill="#fda4af" style="font-size: 16px" font-weight="800">1,000</text>
 <text x="610" y="162" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">records</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M710 145 H750" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="710" :y1="145" :x2="750" :y2="145" color="#fb7185" :width="2" />
 <rect x="760" y="110" width="120" height="70" rx="12" fill="rgba(251,113,133,0.18)" stroke="#fb7185" stroke-width="1.6" />
 <text x="820" y="140" text-anchor="middle" fill="#fda4af" style="font-size: 15px" font-weight="800">10k</text>
 <text x="820" y="162" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">DB</text>
@@ -1033,16 +1029,15 @@ section: Gateway
 <text x="115" y="155" text-anchor="middle" fill="#c7d2fe" style="font-size: 15px" font-weight="800">Clients</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M200 150 H260" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="260,145 272,150 260,155" fill="#5eead4" />
+<ScArrow :x1="200" :y1="150" :x2="260" :y2="150" color="#5eead4" :width="2.2" flow />
 <rect x="280" y="95" width="220" height="110" rx="16" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8" />
 <text x="390" y="140" text-anchor="middle" fill="#99f6e4" style="font-size: 15px" font-weight="800">GraphQL Gateway</text>
 <text x="390" y="168" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">unified BFF front door</text>
 </g>
 <g class="sc-in" style="--d:.28s">
-<path d="M500 120 H560" stroke="#7dd3fc" stroke-width="2" />
-<path d="M500 150 H560" stroke="#7dd3fc" stroke-width="2" />
-<path d="M500 180 H560" stroke="#7dd3fc" stroke-width="2" />
+<ScArrow :x1="500" :y1="120" :x2="560" :y2="120" color="#7dd3fc" :width="2" />
+<ScArrow :x1="500" :y1="150" :x2="560" :y2="150" color="#7dd3fc" :width="2" />
+<ScArrow :x1="500" :y1="180" :x2="560" :y2="180" color="#7dd3fc" :width="2" />
 <rect x="570" y="30" width="310" height="60" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.5" />
 <text x="725" y="65" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="700">User · gRPC / REST</text>
 <rect x="570" y="110" width="310" height="60" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.5" />
@@ -1082,9 +1077,9 @@ section: Federation
 <text x="460" y="48" text-anchor="middle" fill="#99f6e4" style="font-size: 15px" font-weight="800">Router / Supergraph</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M340 70 V95" stroke="#5eead4" stroke-width="1.8" />
-<path d="M460 70 V95" stroke="#5eead4" stroke-width="1.8" />
-<path d="M580 70 V95" stroke="#5eead4" stroke-width="1.8" />
+<ScArrow :x1="340" :y1="70" :x2="340" :y2="95" color="#5eead4" :width="1.8" flow />
+<ScArrow :x1="460" :y1="70" :x2="460" :y2="95" color="#5eead4" :width="1.8" flow />
+<ScArrow :x1="580" :y1="70" :x2="580" :y2="95" color="#5eead4" :width="1.8" flow />
 <rect x="40" y="100" width="260" height="150" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.6" />
 <text x="170" y="145" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800">User Team</text>
 <text x="170" y="175" text-anchor="middle" fill="#eaf0f8" style="font-size: 13px" font-family="var(--slidev-font-mono)">owns User</text>

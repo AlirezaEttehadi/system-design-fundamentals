@@ -53,9 +53,7 @@ class: sc text-left
 </div>
 <div style="flex: 1">
 <svg viewBox="0 0 460 280" class="sc-svg">
-<defs>
-<marker id="cov-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.06s">
 <rect x="16" y="40" width="130" height="200" rx="14" fill="rgba(251,113,133,0.1)" stroke="#fb7185" stroke-width="1.8"/>
 <text x="81" y="72" text-anchor="middle" fill="#fecaca" style="font-size:13px" font-weight="800">Base Tables</text>
@@ -66,13 +64,13 @@ class: sc text-left
 <rect x="36" y="180" width="90" height="14" rx="3" fill="rgba(251,113,133,0.14)"/>
 <text x="81" y="220" text-anchor="middle" fill="#93a6bd" style="font-size:11px">millions of rows</text>
 </g>
-<path d="M146 140 H200" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
+<ScArrow :x1="146" :y1="140" :x2="200" :y2="140" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.18s">
 <ellipse cx="250" cy="140" rx="46" ry="52" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2"/>
 <text x="250" y="136" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">Precompute</text>
 <text x="250" y="156" text-anchor="middle" fill="#93a6bd" style="font-size:11px">once</text>
 </g>
-<path d="M296 140 H348" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
+<ScArrow :x1="296" :y1="140" :x2="348" :y2="140" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.3s">
 <rect x="352" y="70" width="92" height="140" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2"/>
 <text x="398" y="105" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="800">Stored</text>
@@ -115,7 +113,7 @@ section: Problem
 <text x="120" y="80" text-anchor="middle" fill="#93a6bd" style="font-size:12px">thousands of opens</text>
 <text x="120" y="100" text-anchor="middle" fill="#93a6bd" style="font-size:12px">same stats each time</text>
 </g>
-<path d="M220 72 H280" stroke="#fb7185" stroke-width="2.5"/>
+<ScArrow :x1="220" :y1="72" :x2="280" :y2="72" color="#fb7185" />
 <text x="250" y="58" text-anchor="middle" fill="#fecaca" style="font-size:11px" font-weight="700">every request</text>
 <g class="sc-in" style="--d:.16s">
 <rect x="280" y="15" width="320" height="115" rx="14" fill="rgba(251,113,133,0.1)" stroke="#fb7185"/>
@@ -123,7 +121,7 @@ section: Problem
 <text x="440" y="72" text-anchor="middle" fill="#93a6bd" style="font-size:12px">orders · products · regions</text>
 <text x="440" y="96" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="700">4M+ rows regrouped again</text>
 </g>
-<path d="M600 72 H660" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="600" :y1="72" :x2="660" :y2="72" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.26s">
 <rect x="660" y="30" width="240" height="85" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
 <text x="780" y="65" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Data barely changed</text>
@@ -167,7 +165,7 @@ section: Definition
 <rect x="45" y="122" width="230" height="18" rx="3" fill="rgba(251,113,133,0.18)"/>
 <text x="160" y="160" text-anchor="middle" fill="#93a6bd" style="font-size:12px">millions of order rows</text>
 </g>
-<path d="M300 95 H380" stroke="#5eead4" stroke-width="2.5"/>
+<ScArrow :x1="300" :y1="95" :x2="380" :y2="95" color="#5eead4" />
 <text x="340" y="80" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">condense</text>
 <g class="sc-in" style="--d:.2s">
 <rect x="390" y="35" width="510" height="125" rx="16" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2"/>
@@ -210,10 +208,10 @@ section: Comparison
 <svg viewBox="0 0 400 110" class="sc-svg mt-2">
 <rect x="10" y="10" width="90" height="40" rx="8" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="55" y="35" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">Query</text>
-<path d="M100 30 H140" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="100" :y1="30" :x2="140" :y2="30" color="#94a3b8" :width="2" />
 <rect x="140" y="10" width="120" height="40" rx="8" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
 <text x="200" y="35" text-anchor="middle" fill="#fde68a" style="font-size:11px" font-weight="700">Saved definition</text>
-<path d="M260 30 H300" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="260" :y1="30" :x2="300" :y2="30" color="#94a3b8" :width="2" />
 <rect x="300" y="10" width="90" height="40" rx="8" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
 <text x="345" y="35" text-anchor="middle" fill="#fecaca" style="font-size:11px" font-weight="700">Base tables</text>
 <text x="200" y="85" text-anchor="middle" fill="#93a6bd" style="font-size:12px">Re-runs against base tables every time</text>
@@ -225,7 +223,7 @@ section: Comparison
 <svg viewBox="0 0 400 110" class="sc-svg mt-2">
 <rect x="40" y="10" width="90" height="40" rx="8" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="85" y="35" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">Query</text>
-<path d="M130 30 H180" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="130" :y1="30" :x2="180" :y2="30" color="#94a3b8" :width="2" />
 <rect x="180" y="10" width="160" height="40" rx="8" fill="rgba(52,211,153,0.14)" stroke="#34d399"/>
 <text x="260" y="35" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="700">Stored result set</text>
 <text x="200" y="85" text-anchor="middle" fill="#93a6bd" style="font-size:12px">Reads precomputed rows directly</text>
@@ -309,13 +307,13 @@ section: Creation
 <text x="130" y="65" text-anchor="middle" fill="#fecaca" style="font-size:14px" font-weight="800">1. Run full query</text>
 <text x="130" y="88" text-anchor="middle" fill="#93a6bd" style="font-size:12px">can scan 500M rows</text>
 </g>
-<path d="M240 70 H300" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="240" :y1="70" :x2="300" :y2="70" color="#5eead4" :width="2" />
 <g class="sc-in" style="--d:.16s">
 <rect x="300" y="30" width="240" height="80" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
 <text x="420" y="65" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">2. Store dataset</text>
 <text x="420" y="88" text-anchor="middle" fill="#93a6bd" style="font-size:12px">+ dependency metadata</text>
 </g>
-<path d="M540 70 H600" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="540" :y1="70" :x2="600" :y2="70" color="#5eead4" :width="2" />
 <g class="sc-in" style="--d:.26s">
 <rect x="600" y="30" width="300" height="80" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
 <text x="750" y="65" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">3. Index stored rows</text>
@@ -353,19 +351,19 @@ section: Freshness
 <text x="120" y="42" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">1. View refreshed</text>
 <text x="120" y="65" text-anchor="middle" fill="#99f6e4" style="font-size:13px" class="sc-mono">revenue = $1,000,000</text>
 </g>
-<path d="M220 50 H250" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="220" :y1="50" :x2="250" :y2="50" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.12s">
 <rect x="250" y="15" width="200" height="70" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
 <text x="350" y="42" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">2. New order</text>
 <text x="350" y="65" text-anchor="middle" fill="#fde68a" style="font-size:13px" class="sc-mono">+$100 in base table</text>
 </g>
-<path d="M450 50 H480" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="450" :y1="50" :x2="480" :y2="50" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.2s">
 <rect x="480" y="15" width="200" height="70" rx="12" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
 <text x="580" y="42" text-anchor="middle" fill="#fecaca" style="font-size:13px" font-weight="800">3. Dashboard reads</text>
 <text x="580" y="65" text-anchor="middle" fill="#fecaca" style="font-size:13px" class="sc-mono">still $1,000,000</text>
 </g>
-<path d="M680 50 H710" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="680" :y1="50" :x2="710" :y2="50" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.28s">
 <rect x="710" y="15" width="190" height="70" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
 <text x="805" y="42" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">4. Later refresh</text>
@@ -581,13 +579,13 @@ section: Incremental
 <text x="120" y="70" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">10 new orders</text>
 <text x="120" y="95" text-anchor="middle" fill="#93a6bd" style="font-size:12px">delta stream</text>
 </g>
-<path d="M220 80 H280" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="220" :y1="80" :x2="280" :y2="80" color="#5eead4" :width="2" />
 <g class="sc-in" style="--d:.16s">
 <rect x="280" y="35" width="240" height="90" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
 <text x="400" y="70" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Delta calculator</text>
 <text x="400" y="95" text-anchor="middle" fill="#93a6bd" style="font-size:12px">map rows → aggregates</text>
 </g>
-<path d="M520 80 H580" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="520" :y1="80" :x2="580" :y2="80" color="#5eead4" :width="2" />
 <g class="sc-in" style="--d:.26s">
 <rect x="580" y="25" width="320" height="110" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
 <text x="740" y="60" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">India revenue += $50</text>
@@ -661,19 +659,19 @@ section: CDC
 <text x="90" y="60" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="800">Base DB</text>
 <text x="90" y="80" text-anchor="middle" fill="#93a6bd" style="font-size:11px">I / U / D</text>
 </g>
-<path d="M170 65 H210" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="170" :y1="65" :x2="210" :y2="65" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.12s">
 <rect x="210" y="30" width="170" height="70" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="295" y="60" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">CDC stream</text>
 <text x="295" y="80" text-anchor="middle" fill="#93a6bd" style="font-size:11px">from DB log</text>
 </g>
-<path d="M380 65 H420" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="380" :y1="65" :x2="420" :y2="65" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.2s">
 <rect x="420" y="30" width="200" height="70" rx="12" fill="rgba(168,85,247,0.14)" stroke="#c4b5fd"/>
 <text x="520" y="60" text-anchor="middle" fill="#e9d5ff" style="font-size:12px" font-weight="800">Aggregation</text>
 <text x="520" y="80" text-anchor="middle" fill="#93a6bd" style="font-size:11px">apply deltas</text>
 </g>
-<path d="M620 65 H660" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="620" :y1="65" :x2="660" :y2="65" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.28s">
 <rect x="660" y="30" width="240" height="70" rx="12" fill="rgba(52,211,153,0.14)" stroke="#34d399"/>
 <text x="780" y="60" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="800">Precomputed totals</text>
@@ -721,15 +719,15 @@ section: Services
 <rect x="20" y="130" width="160" height="48" rx="10" fill="rgba(168,85,247,0.14)" stroke="#c4b5fd"/>
 <text x="100" y="160" text-anchor="middle" fill="#e9d5ff" style="font-size:13px" font-weight="800">Inventory</text>
 </g>
-<path d="M180 34 H260" stroke="#5eead4" stroke-width="2"/>
-<path d="M180 94 H260" stroke="#5eead4" stroke-width="2"/>
-<path d="M180 154 H260" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="180" :y1="34" :x2="260" :y2="34" color="#5eead4" :width="2" />
+<ScArrow :x1="180" :y1="94" :x2="260" :y2="94" color="#5eead4" :width="2" />
+<ScArrow :x1="180" :y1="154" :x2="260" :y2="154" color="#5eead4" :width="2" />
 <g class="sc-in" style="--d:.22s">
 <rect x="260" y="55" width="240" height="85" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
 <text x="380" y="90" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">Background pipeline</text>
 <text x="380" y="115" text-anchor="middle" fill="#93a6bd" style="font-size:12px">merge domain events</text>
 </g>
-<path d="M500 97 H560" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="500" :y1="97" :x2="560" :y2="97" color="#5eead4" :width="2" />
 <g class="sc-in" style="--d:.3s">
 <rect x="560" y="45" width="340" height="105" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2"/>
 <text x="730" y="85" text-anchor="middle" fill="#a7f3d0" style="font-size:15px" font-weight="800">Product Summary Store</text>
@@ -774,7 +772,7 @@ section: CQRS
 <text x="690" y="115" text-anchor="middle" fill="#99f6e4" style="font-size:13px">Shaped for client UIs</text>
 <text x="690" y="145" text-anchor="middle" fill="#93a6bd" style="font-size:12px">Eventual consistency</text>
 </g>
-<path d="M420 95 H500" stroke="#5eead4" stroke-width="2.5" stroke-dasharray="6 4"/>
+<ScArrow :x1="420" :y1="95" :x2="500" :y2="95" color="#5eead4" dashed />
 </svg>
 <!--
 <div dir="rtl" lang="fa">
@@ -814,12 +812,12 @@ section: Rebuild
 <rect x="80" y="15" width="200" height="50" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
 <text x="180" y="45" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">Base tables</text>
 </g>
-<path d="M280 40 H360" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="280" :y1="40" :x2="360" :y2="40" color="#5eead4" :width="2" />
 <g class="sc-in" style="--d:.32s">
 <rect x="360" y="15" width="200" height="50" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
 <text x="460" y="45" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Drop &amp; rebuild</text>
 </g>
-<path d="M560 40 H640" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="560" :y1="40" :x2="640" :y2="40" color="#5eead4" :width="2" />
 <g class="sc-in" style="--d:.4s">
 <rect x="640" y="15" width="200" height="50" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
 <text x="740" y="45" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">Fresh view</text>
@@ -1013,10 +1011,10 @@ section: Summary
 <svg viewBox="0 0 920 55" class="sc-svg mt-2">
 <rect x="40" y="10" width="220" height="35" rx="8" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
 <text x="150" y="32" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">Base tables</text>
-<path d="M260 28 H320" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="260" :y1="28" :x2="320" :y2="28" color="#94a3b8" :width="2" />
 <rect x="320" y="10" width="260" height="35" rx="8" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="450" y="32" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">Materialized store</text>
-<path d="M580 28 H640" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="580" :y1="28" :x2="640" :y2="28" color="#94a3b8" :width="2" />
 <rect x="640" y="10" width="240" height="35" rx="8" fill="rgba(52,211,153,0.14)" stroke="#34d399"/>
 <text x="760" y="32" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="700">Fast consumer reads</text>
 </svg>

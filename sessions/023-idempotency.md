@@ -50,8 +50,7 @@ class: sc text-left
 <text x="78" y="180" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">retries?</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M148 145 H210" stroke="#5eead4" stroke-width="2.4" />
-<polygon points="210,140 222,145 210,150" fill="#5eead4" />
+<ScArrow :x1="148" :y1="145" :x2="210" :y2="145" color="#5eead4" :width="2.4" flow />
 <text x="180" y="132" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">request</text>
 </g>
 <g class="sc-in" style="--d:.28s">
@@ -60,8 +59,7 @@ class: sc text-left
 <text x="285" y="180" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">server</text>
 </g>
 <g class="sc-in" style="--d:.38s">
-<path d="M350 145 H400" stroke="#34d399" stroke-width="2.4" />
-<polygon points="400,140 412,145 400,150" fill="#34d399" />
+<ScArrow :x1="350" :y1="145" :x2="400" :y2="145" color="#34d399" :width="2.4" flow />
 </g>
 <g class="sc-in" style="--d:.48s">
 <rect x="340" y="220" width="120" height="72" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.8" />
@@ -69,9 +67,9 @@ class: sc text-left
 <text x="400" y="274" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">side effect done</text>
 </g>
 <g class="sc-in" style="--d:.6s">
-<path d="M230 175 H148" stroke="#fb7185" stroke-width="2.4" stroke-dasharray="7 5" />
-<line x1="175" y1="160" x2="205" y2="190" stroke="#fb7185" stroke-width="2.6" />
-<line x1="205" y1="160" x2="175" y2="190" stroke="#fb7185" stroke-width="2.6" />
+<ScArrow :x1="230" :y1="175" :x2="148" :y2="175" color="#fb7185" :width="2.4" dashed />
+<ScArrow :x1="175" :y1="160" :x2="205" :y2="190" color="#fb7185" :width="2.6" />
+<ScArrow :x1="205" :y1="160" :x2="175" :y2="190" color="#fb7185" :width="2.6" />
 <text x="190" y="210" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="700">response lost</text>
 </g>
 </svg>
@@ -113,28 +111,25 @@ section: Problem
 </g>
 
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M200 60 H350" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="350,55 362,60 350,65" fill="#5eead4" />
+<ScArrow :x1="200" :y1="60" :x2="350" :y2="60" color="#5eead4" :width="2.2" flow />
 <text x="275" y="48" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700">1 · Charge $1,000</text>
 </g>
 
 <g v-click class="sc-in" style="--d:.08s">
 <rect x="700" y="40" width="180" height="70" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.8" />
 <text x="790" y="72" text-anchor="middle" fill="#a7f3d0" style="font-size: 15px" font-weight="800">Charge succeeds</text>
-<path d="M570 60 H690" stroke="#34d399" stroke-width="2.2" />
-<polygon points="690,55 702,60 690,65" fill="#34d399" />
+<ScArrow :x1="570" :y1="60" :x2="690" :y2="60" color="#34d399" :width="2.2" flow />
 </g>
 
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M350 95 H210" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="7 5" />
-<line x1="255" y1="82" x2="285" y2="108" stroke="#fb7185" stroke-width="2.4" />
-<line x1="285" y1="82" x2="255" y2="108" stroke="#fb7185" stroke-width="2.4" />
+<ScArrow :x1="350" :y1="95" :x2="210" :y2="95" color="#fb7185" :width="2.2" dashed />
+<ScArrow :x1="255" :y1="82" :x2="285" :y2="108" color="#fb7185" :width="2.4" />
+<ScArrow :x1="285" :y1="82" :x2="255" :y2="108" color="#fb7185" :width="2.4" />
 <text x="280" y="128" text-anchor="middle" fill="#fda4af" style="font-size: 13px" font-weight="700">2 · Response lost</text>
 </g>
 
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M200 175 H350" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="350,170 362,175 350,180" fill="#f4c14a" />
+<ScArrow :x1="200" :y1="175" :x2="350" :y2="175" color="#f4c14a" :width="2.2" flow />
 <text x="275" y="164" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">3 · Client retries</text>
 </g>
 
@@ -227,10 +222,10 @@ section: Natural
 <text x="75" y="50" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="700">Request 1</text>
 <rect x="20" y="90" width="110" height="50" rx="10" fill="rgba(125,211,252,0.1)" stroke="#7dd3fc" stroke-width="1.4" />
 <text x="75" y="120" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="700">Request 2</text>
-<path d="M140 45 H210" stroke="#5eead4" stroke-width="2" />
-<path d="M140 115 H210" stroke="#5eead4" stroke-width="2" />
-<path d="M210 45 V115" stroke="#5eead4" stroke-width="2" />
-<path d="M210 80 H250" stroke="#34d399" stroke-width="2" />
+<ScArrow :x1="140" :y1="45" :x2="210" :y2="45" color="#5eead4" :width="2" />
+<ScArrow :x1="140" :y1="115" :x2="210" :y2="115" color="#5eead4" :width="2" />
+<ScArrow :x1="210" :y1="45" :x2="210" :y2="115" color="#5eead4" :width="2" flow />
+<ScArrow :x1="210" :y1="80" :x2="250" :y2="80" color="#34d399" :width="2" />
 <rect x="260" y="50" width="140" height="60" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.6" />
 <text x="330" y="85" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">Same state</text>
 </svg>
@@ -268,8 +263,7 @@ section: Non-Idempotent
 <g class="sc-in" style="--d:.08s">
 <rect x="30" y="30" width="160" height="60" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.6" />
 <text x="110" y="66" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">Attempt 1</text>
-<path d="M200 60 H280" stroke="#5eead4" stroke-width="2" />
-<polygon points="280,55 292,60 280,65" fill="#5eead4" />
+<ScArrow :x1="200" :y1="60" :x2="280" :y2="60" color="#5eead4" :width="2" flow />
 <rect x="300" y="25" width="240" height="70" rx="12" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.6" />
 <text x="420" y="55" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800">POST /orders</text>
 <text x="420" y="76" text-anchor="middle" fill="#99f6e4" style="font-size: 13px">→ order 1001</text>
@@ -277,15 +271,14 @@ section: Non-Idempotent
 <g class="sc-in" style="--d:.2s">
 <rect x="30" y="140" width="160" height="60" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.6" />
 <text x="110" y="176" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">Retry</text>
-<path d="M200 170 H280" stroke="#f4c14a" stroke-width="2" />
-<polygon points="280,165 292,170 280,175" fill="#f4c14a" />
+<ScArrow :x1="200" :y1="170" :x2="280" :y2="170" color="#f4c14a" :width="2" flow />
 <rect x="300" y="135" width="240" height="70" rx="12" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="420" y="165" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">POST /orders</text>
 <text x="420" y="186" text-anchor="middle" fill="#fda4af" style="font-size: 13px">→ order 1002</text>
 </g>
 <g class="sc-in" style="--d:.32s">
-<path d="M550 60 H620" stroke="#34d399" stroke-width="2" />
-<path d="M550 170 H620" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="550" :y1="60" :x2="620" :y2="60" color="#34d399" :width="2" />
+<ScArrow :x1="550" :y1="170" :x2="620" :y2="170" color="#fb7185" :width="2" />
 <rect x="630" y="20" width="250" height="80" rx="14" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-width="1.6" />
 <text x="755" y="55" text-anchor="middle" fill="#a7f3d0" style="font-size: 15px" font-weight="800">Order 1001</text>
 <text x="755" y="78" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">created</text>
@@ -334,11 +327,10 @@ section: Key
 <text x="140" y="238" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="700">Retry</text>
 </g>
 <g class="sc-in" style="--d:.32s">
-<path d="M250 157 H360" stroke="#5eead4" stroke-width="2" />
-<path d="M250 232 H360" stroke="#5eead4" stroke-width="2" />
-<path d="M360 157 V232" stroke="#5eead4" stroke-width="2" />
-<path d="M360 195 H430" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="430,190 442,195 430,200" fill="#f4c14a" />
+<ScArrow :x1="250" :y1="157" :x2="360" :y2="157" color="#5eead4" :width="2" />
+<ScArrow :x1="250" :y1="232" :x2="360" :y2="232" color="#5eead4" :width="2" />
+<ScArrow :x1="360" :y1="157" :x2="360" :y2="232" color="#5eead4" :width="2" flow />
+<ScArrow :x1="360" :y1="195" :x2="430" :y2="195" color="#f4c14a" :width="2.2" flow />
 </g>
 <g class="sc-in" style="--d:.44s">
 <rect x="450" y="145" width="420" height="100" rx="16" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.8" />
@@ -377,14 +369,12 @@ section: Lifecycle
 <rect x="40" y="25" width="200" height="70" rx="14" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.8" />
 <text x="140" y="66" text-anchor="middle" fill="#bae6fd" style="font-size: 18px" font-weight="800">NEW</text>
 </g>
-<path class="sc-in" style="--d:.16s" d="M250 60 H310" stroke="#5eead4" stroke-width="2.2" />
-<polygon class="sc-in" style="--d:.16s" points="310,55 322,60 310,65" fill="#5eead4" />
+<ScArrow :x1="250" :y1="60" :x2="310" :y2="60" color="#5eead4" :width="2.2" flow />
 <g class="sc-in" style="--d:.24s">
 <rect x="330" y="25" width="220" height="70" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.8" />
 <text x="440" y="66" text-anchor="middle" fill="#fde68a" style="font-size: 18px" font-weight="800">IN_PROGRESS</text>
 </g>
-<path class="sc-in" style="--d:.32s" d="M560 60 H620" stroke="#5eead4" stroke-width="2.2" />
-<polygon class="sc-in" style="--d:.32s" points="620,55 632,60 620,65" fill="#5eead4" />
+<ScArrow :x1="560" :y1="60" :x2="620" :y2="60" color="#5eead4" :width="2.2" flow />
 <g class="sc-in" style="--d:.4s">
 <rect x="640" y="25" width="240" height="70" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.8" />
 <text x="760" y="66" text-anchor="middle" fill="#a7f3d0" style="font-size: 18px" font-weight="800">COMPLETED</text>
@@ -535,15 +525,13 @@ section: In Progress
 <text x="140" y="94" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">first request active</text>
 </g>
 <g class="sc-in" style="--d:.2s">
-<path d="M255 72 H340" stroke="#7dd3fc" stroke-width="2.2" stroke-dasharray="6 4" />
-<polygon points="340,67 352,72 340,77" fill="#7dd3fc" />
+<ScArrow :x1="255" :y1="72" :x2="340" :y2="72" color="#7dd3fc" :width="2.2" dashed flow />
 <rect x="360" y="35" width="200" height="75" rx="14" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.8" />
 <text x="460" y="70" text-anchor="middle" fill="#bae6fd" style="font-size: 16px" font-weight="800">Retry arrives</text>
 <text x="460" y="94" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">same key</text>
 </g>
 <g class="sc-in" style="--d:.32s">
-<path d="M570 72 H640" stroke="#a5b4fc" stroke-width="2.2" />
-<polygon points="640,67 652,72 640,77" fill="#a5b4fc" />
+<ScArrow :x1="570" :y1="72" :x2="640" :y2="72" color="#a5b4fc" :width="2.2" flow />
 <rect x="660" y="25" width="220" height="95" rx="14" fill="rgba(165,180,252,0.1)" stroke="#a5b4fc" stroke-width="1.8" />
 <text x="770" y="60" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800">Do not re-run</text>
 <text x="770" y="88" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">wait for completion</text>
@@ -645,8 +633,8 @@ section: Retention
 <text x="520" y="50" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">Expiry · e.g. 24h</text>
 <circle cx="780" y="80" r="10" fill="#fb7185" />
 <text x="780" y="50" text-anchor="middle" fill="#fda4af" style="font-size: 13px" font-weight="700">Late retry</text>
-<path d="M120 80 H520" stroke="#5eead4" stroke-width="6" stroke-linecap="round" />
-<path d="M520 80 H780" stroke="#fb7185" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round" />
+<ScArrow :x1="120" :y1="80" :x2="520" :y2="80" color="#5eead4" :width="6" flow />
+<ScArrow :x1="520" :y1="80" :x2="780" :y2="80" color="#fb7185" :width="4" dashed />
 <text x="320" y="120" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700">Within window → replay original result</text>
 <text x="650" y="120" text-anchor="middle" fill="#fda4af" style="font-size: 13px" font-weight="700">After expiry → key may be new</text>
 </g>
@@ -688,13 +676,13 @@ section: Consistency
 <g class="sc-in" style="--d:.08s">
 <rect x="20" y="25" width="160" height="55" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.6" />
 <text x="100" y="58" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="800">Order created</text>
-<path d="M190 52 H250" stroke="#fb7185" stroke-width="2.2" />
+<ScArrow :x1="190" :y1="52" :x2="250" :y2="52" color="#fb7185" :width="2.2" />
 <rect x="260" y="25" width="140" height="55" rx="12" fill="rgba(251,113,133,0.12)" stroke="#fb7185" stroke-width="1.6" />
 <text x="330" y="58" text-anchor="middle" fill="#fda4af" style="font-size: 13px" font-weight="800">Crash</text>
-<path d="M410 52 H470" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="6 4" />
+<ScArrow :x1="410" :y1="52" :x2="470" :y2="52" color="#fb7185" :width="2.2" dashed />
 <rect x="480" y="25" width="220" height="55" rx="12" fill="rgba(251,113,133,0.08)" stroke="#fb7185" stroke-width="1.6" stroke-dasharray="5 4" />
 <text x="590" y="58" text-anchor="middle" fill="#fda4af" style="font-size: 13px" font-weight="800">Completion not recorded</text>
-<path d="M710 52 H760" stroke="#f4c14a" stroke-width="2.2" />
+<ScArrow :x1="710" :y1="52" :x2="760" :y2="52" color="#f4c14a" :width="2.2" />
 <rect x="770" y="25" width="130" height="55" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="835" y="58" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Retry?</text>
 </g>
@@ -745,7 +733,7 @@ section: Responses
 <svg viewBox="0 0 360 90" class="sc-svg mt-3">
 <rect x="20" y="15" width="140" height="55" rx="10" fill="rgba(125,211,252,0.1)" stroke="#7dd3fc" stroke-width="1.4" />
 <text x="90" y="48" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="700">Retry</text>
-<path d="M170 42 H210" stroke="#a5b4fc" stroke-width="2" />
+<ScArrow :x1="170" :y1="42" :x2="210" :y2="42" color="#a5b4fc" :width="2" />
 <rect x="220" y="15" width="120" height="55" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.4" />
 <text x="280" y="48" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="700">Original</text>
 </svg>

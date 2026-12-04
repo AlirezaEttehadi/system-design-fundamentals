@@ -58,9 +58,9 @@ class: sc text-left
 <rect x="92" y="88" width="48" height="28" rx="5" fill="rgba(251,113,133,0.28)" stroke="#fb7185" />
 <rect x="40" y="128" width="48" height="28" rx="5" fill="rgba(251,113,133,0.22)" stroke="#fb7185" />
 <rect x="130" y="158" width="48" height="28" rx="5" fill="rgba(251,113,133,0.3)" stroke="#fb7185" />
-<path d="M52 86 V128" stroke="#fb7185" stroke-width="1.4" stroke-dasharray="3 3" />
-<path d="M116 116 V158" stroke="#fb7185" stroke-width="1.4" stroke-dasharray="3 3" />
-<path d="M64 156 H130" stroke="#fb7185" stroke-width="1.4" stroke-dasharray="3 3" />
+<ScArrow :x1="52" :y1="86" :x2="52" :y2="128" color="#fb7185" :width="1.4" dashed />
+<ScArrow :x1="116" :y1="116" :x2="116" :y2="158" color="#fb7185" :width="1.4" dashed />
+<ScArrow :x1="64" :y1="156" :x2="130" :y2="156" color="#fb7185" :width="1.4" dashed />
 <text x="108" y="228" text-anchor="middle" fill="#fecaca" style="font-size: 11px" font-weight="700">scattered random I/O</text>
 <text x="108" y="248" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">page updates across disk</text>
 </g>
@@ -69,12 +69,12 @@ class: sc text-left
 <text x="340" y="42" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">LSM · Append Only</text>
 <rect x="252" y="58" width="176" height="36" rx="8" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc" stroke-width="1.5" />
 <text x="340" y="80" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">Memory · sequential</text>
-<path d="M340 94 V112" stroke="#5eead4" stroke-width="1.6" />
+<ScArrow :x1="340" :y1="94" :x2="340" :y2="112" color="#5eead4" :width="1.6" flow />
 <rect x="252" y="112" width="176" height="36" rx="8" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.5" />
 <text x="340" y="134" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Sorted disk batches</text>
-<path d="M280 148 V166" stroke="#34d399" stroke-width="1.4" />
-<path d="M340 148 V166" stroke="#34d399" stroke-width="1.4" />
-<path d="M400 148 V166" stroke="#34d399" stroke-width="1.4" />
+<ScArrow :x1="280" :y1="148" :x2="280" :y2="166" color="#34d399" :width="1.4" flow />
+<ScArrow :x1="340" :y1="148" :x2="340" :y2="166" color="#34d399" :width="1.4" flow />
+<ScArrow :x1="400" :y1="148" :x2="400" :y2="166" color="#34d399" :width="1.4" flow />
 <rect x="252" y="166" width="52" height="28" rx="5" fill="rgba(52,211,153,0.2)" stroke="#34d399" />
 <rect x="314" y="166" width="52" height="28" rx="5" fill="rgba(52,211,153,0.2)" stroke="#34d399" />
 <rect x="376" y="166" width="52" height="28" rx="5" fill="rgba(52,211,153,0.2)" stroke="#34d399" />
@@ -122,9 +122,9 @@ section: Problem
 <text x="95" y="100" text-anchor="middle" fill="#fecaca" style="font-size: 11px" font-weight="700">Page D</text>
 <rect x="190" y="78" width="70" height="36" rx="7" fill="rgba(148,163,184,0.12)" stroke="#64748b" />
 <text x="225" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">Page E</text>
-<path d="M55 52 V70" stroke="#fb7185" stroke-width="1.4" stroke-dasharray="3 2" />
-<path d="M275 52 V70 H230" stroke="#fb7185" stroke-width="1.4" stroke-dasharray="3 2" />
-<path d="M95 114 V132" stroke="#fb7185" stroke-width="1.4" stroke-dasharray="3 2" />
+<ScArrow :x1="55" :y1="52" :x2="55" :y2="70" color="#fb7185" :width="1.4" dashed />
+<ScArrow :points="[[275,52],[275,70],[230,70]]" color="#fb7185" :width="1.4" dashed />
+<ScArrow :x1="95" :y1="114" :x2="95" :y2="132" color="#fb7185" :width="1.4" dashed />
 <text x="170" y="142" text-anchor="middle" fill="#fecaca" style="font-size: 11px" font-weight="700">writes land on distant disk regions</text>
 </svg>
 </div>
@@ -169,10 +169,10 @@ section: Idea
 <svg viewBox="0 0 320 120" class="sc-svg mt-3">
 <rect x="10" y="20" width="88" height="36" rx="8" fill="rgba(251,113,133,0.16)" stroke="#fb7185" />
 <text x="54" y="42" text-anchor="middle" fill="#fecaca" style="font-size: 11px" font-weight="700">Find page</text>
-<path d="M98 38 H120" stroke="#fb7185" stroke-width="1.6" />
+<ScArrow :x1="98" :y1="38" :x2="120" :y2="38" color="#fb7185" :width="1.6" />
 <rect x="120" y="20" width="88" height="36" rx="8" fill="rgba(251,113,133,0.16)" stroke="#fb7185" />
 <text x="164" y="42" text-anchor="middle" fill="#fecaca" style="font-size: 11px" font-weight="700">Modify</text>
-<path d="M208 38 H230" stroke="#fb7185" stroke-width="1.6" />
+<ScArrow :x1="208" :y1="38" :x2="230" :y2="38" color="#fb7185" :width="1.6" />
 <rect x="230" y="20" width="80" height="36" rx="8" fill="rgba(251,113,133,0.16)" stroke="#fb7185" />
 <text x="270" y="42" text-anchor="middle" fill="#fecaca" style="font-size: 11px" font-weight="700">Write back</text>
 <text x="160" y="90" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">in place · random I/O</text>
@@ -183,7 +183,7 @@ section: Idea
 <svg viewBox="0 0 320 120" class="sc-svg mt-3">
 <rect x="20" y="20" width="130" height="36" rx="8" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc" />
 <text x="85" y="42" text-anchor="middle" fill="#bae6fd" style="font-size: 11px" font-weight="700">Append to end</text>
-<path d="M150 38 H172" stroke="#34d399" stroke-width="1.6" />
+<ScArrow :x1="150" :y1="38" :x2="172" :y2="38" color="#34d399" :width="1.6" flow />
 <rect x="172" y="20" width="130" height="36" rx="8" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="237" y="42" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">Organize later</text>
 <text x="160" y="90" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">sequential · background merge</text>
@@ -332,7 +332,7 @@ section: WAL
 <rect x="30" y="20" width="280" height="50" rx="10" fill="rgba(125,211,252,0.1)" stroke="#7dd3fc" />
 <text x="170" y="42" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">WAL file</text>
 <text x="170" y="58" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">e1 · e2 · e3 · e4 · e5 → append</text>
-<path d="M170 70 V92" stroke="#7dd3fc" stroke-width="1.5" />
+<ScArrow :x1="170" :y1="70" :x2="170" :y2="92" color="#7dd3fc" :width="1.5" flow />
 <rect x="90" y="92" width="160" height="32" rx="8" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc" />
 <text x="170" y="112" text-anchor="middle" fill="#bae6fd" style="font-size: 11px" font-weight="700">sequential write</text>
 </svg>
@@ -342,10 +342,10 @@ section: WAL
 <svg viewBox="0 0 340 140" class="sc-svg mt-2">
 <rect x="40" y="18" width="100" height="44" rx="8" fill="rgba(251,113,133,0.14)" stroke="#fb7185" />
 <text x="90" y="44" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">Crash</text>
-<path d="M140 40 H170" stroke="#f4c14a" stroke-width="1.5" />
+<ScArrow :x1="140" :y1="40" :x2="170" :y2="40" color="#f4c14a" :width="1.5" />
 <rect x="170" y="18" width="130" height="44" rx="8" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="235" y="44" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">Replay WAL</text>
-<path d="M235 62 V84" stroke="#7dd3fc" stroke-width="1.5" />
+<ScArrow :x1="235" :y1="62" :x2="235" :y2="84" color="#7dd3fc" :width="1.5" flow />
 <rect x="150" y="84" width="170" height="40" rx="8" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
 <text x="235" y="108" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">Rebuild Memtable</text>
 </svg>
@@ -607,10 +607,13 @@ section: Read Amp
 <svg viewBox="0 0 340 150" class="sc-svg mt-2">
 <rect x="120" y="8" width="100" height="28" rx="7" fill="rgba(251,113,133,0.2)" stroke="#fb7185" />
 <text x="170" y="26" text-anchor="middle" fill="#fecaca" style="font-size: 11px" font-weight="700">GET key</text>
-<path d="M100 36 V52" stroke="#fb7185" stroke-width="1.3" />
-<path d="M170 36 V52" stroke="#fb7185" stroke-width="1.3" />
-<path d="M240 36 V52" stroke="#fb7185" stroke-width="1.3" />
-<path d="M100 52 H240" stroke="#fb7185" stroke-width="1.3" />
+<ScArrow :x1="170" :y1="36" :x2="55" :y2="60" color="#fb7185" :width="1.3" />
+<ScArrow :x1="170" :y1="36" :x2="135" :y2="60" color="#fb7185" :width="1.3" />
+<ScArrow :x1="170" :y1="36" :x2="215" :y2="60" color="#fb7185" :width="1.3" />
+<ScArrow :x1="170" :y1="36" :x2="295" :y2="60" color="#fb7185" :width="1.3" />
+
+
+
 <rect x="20" y="60" width="70" height="28" rx="6" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc" />
 <text x="55" y="78" text-anchor="middle" fill="#bae6fd" style="font-size: 10px">MT</text>
 <rect x="100" y="60" width="70" height="28" rx="6" fill="rgba(52,211,153,0.16)" stroke="#34d399" />
@@ -619,10 +622,10 @@ section: Read Amp
 <text x="215" y="78" text-anchor="middle" fill="#a7f3d0" style="font-size: 10px">SST2</text>
 <rect x="260" y="60" width="70" height="28" rx="6" fill="rgba(52,211,153,0.16)" stroke="#34d399" />
 <text x="295" y="78" text-anchor="middle" fill="#a7f3d0" style="font-size: 10px">SST3</text>
-<path d="M55 88 V108" stroke="#fb7185" stroke-width="1.2" stroke-dasharray="3 2" />
-<path d="M135 88 V108" stroke="#fb7185" stroke-width="1.2" stroke-dasharray="3 2" />
-<path d="M215 88 V108" stroke="#fb7185" stroke-width="1.2" stroke-dasharray="3 2" />
-<path d="M295 88 V108" stroke="#fb7185" stroke-width="1.2" stroke-dasharray="3 2" />
+<ScArrow :x1="55" :y1="88" :x2="55" :y2="108" color="#fb7185" :width="1.2" dashed />
+<ScArrow :x1="135" :y1="88" :x2="135" :y2="108" color="#fb7185" :width="1.2" dashed />
+<ScArrow :x1="215" :y1="88" :x2="215" :y2="108" color="#fb7185" :width="1.2" dashed />
+<ScArrow :x1="295" :y1="88" :x2="295" :y2="108" color="#fb7185" :width="1.2" dashed />
 <text x="170" y="130" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">many physical reads</text>
 </svg>
 </div>
@@ -672,7 +675,7 @@ section: Sparse Index
 <rect x="230" y="20" width="90" height="50" rx="8" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="1.8" />
 <text x="275" y="42" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">Block 3</text>
 <text x="275" y="58" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">first: k21</text>
-<path d="M275 70 V100" stroke="#7dd3fc" stroke-width="1.6" />
+<ScArrow :x1="275" :y1="70" :x2="275" :y2="100" color="#7dd3fc" :width="1.6" flow />
 <rect x="210" y="100" width="120" height="32" rx="8" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc" />
 <text x="270" y="120" text-anchor="middle" fill="#bae6fd" style="font-size: 11px" font-weight="700">jump to block</text>
 </svg>
@@ -719,7 +722,7 @@ section: Bloom
 <rect x="30" y="20" width="120" height="90" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
 <text x="90" y="55" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">SSTable</text>
 <text x="90" y="75" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">data blocks</text>
-<path d="M150 65 H180" stroke="#7dd3fc" stroke-width="1.5" />
+<ScArrow :x1="150" :y1="65" :x2="180" :y2="65" color="#7dd3fc" :width="1.5" />
 <rect x="180" y="20" width="130" height="90" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="245" y="48" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">Bloom Filter</text>
 <text x="245" y="72" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">bitmap · hashes</text>
@@ -770,7 +773,7 @@ section: Cache
 <text x="95" y="77" text-anchor="middle" fill="#e0f2fe" style="font-size: 10px">hot block A</text>
 <rect x="50" y="90" width="90" height="22" rx="5" fill="rgba(125,211,252,0.2)" />
 <text x="95" y="105" text-anchor="middle" fill="#e0f2fe" style="font-size: 10px">hot block B</text>
-<path d="M160 75 H190" stroke="#34d399" stroke-width="1.5" />
+<ScArrow :x1="160" :y1="75" :x2="190" :y2="75" color="#34d399" :width="1.5" />
 <rect x="190" y="40" width="120" height="80" rx="12" fill="rgba(52,211,153,0.1)" stroke="#34d399" />
 <text x="250" y="70" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Disk SSTables</text>
 <text x="250" y="92" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">cold blocks only</text>
@@ -811,7 +814,7 @@ section: Mutations
 <svg viewBox="0 0 320 120" class="sc-svg mt-2">
 <rect x="20" y="16" width="280" height="36" rx="8" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc" />
 <text x="160" y="38" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">Memtable · k → new value</text>
-<path d="M160 52 V68" stroke="#93a6bd" stroke-width="1.3" stroke-dasharray="3 2" />
+<ScArrow :x1="160" :y1="52" :x2="160" :y2="68" color="#93a6bd" :width="1.3" dashed />
 <rect x="20" y="68" width="280" height="36" rx="8" fill="rgba(52,211,153,0.1)" stroke="#34d399" />
 <text x="160" y="90" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Older SSTable · k → old value (ignored)</text>
 </svg>
@@ -821,7 +824,7 @@ section: Mutations
 <svg viewBox="0 0 320 120" class="sc-svg mt-2">
 <rect x="20" y="16" width="280" height="36" rx="8" fill="rgba(251,113,133,0.16)" stroke="#fb7185" />
 <text x="160" y="38" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">Memtable · k → tombstone</text>
-<path d="M160 52 V68" stroke="#93a6bd" stroke-width="1.3" stroke-dasharray="3 2" />
+<ScArrow :x1="160" :y1="52" :x2="160" :y2="68" color="#93a6bd" :width="1.3" dashed />
 <rect x="20" y="68" width="280" height="36" rx="8" fill="rgba(52,211,153,0.1)" stroke="#34d399" />
 <text x="160" y="90" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Older SSTable · k → value (masked)</text>
 </svg>
@@ -995,7 +998,7 @@ section: Strategies
 <rect x="58" y="18" width="40" height="28" rx="5" fill="rgba(244,193,74,0.2)" stroke="#f4c14a" />
 <rect x="106" y="18" width="40" height="28" rx="5" fill="rgba(244,193,74,0.2)" stroke="#f4c14a" />
 <rect x="154" y="18" width="40" height="28" rx="5" fill="rgba(244,193,74,0.2)" stroke="#f4c14a" />
-<path d="M194 32 H214" stroke="#f4c14a" stroke-width="1.5" />
+<ScArrow :x1="194" :y1="32" :x2="214" :y2="32" color="#f4c14a" :width="1.5" flow />
 <rect x="214" y="12" width="90" height="40" rx="7" fill="rgba(244,193,74,0.28)" stroke="#f4c14a" />
 <text x="259" y="36" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">larger file</text>
 </svg>

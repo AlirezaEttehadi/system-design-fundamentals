@@ -53,17 +53,15 @@ class: sc text-left
 </div>
 <div style="flex: 1">
 <svg viewBox="0 0 460 280" class="sc-svg">
-<defs>
-<marker id="cov-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.06s">
 <rect x="90" y="20" width="280" height="70" rx="16" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="2"/>
 <text x="230" y="50" text-anchor="middle" fill="#99f6e4" style="font-size:15px" font-weight="800">Bucket</text>
 <text x="230" y="72" text-anchor="middle" fill="#93a6bd" style="font-size:12px">flat namespace of objects</text>
 </g>
-<path d="M150 90 V118" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
-<path d="M230 90 V118" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
-<path d="M310 90 V118" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
+<ScArrow :x1="150" :y1="90" :x2="150" :y2="118" color="#5eead4" :width="2" flow />
+<ScArrow :x1="230" :y1="90" :x2="230" :y2="118" color="#5eead4" :width="2" flow />
+<ScArrow :x1="310" :y1="90" :x2="310" :y2="118" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.18s">
 <rect x="40" y="120" width="110" height="70" rx="12" fill="rgba(244,193,74,0.16)" stroke="#f4c14a"/>
 <text x="95" y="150" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Image</text>
@@ -212,8 +210,7 @@ section: Namespace
 <g class="sc-in" style="--d:.28s">
 <rect x="40" y="12" width="200" height="46" rx="10" fill="rgba(148,163,184,0.12)" stroke="#64748b" stroke-dasharray="5 4"/>
 <text x="140" y="40" text-anchor="middle" fill="#93a6bd" style="font-size:12px" font-weight="700">UI “folder” tree</text>
-<path d="M250 35 H310" stroke="#5eead4" stroke-width="2"/>
-<polygon points="310,30 322,35 310,40" fill="#5eead4"/>
+<ScArrow :x1="250" :y1="35" :x2="310" :y2="35" color="#5eead4" :width="2" flow />
 <rect x="330" y="12" width="550" height="46" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="605" y="40" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="700">One flat string key · hierarchy is a display layer</text>
 </g>
@@ -258,14 +255,12 @@ section: API
 </div>
 
 <svg viewBox="0 0 920 110" class="sc-svg mt-3">
-<defs>
-<marker id="api-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.24s">
 <rect x="40" y="25" width="160" height="60" rx="12" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="120" y="60" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="800">Client / SDK</text>
 </g>
-<path d="M210 55 H290" stroke="#5eead4" stroke-width="2.5" marker-end="url(#api-a)"/>
+<ScArrow :x1="210" :y1="55" :x2="290" :y2="55" color="#5eead4" flow />
 <text x="250" y="42" text-anchor="middle" fill="#93a6bd" style="font-size:11px">HTTP</text>
 <g class="sc-in" style="--d:.32s">
 <rect x="300" y="25" width="280" height="60" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
@@ -324,8 +319,7 @@ section: Immutability
 <text x="220" y="42" text-anchor="middle" fill="#fecaca" style="font-size:13px" font-weight="800">✗ Partial in-place edit</text>
 <text x="220" y="62" text-anchor="middle" fill="#93a6bd" style="font-size:11px">seek · patch middle bytes · forbidden</text>
 </g>
-<path d="M420 48 H500" stroke="#5eead4" stroke-width="2.2"/>
-<polygon points="500,43 512,48 500,53" fill="#5eead4"/>
+<ScArrow :x1="420" :y1="48" :x2="500" :y2="48" color="#5eead4" :width="2.2" flow />
 <g class="sc-in" style="--d:.36s">
 <rect x="520" y="15" width="360" height="65" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
 <text x="700" y="42" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">✓ Atomic full replacement</text>
@@ -368,9 +362,7 @@ section: Architecture
 </div>
 
 <svg viewBox="0 0 920 155" class="sc-svg mt-2">
-<defs>
-<marker id="tier-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.2s">
 <rect x="40" y="20" width="400" height="50" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
 <text x="240" y="40" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="800">PUT path</text>
@@ -676,26 +668,24 @@ section: Presigned
 <div class="sc-lead" style="font-size: 0.86rem">Anti-pattern: routing video/photo bytes through app servers</div>
 
 <svg viewBox="0 0 920 175" class="sc-svg mt-1">
-<defs>
-<marker id="ps-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.06s">
 <rect x="20" y="55" width="130" height="55" rx="12" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="85" y="88" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">Client</text>
 </g>
-<path d="M150 82 H210" stroke="#5eead4" stroke-width="2" marker-end="url(#ps-a)"/>
+<ScArrow :x1="150" :y1="82" :x2="210" :y2="82" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.14s">
 <rect x="210" y="20" width="170" height="55" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="295" y="42" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">1 · Auth request</text>
 <text x="295" y="60" text-anchor="middle" fill="#93a6bd" style="font-size:11px">Backend validates</text>
 </g>
-<path d="M380 48 H430" stroke="#5eead4" stroke-width="2" marker-end="url(#ps-a)"/>
+<ScArrow :x1="380" :y1="48" :x2="430" :y2="48" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.22s">
 <rect x="430" y="20" width="200" height="55" rx="12" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd"/>
 <text x="530" y="42" text-anchor="middle" fill="#e9d5ff" style="font-size:12px" font-weight="800">2 · Presigned URL</text>
 <text x="530" y="60" text-anchor="middle" fill="#93a6bd" style="font-size:11px">e.g. 15 minutes</text>
 </g>
-<path d="M85 110 V140 H530 V100" stroke="#5eead4" stroke-width="2" fill="none" marker-end="url(#ps-a)"/>
+<ScArrow :points="[[85,110],[85,140],[530,140],[530,100]]" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.32s">
 <rect x="640" y="55" width="250" height="90" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="2"/>
 <text x="765" y="90" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">3 · Direct PUT/GET</text>
@@ -741,16 +731,13 @@ section: Events
 <g class="sc-in" style="--d:.28s">
 <rect x="40" y="20" width="160" height="55" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="120" y="52" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">Object Store</text>
-<path d="M210 48 H270" stroke="#5eead4" stroke-width="2"/>
-<polygon points="270,43 282,48 270,53" fill="#5eead4"/>
+<ScArrow :x1="210" :y1="48" :x2="270" :y2="48" color="#5eead4" :width="2" flow />
 <rect x="290" y="20" width="140" height="55" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
 <text x="360" y="52" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">Queue</text>
-<path d="M440 48 H500" stroke="#5eead4" stroke-width="2"/>
-<polygon points="500,43 512,48 500,53" fill="#5eead4"/>
+<ScArrow :x1="440" :y1="48" :x2="500" :y2="48" color="#5eead4" :width="2" flow />
 <rect x="520" y="20" width="180" height="55" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
 <text x="610" y="52" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">Workers</text>
-<path d="M710 48 H770" stroke="#5eead4" stroke-width="2"/>
-<polygon points="770,43 782,48 770,53" fill="#5eead4"/>
+<ScArrow :x1="710" :y1="48" :x2="770" :y2="48" color="#5eead4" :width="2" flow />
 <rect x="790" y="20" width="90" height="55" rx="10" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd"/>
 <text x="835" y="52" text-anchor="middle" fill="#e9d5ff" style="font-size:12px" font-weight="700">DB</text>
 </g>
@@ -834,30 +821,28 @@ section: Lifecycle
 # Zero-Ops Cost Management via Automated Rules
 
 <svg viewBox="0 0 920 200" class="sc-svg mt-1">
-<defs>
-<marker id="lc-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.06s">
 <rect x="30" y="40" width="180" height="90" rx="14" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="2"/>
 <text x="120" y="75" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">Day 0</text>
 <text x="120" y="98" text-anchor="middle" fill="#eaf0f8" style="font-size:12px">Standard</text>
 <text x="120" y="118" text-anchor="middle" fill="#93a6bd" style="font-size:11px">active usage</text>
 </g>
-<path d="M220 85 H270" stroke="#5eead4" stroke-width="2.5" marker-end="url(#lc-a)"/>
+<ScArrow :x1="220" :y1="85" :x2="270" :y2="85" color="#5eead4" flow />
 <g class="sc-in" style="--d:.16s">
 <rect x="280" y="40" width="180" height="90" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="2"/>
 <text x="370" y="75" text-anchor="middle" fill="#99f6e4" style="font-size:14px" font-weight="800">Day 30</text>
 <text x="370" y="98" text-anchor="middle" fill="#eaf0f8" style="font-size:12px">Infrequent Access</text>
 <text x="370" y="118" text-anchor="middle" fill="#93a6bd" style="font-size:11px">lower storage cost</text>
 </g>
-<path d="M470 85 H520" stroke="#5eead4" stroke-width="2.5" marker-end="url(#lc-a)"/>
+<ScArrow :x1="470" :y1="85" :x2="520" :y2="85" color="#5eead4" flow />
 <g class="sc-in" style="--d:.26s">
 <rect x="530" y="40" width="180" height="90" rx="14" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="2"/>
 <text x="620" y="75" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="800">Day 90</text>
 <text x="620" y="98" text-anchor="middle" fill="#eaf0f8" style="font-size:12px">Glacier Archive</text>
 <text x="620" y="118" text-anchor="middle" fill="#93a6bd" style="font-size:11px">lowest storage</text>
 </g>
-<path d="M720 85 H770" stroke="#fb7185" stroke-width="2.5" marker-end="url(#lc-a)"/>
+<ScArrow :x1="720" :y1="85" :x2="770" :y2="85" color="#fb7185" />
 <g class="sc-in" style="--d:.36s">
 <rect x="780" y="40" width="110" height="90" rx="14" fill="rgba(251,113,133,0.12)" stroke="#fb7185" stroke-width="2"/>
 <text x="835" y="80" text-anchor="middle" fill="#fecaca" style="font-size:13px" font-weight="800">Day 365</text>
@@ -903,13 +888,13 @@ section: Versioning
 <g class="sc-in" style="--d:.24s">
 <rect x="40" y="20" width="150" height="45" rx="10" fill="rgba(94,234,212,0.15)" stroke="#5eead4"/>
 <text x="115" y="48" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">Version 1</text>
-<path d="M200 42 H240" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="200" :y1="42" :x2="240" :y2="42" color="#94a3b8" :width="2" />
 <rect x="250" y="20" width="150" height="45" rx="10" fill="rgba(244,193,74,0.15)" stroke="#f4c14a"/>
 <text x="325" y="48" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">Version 2</text>
-<path d="M410 42 H450" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="410" :y1="42" :x2="450" :y2="42" color="#94a3b8" :width="2" />
 <rect x="460" y="20" width="170" height="45" rx="10" fill="rgba(251,113,133,0.15)" stroke="#fb7185"/>
 <text x="545" y="48" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">Delete Marker</text>
-<path d="M640 42 H690" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="640" :y1="42" :x2="690" :y2="42" color="#5eead4" :width="2" />
 <rect x="700" y="20" width="180" height="45" rx="10" fill="rgba(52,211,153,0.15)" stroke="#34d399"/>
 <text x="790" y="48" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="700">Restore V1</text>
 </g>
@@ -960,15 +945,15 @@ section: Integration
 <g class="sc-in" style="--d:.28s">
 <rect x="30" y="20" width="120" height="55" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
 <text x="90" y="52" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">User</text>
-<path d="M160 48 H210" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="160" :y1="48" :x2="210" :y2="48" color="#94a3b8" :width="2" />
 <rect x="220" y="20" width="160" height="55" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
 <text x="300" y="42" text-anchor="middle" fill="#fde68a" style="font-size:11px" font-weight="700">App + DB</text>
 <text x="300" y="58" text-anchor="middle" fill="#93a6bd" style="font-size:10px">metadata</text>
-<path d="M390 48 H440" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="390" :y1="48" :x2="440" :y2="48" color="#94a3b8" :width="2" />
 <rect x="450" y="20" width="160" height="55" rx="10" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd"/>
 <text x="530" y="42" text-anchor="middle" fill="#e9d5ff" style="font-size:11px" font-weight="700">CDN Edge</text>
 <text x="530" y="58" text-anchor="middle" fill="#93a6bd" style="font-size:10px">cache hit</text>
-<path d="M620 48 H680" stroke="#5eead4" stroke-width="2" stroke-dasharray="5 4"/>
+<ScArrow :x1="620" :y1="48" :x2="680" :y2="48" color="#5eead4" :width="2" dashed />
 <rect x="690" y="20" width="200" height="55" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="790" y="42" text-anchor="middle" fill="#99f6e4" style="font-size:11px" font-weight="700">Object Store</text>
 <text x="790" y="58" text-anchor="middle" fill="#93a6bd" style="font-size:10px">miss → origin</text>
@@ -1012,12 +997,10 @@ section: Lakes
 <g class="sc-in" style="--d:.28s">
 <rect x="40" y="15" width="200" height="60" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
 <text x="140" y="50" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">Ingestion streams</text>
-<path d="M250 45 H310" stroke="#5eead4" stroke-width="2"/>
-<polygon points="310,40 322,45 310,50" fill="#5eead4"/>
+<ScArrow :x1="250" :y1="45" :x2="310" :y2="45" color="#5eead4" :width="2" flow />
 <rect x="330" y="15" width="240" height="60" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="450" y="50" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">S3 Data Lake · Parquet</text>
-<path d="M580 45 H640" stroke="#5eead4" stroke-width="2"/>
-<polygon points="640,40 652,45 640,50" fill="#5eead4"/>
+<ScArrow :x1="580" :y1="45" :x2="640" :y2="45" color="#5eead4" :width="2" flow />
 <rect x="660" y="15" width="220" height="60" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
 <text x="770" y="50" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">Athena · Trino</text>
 </g>
@@ -1166,13 +1149,13 @@ section: Summary
 <svg viewBox="0 0 920 70" class="sc-svg mt-2">
 <rect x="20" y="10" width="130" height="48" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
 <text x="85" y="40" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="700">Client</text>
-<path d="M160 34 H200" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="160" :y1="34" :x2="200" :y2="34" color="#94a3b8" :width="2" />
 <rect x="210" y="10" width="160" height="48" rx="10" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd"/>
 <text x="290" y="40" text-anchor="middle" fill="#e9d5ff" style="font-size:12px" font-weight="700">Presigned URL</text>
-<path d="M380 34 H420" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="380" :y1="34" :x2="420" :y2="34" color="#94a3b8" :width="2" />
 <rect x="430" y="10" width="200" height="48" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="530" y="40" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">S3 / CDN Edge</text>
-<path d="M640 34 H680" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="640" :y1="34" :x2="680" :y2="34" color="#94a3b8" :width="2" />
 <rect x="690" y="10" width="210" height="48" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
 <text x="795" y="40" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">Metadata DB</text>
 </svg>

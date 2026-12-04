@@ -65,8 +65,7 @@ class: sc text-left
 <text x="360" y="152" text-anchor="middle" fill="#fda4af" style="font-size: 13px" font-weight="700">?</text>
 </g>
 <g class="sc-in" style="--d:.2s">
-<path d="M360 55 V70" stroke="#fb7185" stroke-width="2.2" />
-<polygon points="355,70 360,80 365,70" fill="#fb7185" />
+<ScArrow :x1="360" :y1="55" :x2="360" :y2="70" color="#fb7185" :width="2.2" />
 <text x="360" y="42" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="700">new entry D</text>
 </g>
 <g class="sc-in" style="--d:.3s">
@@ -114,16 +113,13 @@ section: Why Eviction
 <g class="sc-in" style="--d:.06s">
 <rect x="10" y="28" width="180" height="54" rx="12" fill="rgba(251,113,133,0.12)" stroke="#fb7185" />
 <text x="100" y="60" text-anchor="middle" fill="#fda4af" style="font-size: 13px" font-weight="700">Cache full</text>
-<path d="M200 55 H235" stroke="#93a6bd" stroke-width="2" />
-<polygon points="235,50 247,55 235,60" fill="#93a6bd" />
+<ScArrow :x1="200" :y1="55" :x2="235" :y2="55" color="#93a6bd" :width="2" />
 <rect x="255" y="28" width="180" height="54" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="345" y="60" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="700">New entry arrives</text>
-<path d="M445 55 H480" stroke="#93a6bd" stroke-width="2" />
-<polygon points="480,50 492,55 480,60" fill="#93a6bd" />
+<ScArrow :x1="445" :y1="55" :x2="480" :y2="55" color="#93a6bd" :width="2" />
 <rect x="500" y="28" width="200" height="54" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="600" y="60" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">Policy picks victim</text>
-<path d="M710 55 H745" stroke="#93a6bd" stroke-width="2" />
-<polygon points="745,50 757,55 745,60" fill="#93a6bd" />
+<ScArrow :x1="710" :y1="55" :x2="745" :y2="55" color="#93a6bd" :width="2" />
 <rect x="765" y="28" width="145" height="54" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="837" y="60" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700">Store new</text>
 </g>
@@ -298,7 +294,7 @@ section: LRU
 <g class="sc-in" style="--d:.06s">
 <text x="40" y="28" fill="#93a6bd" style="font-size: 12px" font-weight="600">Least recent</text>
 <text x="760" y="28" fill="#93a6bd" style="font-size: 12px" font-weight="600">Most recent</text>
-<path d="M40 55 H880" stroke="#2a3f5c" stroke-width="3" />
+<ScArrow :x1="40" :y1="55" :x2="880" :y2="55" color="#2a3f5c" :width="3" />
 <circle cx="120" cy="55" r="28" fill="rgba(251,113,133,0.18)" stroke="#fb7185" stroke-width="2" />
 <text x="120" y="60" text-anchor="middle" fill="#fda4af" style="font-size: 16px" font-weight="800">B</text>
 <circle cx="360" cy="55" r="28" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="2" />
@@ -398,8 +394,8 @@ section: Scan Pollution
 <text x="235" y="45" text-anchor="middle" fill="#fda4af" style="font-size: 11px" font-weight="700">scan₁</text>
 <rect x="270" y="20" width="70" height="40" rx="8" fill="rgba(251,113,133,0.14)" stroke="#fb7185" />
 <text x="305" y="45" text-anchor="middle" fill="#fda4af" style="font-size: 11px" font-weight="700">scan₂</text>
-<path d="M55 70 V95" stroke="#fb7185" stroke-width="2" />
-<path d="M145 70 V95" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="55" :y1="70" :x2="55" :y2="95" color="#fb7185" :width="2" />
+<ScArrow :x1="145" :y1="70" :x2="145" :y2="95" color="#fb7185" :width="2" />
 <text x="180" y="115" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="700">scan keys push hot keys out</text>
 <text x="180" y="138" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">cache pollution</text>
 </svg>

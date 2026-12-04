@@ -173,23 +173,23 @@ section: Framing
 <g class="sc-in" style="--d:.2s">
 <rect x="40" y="40" width="250" height="70" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.7" />
 <text x="165" y="82" text-anchor="middle" fill="#99f6e4" style="font-size: 16px" font-weight="700">How data is requested</text>
-<path d="M290 75 L372 120" stroke="#2a3f5c" stroke-width="1.6" />
+<ScArrow :x1="290" :y1="75" :x2="372" :y2="120" color="#2a3f5c" :width="1.6" />
 </g>
 <g class="sc-in" style="--d:.28s">
 <rect x="630" y="40" width="250" height="70" rx="14" fill="rgba(165,180,252,0.1)" stroke="#a5b4fc" stroke-width="1.7" />
 <text x="755" y="82" text-anchor="middle" fill="#c7d2fe" style="font-size: 16px" font-weight="700">How data is structured</text>
-<path d="M630 75 L548 120" stroke="#2a3f5c" stroke-width="1.6" />
+<ScArrow :x1="630" :y1="75" :x2="548" :y2="120" color="#2a3f5c" :width="1.6" />
 </g>
 <g class="sc-in" style="--d:.36s">
 <rect x="40" y="200" width="250" height="70" rx="14" fill="rgba(125,211,252,0.1)" stroke="#7dd3fc" stroke-width="1.7" />
 <text x="165" y="232" text-anchor="middle" fill="#bae6fd" style="font-size: 15px" font-weight="700">Request–response</text>
 <text x="165" y="252" text-anchor="middle" fill="#bae6fd" style="font-size: 15px" font-weight="700">or ongoing stream?</text>
-<path d="M290 235 L372 180" stroke="#2a3f5c" stroke-width="1.6" />
+<ScArrow :x1="290" :y1="235" :x2="372" :y2="180" color="#2a3f5c" :width="1.6" />
 </g>
 <g class="sc-in" style="--d:.44s">
 <rect x="630" y="200" width="250" height="70" rx="14" fill="rgba(251,113,133,0.1)" stroke="#fb7185" stroke-width="1.7" />
 <text x="755" y="242" text-anchor="middle" fill="#fda4af" style="font-size: 16px" font-weight="700">Who initiates communication?</text>
-<path d="M630 235 L548 180" stroke="#2a3f5c" stroke-width="1.6" />
+<ScArrow :x1="630" :y1="235" :x2="548" :y2="180" color="#2a3f5c" :width="1.6" />
 </g>
 </svg>
 
@@ -226,8 +226,7 @@ section: REST
 <text x="150" y="192" text-anchor="middle" fill="#eaf0f8" style="font-size: 18px" font-weight="700">products</text>
 </g>
 <g class="sc-in" style="--d:.25s">
-<path d="M290 140 H360" stroke="#5eead4" stroke-width="2.4" />
-<polygon points="360,135 372,140 360,145" fill="#5eead4" />
+<ScArrow :x1="290" :y1="140" :x2="360" :y2="140" color="#5eead4" :width="2.4" flow />
 <text x="330" y="124" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700">Resource → URL</text>
 </g>
 <g class="sc-in" style="--d:.35s">
@@ -236,8 +235,7 @@ section: REST
 <text x="505" y="158" text-anchor="middle" fill="#5eead4" style="font-size: 22px" font-weight="800" font-family="var(--slidev-font-mono)">/users/123</text>
 </g>
 <g class="sc-in" style="--d:.45s">
-<path d="M640 140 H700" stroke="#a5b4fc" stroke-width="2.4" />
-<polygon points="700,135 712,140 700,145" fill="#a5b4fc" />
+<ScArrow :x1="640" :y1="140" :x2="700" :y2="140" color="#a5b4fc" :width="2.4" flow />
 </g>
 <g class="sc-in" style="--d:.55s">
 <rect x="720" y="70" width="170" height="140" rx="16" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.8" />
@@ -323,16 +321,15 @@ section: REST
 <g class="sc-in" style="--d:.15s">
 <rect x="20" y="30" width="100" height="70" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.6" />
 <text x="70" y="72" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="700">Client</text>
-<path d="M120 55 H175" stroke="#5eead4" stroke-width="2" />
-<polygon points="175,50 187,55 175,60" fill="#5eead4" />
+<ScArrow :x1="120" :y1="55" :x2="175" :y2="55" color="#5eead4" :width="2" flow />
 <text x="150" y="42" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">+ token</text>
 </g>
 <g class="sc-in" style="--d:.3s">
 <rect x="195" y="20" width="90" height="50" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.5" />
 <text x="240" y="50" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">LB</text>
-<path d="M285 40 H320" stroke="#a5b4fc" stroke-width="1.8" />
-<path d="M285 45 C300 80, 300 110, 320 130" fill="none" stroke="#a5b4fc" stroke-width="1.8" />
-<path d="M285 50 C300 100, 300 160, 320 190" fill="none" stroke="#a5b4fc" stroke-width="1.8" />
+<ScArrow :x1="285" :y1="40" :x2="320" :y2="40" color="#a5b4fc" :width="1.8" />
+<ScArrow :points="[[285,45],[300,80],[300,110],[320,130]]" color="#a5b4fc" :width="1.8" flow />
+<ScArrow :points="[[285,50],[300,100],[300,160],[320,190]]" color="#a5b4fc" :width="1.8" flow />
 </g>
 <g class="sc-in" style="--d:.42s">
 <rect x="320" y="18" width="80" height="44" rx="10" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.5" />
@@ -382,7 +379,7 @@ section: REST
 <rect x="55" y="105" width="140" height="120" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.5" />
 <text x="125" y="160" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="700">Profile</text>
 <text x="125" y="184" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">screen</text>
-<path d="M210 165 H250" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="210" :y1="165" :x2="250" :y2="165" color="#fb7185" :width="2" />
 <rect x="255" y="115" width="155" height="100" rx="12" fill="rgba(21,35,56,0.95)" stroke="#fb7185" stroke-width="1.5" />
 <text x="332" y="150" text-anchor="middle" fill="#fda4af" style="font-size: 13px" font-weight="700">Oversized</text>
 <text x="332" y="175" text-anchor="middle" fill="#fda4af" style="font-size: 13px" font-weight="700">response</text>
@@ -534,11 +531,9 @@ section: RPC
 <rect x="360" y="30" width="530" height="200" rx="16" fill="rgba(165,180,252,0.1)" stroke="#a5b4fc" stroke-width="1.7" />
 <text x="625" y="70" text-anchor="middle" fill="#c7d2fe" style="font-size: 16px" font-weight="800">RPC — Call a remote function</text>
 <text x="625" y="108" text-anchor="middle" fill="#eaf0f8" style="font-size: 15px" font-weight="700">Function name + parameters</text>
-<path d="M470 130 H560" stroke="#a5b4fc" stroke-width="2.2" />
-<polygon points="560,125 572,130 560,135" fill="#a5b4fc" />
+<ScArrow :x1="470" :y1="130" :x2="560" :y2="130" color="#a5b4fc" :width="2.2" flow />
 <text x="625" y="136" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">remote execution</text>
-<path d="M690 130 H780" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="780,125 792,130 780,135" fill="#f4c14a" />
+<ScArrow :x1="690" :y1="130" :x2="780" :y2="130" color="#f4c14a" :width="2.2" flow />
 <text x="625" y="175" text-anchor="middle" fill="#fde68a" style="font-size: 15px" font-weight="700">→ result</text>
 <text x="625" y="205" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">JSON-RPC: JSON over HTTP</text>
 </g>
@@ -573,8 +568,9 @@ section: gRPC
 <text x="460" y="82" text-anchor="middle" fill="#eaf0f8" style="font-size: 14px" font-weight="700">UserService · GetUser</text>
 </g>
 <g class="sc-in" style="--d:.25s">
-<path d="M380 110 V145" stroke="#a5b4fc" stroke-width="2" />
-<path d="M540 110 V145" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="460" :y1="110" :x2="380" :y2="145" color="#a5b4fc" :width="2" flow />
+<ScArrow :x1="460" :y1="110" :x2="540" :y2="145" color="#a5b4fc" :width="2" flow />
+
 </g>
 <g class="sc-in" style="--d:.35s">
 <rect x="80" y="155" width="280" height="95" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.7" />
@@ -688,13 +684,13 @@ section: gRPC
 <g class="sc-in" style="--d:.2s">
 <rect x="20" y="30" width="120" height="60" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.5" />
 <text x="80" y="66" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="700">Clients</text>
-<path d="M140 55 H185" stroke="#f4c14a" stroke-width="2" />
+<ScArrow :x1="140" :y1="55" :x2="185" :y2="55" color="#f4c14a" :width="2" />
 <rect x="185" y="20" width="140" height="80" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="255" y="55" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">API layer</text>
 <text x="255" y="78" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">REST / GraphQL</text>
 </g>
 <g class="sc-in" style="--d:.4s">
-<path d="M255 100 V130" stroke="#a5b4fc" stroke-width="2" />
+<ScArrow :x1="255" :y1="100" :x2="255" :y2="130" color="#a5b4fc" :width="2" flow />
 <text x="300" y="122" fill="#c7d2fe" style="font-size: 11px" font-weight="700">gRPC</text>
 <rect x="80" y="140" width="100" height="50" rx="10" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.5" />
 <text x="130" y="170" text-anchor="middle" fill="#c7d2fe" style="font-size: 12px" font-weight="700">Orders</text>
@@ -737,11 +733,9 @@ section: WebSockets
 <text x="120" y="105" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Upgrade request</text>
 </g>
 <g class="sc-in" style="--d:.22s">
-<path d="M210 75 H340" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="340,70 352,75 340,80" fill="#f4c14a" />
+<ScArrow :x1="210" :y1="75" :x2="340" :y2="75" color="#f4c14a" :width="2.2" flow />
 <text x="275" y="60" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">HTTP Upgrade</text>
-<path d="M340 105 H210" stroke="#34d399" stroke-width="2.2" />
-<polygon points="210,100 198,105 210,110" fill="#34d399" />
+<ScArrow :x1="340" :y1="105" :x2="210" :y2="105" color="#34d399" :width="2.2" flow />
 <text x="275" y="132" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">101 Switching Protocols</text>
 </g>
 <g class="sc-in" style="--d:.34s">
@@ -793,8 +787,8 @@ section: WebSockets
 <text x="100" y="193" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="700">Bob</text>
 </g>
 <g class="sc-in" style="--d:.22s">
-<path d="M160 55 H240" stroke="#7dd3fc" stroke-width="2" />
-<path d="M160 185 H240" stroke="#7dd3fc" stroke-width="2" />
+<ScArrow :x1="160" :y1="55" :x2="240" :y2="55" color="#7dd3fc" :width="2" />
+<ScArrow :x1="160" :y1="185" :x2="240" :y2="185" color="#7dd3fc" :width="2" />
 <rect x="240" y="25" width="150" height="70" rx="12" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.6" />
 <text x="315" y="55" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="700">Server A</text>
 <text x="315" y="78" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Alice → Server A</text>
@@ -803,8 +797,8 @@ section: WebSockets
 <text x="315" y="203" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Bob → Server B</text>
 </g>
 <g class="sc-in" style="--d:.38s">
-<path d="M390 60 H470" stroke="#fb7185" stroke-width="2" />
-<path d="M390 185 H470" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="390" :y1="60" :x2="470" :y2="60" color="#fb7185" :width="2" />
+<ScArrow :x1="390" :y1="185" :x2="470" :y2="185" color="#fb7185" :width="2" />
 <rect x="470" y="80" width="220" height="90" rx="14" fill="rgba(251,113,133,0.12)" stroke="#fb7185" stroke-width="1.7" />
 <text x="580" y="118" text-anchor="middle" fill="#fda4af" style="font-size: 15px" font-weight="800">Shared pub/sub</text>
 <text x="580" y="145" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">e.g. Redis</text>
@@ -846,8 +840,7 @@ section: Webhooks
 <text x="140" y="145" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">Payment succeeds</text>
 </g>
 <g class="sc-in" style="--d:.25s">
-<path d="M260 115 H360" stroke="#fb7185" stroke-width="2.4" />
-<polygon points="360,110 372,115 360,120" fill="#fb7185" />
+<ScArrow :x1="260" :y1="115" :x2="360" :y2="115" color="#fb7185" :width="2.4" />
 <text x="315" y="95" text-anchor="middle" fill="#fda4af" style="font-size: 13px" font-weight="700">sender-initiated</text>
 </g>
 <g class="sc-in" style="--d:.35s">
@@ -992,17 +985,16 @@ section: Combined
 <text x="100" y="82" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Client</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M180 60 H250" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="250,55 262,60 250,65" fill="#f4c14a" />
+<ScArrow :x1="180" :y1="60" :x2="250" :y2="60" color="#f4c14a" :width="2.2" flow />
 <text x="215" y="48" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">REST / GraphQL</text>
 <rect x="270" y="25" width="170" height="80" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="355" y="60" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">API Gateway</text>
 <text x="355" y="82" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">external edge</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M440 55 H500" stroke="#a5b4fc" stroke-width="2" />
-<path d="M440 70 H500" stroke="#a5b4fc" stroke-width="2" />
-<path d="M440 85 H500" stroke="#a5b4fc" stroke-width="2" />
+<ScArrow :x1="440" :y1="55" :x2="500" :y2="55" color="#a5b4fc" :width="2" />
+<ScArrow :x1="440" :y1="70" :x2="500" :y2="70" color="#a5b4fc" :width="2" />
+<ScArrow :x1="440" :y1="85" :x2="500" :y2="85" color="#a5b4fc" :width="2" />
 <text x="470" y="42" text-anchor="middle" fill="#c7d2fe" style="font-size: 11px" font-weight="700">gRPC</text>
 <rect x="510" y="10" width="120" height="45" rx="10" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.4" />
 <text x="570" y="38" text-anchor="middle" fill="#c7d2fe" style="font-size: 12px" font-weight="700">Order</text>
@@ -1015,15 +1007,14 @@ section: Combined
 <rect x="700" y="20" width="180" height="70" rx="14" fill="rgba(251,113,133,0.12)" stroke="#fb7185" stroke-width="1.6" />
 <text x="790" y="50" text-anchor="middle" fill="#fda4af" style="font-size: 14px" font-weight="800">Stripe</text>
 <text x="790" y="72" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Webhook → Backend</text>
-<path d="M700 70 C660 90, 660 130, 630 140" fill="none" stroke="#fb7185" stroke-width="2" stroke-dasharray="5 4" />
+<ScArrow :points="[[700,70],[660,90],[660,130],[630,140]]" color="#fb7185" :width="2" dashed />
 </g>
 <g v-click class="sc-in" style="--d:.08s">
 <rect x="270" y="200" width="200" height="65" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.6" />
 <text x="370" y="230" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Live Updates Server</text>
 <text x="370" y="252" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">WebSocket → Client</text>
-<path d="M270 220 H180" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="180,215 168,220 180,225" fill="#5eead4" />
-<path d="M100 100 V200" stroke="#5eead4" stroke-width="1.6" stroke-dasharray="4 3" />
+<ScArrow :x1="270" :y1="220" :x2="180" :y2="220" color="#5eead4" :width="2.2" flow />
+<ScArrow :x1="100" :y1="100" :x2="100" :y2="200" color="#5eead4" :width="1.6" dashed />
 </g>
 </svg>
 

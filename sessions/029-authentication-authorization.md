@@ -160,8 +160,7 @@ section: Request Boundary
 <text x="85" y="105" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700" class="sc-mono">GET</text>
 <text x="85" y="128" text-anchor="middle" fill="#eaf0f8" style="font-size: 13px" font-weight="800">/invoices/123</text>
 </g>
-<path class="sc-in" style="--d:.12s" d="M168 115 H198" stroke="#5eead4" stroke-width="2" />
-<polygon class="sc-in" style="--d:.12s" points="198,110 210,115 198,120" fill="#5eead4" />
+<ScArrow :x1="168" :y1="115" :x2="198" :y2="115" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.18s">
 <rect x="218" y="40" width="210" height="150" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.6" />
 <text x="323" y="68" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">AuthN</text>
@@ -169,8 +168,7 @@ section: Request Boundary
 <text x="323" y="128" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Identity:</text>
 <text x="323" y="150" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700" class="sc-mono">user_42 · tenant_a</text>
 </g>
-<path class="sc-in" style="--d:.28s" d="M436 115 H466" stroke="#f4c14a" stroke-width="2" />
-<polygon class="sc-in" style="--d:.28s" points="466,110 478,115 466,120" fill="#f4c14a" />
+<ScArrow :x1="436" :y1="115" :x2="466" :y2="115" color="#f4c14a" :width="2" flow />
 <g class="sc-in" style="--d:.34s">
 <rect x="486" y="40" width="210" height="150" rx="14" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="591" y="68" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">AuthZ</text>
@@ -178,8 +176,8 @@ section: Request Boundary
 <text x="591" y="130" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700" class="sc-mono">invoice_123</text>
 <text x="591" y="158" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">tenant + owner scope</text>
 </g>
-<path class="sc-in" style="--d:.44s" d="M704 90 H740" stroke="#34d399" stroke-width="2" />
-<path class="sc-in" style="--d:.44s" d="M704 140 H740" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="704" :y1="90" :x2="740" :y2="90" color="#34d399" :width="2" />
+<ScArrow :x1="704" :y1="140" :x2="740" :y2="140" color="#fb7185" :width="2" />
 <g class="sc-in" style="--d:.5s">
 <rect x="750" y="55" width="150" height="50" rx="12" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="1.5" />
 <text x="825" y="86" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">Allow · 200</text>
@@ -525,13 +523,13 @@ section: Safeguards
 <text x="140" y="55" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Client</text>
 <text x="140" y="75" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">browser / mobile / service</text>
 </g>
-<path d="M250 60 H300" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="250" :y1="60" :x2="300" :y2="60" color="#5eead4" :width="2" />
 <g class="sc-in" style="--d:.18s">
 <rect x="310" y="25" width="240" height="70" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.6" />
 <text x="430" y="55" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">API Gateway · AuthN</text>
 <text x="430" y="75" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">validate token / session at edge</text>
 </g>
-<path d="M560 60 H610" stroke="#f4c14a" stroke-width="2" />
+<ScArrow :x1="560" :y1="60" :x2="610" :y2="60" color="#f4c14a" :width="2" />
 <g class="sc-in" style="--d:.28s">
 <rect x="620" y="25" width="260" height="70" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="750" y="55" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Service / Resolver · AuthZ</text>

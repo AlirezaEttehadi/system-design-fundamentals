@@ -59,8 +59,7 @@ class: sc text-left
 <text x="106" y="118" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">Sign · Issue JWT</text>
 </g>
 <g class="sc-in" style="--d:.2s">
-<path d="M206 78 H248" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="248,73 260,78 248,83" fill="#5eead4" />
+<ScArrow :x1="206" :y1="78" :x2="248" :y2="78" color="#5eead4" :width="2.2" flow />
 </g>
 <g class="sc-in" style="--d:.28s">
 <rect x="268" y="28" width="136" height="120" rx="16" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8" />
@@ -106,7 +105,7 @@ section: Scaling Barrier
 <rect x="20" y="20" width="200" height="90" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.6" />
 <text x="120" y="52" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Monolith</text>
 <text x="120" y="76" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">1 session lookup</text>
-<path d="M120 118 V145" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="120" :y1="118" :x2="120" :y2="145" color="#5eead4" :width="2" flow />
 <rect x="55" y="148" width="130" height="40" rx="10" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="1.4" />
 <text x="120" y="174" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">Session Store</text>
 </g>
@@ -116,24 +115,23 @@ section: Scaling Barrier
 <g class="sc-in" style="--d:.24s">
 <rect x="340" y="16" width="110" height="48" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.5" />
 <text x="395" y="46" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="800">Gateway</text>
-<path d="M455 40 H490" stroke="#93a6bd" stroke-width="1.6" />
+<ScArrow :x1="455" :y1="40" :x2="490" :y2="40" color="#93a6bd" :width="1.6" />
 <rect x="495" y="16" width="100" height="48" rx="12" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.5" />
 <text x="545" y="46" text-anchor="middle" fill="#c7d2fe" style="font-size: 12px" font-weight="800">User Svc</text>
-<path d="M600 40 H635" stroke="#93a6bd" stroke-width="1.6" />
+<ScArrow :x1="600" :y1="40" :x2="635" :y2="40" color="#93a6bd" :width="1.6" />
 <rect x="640" y="16" width="100" height="48" rx="12" fill="rgba(216,180,254,0.12)" stroke="#d8b4fe" stroke-width="1.5" />
 <text x="690" y="46" text-anchor="middle" fill="#e9d5ff" style="font-size: 12px" font-weight="800">Order Svc</text>
-<path d="M745 40 H780" stroke="#93a6bd" stroke-width="1.6" />
+<ScArrow :x1="745" :y1="40" :x2="780" :y2="40" color="#93a6bd" :width="1.6" />
 <rect x="785" y="16" width="110" height="48" rx="12" fill="rgba(251,113,133,0.12)" stroke="#fb7185" stroke-width="1.5" />
 <text x="840" y="46" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="800">Payment</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M395 70 V120" stroke="#fb7185" stroke-width="2.2" />
-<path d="M545 70 V120" stroke="#fb7185" stroke-width="2.2" />
-<path d="M690 70 V120" stroke="#fb7185" stroke-width="2.2" />
-<path d="M840 70 V120" stroke="#fb7185" stroke-width="2.2" />
-<path d="M395 120 H840" stroke="#fb7185" stroke-width="2.2" />
-<path d="M618 120 V148" stroke="#fb7185" stroke-width="3" />
-<polygon points="612,148 618,160 624,148" fill="#fb7185" />
+<ScArrow :x1="395" :y1="70" :x2="395" :y2="120" color="#fb7185" :width="2.2" />
+<ScArrow :x1="545" :y1="70" :x2="545" :y2="120" color="#fb7185" :width="2.2" />
+<ScArrow :x1="690" :y1="70" :x2="690" :y2="120" color="#fb7185" :width="2.2" />
+<ScArrow :x1="840" :y1="70" :x2="840" :y2="120" color="#fb7185" :width="2.2" />
+<ScArrow :x1="395" :y1="120" :x2="840" :y2="120" color="#fb7185" :width="2.2" />
+<ScArrow :x1="618" :y1="120" :x2="618" :y2="148" color="#fb7185" :width="3" />
 <rect x="500" y="162" width="235" height="42" rx="12" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.8" />
 <text x="618" y="189" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="800">Central Session Store · bottleneck</text>
 </g>
@@ -305,15 +303,14 @@ section: Header & JWKS
 <text x="210" y="38" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Auth · /.well-known/jwks.json</text>
 </g>
 <g class="sc-in" style="--d:.26s">
-<path d="M210 60 V88" stroke="#5eead4" stroke-width="2" />
-<polygon points="205,88 210,98 215,88" fill="#5eead4" />
+<ScArrow :x1="210" :y1="60" :x2="210" :y2="88" color="#5eead4" :width="2" flow />
 </g>
 <g class="sc-in" style="--d:.32s">
 <rect x="70" y="105" width="280" height="50" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.5" />
 <text x="210" y="136" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">API caches JWKS by kid</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M210 160 V185" stroke="#a5b4fc" stroke-width="2" />
+<ScArrow :x1="210" :y1="160" :x2="210" :y2="185" color="#a5b4fc" :width="2" flow />
 <rect x="55" y="188" width="310" height="36" rx="10" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.4" />
 <text x="210" y="212" text-anchor="middle" fill="#c7d2fe" style="font-size: 12px" font-weight="700">Verify signature with matched public key</text>
 </g>
@@ -419,8 +416,7 @@ section: Cryptography
 <text x="150" y="72" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">valid signature</text>
 </g>
 <g class="sc-in" style="--d:.3s">
-<path d="M290 55 H340" stroke="#fb7185" stroke-width="2.2" />
-<polygon points="340,50 352,55 340,60" fill="#fb7185" />
+<ScArrow :x1="290" :y1="55" :x2="340" :y2="55" color="#fb7185" :width="2.2" />
 <text x="320" y="40" text-anchor="middle" fill="#fda4af" style="font-size: 11px" font-weight="700">tamper</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
@@ -429,7 +425,7 @@ section: Cryptography
 <text x="490" y="72" text-anchor="middle" fill="#fda4af" style="font-size: 11px">signature breaks</text>
 </g>
 <g v-click class="sc-in" style="--d:.08s">
-<path d="M630 55 H680" stroke="#93a6bd" stroke-width="2" />
+<ScArrow :x1="630" :y1="55" :x2="680" :y2="55" color="#93a6bd" :width="2" />
 <rect x="690" y="20" width="210" height="70" rx="14" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" stroke-width="1.5" />
 <text x="795" y="50" text-anchor="middle" fill="#d5e0ee" style="font-size: 13px" font-weight="800">Rejected</text>
 <text x="795" y="72" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">no private key</text>
@@ -467,8 +463,7 @@ section: Auth Flow
 <text x="76" y="64" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">credentials</text>
 </g>
 <g class="sc-in" style="--d:.12s">
-<path d="M142 48 H172" stroke="#5eead4" stroke-width="2" />
-<polygon points="172,43 184,48 172,53" fill="#5eead4" />
+<ScArrow :x1="142" :y1="48" :x2="172" :y2="48" color="#5eead4" :width="2" flow />
 </g>
 <g class="sc-in" style="--d:.16s">
 <rect x="190" y="20" width="150" height="58" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.5" />
@@ -476,8 +471,7 @@ section: Auth Flow
 <text x="265" y="64" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">signed JWT</text>
 </g>
 <g class="sc-in" style="--d:.22s">
-<path d="M346 48 H376" stroke="#5eead4" stroke-width="2" />
-<polygon points="376,43 388,48 376,53" fill="#5eead4" />
+<ScArrow :x1="346" :y1="48" :x2="376" :y2="48" color="#5eead4" :width="2" flow />
 </g>
 <g class="sc-in" style="--d:.26s">
 <rect x="394" y="20" width="200" height="58" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.5" />
@@ -485,8 +479,7 @@ section: Auth Flow
 <text x="494" y="64" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">Authorization: Bearer …</text>
 </g>
 <g class="sc-in" style="--d:.32s">
-<path d="M600 48 H630" stroke="#5eead4" stroke-width="2" />
-<polygon points="630,43 642,48 630,53" fill="#5eead4" />
+<ScArrow :x1="600" :y1="48" :x2="630" :y2="48" color="#5eead4" :width="2" flow />
 </g>
 <g class="sc-in" style="--d:.36s">
 <rect x="648" y="20" width="256" height="58" rx="12" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.5" />
@@ -572,11 +565,10 @@ section: Token Segregation
 <g class="sc-in" style="--d:.2s">
 <rect x="20" y="25" width="180" height="50" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.5" />
 <text x="110" y="56" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="800">Access expires</text>
-<path d="M210 50 H255" stroke="#93a6bd" stroke-width="2" stroke-dasharray="5 4" />
+<ScArrow :x1="210" :y1="50" :x2="255" :y2="50" color="#93a6bd" :width="2" dashed />
 <rect x="265" y="25" width="200" height="50" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.5" />
 <text x="365" y="56" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="800">Refresh grant</text>
-<path d="M475 50 H520" stroke="#34d399" stroke-width="2" />
-<polygon points="520,45 532,50 520,55" fill="#34d399" />
+<ScArrow :x1="475" :y1="50" :x2="520" :y2="50" color="#34d399" :width="2" flow />
 <rect x="540" y="25" width="360" height="50" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.5" />
 <text x="720" y="56" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="800">New access · old refresh invalidated</text>
 </g>
@@ -743,10 +735,11 @@ section: Decision
 <text x="460" y="36" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="700">Multiple independent backends verifying the user?</text>
 </g>
 <g class="sc-in" style="--d:.36s">
-<path d="M250 55 V68" stroke="#34d399" stroke-width="2" />
+<ScArrow :x1="460" :y1="50" :x2="250" :y2="70" color="#34d399" :width="2" flow />
+<ScArrow :x1="460" :y1="50" :x2="670" :y2="70" color="#34d399" :width="2" flow />
 <rect x="140" y="70" width="220" height="30" rx="10" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="1.4" />
 <text x="250" y="90" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="800">Yes → JWT</text>
-<path d="M670 55 V68" stroke="#34d399" stroke-width="2" />
+
 <rect x="560" y="70" width="220" height="30" rx="10" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="1.4" />
 <text x="670" y="90" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="800">No → Session</text>
 </g>

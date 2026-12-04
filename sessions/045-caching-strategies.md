@@ -55,16 +55,14 @@ class: sc text-left
 <text x="80" y="158" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">application</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M150 140 H200" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="200,135 212,140 200,145" fill="#5eead4" />
-<path d="M200 140 H150" stroke="#5eead4" stroke-width="2.2" stroke-dasharray="5 4" opacity="0.5" transform="translate(0,12)" />
+<ScArrow :x1="150" :y1="140" :x2="200" :y2="140" color="#5eead4" :width="2.2" flow />
+<ScArrow :x1="200" :y1="140" :x2="150" :y2="140" color="#5eead4" :width="2.2" dashed />
 <rect x="220" y="90" width="120" height="100" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8" />
 <text x="280" y="132" text-anchor="middle" fill="#99f6e4" style="font-size: 15px" font-weight="800">Cache</text>
 <text x="280" y="154" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">fast copies</text>
 </g>
 <g class="sc-in" style="--d:.24s">
-<path d="M350 140 H395" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="395,135 407,140 395,145" fill="#f4c14a" />
+<ScArrow :x1="350" :y1="140" :x2="395" :y2="140" color="#f4c14a" :width="2.2" flow />
 <rect x="415" y="100" width="50" height="80" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.8" />
 <text x="440" y="136" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="800">DB</text>
 <text x="440" y="156" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">source</text>
@@ -199,19 +197,15 @@ section: Cache-Aside
 <text x="765" y="142" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">source</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M170 115 H270" stroke="#34d399" stroke-width="2" />
-<polygon points="270,110 282,115 270,120" fill="#34d399" />
+<ScArrow :x1="170" :y1="115" :x2="270" :y2="115" color="#34d399" :width="2" flow />
 <text x="220" y="105" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">1 · get</text>
-<path d="M270 135 H170" stroke="#34d399" stroke-width="2" stroke-dasharray="5 3" />
-<polygon points="170,130 158,135 170,140" fill="#34d399" />
+<ScArrow :x1="270" :y1="135" :x2="170" :y2="135" color="#34d399" :width="2" dashed />
 <text x="220" y="158" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">HIT → return</text>
 </g>
 <g v-click class="sc-in" style="--d:.1s">
-<path d="M160 175 C160 220, 700 220, 700 160" fill="none" stroke="#fb7185" stroke-width="2" />
-<polygon points="700,160 688,154 688,168" fill="#fb7185" />
+<ScArrow :points="[[160,175],[160,220],[700,220],[700,160]]" color="#fb7185" :width="2" flow />
 <text x="430" y="242" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">MISS · 2 app → DB · 3 fill cache · 4 return</text>
-<path d="M410 90 V55" stroke="#5eead4" stroke-width="1.8" stroke-dasharray="4 3" />
-<polygon points="405,55 410,43 415,55" fill="#5eead4" />
+<ScArrow :x1="410" :y1="90" :x2="410" :y2="55" color="#5eead4" :width="1.8" dashed />
 <text x="480" y="52" fill="#99f6e4" style="font-size: 11px" font-weight="700">3 · populate (lazy)</text>
 </g>
 </svg>
@@ -244,12 +238,10 @@ section: Cache-Aside
 <svg viewBox="0 0 360 90" class="sc-svg mt-1">
 <rect x="10" y="20" width="70" height="40" rx="8" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="45" y="45" text-anchor="middle" fill="#bae6fd" style="font-size: 11px" font-weight="700">App</text>
-<path d="M90 40 H130" stroke="#f4c14a" stroke-width="1.8" />
-<polygon points="130,35 140,40 130,45" fill="#f4c14a" />
+<ScArrow :x1="90" :y1="40" :x2="130" :y2="40" color="#f4c14a" :width="1.8" flow />
 <rect x="145" y="20" width="70" height="40" rx="8" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="180" y="45" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">DB</text>
-<path d="M225 40 H265" stroke="#fb7185" stroke-width="1.8" />
-<polygon points="265,35 275,40 265,45" fill="#fb7185" />
+<ScArrow :x1="225" :y1="40" :x2="265" :y2="40" color="#fb7185" :width="1.8" />
 <rect x="280" y="20" width="70" height="40" rx="8" fill="rgba(251,113,133,0.12)" stroke="#fb7185" />
 <text x="315" y="45" text-anchor="middle" fill="#fecaca" style="font-size: 11px" font-weight="700">DEL</text>
 </svg>
@@ -348,16 +340,14 @@ section: Read-Through
 <text x="790" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">source</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M190 125 H350" stroke="#34d399" stroke-width="2.2" />
-<polygon points="350,120 362,125 350,130" fill="#34d399" />
+<ScArrow :x1="190" :y1="125" :x2="350" :y2="125" color="#34d399" :width="2.2" flow />
 <text x="270" y="112" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">get(key)</text>
-<path d="M350 145 H190" stroke="#34d399" stroke-width="2" stroke-dasharray="5 3" />
+<ScArrow :x1="350" :y1="145" :x2="190" :y2="145" color="#34d399" :width="2" dashed />
 <text x="270" y="172" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">HIT → value</text>
 </g>
 <g v-click class="sc-in" style="--d:.1s">
-<path d="M530 125 H710" stroke="#fb7185" stroke-width="2.2" />
-<polygon points="710,120 722,125 710,130" fill="#fb7185" />
-<path d="M710 145 H530" stroke="#5eead4" stroke-width="2" stroke-dasharray="5 3" />
+<ScArrow :x1="530" :y1="125" :x2="710" :y2="125" color="#fb7185" :width="2.2" />
+<ScArrow :x1="710" :y1="145" :x2="530" :y2="145" color="#5eead4" :width="2" dashed />
 <text x="620" y="112" text-anchor="middle" fill="#fecaca" style="font-size: 11px" font-weight="700">MISS · load</text>
 <text x="620" y="172" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">store + return</text>
 <rect x="200" y="210" width="520" height="42" rx="10" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" />
@@ -463,16 +453,13 @@ section: Write-Through
 <text x="790" y="88" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">durable store</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M190 65 H350" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="350,60 362,65 350,70" fill="#f4c14a" />
+<ScArrow :x1="190" :y1="65" :x2="350" :y2="65" color="#f4c14a" :width="2.2" flow />
 <text x="270" y="52" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">1 · write</text>
-<path d="M530 65 H710" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="710,60 722,65 710,70" fill="#f4c14a" />
+<ScArrow :x1="530" :y1="65" :x2="710" :y2="65" color="#f4c14a" :width="2.2" flow />
 <text x="620" y="52" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">2 · sync DB</text>
 </g>
 <g v-click class="sc-in" style="--d:.1s">
-<path d="M790 114 V145 H110 V104" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5 3" />
-<polygon points="105,104 110,92 115,104" fill="#34d399" />
+<ScArrow :points="[[790,114],[790,145],[110,145],[110,104]]" color="#34d399" :width="2" dashed />
 <text x="450" y="138" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">3 · ACK only after DB success</text>
 <rect x="160" y="175" width="600" height="42" rx="10" fill="rgba(52,211,153,0.1)" stroke="#34d399" />
 <text x="460" y="202" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="600">Following read can find the updated value in cache</text>
@@ -559,15 +546,13 @@ section: Write-Behind
 <text x="790" y="122" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">later</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M190 95 H350" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="350,90 362,95 350,100" fill="#5eead4" />
-<path d="M350 115 H190" stroke="#34d399" stroke-width="2" stroke-dasharray="5 3" />
+<ScArrow :x1="190" :y1="95" :x2="350" :y2="95" color="#5eead4" :width="2.2" flow />
+<ScArrow :x1="350" :y1="115" :x2="190" :y2="115" color="#34d399" :width="2" dashed />
 <text x="270" y="82" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">1 · write</text>
 <text x="270" y="142" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">2 · ACK</text>
 </g>
 <g v-click class="sc-in" style="--d:.1s">
-<path d="M530 105 H710" stroke="#f4c14a" stroke-width="2.2" stroke-dasharray="6 4" />
-<polygon points="710,100 722,105 710,110" fill="#f4c14a" />
+<ScArrow :x1="530" :y1="105" :x2="710" :y2="105" color="#f4c14a" :width="2.2" dashed />
 <text x="620" y="90" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">3 · async flush</text>
 <rect x="120" y="190" width="680" height="70" rx="12" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" />
 <text x="460" y="220" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">Example: 1,000 page-view updates / sec</text>
@@ -651,19 +636,16 @@ section: Write-Around
 <text x="765" y="76" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">DB</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M175 60 H350" stroke="#2a3f5c" stroke-width="1.6" stroke-dasharray="4 3" />
-<path d="M490 60 H690" stroke="#2a3f5c" stroke-width="1.6" stroke-dasharray="4 3" />
-<path d="M175 70 C175 130, 700 130, 700 100" fill="none" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="700,100 688,94 688,108" fill="#f4c14a" />
+<ScArrow :x1="175" :y1="60" :x2="350" :y2="60" color="#2a3f5c" :width="1.6" dashed />
+<ScArrow :x1="490" :y1="60" :x2="690" :y2="60" color="#2a3f5c" :width="1.6" dashed />
+<ScArrow :points="[[175,70],[175,130],[700,130],[700,100]]" color="#f4c14a" :width="2.2" flow />
 <text x="430" y="155" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">WRITE · direct to DB · no cache populate</text>
 </g>
 <g v-click class="sc-in" style="--d:.1s">
-<path d="M105 110 V180" stroke="#7dd3fc" stroke-width="1.8" />
-<path d="M105 180 H360" stroke="#7dd3fc" stroke-width="1.8" />
-<polygon points="360,175 372,180 360,185" fill="#7dd3fc" />
-<path d="M490 180 H700" stroke="#fb7185" stroke-width="1.8" />
-<polygon points="700,175 712,180 700,185" fill="#fb7185" />
-<path d="M700 200 H490" stroke="#5eead4" stroke-width="1.8" stroke-dasharray="5 3" />
+<ScArrow :x1="105" :y1="110" :x2="105" :y2="180" color="#7dd3fc" :width="1.8" flow />
+<ScArrow :x1="105" :y1="180" :x2="360" :y2="180" color="#7dd3fc" :width="1.8" flow />
+<ScArrow :x1="490" :y1="180" :x2="700" :y2="180" color="#fb7185" :width="1.8" />
+<ScArrow :x1="700" :y1="200" :x2="490" :y2="200" color="#5eead4" :width="1.8" dashed />
 <text x="400" y="220" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">LATER READ · miss → DB → populate cache</text>
 <rect x="200" y="235" width="520" height="32" rx="8" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" />
 <text x="460" y="256" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Avoids filling cache merely because data was written</text>

@@ -62,7 +62,7 @@ class: sc text-left
 <text x="360" y="112" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="700">$100 · stale</text>
 </g>
 <g class="sc-in" style="--d:.24s">
-<path d="M200 95 H270" stroke="#93a6bd" stroke-width="2" stroke-dasharray="5 4" />
+<ScArrow :x1="200" :y1="95" :x2="270" :y2="95" color="#93a6bd" :width="2" dashed />
 <text x="235" y="82" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">out of sync</text>
 </g>
 <g class="sc-in" style="--d:.32s">
@@ -100,8 +100,7 @@ section: Staleness
 <text x="140" y="94" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="700">New: $90</text>
 </g>
 <g class="sc-in" style="--d:.12s">
-<path d="M255 75 H310" stroke="#fb7185" stroke-width="2.2" />
-<polygon points="310,70 322,75 310,80" fill="#fb7185" />
+<ScArrow :x1="255" :y1="75" :x2="310" :y2="75" color="#fb7185" :width="2.2" />
 <text x="288" y="58" text-anchor="middle" fill="#fda4af" style="font-size: 11px" font-weight="700">untouched</text>
 </g>
 <g class="sc-in" style="--d:.16s">
@@ -110,8 +109,7 @@ section: Staleness
 <text x="430" y="94" text-anchor="middle" fill="#fecaca" style="font-size: 14px" font-weight="700">Stale: $100</text>
 </g>
 <g class="sc-in" style="--d:.22s">
-<path d="M545 75 H600" stroke="#7dd3fc" stroke-width="2.2" />
-<polygon points="600,70 612,75 600,80" fill="#7dd3fc" />
+<ScArrow :x1="545" :y1="75" :x2="600" :y2="75" color="#7dd3fc" :width="2.2" flow />
 </g>
 <g class="sc-in" style="--d:.26s">
 <rect x="620" y="30" width="260" height="90" rx="14" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.8" />
@@ -454,19 +452,17 @@ section: Event-Driven
 <text x="95" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">DB + publish</text>
 </g>
 <g class="sc-in" style="--d:.12s">
-<path d="M180 85 H240" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="240,80 252,85 240,90" fill="#f4c14a" />
+<ScArrow :x1="180" :y1="85" :x2="240" :y2="85" color="#f4c14a" :width="2.2" flow />
 <rect x="260" y="50" width="160" height="70" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="340" y="80" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Event Broker</text>
 <text x="340" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">Kafka / RabbitMQ</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M430 70 H500" stroke="#5eead4" stroke-width="2" />
-<path d="M430 85 H500" stroke="#5eead4" stroke-width="2" />
-<path d="M430 100 H500" stroke="#5eead4" stroke-width="2" />
-<polygon points="500,65 512,70 500,75" fill="#5eead4" />
-<polygon points="500,80 512,85 500,90" fill="#5eead4" />
-<polygon points="500,95 512,100 500,105" fill="#5eead4" />
+<ScArrow :x1="430" :y1="70" :x2="500" :y2="70" color="#5eead4" :width="2" />
+<ScArrow :x1="430" :y1="85" :x2="500" :y2="85" color="#5eead4" :width="2" />
+<ScArrow :x1="430" :y1="100" :x2="500" :y2="100" color="#5eead4" :width="2" flow />
+
+
 </g>
 <g class="sc-in" style="--d:.22s">
 <rect x="520" y="20" width="180" height="42" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />

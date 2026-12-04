@@ -60,10 +60,8 @@ class: sc text-left
 <text x="220" y="68" text-anchor="middle" fill="#c7d2fe" style="font-size: 12px" font-weight="800">App</text>
 <rect x="320" y="40" width="80" height="48" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.6" />
 <text x="360" y="68" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="800">Bob</text>
-<path d="M120 58 H180" stroke="#fb7185" stroke-width="2" />
-<polygon points="180,53 192,58 180,63" fill="#fb7185" />
-<path d="M260 58 H320" stroke="#fb7185" stroke-width="2" />
-<polygon points="320,53 332,58 320,63" fill="#fb7185" />
+<ScArrow :x1="120" :y1="58" :x2="180" :y2="58" color="#fb7185" :width="2" flow />
+<ScArrow :x1="260" :y1="58" :x2="320" :y2="58" color="#fb7185" :width="2" flow />
 <text x="220" y="108" text-anchor="middle" fill="#fda4af" style="font-size: 11px">extra latency · bandwidth cost</text>
 </g>
 <g class="sc-in" style="--d:.24s">
@@ -71,10 +69,8 @@ class: sc text-left
 <text x="220" y="152" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">WebRTC idea: low-delay media path</text>
 <rect x="60" y="172" width="90" height="56" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.6" />
 <text x="105" y="204" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Alice</text>
-<path d="M150 194 H290" stroke="#5eead4" stroke-width="2.4" />
-<polygon points="290,189 302,194 290,199" fill="#5eead4" />
-<path d="M290 210 H150" stroke="#5eead4" stroke-width="2.4" />
-<polygon points="150,205 138,210 150,215" fill="#5eead4" />
+<ScArrow :x1="150" :y1="194" :x2="290" :y2="194" color="#5eead4" :width="2.4" flow />
+<ScArrow :x1="290" :y1="210" :x2="150" :y2="210" color="#5eead4" :width="2.4" dashed />
 <text x="220" y="186" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">media</text>
 <rect x="290" y="172" width="90" height="56" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.6" />
 <text x="335" y="204" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Bob</text>
@@ -120,13 +116,11 @@ section: Reality
 <rect x="360" y="20" width="200" height="70" rx="14" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" stroke-width="1.7" />
 <text x="460" y="52" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800">Signaling server</text>
 <text x="460" y="72" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">control messages</text>
-<path d="M150 60 H360" stroke="#a5b4fc" stroke-width="2.2" stroke-dasharray="6 4" />
-<polygon points="360,55 372,60 360,65" fill="#a5b4fc" />
-<path d="M560 60 H770" stroke="#a5b4fc" stroke-width="2.2" stroke-dasharray="6 4" />
-<polygon points="770,55 782,60 770,65" fill="#a5b4fc" />
+<ScArrow :x1="150" :y1="60" :x2="360" :y2="60" color="#a5b4fc" :width="2.2" dashed />
+<ScArrow :x1="560" :y1="60" :x2="770" :y2="60" color="#a5b4fc" :width="2.2" dashed />
 </g>
 <g v-click class="sc-in" style="--d:.22s">
-<path d="M150 120 C280 200 640 200 770 120" fill="none" stroke="#5eead4" stroke-width="2.6" />
+<ScArrow :points="[[150,120],[280,200],[640,200],[770,120]]" color="#5eead4" :width="2.6" flow />
 <text x="460" y="188" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700">possible direct media path</text>
 </g>
 <g v-click class="sc-in" style="--d:.3s">
@@ -262,27 +256,24 @@ section: Signaling
 <text x="820" y="65" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">Bob</text>
 
 <g v-click="1">
-<path d="M160 70 H400" stroke="#a5b4fc" stroke-width="2" stroke-dasharray="5 3" />
-<polygon points="400,65 412,70 400,75" fill="#a5b4fc" />
+<ScArrow :x1="160" :y1="70" :x2="400" :y2="70" color="#a5b4fc" :width="2" dashed />
 <text x="280" y="58" text-anchor="middle" fill="#c7d2fe" style="font-size: 11px" font-weight="700">1 · join room</text>
 </g>
 <g v-click="2">
-<path d="M160 110 H400" stroke="#a5b4fc" stroke-width="2" stroke-dasharray="5 3" />
-<polygon points="400,105 412,110 400,115" fill="#a5b4fc" />
-<path d="M560 110 H760" stroke="#a5b4fc" stroke-width="2" stroke-dasharray="5 3" />
-<polygon points="760,105 772,110 760,115" fill="#a5b4fc" />
+<ScArrow :x1="160" :y1="110" :x2="400" :y2="110" color="#a5b4fc" :width="2" dashed />
+<ScArrow :x1="560" :y1="110" :x2="760" :y2="110" color="#a5b4fc" :width="2" dashed />
 <text x="480" y="130" text-anchor="middle" fill="#c7d2fe" style="font-size: 11px" font-weight="700">2 · SDP offer → answer</text>
 </g>
 <g v-click="3">
-<path d="M160 160 H400" stroke="#a5b4fc" stroke-width="2" stroke-dasharray="5 3" />
-<path d="M560 160 H760" stroke="#a5b4fc" stroke-width="2" stroke-dasharray="5 3" />
-<path d="M400 160 H160" stroke="#a5b4fc" stroke-width="2" stroke-dasharray="5 3" />
-<path d="M760 160 H560" stroke="#a5b4fc" stroke-width="2" stroke-dasharray="5 3" />
+<ScArrow :x1="160" :y1="160" :x2="400" :y2="160" color="#a5b4fc" :width="2" dashed />
+<ScArrow :x1="560" :y1="160" :x2="760" :y2="160" color="#a5b4fc" :width="2" dashed />
+<ScArrow :x1="400" :y1="160" :x2="160" :y2="160" color="#a5b4fc" :width="2" dashed />
+<ScArrow :x1="760" :y1="160" :x2="560" :y2="160" color="#a5b4fc" :width="2" dashed />
 <text x="480" y="180" text-anchor="middle" fill="#c7d2fe" style="font-size: 11px" font-weight="700">3 · ICE candidates (both ways)</text>
 </g>
 <g v-click="4">
-<path d="M160 210 H400" stroke="#a5b4fc" stroke-width="2" stroke-dasharray="5 3" />
-<path d="M560 210 H760" stroke="#a5b4fc" stroke-width="2" stroke-dasharray="5 3" />
+<ScArrow :x1="160" :y1="210" :x2="400" :y2="210" color="#a5b4fc" :width="2" dashed />
+<ScArrow :x1="560" :y1="210" :x2="760" :y2="210" color="#a5b4fc" :width="2" dashed />
 <text x="480" y="230" text-anchor="middle" fill="#93a6bd" style="font-size: 11px" font-weight="700">4 · leave / reconnect / device change</text>
 </g>
 <g v-click="5">
@@ -322,8 +313,7 @@ section: SDP
 <text x="220" y="178" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">Alice proposes</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M420 110 H500" stroke="#f4c14a" stroke-width="2.4" />
-<polygon points="500,105 512,110 500,115" fill="#f4c14a" />
+<ScArrow :x1="420" :y1="110" :x2="500" :y2="110" color="#f4c14a" :width="2.4" flow />
 <text x="460" y="96" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">negotiate</text>
 </g>
 <g class="sc-in" style="--d:.26s">
@@ -368,22 +358,19 @@ section: ICE
 <text x="130" y="104" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">candidate addresses</text>
 </g>
 <g v-click="2">
-<path d="M230 85 H290" stroke="#a5b4fc" stroke-width="2" />
-<polygon points="290,80 302,85 290,90" fill="#a5b4fc" />
+<ScArrow :x1="230" :y1="85" :x2="290" :y2="85" color="#a5b4fc" :width="2" flow />
 <rect x="300" y="40" width="200" height="90" rx="12" fill="rgba(165,180,252,0.1)" stroke="#a5b4fc" />
 <text x="400" y="78" text-anchor="middle" fill="#c7d2fe" style="font-size: 13px" font-weight="800">2 · Exchange</text>
 <text x="400" y="104" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">via signaling</text>
 </g>
 <g v-click="3">
-<path d="M500 85 H560" stroke="#fb923c" stroke-width="2" />
-<polygon points="560,80 572,85 560,90" fill="#fb923c" />
+<ScArrow :x1="500" :y1="85" :x2="560" :y2="85" color="#fb923c" :width="2" />
 <rect x="570" y="40" width="200" height="90" rx="12" fill="rgba(251,146,60,0.1)" stroke="#fb923c" />
 <text x="670" y="78" text-anchor="middle" fill="#fdba74" style="font-size: 13px" font-weight="800">3 · Check</text>
 <text x="670" y="104" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">test candidate pairs</text>
 </g>
 <g v-click="4">
-<path d="M770 85 H820" stroke="#5eead4" stroke-width="2" />
-<polygon points="820,80 832,85 820,90" fill="#5eead4" />
+<ScArrow :x1="770" :y1="85" :x2="820" :y2="85" color="#5eead4" :width="2" flow />
 <rect x="780" y="150" width="110" height="50" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="835" y="180" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="800">Select</text>
 </g>
@@ -437,9 +424,9 @@ section: Candidates
 
 <svg viewBox="0 0 920 120" class="sc-svg mt-2 sc-in" style="--d:.34s">
 <rect x="60" y="20" width="800" height="80" rx="12" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" />
-<path d="M140 60 H300" stroke="#7dd3fc" stroke-width="3" />
-<path d="M320 60 H500" stroke="#f4c14a" stroke-width="3" />
-<path d="M520 60 H780" stroke="#fb7185" stroke-width="3" />
+<ScArrow :x1="140" :y1="60" :x2="300" :y2="60" color="#7dd3fc" :width="3" />
+<ScArrow :x1="320" :y1="60" :x2="500" :y2="60" color="#f4c14a" :width="3" flow />
+<ScArrow :x1="520" :y1="60" :x2="780" :y2="60" color="#fb7185" :width="3" />
 <text x="220" y="50" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">prefer direct</text>
 <text x="410" y="50" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">try NAT path</text>
 <text x="650" y="50" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="700">fallback to TURN</text>
@@ -474,22 +461,19 @@ section: STUN
 <text x="105" y="152" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">private 10.x</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M170 130 H260" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="260,125 272,130 260,135" fill="#f4c14a" />
+<ScArrow :x1="170" :y1="130" :x2="260" :y2="130" color="#f4c14a" :width="2.2" flow />
 <rect x="270" y="90" width="140" height="90" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="340" y="128" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">NAT</text>
 <text x="340" y="152" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">translates</text>
 </g>
 <g class="sc-in" style="--d:.24s">
-<path d="M410 130 H500" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="500,125 512,130 500,135" fill="#f4c14a" />
+<ScArrow :x1="410" :y1="130" :x2="500" :y2="130" color="#f4c14a" :width="2.2" flow />
 <rect x="510" y="90" width="160" height="90" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="590" y="128" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">STUN server</text>
 <text x="590" y="152" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">sees public mapping</text>
 </g>
 <g v-click class="sc-in" style="--d:.34s">
-<path d="M510 150 H410" stroke="#f4c14a" stroke-width="2.2" stroke-dasharray="5 3" />
-<polygon points="410,145 398,150 410,155" fill="#f4c14a" />
+<ScArrow :x1="510" :y1="150" :x2="410" :y2="150" color="#f4c14a" :width="2.2" dashed />
 <text x="590" y="210" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">“You appear as public IP:port”</text>
 </g>
 <g v-click class="sc-in" style="--d:.42s">
@@ -527,17 +511,15 @@ section: TURN
 <text x="820" y="150" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">Bob</text>
 </g>
 <g v-click="1">
-<path d="M160 130 C300 40 620 40 760 130" fill="none" stroke="#2a3f5c" stroke-width="2" stroke-dasharray="6 4" />
+<ScArrow :points="[[160,130],[300,40],[620,40],[760,130]]" color="#2a3f5c" :width="2" dashed />
 <text x="460" y="48" text-anchor="middle" fill="#6d829b" style="font-size: 12px" font-weight="700">direct path blocked</text>
 </g>
 <g v-click="2">
 <rect x="360" y="120" width="200" height="70" rx="12" fill="rgba(251,113,133,0.14)" stroke="#fb7185" stroke-width="1.8" />
 <text x="460" y="152" text-anchor="middle" fill="#fda4af" style="font-size: 14px" font-weight="800">TURN server</text>
 <text x="460" y="172" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">relay media</text>
-<path d="M160 155 H360" stroke="#fb7185" stroke-width="2.4" />
-<polygon points="360,150 372,155 360,160" fill="#fb7185" />
-<path d="M560 155 H760" stroke="#fb7185" stroke-width="2.4" />
-<polygon points="760,150 772,155 760,160" fill="#fb7185" />
+<ScArrow :x1="160" :y1="155" :x2="360" :y2="155" color="#fb7185" :width="2.4" flow />
+<ScArrow :x1="560" :y1="155" :x2="760" :y2="155" color="#fb7185" :width="2.4" flow />
 </g>
 <g v-click="3">
 <rect x="60" y="230" width="800" height="55" rx="12" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" />
@@ -573,20 +555,17 @@ section: API
 <text x="105" y="62" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">getUserMedia()</text>
 </g>
 <g class="sc-in" style="--d:.12s">
-<path d="M190 56 H220" stroke="#93a6bd" stroke-width="2" />
-<polygon points="220,51 232,56 220,61" fill="#93a6bd" />
+<ScArrow :x1="190" :y1="56" :x2="220" :y2="56" color="#93a6bd" :width="2" />
 <rect x="230" y="30" width="190" height="52" rx="10" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" />
 <text x="325" y="62" text-anchor="middle" fill="#c7d2fe" style="font-size: 12px" font-weight="700">RTCPeerConnection</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M420 56 H450" stroke="#93a6bd" stroke-width="2" />
-<polygon points="450,51 462,56 450,61" fill="#93a6bd" />
+<ScArrow :x1="420" :y1="56" :x2="450" :y2="56" color="#93a6bd" :width="2" />
 <rect x="460" y="30" width="140" height="52" rx="10" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="530" y="62" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">add tracks</text>
 </g>
 <g class="sc-in" style="--d:.24s">
-<path d="M600 56 H630" stroke="#93a6bd" stroke-width="2" />
-<polygon points="630,51 642,56 630,61" fill="#93a6bd" />
+<ScArrow :x1="600" :y1="56" :x2="630" :y2="56" color="#93a6bd" :width="2" />
 <rect x="640" y="30" width="250" height="52" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="765" y="62" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">offer / answer + signaling</text>
 </g>
@@ -726,14 +705,14 @@ section: Mesh
 <text x="180" y="205" text-anchor="middle" fill="#bae6fd" style="font-size: 11px" font-weight="700">P4</text>
 <circle cx="740" cy="200" r="22" fill="rgba(125,211,252,0.1)" stroke="#7dd3fc" />
 <text x="740" y="205" text-anchor="middle" fill="#bae6fd" style="font-size: 11px" font-weight="700">P5</text>
-<path d="M438 120 L240 75" stroke="#5eead4" stroke-width="1.6" />
-<path d="M482 120 L680 75" stroke="#5eead4" stroke-width="1.6" />
-<path d="M438 155 L200 185" stroke="#5eead4" stroke-width="1.6" />
-<path d="M482 155 L720 185" stroke="#5eead4" stroke-width="1.6" />
-<path d="M240 75 L680 75" stroke="#fb7185" stroke-width="1.2" opacity="0.5" />
-<path d="M200 185 L720 185" stroke="#fb7185" stroke-width="1.2" opacity="0.5" />
-<path d="M240 75 L200 185" stroke="#fb7185" stroke-width="1.2" opacity="0.5" />
-<path d="M680 75 L720 185" stroke="#fb7185" stroke-width="1.2" opacity="0.5" />
+<ScArrow :x1="438" :y1="120" :x2="240" :y2="75" color="#5eead4" :width="1.6" flow />
+<ScArrow :x1="482" :y1="120" :x2="680" :y2="75" color="#5eead4" :width="1.6" flow />
+<ScArrow :x1="438" :y1="155" :x2="200" :y2="185" color="#5eead4" :width="1.6" flow />
+<ScArrow :x1="482" :y1="155" :x2="720" :y2="185" color="#5eead4" :width="1.6" flow />
+<ScArrow :x1="240" :y1="75" :x2="680" :y2="75" color="#fb7185" :width="1.2" />
+<ScArrow :x1="200" :y1="185" :x2="720" :y2="185" color="#fb7185" :width="1.2" />
+<ScArrow :x1="240" :y1="75" :x2="200" :y2="185" color="#fb7185" :width="1.2" />
+<ScArrow :x1="680" :y1="75" :x2="720" :y2="185" color="#fb7185" :width="1.2" />
 </g>
 <g v-click class="sc-in" style="--d:.22s">
 <rect x="100" y="245" width="720" height="44" rx="10" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
@@ -778,10 +757,10 @@ Common general-purpose trade-off for group calls
 <text x="200" y="40" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">SFU</text>
 <circle cx="300" cy="35" r="14" fill="rgba(125,211,252,0.15)" stroke="#7dd3fc" />
 <circle cx="360" cy="35" r="14" fill="rgba(125,211,252,0.15)" stroke="#7dd3fc" />
-<path d="M54 35 H160" stroke="#34d399" stroke-width="1.8" />
-<path d="M114 35 H160" stroke="#34d399" stroke-width="1.8" />
-<path d="M240 35 H286" stroke="#34d399" stroke-width="1.8" />
-<path d="M240 35 H346" stroke="#34d399" stroke-width="1.8" />
+<ScArrow :x1="54" :y1="35" :x2="160" :y2="35" color="#34d399" :width="1.8" />
+<ScArrow :x1="114" :y1="35" :x2="160" :y2="35" color="#34d399" :width="1.8" />
+<ScArrow :x1="240" :y1="35" :x2="286" :y2="35" color="#34d399" :width="1.8" />
+<ScArrow :x1="240" :y1="35" :x2="346" :y2="35" color="#34d399" :width="1.8" />
 </svg>
 </div>
 <div class="sc-card sc-in" style="--d:.18s; padding: 0.5rem 0.7rem; border-color: rgba(216,180,254,0.45)" v-click>
@@ -798,9 +777,9 @@ More server CPU &amp; latency · less layout flexibility
 <rect x="160" y="18" width="80" height="34" rx="8" fill="rgba(216,180,254,0.15)" stroke="#d8b4fe" />
 <text x="200" y="40" text-anchor="middle" fill="#e9d5ff" style="font-size: 11px" font-weight="700">MCU</text>
 <circle cx="330" cy="35" r="18" fill="rgba(125,211,252,0.15)" stroke="#7dd3fc" />
-<path d="M54 35 H160" stroke="#d8b4fe" stroke-width="1.8" />
-<path d="M114 35 H160" stroke="#d8b4fe" stroke-width="1.8" />
-<path d="M240 35 H312" stroke="#d8b4fe" stroke-width="2.2" />
+<ScArrow :x1="54" :y1="35" :x2="160" :y2="35" color="#d8b4fe" :width="1.8" />
+<ScArrow :x1="114" :y1="35" :x2="160" :y2="35" color="#d8b4fe" :width="1.8" />
+<ScArrow :x1="240" :y1="35" :x2="312" :y2="35" color="#d8b4fe" :width="2.2" />
 </svg>
 </div>
 </div>

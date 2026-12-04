@@ -51,15 +51,13 @@ class: sc text-left
 </div>
 <div style="flex: 1">
 <svg viewBox="0 0 460 280" class="sc-svg">
-<defs>
-<marker id="cov-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.06s">
 <rect x="140" y="18" width="180" height="52" rx="12" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" stroke-width="2"/>
 <text x="230" y="42" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="800">Database</text>
 <text x="230" y="58" text-anchor="middle" fill="#93a6bd" style="font-size:11px">server</text>
 </g>
-<path d="M230 70 V98" stroke="#5eead4" stroke-width="2" marker-end="url(#cov-a)"/>
+<ScArrow :x1="230" :y1="70" :x2="230" :y2="98" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.18s">
 <rect x="70" y="100" width="320" height="150" rx="16" fill="rgba(251,146,60,0.12)" stroke="#fb923c" stroke-width="2"/>
 <text x="230" y="128" text-anchor="middle" fill="#fdba74" style="font-size:14px" font-weight="800">Virtual Disk · Blocks</text>
@@ -166,7 +164,7 @@ section: Definition
 <rect x="460" y="40" width="70" height="48" rx="7" fill="rgba(244,193,74,0.2)" stroke="#f4c14a"/>
 <text x="495" y="70" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">N−1</text>
 </g>
-<path d="M250 88 V118" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :x1="250" :y1="88" :x2="250" :y2="118" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.2s">
 <rect x="170" y="120" width="160" height="70" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="2"/>
 <text x="250" y="150" text-anchor="middle" fill="#99f6e4" style="font-size:15px" font-weight="800">4 KB block</text>
@@ -202,22 +200,20 @@ section: Filesystem
 <div class="sc-lead" style="font-size: 0.86rem">Raw volume → format → map paths and offsets to blocks</div>
 
 <svg viewBox="0 0 920 220" class="sc-svg mt-1">
-<defs>
-<marker id="fs-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.06s">
 <rect x="30" y="50" width="200" height="120" rx="14" fill="rgba(251,146,60,0.12)" stroke="#fb923c" stroke-width="2"/>
 <text x="130" y="95" text-anchor="middle" fill="#fdba74" style="font-size:15px" font-weight="800">Raw Volume</text>
 <text x="130" y="122" text-anchor="middle" fill="#93a6bd" style="font-size:12px">blocks only</text>
 </g>
-<path d="M230 110 H290" stroke="#5eead4" stroke-width="2.5" marker-end="url(#fs-a)"/>
+<ScArrow :x1="230" :y1="110" :x2="290" :y2="110" color="#5eead4" flow />
 <g class="sc-in" style="--d:.16s">
 <rect x="290" y="50" width="240" height="120" rx="14" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd" stroke-width="2"/>
 <text x="410" y="88" text-anchor="middle" fill="#e9d5ff" style="font-size:15px" font-weight="800">Format</text>
 <text x="410" y="114" text-anchor="middle" fill="#c4b5fd" style="font-size:13px" class="sc-mono">ext4 / XFS / NTFS</text>
 <text x="410" y="140" text-anchor="middle" fill="#93a6bd" style="font-size:12px">filesystem on disk</text>
 </g>
-<path d="M530 110 H590" stroke="#5eead4" stroke-width="2.5" marker-end="url(#fs-a)"/>
+<ScArrow :x1="530" :y1="110" :x2="590" :y2="110" color="#5eead4" flow />
 <g class="sc-in" style="--d:.26s">
 <rect x="590" y="40" width="300" height="140" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="2"/>
 <text x="740" y="78" text-anchor="middle" fill="#99f6e4" style="font-size:14px" font-weight="800">Filesystem Maps</text>
@@ -249,23 +245,21 @@ section: Write Path
 <div class="sc-lead" style="font-size: 0.86rem">PostgreSQL page → filesystem → two addressed blocks</div>
 
 <svg viewBox="0 0 920 230" class="sc-svg mt-1">
-<defs>
-<marker id="wr-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.05s">
 <rect x="20" y="30" width="200" height="90" rx="12" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" stroke-width="2"/>
 <text x="120" y="62" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">1. PostgreSQL</text>
 <text x="120" y="86" text-anchor="middle" fill="#eaf0f8" style="font-size:12px">writes 8 KB page</text>
 <text x="120" y="106" text-anchor="middle" fill="#93a6bd" style="font-size:11px">at file offset X</text>
 </g>
-<path d="M220 75 H270" stroke="#5eead4" stroke-width="2" marker-end="url(#wr-a)"/>
+<ScArrow :x1="220" :y1="75" :x2="270" :y2="75" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.14s">
 <rect x="270" y="30" width="220" height="90" rx="12" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd" stroke-width="2"/>
 <text x="380" y="62" text-anchor="middle" fill="#e9d5ff" style="font-size:13px" font-weight="800">2. Filesystem</text>
 <text x="380" y="86" text-anchor="middle" fill="#eaf0f8" style="font-size:12px">maps offset → blocks</text>
 <text x="380" y="106" text-anchor="middle" fill="#fde68a" style="font-size:11px" class="sc-mono">1,000,000 · 1,000,001</text>
 </g>
-<path d="M490 75 H540" stroke="#5eead4" stroke-width="2" marker-end="url(#wr-a)"/>
+<ScArrow :x1="490" :y1="75" :x2="540" :y2="75" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.23s">
 <rect x="540" y="20" width="360" height="110" rx="12" fill="rgba(251,146,60,0.12)" stroke="#fb923c" stroke-width="2"/>
 <text x="720" y="48" text-anchor="middle" fill="#fdba74" style="font-size:13px" font-weight="800">3. Block device overwrites those blocks</text>
@@ -428,20 +422,18 @@ section: Network
 <div class="sc-lead" style="font-size: 0.86rem">Separate storage system · format, mount, use like a disk</div>
 
 <svg viewBox="0 0 920 210" class="sc-svg mt-1">
-<defs>
-<marker id="net-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.06s">
 <rect x="40" y="50" width="160" height="100" rx="14" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" stroke-width="2"/>
 <text x="120" y="95" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="800">Server</text>
 <text x="120" y="118" text-anchor="middle" fill="#93a6bd" style="font-size:12px">OS sees a disk</text>
 </g>
-<path d="M200 100 H280" stroke="#5eead4" stroke-width="2.5" marker-end="url(#net-a)"/>
+<ScArrow :x1="200" :y1="100" :x2="280" :y2="100" color="#5eead4" flow />
 <g class="sc-in" style="--d:.14s">
 <rect x="280" y="70" width="140" height="60" rx="12" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd"/>
 <text x="350" y="106" text-anchor="middle" fill="#e9d5ff" style="font-size:13px" font-weight="800">Network</text>
 </g>
-<path d="M420 100 H500" stroke="#5eead4" stroke-width="2.5" marker-end="url(#net-a)"/>
+<ScArrow :x1="420" :y1="100" :x2="500" :y2="100" color="#5eead4" flow />
 <g class="sc-in" style="--d:.22s">
 <rect x="500" y="40" width="200" height="120" rx="14" fill="rgba(251,146,60,0.14)" stroke="#fb923c" stroke-width="2"/>
 <text x="600" y="85" text-anchor="middle" fill="#fdba74" style="font-size:14px" font-weight="800">Remote Volume</text>
@@ -667,23 +659,21 @@ section: Internals
 <div class="sc-lead" style="font-size: 0.86rem">Not one dedicated physical disk · pieces replicated</div>
 
 <svg viewBox="0 0 920 220" class="sc-svg mt-1">
-<defs>
-<marker id="rep-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.06s">
 <rect x="40" y="70" width="160" height="80" rx="14" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" stroke-width="2"/>
 <text x="120" y="105" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="800">VM</text>
 <text x="120" y="128" text-anchor="middle" fill="#93a6bd" style="font-size:12px">block write</text>
 </g>
-<path d="M200 110 H280" stroke="#5eead4" stroke-width="2" marker-end="url(#rep-a)"/>
+<ScArrow :x1="200" :y1="110" :x2="280" :y2="110" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.16s">
 <rect x="280" y="40" width="160" height="60" rx="12" fill="rgba(251,146,60,0.14)" stroke="#fb923c"/>
 <text x="360" y="75" text-anchor="middle" fill="#fdba74" style="font-size:13px" font-weight="800">Storage A</text>
 <rect x="280" y="115" width="160" height="60" rx="12" fill="rgba(251,146,60,0.14)" stroke="#fb923c"/>
 <text x="360" y="150" text-anchor="middle" fill="#fdba74" style="font-size:13px" font-weight="800">Storage B</text>
 </g>
-<path d="M440 70 H520" stroke="#5eead4" stroke-width="2" marker-end="url(#rep-a)"/>
-<path d="M440 145 H520" stroke="#5eead4" stroke-width="2" marker-end="url(#rep-a)"/>
+<ScArrow :x1="440" :y1="70" :x2="520" :y2="70" color="#5eead4" :width="2" flow />
+<ScArrow :x1="440" :y1="145" :x2="520" :y2="145" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.28s">
 <rect x="520" y="55" width="360" height="110" rx="14" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-width="2"/>
 <text x="700" y="100" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">Replicas stored</text>
@@ -767,14 +757,14 @@ section: Attach
 <text x="130" y="145" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">Server B</text>
 <text x="130" y="167" text-anchor="middle" fill="#93a6bd" style="font-size:11px">block 500 free</text>
 </g>
-<path d="M220 65 H320" stroke="#fb7185" stroke-width="2"/>
-<path d="M220 150 H320" stroke="#fb7185" stroke-width="2"/>
+<ScArrow :x1="220" :y1="65" :x2="320" :y2="65" color="#fb7185" :width="2" />
+<ScArrow :x1="220" :y1="150" :x2="320" :y2="150" color="#fb7185" :width="2" />
 <g class="sc-in" style="--d:.18s">
 <rect x="320" y="55" width="240" height="105" rx="14" fill="rgba(251,146,60,0.14)" stroke="#fb923c" stroke-width="2"/>
 <text x="440" y="100" text-anchor="middle" fill="#fdba74" style="font-size:14px" font-weight="800">Shared Volume</text>
 <text x="440" y="128" text-anchor="middle" fill="#fecaca" style="font-size:13px" font-weight="700">both allocate block 500</text>
 </g>
-<path d="M560 110 H640" stroke="#fb7185" stroke-width="2"/>
+<ScArrow :x1="560" :y1="110" :x2="640" :y2="110" color="#fb7185" :width="2" />
 <g class="sc-in" style="--d:.3s">
 <rect x="640" y="60" width="240" height="95" rx="14" fill="rgba(251,113,133,0.14)" stroke="#fb7185" stroke-width="2"/>
 <text x="760" y="105" text-anchor="middle" fill="#fecaca" style="font-size:15px" font-weight="800">Filesystem corruption</text>
@@ -887,22 +877,20 @@ section: Scale Up
 <div class="sc-lead" style="font-size: 0.86rem">More space or performance — then extend the filesystem</div>
 
 <svg viewBox="0 0 920 200" class="sc-svg mt-1">
-<defs>
-<marker id="up-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.06s">
 <rect x="40" y="60" width="160" height="80" rx="12" fill="rgba(251,146,60,0.14)" stroke="#fb923c"/>
 <text x="120" y="95" text-anchor="middle" fill="#fdba74" style="font-size:13px" font-weight="800">Volume</text>
 <text x="120" y="118" text-anchor="middle" fill="#93a6bd" style="font-size:11px">current size</text>
 </g>
-<path d="M200 100 H260" stroke="#5eead4" stroke-width="2.5" marker-end="url(#up-a)"/>
+<ScArrow :x1="200" :y1="100" :x2="260" :y2="100" color="#5eead4" flow />
 <g class="sc-in" style="--d:.16s">
 <rect x="260" y="45" width="240" height="110" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="2"/>
 <text x="380" y="85" text-anchor="middle" fill="#99f6e4" style="font-size:14px" font-weight="800">Grow / retier</text>
 <text x="380" y="112" text-anchor="middle" fill="#eaf0f8" style="font-size:12px">size · IOPS · tier</text>
 <text x="380" y="136" text-anchor="middle" fill="#93a6bd" style="font-size:11px">some platforms: while attached</text>
 </g>
-<path d="M500 100 H560" stroke="#5eead4" stroke-width="2.5" marker-end="url(#up-a)"/>
+<ScArrow :x1="500" :y1="100" :x2="560" :y2="100" color="#5eead4" flow />
 <g class="sc-in" style="--d:.28s">
 <rect x="560" y="45" width="320" height="110" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2"/>
 <text x="720" y="90" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">Extend the filesystem</text>
@@ -1041,13 +1029,13 @@ section: Summary
 <svg viewBox="0 0 920 48" class="sc-svg mt-2">
 <rect x="20" y="8" width="150" height="32" rx="8" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
 <text x="95" y="29" text-anchor="middle" fill="#bae6fd" style="font-size:11px" font-weight="700">Application</text>
-<path d="M170 24 H210" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="170" :y1="24" :x2="210" :y2="24" color="#94a3b8" :width="2" />
 <rect x="210" y="8" width="150" height="32" rx="8" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd"/>
 <text x="285" y="29" text-anchor="middle" fill="#e9d5ff" style="font-size:11px" font-weight="700">Filesystem</text>
-<path d="M360 24 H400" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="360" :y1="24" :x2="400" :y2="24" color="#94a3b8" :width="2" />
 <rect x="400" y="8" width="150" height="32" rx="8" fill="rgba(251,146,60,0.14)" stroke="#fb923c"/>
 <text x="475" y="29" text-anchor="middle" fill="#fdba74" style="font-size:11px" font-weight="700">Block volume</text>
-<path d="M550 24 H590" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="550" :y1="24" :x2="590" :y2="24" color="#94a3b8" :width="2" />
 <rect x="590" y="8" width="310" height="32" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
 <text x="745" y="29" text-anchor="middle" fill="#a7f3d0" style="font-size:11px" font-weight="700">Replicated storage infrastructure</text>
 </svg>

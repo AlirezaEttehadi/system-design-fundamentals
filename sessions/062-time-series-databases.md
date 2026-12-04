@@ -104,8 +104,7 @@ section: Problem
 <text x="65" y="30" text-anchor="middle" fill="#93a6bd" style="font-size:11px">10,000 hosts</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M120 90 H165" stroke="#5eead4" stroke-width="2"/>
-<polygon points="165,85 177,90 165,95" fill="#5eead4"/>
+<ScArrow :x1="120" :y1="90" :x2="165" :y2="90" color="#5eead4" :width="2" flow />
 <rect x="185" y="35" width="200" height="120" rx="12" fill="rgba(94,234,212,0.1)" stroke="#5eead4"/>
 <text x="285" y="60" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="800">4 metrics</text>
 <text x="220" y="88" fill="#d5e0ee" style="font-size:11px" class="sc-mono">CPU · mem</text>
@@ -113,10 +112,9 @@ section: Problem
 <text x="285" y="140" text-anchor="middle" fill="#93a6bd" style="font-size:11px">every 10 s</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M395 95 H440" stroke="#f4c14a" stroke-width="2"/>
-<polygon points="440,90 452,95 440,100" fill="#f4c14a"/>
+<ScArrow :x1="395" :y1="95" :x2="440" :y2="95" color="#f4c14a" :width="2" flow />
 <line x1="470" y1="170" x2="890" y2="170" stroke="#2a3f5c" stroke-width="2"/>
-<path d="M480 140 L540 100 L600 120 L660 70 L720 90 L780 55 L850 80" fill="none" stroke="#f4c14a" stroke-width="2.2"/>
+<ScArrow :points="[[480,140],[540,100],[600,120],[660,70],[720,90],[780,55],[850,80]]" color="#f4c14a" :width="2.2" flow />
 <circle cx="540" cy="100" r="4" fill="#f4c14a"/>
 <circle cx="660" cy="70" r="4" fill="#f4c14a"/>
 <circle cx="780" cy="55" r="4" fill="#f4c14a"/>
@@ -158,23 +156,23 @@ section: Shape
 <g class="sc-in" style="--d:.08s">
 <rect x="120" y="20" width="160" height="50" rx="12" fill="rgba(94,234,212,0.14)" stroke="#5eead4"/>
 <text x="200" y="50" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">Append-heavy</text>
-<path d="M200 70 V103" stroke="#5eead4" stroke-width="1.5" stroke-dasharray="3 3"/>
+<ScArrow :x1="200" :y1="70" :x2="200" :y2="103" color="#5eead4" :width="1.5" dashed />
 </g>
 <g class="sc-in" style="--d:.12s">
 <rect x="300" y="155" width="160" height="50" rx="12" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="380" y="185" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">Rarely updated</text>
-<path d="M380 155 V117" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="3 3"/>
+<ScArrow :x1="380" :y1="155" :x2="380" :y2="117" color="#7dd3fc" :width="1.5" dashed flow />
 </g>
 <g class="sc-in" style="--d:.16s">
 <rect x="480" y="20" width="200" height="50" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="580" y="42" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">Range queries</text>
 <text x="580" y="58" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">+ aggregates</text>
-<path d="M560 70 V103" stroke="#f4c14a" stroke-width="1.5" stroke-dasharray="3 3"/>
+<ScArrow :x1="560" :y1="70" :x2="560" :y2="103" color="#f4c14a" :width="1.5" dashed />
 </g>
 <g class="sc-in" style="--d:.2s">
 <rect x="660" y="155" width="200" height="50" rx="12" fill="rgba(52,211,153,0.14)" stroke="#34d399"/>
 <text x="760" y="185" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">Recent data matters most</text>
-<path d="M740 155 V117" stroke="#34d399" stroke-width="1.5" stroke-dasharray="3 3"/>
+<ScArrow :x1="740" :y1="155" :x2="740" :y2="117" color="#34d399" :width="1.5" dashed />
 </g>
 </svg>
 <!--
@@ -254,7 +252,7 @@ section: Series
 <g class="sc-in" style="--d:.06s">
 <text x="40" y="30" fill="#bae6fd" style="font-size:13px" font-weight="800">server42</text>
 <line x1="40" y1="70" x2="880" y2="70" stroke="#2a3f5c" stroke-width="1.5"/>
-<path d="M60 55 L140 40 L220 50 L300 35 L380 45 L460 30 L540 42 L620 28 L700 38 L780 25" fill="none" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :points="[[60,55],[140,40],[220,50],[300,35],[380,45],[460,30],[540,42],[620,28],[700,38],[780,25]]" color="#5eead4" :width="2" flow />
 <circle cx="140" cy="40" r="4" fill="#5eead4"/>
 <circle cx="380" cy="45" r="4" fill="#5eead4"/>
 <circle cx="620" cy="28" r="4" fill="#5eead4"/>
@@ -263,7 +261,7 @@ section: Series
 <g class="sc-in" style="--d:.12s">
 <text x="40" y="125" fill="#fde68a" style="font-size:13px" font-weight="800">server43</text>
 <line x1="40" y1="155" x2="880" y2="155" stroke="#2a3f5c" stroke-width="1.5"/>
-<path d="M60 145 L140 130 L220 148 L300 135 L380 150 L460 128 L540 142 L620 132 L700 145 L780 120" fill="none" stroke="#f4c14a" stroke-width="2"/>
+<ScArrow :points="[[60,145],[140,130],[220,148],[300,135],[380,150],[460,128],[540,142],[620,132],[700,145],[780,120]]" color="#f4c14a" :width="2" flow />
 <circle cx="140" cy="130" r="4" fill="#f4c14a"/>
 <circle cx="380" cy="150" r="4" fill="#f4c14a"/>
 <circle cx="620" cy="132" r="4" fill="#f4c14a"/>
@@ -311,8 +309,7 @@ section: Storage
 <rect x="455" y="55" width="150" height="90" rx="12" fill="rgba(94,234,212,0.16)" stroke="#5eead4" stroke-width="2"/>
 <text x="530" y="95" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">Today</text>
 <text x="530" y="118" text-anchor="middle" fill="#a7f3d0" style="font-size:11px">recent chunk</text>
-<path d="M620 100 H680" stroke="#5eead4" stroke-width="2"/>
-<polygon points="680,95 692,100 680,105" fill="#5eead4"/>
+<ScArrow :x1="620" :y1="100" :x2="680" :y2="100" color="#5eead4" :width="2" flow />
 <text x="780" y="95" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">New writes</text>
 <text x="780" y="115" text-anchor="middle" fill="#93a6bd" style="font-size:11px">→ recent chunk</text>
 </g>
@@ -349,13 +346,13 @@ section: Reads
 <div class="sc-card sc-in" style="--d:.05s; padding: 0.55rem 0.75rem">
 <div class="sc-chip teal" style="font-size: 0.5rem">Sequential series stream</div>
 <svg viewBox="0 0 400 130" class="sc-svg mt-2">
-<path d="M20 70 H380" stroke="#2a3f5c" stroke-width="1.5"/>
+<line x1="20" y1="70" x2="380" y2="70" stroke="#2a3f5c" stroke-width="1.5"/>
 <circle cx="50" cy="55" r="8" fill="#5eead4"/>
 <circle cx="120" cy="40" r="8" fill="#5eead4"/>
 <circle cx="190" cy="60" r="8" fill="#5eead4"/>
 <circle cx="260" cy="35" r="8" fill="#5eead4"/>
 <circle cx="330" cy="50" r="8" fill="#5eead4"/>
-<path d="M50 55 L120 40 L190 60 L260 35 L330 50" fill="none" stroke="#5eead4" stroke-width="2"/>
+<ScArrow :points="[[50,55],[120,40],[190,60],[260,35],[330,50]]" color="#5eead4" :width="2" flow />
 <text x="200" y="110" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">range scan in order</text>
 </svg>
 </div>
@@ -539,7 +536,7 @@ section: Retention
 <text x="135" y="39" text-anchor="middle" fill="#fecaca" style="font-size:11px">row</text>
 <rect x="180" y="20" width="70" height="28" rx="6" fill="rgba(251,113,133,0.2)" stroke="#fb7185"/>
 <text x="215" y="39" text-anchor="middle" fill="#fecaca" style="font-size:11px">row</text>
-<path d="M270 34 H310" stroke="#fb7185" stroke-width="2"/>
+<ScArrow :x1="270" :y1="34" :x2="310" :y2="34" color="#fb7185" :width="2" />
 <text x="340" y="30" fill="#fecaca" style="font-size:11px" font-weight="700">delete</text>
 <text x="340" y="48" fill="#fda4af" style="font-size:10px">+ indexes</text>
 <text x="200" y="95" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="600">row-by-row work</text>
@@ -551,8 +548,7 @@ section: Retention
 <rect x="30" y="25" width="100" height="55" rx="10" fill="rgba(148,163,184,0.2)" stroke="#94a3b8" stroke-dasharray="4 3"/>
 <text x="80" y="50" text-anchor="middle" fill="#94a3b8" style="font-size:12px" font-weight="700">expired</text>
 <text x="80" y="68" text-anchor="middle" fill="#64748b" style="font-size:10px">chunk</text>
-<path d="M145 52 H185" stroke="#34d399" stroke-width="2"/>
-<polygon points="185,47 197,52 185,57" fill="#34d399"/>
+<ScArrow :x1="145" :y1="52" :x2="185" :y2="52" color="#34d399" :width="2" flow />
 <rect x="210" y="25" width="150" height="55" rx="10" fill="rgba(52,211,153,0.16)" stroke="#34d399"/>
 <text x="285" y="58" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">drop chunk</text>
 </svg>
@@ -589,7 +585,7 @@ section: Downsample
 <rect x="30" y="40" width="250" height="130" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4"/>
 <text x="155" y="70" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">Raw · 10s</text>
 <text x="155" y="95" text-anchor="middle" fill="#a7f3d0" style="font-size:12px">keep 7 days</text>
-<path d="M55 130 H255" stroke="#5eead4" stroke-width="3"/>
+<ScArrow :x1="55" :y1="130" :x2="255" :y2="130" color="#5eead4" :width="3" flow />
 <circle cx="70" cy="130" r="3" fill="#5eead4"/>
 <circle cx="100" cy="125" r="3" fill="#5eead4"/>
 <circle cx="130" cy="135" r="3" fill="#5eead4"/>
@@ -599,24 +595,22 @@ section: Downsample
 <text x="155" y="155" text-anchor="middle" fill="#93a6bd" style="font-size:11px">8,640 pts/day</text>
 </g>
 <g v-click class="sc-in" style="--d:.04s">
-<path d="M290 105 H330" stroke="#f4c14a" stroke-width="2"/>
-<polygon points="330,100 342,105 330,110" fill="#f4c14a"/>
+<ScArrow :x1="290" :y1="105" :x2="330" :y2="105" color="#f4c14a" :width="2" flow />
 <rect x="350" y="40" width="250" height="130" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a"/>
 <text x="475" y="70" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">1-minute summaries</text>
 <text x="475" y="95" text-anchor="middle" fill="#fde68a" style="font-size:12px">keep 30 days</text>
-<path d="M380 130 H570" stroke="#f4c14a" stroke-width="2.5"/>
+<ScArrow :x1="380" :y1="130" :x2="570" :y2="130" color="#f4c14a" flow />
 <circle cx="410" cy="130" r="4" fill="#f4c14a"/>
 <circle cx="475" cy="125" r="4" fill="#f4c14a"/>
 <circle cx="540" cy="132" r="4" fill="#f4c14a"/>
 <text x="475" y="155" text-anchor="middle" fill="#93a6bd" style="font-size:11px">1,440 pts/day</text>
 </g>
 <g v-click class="sc-in" style="--d:.04s">
-<path d="M610 105 H650" stroke="#7dd3fc" stroke-width="2"/>
-<polygon points="650,100 662,105 650,110" fill="#7dd3fc"/>
+<ScArrow :x1="610" :y1="105" :x2="650" :y2="105" color="#7dd3fc" :width="2" flow />
 <rect x="670" y="40" width="220" height="130" rx="14" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
 <text x="780" y="70" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">1-hour summaries</text>
 <text x="780" y="95" text-anchor="middle" fill="#bae6fd" style="font-size:12px">keep 1 year+</text>
-<path d="M710 130 H850" stroke="#7dd3fc" stroke-width="2"/>
+<ScArrow :x1="710" :y1="130" :x2="850" :y2="130" color="#7dd3fc" :width="2" flow />
 <circle cx="740" cy="130" r="5" fill="#7dd3fc"/>
 <circle cx="820" cy="128" r="5" fill="#7dd3fc"/>
 <text x="780" y="155" text-anchor="middle" fill="#93a6bd" style="font-size:11px">24 pts/day</text>
@@ -655,8 +649,7 @@ section: Rollups
 <text x="350" y="98" text-anchor="middle" fill="#fde68a" style="font-size:12px">avg = 50 · n = 10</text>
 </g>
 <g v-click class="sc-in" style="--d:.05s">
-<path d="M450 80 H500" stroke="#7dd3fc" stroke-width="2"/>
-<polygon points="500,75 512,80 500,85" fill="#7dd3fc"/>
+<ScArrow :x1="450" :y1="80" :x2="500" :y2="80" color="#7dd3fc" :width="2" flow />
 <rect x="520" y="25" width="360" height="110" rx="14" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc"/>
 <text x="700" y="55" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">Combined rollup</text>
 <text x="700" y="82" text-anchor="middle" fill="#fecaca" style="font-size:12px">wrong: (10+50)/2 = 30</text>
@@ -720,7 +713,7 @@ section: Queries
 <text x="380" y="30" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">5-minute buckets</text>
 </g>
 <g v-click class="sc-in" style="--d:.04s">
-<path d="M115 110 L205 95 L295 85 L385 75 L475 65 L565 58 L650 55" fill="none" stroke="#f4c14a" stroke-width="2.5"/>
+<ScArrow :points="[[115,110],[205,95],[295,85],[385,75],[475,65],[565,58],[650,55]]" color="#f4c14a" flow />
 <circle cx="115" cy="110" r="5" fill="#f4c14a"/>
 <circle cx="295" cy="85" r="5" fill="#f4c14a"/>
 <circle cx="475" cy="65" r="5" fill="#f4c14a"/>
@@ -762,8 +755,7 @@ section: Rates
 <text x="170" y="105" text-anchor="middle" fill="#bae6fd" style="font-size:18px" font-weight="800" class="sc-mono">12,000</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M300 85 H360" stroke="#5eead4" stroke-width="2.5"/>
-<polygon points="360,80 372,85 360,90" fill="#5eead4"/>
+<ScArrow :x1="300" :y1="85" :x2="360" :y2="85" color="#5eead4" flow />
 <text x="336" y="70" text-anchor="middle" fill="#99f6e4" style="font-size:11px">10 s</text>
 </g>
 <g class="sc-in" style="--d:.14s">
@@ -772,8 +764,7 @@ section: Rates
 <text x="500" y="105" text-anchor="middle" fill="#99f6e4" style="font-size:18px" font-weight="800" class="sc-mono">12,500</text>
 </g>
 <g v-click class="sc-in" style="--d:.05s">
-<path d="M630 85 H680" stroke="#f4c14a" stroke-width="2.5"/>
-<polygon points="680,80 692,85 680,90" fill="#f4c14a"/>
+<ScArrow :x1="630" :y1="85" :x2="680" :y2="85" color="#f4c14a" flow />
 <rect x="700" y="40" width="190" height="90" rx="14" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="795" y="75" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">rate</text>
 <text x="795" y="105" text-anchor="middle" fill="#fde68a" style="font-size:16px" font-weight="800" class="sc-mono">50 req/s</text>
@@ -811,8 +802,7 @@ section: Ingestion
 <svg viewBox="0 0 400 130" class="sc-svg mt-2">
 <rect x="20" y="40" width="120" height="50" rx="10" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="80" y="70" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">App / agent</text>
-<path d="M150 65 H210" stroke="#f4c14a" stroke-width="2.5"/>
-<polygon points="210,60 222,65 210,70" fill="#f4c14a"/>
+<ScArrow :x1="150" :y1="65" :x2="210" :y2="65" color="#f4c14a" flow />
 <rect x="235" y="40" width="145" height="50" rx="10" fill="rgba(94,234,212,0.14)" stroke="#5eead4"/>
 <text x="307" y="70" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="800">Database</text>
 </svg>
@@ -822,8 +812,7 @@ section: Ingestion
 <svg viewBox="0 0 400 130" class="sc-svg mt-2">
 <rect x="20" y="40" width="145" height="50" rx="10" fill="rgba(94,234,212,0.14)" stroke="#5eead4"/>
 <text x="92" y="70" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="800">Database</text>
-<path d="M175 65 H230" stroke="#5eead4" stroke-width="2.5"/>
-<polygon points="230,60 242,65 230,70" fill="#5eead4"/>
+<ScArrow :x1="175" :y1="65" :x2="230" :y2="65" color="#5eead4" flow />
 <rect x="255" y="40" width="125" height="50" rx="10" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="317" y="62" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="800">/metrics</text>
 <text x="317" y="80" text-anchor="middle" fill="#93a6bd" style="font-size:10px">scrape</text>
@@ -870,7 +859,7 @@ section: Late Data
 <text x="700" y="170" text-anchor="middle" fill="#93a6bd" style="font-size:11px">now</text>
 </g>
 <g v-click class="sc-in" style="--d:.05s">
-<path d="M700 50 Q580 20 400 55" fill="none" stroke="#fb7185" stroke-width="2" stroke-dasharray="5 3"/>
+<ScArrow :points="[[700,50],[580,20],[400,55]]" color="#fb7185" :width="2" dashed />
 <circle cx="390" cy="100" r="10" fill="#fb7185"/>
 <text x="390" y="70" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="800">late sample</text>
 <text x="390" y="50" text-anchor="middle" fill="#fda4af" style="font-size:11px">event time &lt; arrival</text>
@@ -909,14 +898,14 @@ section: Cardinality
 <text x="100" y="120" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">10,000</text>
 </g>
 <g class="sc-in" style="--d:.08s">
-<path d="M180 105 H210" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="180" :y1="105" :x2="210" :y2="105" color="#94a3b8" :width="2" />
 <rect x="220" y="55" width="170" height="100" rx="12" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="305" y="90" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="800">host + region</text>
 <text x="305" y="115" text-anchor="middle" fill="#bae6fd" style="font-size:13px" font-weight="800">still ~10,000</text>
 <text x="305" y="135" text-anchor="middle" fill="#93a6bd" style="font-size:10px">if one region / host</text>
 </g>
 <g class="sc-in" style="--d:.12s">
-<path d="M400 105 H430" stroke="#f4c14a" stroke-width="2"/>
+<ScArrow :x1="400" :y1="105" :x2="430" :y2="105" color="#f4c14a" :width="2" />
 <rect x="440" y="40" width="180" height="120" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="530" y="85" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">+ user_id</text>
 <text x="530" y="110" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">potentially huge</text>
@@ -924,7 +913,7 @@ section: Cardinality
 <text x="530" y="150" text-anchor="middle" fill="#93a6bd" style="font-size:10px">real combinations</text>
 </g>
 <g v-click class="sc-in" style="--d:.05s">
-<path d="M630 105 H660" stroke="#fb7185" stroke-width="2"/>
+<ScArrow :x1="630" :y1="105" :x2="660" :y2="105" color="#fb7185" :width="2" />
 <rect x="670" y="30" width="220" height="140" rx="12" fill="rgba(251,113,133,0.16)" stroke="#fb7185"/>
 <text x="780" y="70" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="800">request_id</text>
 <text x="780" y="95" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="800">≈ one series / request</text>
@@ -1009,8 +998,7 @@ section: Fit
 <text x="380" y="80" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">Market data</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M470 75 H520" stroke="#94a3b8" stroke-width="2"/>
-<polygon points="520,70 532,75 520,80" fill="#94a3b8"/>
+<ScArrow :x1="470" :y1="75" :x2="520" :y2="75" color="#94a3b8" :width="2" />
 <path d="M545 40 L700 55 L850 35 L850 115 L700 100 L545 115 Z" fill="rgba(94,234,212,0.1)" stroke="#5eead4"/>
 <text x="700" y="85" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="800">timestamped stream</text>
 </g>
@@ -1050,17 +1038,17 @@ section: Summary
 <g class="sc-in" style="--d:.04s">
 <rect x="15" y="35" width="130" height="55" rx="10" fill="rgba(94,234,212,0.14)" stroke="#5eead4"/>
 <text x="80" y="68" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="800">Series</text>
-<path d="M150 62 H175" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="150" :y1="62" :x2="175" :y2="62" color="#94a3b8" :width="2" />
 <rect x="180" y="35" width="130" height="55" rx="10" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc"/>
 <text x="245" y="68" text-anchor="middle" fill="#bae6fd" style="font-size:12px" font-weight="800">Time chunks</text>
-<path d="M315 62 H340" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="315" :y1="62" :x2="340" :y2="62" color="#94a3b8" :width="2" />
 <rect x="345" y="35" width="140" height="55" rx="10" fill="rgba(244,193,74,0.14)" stroke="#f4c14a"/>
 <text x="415" y="68" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="800">Compression</text>
-<path d="M490 62 H515" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="490" :y1="62" :x2="515" :y2="62" color="#94a3b8" :width="2" />
 <rect x="520" y="35" width="180" height="55" rx="10" fill="rgba(168,85,247,0.14)" stroke="#c4b5fd"/>
 <text x="610" y="60" text-anchor="middle" fill="#e9d5ff" style="font-size:11px" font-weight="800">Retention +</text>
 <text x="610" y="76" text-anchor="middle" fill="#e9d5ff" style="font-size:11px" font-weight="800">Downsampling</text>
-<path d="M705 62 H730" stroke="#94a3b8" stroke-width="2"/>
+<ScArrow :x1="705" :y1="62" :x2="730" :y2="62" color="#94a3b8" :width="2" />
 <rect x="735" y="35" width="165" height="55" rx="10" fill="rgba(52,211,153,0.14)" stroke="#34d399"/>
 <text x="817" y="68" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="800">Time queries</text>
 </g>

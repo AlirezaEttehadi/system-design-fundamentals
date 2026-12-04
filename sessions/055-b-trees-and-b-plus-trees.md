@@ -69,15 +69,13 @@ class: sc text-left
 <text x="340" y="42" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">B+ Tree Lookup</text>
 <rect x="292" y="58" width="96" height="32" rx="8" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc" stroke-width="1.5" />
 <text x="340" y="78" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">Root</text>
-<path d="M340 90 V108" stroke="#7dd3fc" stroke-width="1.5" />
-<path d="M280 108 H400" stroke="#7dd3fc" stroke-width="1.5" />
-<path d="M280 108 V120" stroke="#7dd3fc" stroke-width="1.5" />
-<path d="M340 108 V120" stroke="#7dd3fc" stroke-width="1.5" />
-<path d="M400 108 V120" stroke="#7dd3fc" stroke-width="1.5" />
+<ScArrow :x1="340" :y1="90" :x2="280" :y2="120" color="#7dd3fc" :width="1.5" flow />
+<ScArrow :x1="340" :y1="90" :x2="340" :y2="120" color="#7dd3fc" :width="1.5" flow />
+<ScArrow :x1="340" :y1="90" :x2="400" :y2="120" color="#7dd3fc" :width="1.5" flow />
 <rect x="248" y="120" width="64" height="28" rx="6" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <rect x="308" y="120" width="64" height="28" rx="6" fill="rgba(125,211,252,0.18)" stroke="#7dd3fc" stroke-width="1.6" />
 <rect x="368" y="120" width="64" height="28" rx="6" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
-<path d="M340 148 V166" stroke="#34d399" stroke-width="1.6" />
+<ScArrow :x1="340" :y1="148" :x2="340" :y2="166" color="#34d399" :width="1.6" flow />
 <rect x="300" y="166" width="80" height="32" rx="8" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="1.8" />
 <text x="340" y="186" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Leaf · hit</text>
 <text x="340" y="220" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">3 page hops</text>
@@ -177,13 +175,11 @@ section: Hardware
 <div v-click class="sc-card" style="padding: 0.65rem 0.8rem">
 <div class="sc-chip teal" style="font-size: 0.62rem">Disk Block Transfer</div>
 <svg viewBox="0 0 340 120" class="sc-svg mt-2">
-<defs>
-<marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <rect x="20" y="20" width="300" height="48" rx="10" fill="rgba(125,211,252,0.1)" stroke="#7dd3fc" />
 <text x="170" y="42" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="700">Physical Disk / SSD</text>
 <text x="170" y="58" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">reads &amp; writes whole blocks</text>
-<path d="M170 68 V88" stroke="#5eead4" stroke-width="1.6" marker-end="url(#arr)" />
+<ScArrow :x1="170" :y1="68" :x2="170" :y2="88" color="#5eead4" :width="1.6" flow />
 <rect x="70" y="88" width="80" height="28" rx="6" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
 <text x="110" y="106" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">Block</text>
 <rect x="190" y="88" width="80" height="28" rx="6" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
@@ -233,10 +229,9 @@ section: B-Tree
 <text x="130" y="40" text-anchor="middle" fill="#bae6fd" style="font-size: 16px" font-weight="800">20</text>
 <line x1="180" y1="20" x2="180" y2="48" stroke="#2a3f5c" stroke-width="1.5" />
 <text x="230" y="40" text-anchor="middle" fill="#bae6fd" style="font-size: 16px" font-weight="800">40</text>
-<path d="M100 56 V78" stroke="#7dd3fc" stroke-width="1.5" />
-<path d="M180 56 V78" stroke="#7dd3fc" stroke-width="1.5" />
-<path d="M260 56 V78" stroke="#7dd3fc" stroke-width="1.5" />
-<path d="M100 78 H260" stroke="#7dd3fc" stroke-width="1.5" />
+<ScArrow :x1="180" :y1="56" :x2="70" :y2="88" color="#7dd3fc" :width="1.5" flow />
+<ScArrow :x1="180" :y1="56" :x2="180" :y2="88" color="#7dd3fc" :width="1.5" flow />
+<ScArrow :x1="180" :y1="56" :x2="290" :y2="88" color="#7dd3fc" :width="1.5" flow />
 <rect x="20" y="88" width="100" height="56" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
 <text x="70" y="112" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Child 1</text>
 <text x="70" y="130" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">keys &lt; 20</text>
@@ -432,10 +427,10 @@ section: Insert
 <svg viewBox="0 0 340 130" class="sc-svg mt-2">
 <rect x="120" y="8" width="100" height="28" rx="6" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc" />
 <text x="170" y="26" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">Root</text>
-<path d="M170 36 V52" stroke="#7dd3fc" stroke-width="1.5" />
+<ScArrow :x1="170" :y1="36" :x2="170" :y2="52" color="#7dd3fc" :width="1.5" flow />
 <rect x="100" y="52" width="140" height="28" rx="6" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
 <text x="170" y="70" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">Internal</text>
-<path d="M170 80 V96" stroke="#34d399" stroke-width="1.6" />
+<ScArrow :x1="170" :y1="80" :x2="170" :y2="96" color="#34d399" :width="1.6" flow />
 <rect x="80" y="96" width="180" height="28" rx="6" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.6" />
 <text x="170" y="114" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Target Leaf · free slots</text>
 </svg>
@@ -505,8 +500,8 @@ section: Splits
 <svg viewBox="0 0 200 70" class="sc-svg mt-2">
 <rect x="50" y="8" width="100" height="28" rx="6" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc" />
 <text x="100" y="26" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">30 ↑</text>
-<path d="M48 50 H70" stroke="#34d399" stroke-width="1.3" />
-<path d="M130 50 H152" stroke="#34d399" stroke-width="1.3" />
+<ScArrow :x1="48" :y1="50" :x2="70" :y2="50" color="#34d399" :width="1.3" flow />
+<ScArrow :x1="130" :y1="50" :x2="152" :y2="50" color="#34d399" :width="1.3" flow />
 <text x="100" y="58" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">new child pointer</text>
 </svg>
 </div>
@@ -517,7 +512,7 @@ section: Splits
 <svg viewBox="0 0 700 72" class="sc-svg mt-1">
 <rect x="290" y="4" width="120" height="24" rx="6" fill="rgba(244,193,74,0.16)" stroke="#f4c14a" />
 <text x="350" y="20" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">New Root</text>
-<path d="M350 28 V38" stroke="#f4c14a" stroke-width="1.4" />
+<ScArrow :x1="350" :y1="28" :x2="350" :y2="38" color="#f4c14a" :width="1.4" flow />
 <rect x="200" y="40" width="120" height="24" rx="6" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
 <text x="260" y="56" text-anchor="middle" fill="#bae6fd" style="font-size: 11px" font-weight="700">Old Root L</text>
 <rect x="380" y="40" width="120" height="24" rx="6" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
@@ -550,13 +545,11 @@ section: Delete
 <div v-click class="sc-card" style="padding: 0.65rem 0.8rem; border-color: rgba(125,211,252,0.45)">
 <div class="sc-chip" style="font-size: 0.62rem; border-color: rgba(125,211,252,0.5); color:#bae6fd">Option A · Borrow</div>
 <svg viewBox="0 0 340 100" class="sc-svg mt-2">
-<defs>
-<marker id="borrow-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#7dd3fc"/></marker>
-</defs>
+
 <rect x="20" y="28" width="120" height="44" rx="8" fill="rgba(251,113,133,0.12)" stroke="#fb7185" />
 <text x="80" y="48" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">Underfull</text>
 <text x="80" y="64" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">needs a key</text>
-<path d="M190 50 H155" stroke="#7dd3fc" stroke-width="2" marker-end="url(#borrow-arr)" />
+<ScArrow :x1="190" :y1="50" :x2="155" :y2="50" color="#7dd3fc" :width="2" flow />
 <text x="172" y="42" text-anchor="middle" fill="#bae6fd" style="font-size: 11px" font-weight="700">← key</text>
 <rect x="200" y="28" width="120" height="44" rx="8" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
 <text x="260" y="48" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Sibling</text>
@@ -607,19 +600,18 @@ section: B+ Tree
 <svg viewBox="0 0 860 220" class="sc-svg">
 <rect x="320" y="8" width="220" height="36" rx="8" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc" stroke-width="1.6" />
 <text x="430" y="30" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Internal · routing keys only</text>
-<path d="M360 44 V62" stroke="#7dd3fc" stroke-width="1.4" />
-<path d="M430 44 V62" stroke="#7dd3fc" stroke-width="1.4" />
-<path d="M500 44 V62" stroke="#7dd3fc" stroke-width="1.4" />
-<path d="M360 62 H500" stroke="#7dd3fc" stroke-width="1.4" />
+<ScArrow :x1="430" :y1="44" :x2="270" :y2="62" color="#7dd3fc" :width="1.4" flow />
+<ScArrow :x1="430" :y1="44" :x2="430" :y2="62" color="#7dd3fc" :width="1.4" flow />
+<ScArrow :x1="430" :y1="44" :x2="590" :y2="62" color="#7dd3fc" :width="1.4" flow />
 <rect x="200" y="62" width="140" height="32" rx="7" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="270" y="82" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">pointers · no payload</text>
 <rect x="360" y="62" width="140" height="32" rx="7" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="430" y="82" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">pointers · no payload</text>
 <rect x="520" y="62" width="140" height="32" rx="7" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="590" y="82" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">pointers · no payload</text>
-<path d="M270 94 V118" stroke="#34d399" stroke-width="1.5" />
-<path d="M430 94 V118" stroke="#34d399" stroke-width="1.5" />
-<path d="M590 94 V118" stroke="#34d399" stroke-width="1.5" />
+<ScArrow :x1="270" :y1="94" :x2="170" :y2="118" color="#34d399" :width="1.5" flow />
+<ScArrow :x1="430" :y1="94" :x2="430" :y2="118" color="#34d399" :width="1.5" flow />
+<ScArrow :x1="590" :y1="94" :x2="690" :y2="118" color="#34d399" :width="1.5" flow />
 <rect x="80" y="118" width="180" height="44" rx="9" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.6" />
 <text x="170" y="138" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Leaf · data / heap ptrs</text>
 <text x="170" y="154" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">prev ← → next</text>
@@ -629,8 +621,8 @@ section: B+ Tree
 <rect x="600" y="118" width="180" height="44" rx="9" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.6" />
 <text x="690" y="138" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Leaf · data / heap ptrs</text>
 <text x="690" y="154" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">prev ← → next</text>
-<path d="M260 140 H340" stroke="#34d399" stroke-width="2" />
-<path d="M520 140 H600" stroke="#34d399" stroke-width="2" />
+<ScArrow :x1="260" :y1="140" :x2="340" :y2="140" color="#34d399" :width="2" />
+<ScArrow :x1="520" :y1="140" :x2="600" :y2="140" color="#34d399" :width="2" />
 <text x="430" y="200" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="700">Leaf chain · sequential scan without climbing parents</text>
 </svg>
 </div>
@@ -721,13 +713,13 @@ section: Ranges
 <svg viewBox="0 0 340 120" class="sc-svg mt-2">
 <rect x="110" y="8" width="120" height="26" rx="6" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
 <text x="170" y="25" text-anchor="middle" fill="#bae6fd" style="font-size: 11px" font-weight="700">tree search → start</text>
-<path d="M170 34 V48" stroke="#34d399" stroke-width="1.5" />
+<ScArrow :x1="170" :y1="34" :x2="170" :y2="48" color="#34d399" :width="1.5" flow />
 <rect x="20" y="48" width="90" height="36" rx="7" fill="rgba(52,211,153,0.2)" stroke="#34d399" stroke-width="1.6" />
 <text x="65" y="70" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">01-01</text>
-<path d="M110 66 H130" stroke="#34d399" stroke-width="2" />
+<ScArrow :x1="110" :y1="66" :x2="130" :y2="66" color="#34d399" :width="2" flow />
 <rect x="130" y="48" width="90" height="36" rx="7" fill="rgba(52,211,153,0.16)" stroke="#34d399" />
 <text x="175" y="70" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">…</text>
-<path d="M220 66 H240" stroke="#34d399" stroke-width="2" />
+<ScArrow :x1="220" :y1="66" :x2="240" :y2="66" color="#34d399" :width="2" flow />
 <rect x="240" y="48" width="90" height="36" rx="7" fill="rgba(52,211,153,0.16)" stroke="#34d399" />
 <text x="285" y="70" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">01-31</text>
 <text x="170" y="108" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">stop when past end key</text>
@@ -768,7 +760,7 @@ section: InnoDB
 <svg viewBox="0 0 320 100" class="sc-svg mt-2">
 <rect x="90" y="8" width="140" height="24" rx="6" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
 <text x="160" y="24" text-anchor="middle" fill="#bae6fd" style="font-size: 11px" font-weight="700">B+ Tree · PK</text>
-<path d="M160 32 V44" stroke="#34d399" stroke-width="1.4" />
+<ScArrow :x1="160" :y1="32" :x2="160" :y2="44" color="#34d399" :width="1.4" flow />
 <rect x="40" y="44" width="240" height="44" rx="8" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.6" />
 <text x="160" y="62" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Leaf = full row data</text>
 <text x="160" y="78" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">table IS the tree</text>
@@ -779,7 +771,7 @@ section: InnoDB
 <svg viewBox="0 0 320 100" class="sc-svg mt-2">
 <rect x="90" y="8" width="140" height="24" rx="6" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="160" y="24" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">email index</text>
-<path d="M160 32 V44" stroke="#f4c14a" stroke-width="1.4" />
+<ScArrow :x1="160" :y1="32" :x2="160" :y2="44" color="#f4c14a" :width="1.4" flow />
 <rect x="40" y="44" width="240" height="44" rx="8" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" />
 <text x="160" y="62" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">email + Primary Key</text>
 <text x="160" y="78" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">no full row here</text>
@@ -831,8 +823,8 @@ section: PostgreSQL
 <text x="85" y="36" text-anchor="middle" fill="#bae6fd" style="font-size: 11px" font-weight="700">PK B-Tree → ctid</text>
 <rect x="170" y="12" width="130" height="40" rx="8" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
 <text x="235" y="36" text-anchor="middle" fill="#99f6e4" style="font-size: 11px" font-weight="700">email → ctid</text>
-<path d="M85 52 V72" stroke="#c4b5fd" stroke-width="1.4" />
-<path d="M235 52 V72" stroke="#c4b5fd" stroke-width="1.4" />
+<ScArrow :x1="85" :y1="52" :x2="85" :y2="72" color="#c4b5fd" :width="1.4" flow />
+<ScArrow :x1="235" :y1="52" :x2="235" :y2="72" color="#c4b5fd" :width="1.4" flow />
 <rect x="70" y="72" width="180" height="28" rx="6" fill="rgba(168,85,247,0.12)" stroke="#c4b5fd" />
 <text x="160" y="90" text-anchor="middle" fill="#e9d5ff" style="font-size: 11px" font-weight="700">same Heap tuples</text>
 </svg>
@@ -928,7 +920,7 @@ section: Writes
 <rect x="20" y="24" width="100" height="50" rx="8" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="70" y="46" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">20-byte</text>
 <text x="70" y="62" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">row change</text>
-<path d="M130 50 H170" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="130" :y1="50" :x2="170" :y2="50" color="#fb7185" :width="2" />
 <rect x="170" y="18" width="150" height="62" rx="10" fill="rgba(251,113,133,0.14)" stroke="#fb7185" stroke-width="1.6" />
 <text x="245" y="46" text-anchor="middle" fill="#fecaca" style="font-size: 13px" font-weight="700">8 KB / 16 KB</text>
 <text x="245" y="64" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">entire page flushed</text>

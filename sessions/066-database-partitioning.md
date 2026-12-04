@@ -56,10 +56,12 @@ class: sc text-left
 <text x="230" y="48" text-anchor="middle" fill="#bae6fd" style="font-size: 15px" font-weight="800">Logical Table</text>
 <text x="230" y="70" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">one name · one query surface</text>
 </g>
-<path d="M120 90 V118" stroke="#5eead4" stroke-width="2" />
-<path d="M230 90 V118" stroke="#5eead4" stroke-width="2" />
-<path d="M340 90 V118" stroke="#5eead4" stroke-width="2" />
-<path d="M120 118 H340" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="230" :y1="90" :x2="87" :y2="130" color="#5eead4" :width="2" flow />
+<ScArrow :x1="230" :y1="90" :x2="230" :y2="130" color="#5eead4" :width="2" flow />
+<ScArrow :x1="230" :y1="90" :x2="373" :y2="130" color="#5eead4" :width="2" flow />
+
+
+
 <g class="sc-in" style="--d:.2s">
 <rect x="28" y="130" width="118" height="110" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="87" y="168" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Part A</text>
@@ -105,8 +107,7 @@ section: Problem
 <text x="140" y="42" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Thousands of rows</text>
 <text x="140" y="60" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">still manageable</text>
 </g>
-<path d="M250 44 H310" stroke="#94a3b8" stroke-width="2" />
-<polygon points="310,39 322,44 310,49" fill="#94a3b8" />
+<ScArrow :x1="250" :y1="44" :x2="310" :y2="44" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.14s">
 <rect x="330" y="10" width="560" height="68" rx="12" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
 <text x="610" y="40" text-anchor="middle" fill="#fecaca" style="font-size: 14px" font-weight="800">Hundreds of millions or billions</text>
@@ -151,19 +152,16 @@ section: Concept
 <rect x="40" y="20" width="160" height="56" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="120" y="54" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">Application</text>
 </g>
-<path d="M200 48 H280" stroke="#5eead4" stroke-width="2" />
-<polygon points="280,43 292,48 280,53" fill="#5eead4" />
+<ScArrow :x1="200" :y1="48" :x2="280" :y2="48" color="#5eead4" :width="2" flow />
 <text x="246" y="36" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">query orders</text>
 <g class="sc-in" style="--d:.12s">
 <rect x="300" y="12" width="220" height="72" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.8" />
 <text x="410" y="42" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">Logical table</text>
 <text x="410" y="64" text-anchor="middle" fill="#93a6bd" style="font-size: 13px" class="sc-mono">orders</text>
 </g>
-<path d="M410 84 V112" stroke="#5eead4" stroke-width="2" />
-<path d="M180 112 H640" stroke="#5eead4" stroke-width="2" />
-<path d="M180 112 V130" stroke="#5eead4" stroke-width="2" />
-<path d="M410 112 V130" stroke="#5eead4" stroke-width="2" />
-<path d="M640 112 V130" stroke="#5eead4" stroke-width="2" />
+<ScArrow :points="[[410,84],[410,112],[180,112],[180,130]]" color="#5eead4" :width="2" flow />
+<ScArrow :points="[[410,84],[410,130]]" color="#5eead4" :width="2" flow />
+<ScArrow :points="[[410,84],[410,112],[640,112],[640,130]]" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.22s">
 <rect x="80" y="130" width="200" height="70" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
 <text x="180" y="160" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">orders_jan</text>
@@ -274,9 +272,9 @@ section: Strategies
 <svg viewBox="0 0 260 100" class="sc-svg mt-2">
 <circle cx="50" cy="50" r="22" fill="rgba(168,85,247,0.16)" stroke="#c4b5fd" />
 <text x="50" y="54" text-anchor="middle" fill="#e9d5ff" style="font-size: 11px" font-weight="700">h()</text>
-<path d="M78 40 H110" stroke="#c4b5fd" stroke-width="1.5" />
-<path d="M78 50 H110" stroke="#c4b5fd" stroke-width="1.5" />
-<path d="M78 60 H110" stroke="#c4b5fd" stroke-width="1.5" />
+<ScArrow :x1="78" :y1="40" :x2="110" :y2="40" color="#c4b5fd" :width="1.5" />
+<ScArrow :x1="78" :y1="50" :x2="110" :y2="50" color="#c4b5fd" :width="1.5" />
+<ScArrow :x1="78" :y1="60" :x2="110" :y2="60" color="#c4b5fd" :width="1.5" />
 <rect x="118" y="18" width="48" height="24" rx="6" fill="rgba(168,85,247,0.14)" stroke="#c4b5fd" />
 <text x="142" y="35" text-anchor="middle" fill="#e9d5ff" style="font-size: 10px">P0</text>
 <rect x="178" y="18" width="48" height="24" rx="6" fill="rgba(168,85,247,0.14)" stroke="#c4b5fd" />
@@ -317,8 +315,7 @@ section: Strategies
 <text x="140" y="48" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">New event</text>
 <text x="140" y="68" text-anchor="middle" fill="#93a6bd" style="font-size: 12px" class="sc-mono">2026-02-14</text>
 </g>
-<path d="M240 52 H300" stroke="#5eead4" stroke-width="2" />
-<polygon points="300,47 312,52 300,57" fill="#5eead4" />
+<ScArrow :x1="240" :y1="52" :x2="300" :y2="52" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.14s">
 <rect x="320" y="12" width="180" height="80" rx="12" fill="rgba(148,163,184,0.1)" stroke="#64748b" />
 <text x="410" y="42" text-anchor="middle" fill="#93a6bd" style="font-size: 13px" font-weight="700">January</text>
@@ -364,8 +361,7 @@ section: Strategies
 <text x="120" y="94" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">region field</text>
 <text x="120" y="114" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">routes the row</text>
 </g>
-<path d="M200 98 H260" stroke="#5eead4" stroke-width="2" />
-<polygon points="260,93 272,98 260,103" fill="#5eead4" />
+<ScArrow :x1="200" :y1="98" :x2="260" :y2="98" color="#5eead4" :width="2" flow />
 <g class="sc-in" style="--d:.14s">
 <rect x="280" y="12" width="140" height="56" rx="10" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
 <text x="350" y="46" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">US</text>
@@ -416,10 +412,10 @@ section: Strategies
 <text x="390" y="86" text-anchor="middle" fill="#e9d5ff" style="font-size: 13px" font-weight="800">hash(key) mod 8</text>
 <text x="390" y="108" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">computed destination</text>
 </g>
-<path d="M240 54 H300" stroke="#c4b5fd" stroke-width="1.8" />
-<path d="M240 124 H300" stroke="#c4b5fd" stroke-width="1.8" />
-<path d="M480 70 H540" stroke="#5eead4" stroke-width="1.8" />
-<path d="M480 110 H540" stroke="#f4c14a" stroke-width="1.8" />
+<ScArrow :x1="240" :y1="54" :x2="300" :y2="54" color="#c4b5fd" :width="1.8" />
+<ScArrow :x1="240" :y1="124" :x2="300" :y2="124" color="#c4b5fd" :width="1.8" />
+<ScArrow :x1="480" :y1="70" :x2="540" :y2="70" color="#5eead4" :width="1.8" />
+<ScArrow :x1="480" :y1="110" :x2="540" :y2="110" color="#f4c14a" :width="1.8" />
 <g class="sc-in" style="--d:.22s">
 <rect x="550" y="30" width="140" height="56" rx="10" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
 <text x="620" y="54" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Partition 3</text>
@@ -613,15 +609,13 @@ section: Indexes
 <text x="180" y="60" text-anchor="middle" fill="#99f6e4" style="font-size: 15px" font-weight="800">1. Prune to September</text>
 <text x="180" y="82" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">eliminate irrelevant months</text>
 </g>
-<path d="M300 65 H360" stroke="#5eead4" stroke-width="2" />
-<polygon points="360,60 372,65 360,70" fill="#5eead4" />
+<ScArrow :x1="300" :y1="65" :x2="360" :y2="65" color="#5eead4" :width="2" flow />
 <g v-click class="sc-in" style="--d:.1s">
 <rect x="380" y="30" width="260" height="70" rx="14" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
 <text x="510" y="60" text-anchor="middle" fill="#bae6fd" style="font-size: 15px" font-weight="800">2. Use customer_id index</text>
 <text x="510" y="82" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">inside the selected partition</text>
 </g>
-<path d="M640 65 H700" stroke="#34d399" stroke-width="2" />
-<polygon points="700,60 712,65 700,70" fill="#34d399" />
+<ScArrow :x1="640" :y1="65" :x2="700" :y2="65" color="#34d399" :width="2" flow />
 <g v-click class="sc-in" style="--d:.16s">
 <rect x="720" y="30" width="160" height="70" rx="14" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
 <text x="800" y="60" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">Matching</text>
@@ -741,14 +735,14 @@ section: Lifecycle
 <text x="140" y="80" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">Active</text>
 <text x="140" y="104" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">recent partitions</text>
 </g>
-<path d="M240 90 H300" stroke="#94a3b8" stroke-width="2" />
+<ScArrow :x1="240" :y1="90" :x2="300" :y2="90" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.12s">
 <rect x="300" y="40" width="200" height="100" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="400" y="72" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Detach</text>
 <text x="400" y="94" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">Archive or export</text>
 <text x="400" y="114" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">Keep read-only</text>
 </g>
-<path d="M500 90 H560" stroke="#94a3b8" stroke-width="2" />
+<ScArrow :x1="500" :y1="90" :x2="560" :y2="90" color="#94a3b8" :width="2" />
 <g class="sc-in" style="--d:.2s">
 <rect x="560" y="40" width="320" height="100" rx="14" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="720" y="72" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Operational choices</text>

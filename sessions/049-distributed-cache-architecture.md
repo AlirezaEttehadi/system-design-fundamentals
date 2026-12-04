@@ -58,8 +58,7 @@ class: sc text-left
 <text x="70" y="162" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">client</text>
 </g>
 <g class="sc-in" style="--d:.16s">
-<path d="M130 145 H175" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="175,140 187,145 175,150" fill="#5eead4" />
+<ScArrow :x1="130" :y1="145" :x2="175" :y2="145" color="#5eead4" :width="2.2" flow />
 <rect x="195" y="55" width="160" height="180" rx="16" fill="rgba(94,234,212,0.08)" stroke="#5eead4" stroke-width="1.8" />
 <text x="275" y="82" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Distributed Cache</text>
 <rect x="215" y="100" width="55" height="40" rx="8" fill="rgba(94,234,212,0.16)" stroke="#5eead4" />
@@ -72,8 +71,7 @@ class: sc text-left
 <text x="307" y="180" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">N4</text>
 </g>
 <g class="sc-in" style="--d:.24s">
-<path d="M365 145 H400" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="400,140 412,145 400,150" fill="#f4c14a" />
+<ScArrow :x1="365" :y1="145" :x2="400" :y2="145" color="#f4c14a" :width="2.2" flow />
 <rect x="420" y="110" width="45" height="70" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.8" />
 <text x="442" y="142" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="800">DB</text>
 <text x="442" y="160" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">source</text>
@@ -115,13 +113,11 @@ section: Limits
 <svg viewBox="0 0 400 120" class="sc-svg mt-2">
 <rect x="20" y="35" width="80" height="50" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="60" y="65" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="700">App</text>
-<path d="M110 60 H160" stroke="#5eead4" stroke-width="2" />
-<polygon points="160,55 172,60 160,65" fill="#5eead4" />
+<ScArrow :x1="110" :y1="60" :x2="160" :y2="60" color="#5eead4" :width="2" flow />
 <rect x="180" y="25" width="100" height="70" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8" />
 <text x="230" y="58" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">One node</text>
 <text x="230" y="78" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">all keys</text>
-<path d="M290 60 H330" stroke="#f4c14a" stroke-width="2" />
-<polygon points="330,55 342,60 330,65" fill="#f4c14a" />
+<ScArrow :x1="290" :y1="60" :x2="330" :y2="60" color="#f4c14a" :width="2" flow />
 <rect x="350" y="35" width="40" height="50" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="370" y="65" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">DB</text>
 </svg>
@@ -131,16 +127,15 @@ section: Limits
 <svg viewBox="0 0 400 120" class="sc-svg mt-2">
 <rect x="20" y="35" width="80" height="50" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="60" y="65" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="700">App</text>
-<path d="M110 50 H155" stroke="#5eead4" stroke-width="1.8" />
-<path d="M110 70 H155" stroke="#5eead4" stroke-width="1.8" />
+<ScArrow :x1="110" :y1="50" :x2="155" :y2="50" color="#5eead4" :width="1.8" />
+<ScArrow :x1="110" :y1="70" :x2="155" :y2="70" color="#5eead4" :width="1.8" />
 <rect x="165" y="20" width="55" height="38" rx="8" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
 <text x="192" y="44" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">N1</text>
 <rect x="230" y="20" width="55" height="38" rx="8" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
 <text x="257" y="44" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">N2</text>
 <rect x="165" y="68" width="55" height="38" rx="8" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
 <text x="192" y="92" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">N3</text>
-<path d="M295 60 H330" stroke="#f4c14a" stroke-width="2" />
-<polygon points="330,55 342,60 330,65" fill="#f4c14a" />
+<ScArrow :x1="295" :y1="60" :x2="330" :y2="60" color="#f4c14a" :width="2" flow />
 <rect x="350" y="35" width="40" height="50" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="370" y="65" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">DB</text>
 </svg>
@@ -190,17 +185,16 @@ section: Definition
 <text x="100" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">get / set by key</text>
 </g>
 <g class="sc-in" style="--d:.12s">
-<path d="M180 130 H240" stroke="#a5b4fc" stroke-width="2.2" />
-<polygon points="240,125 252,130 240,135" fill="#a5b4fc" />
+<ScArrow :x1="180" :y1="130" :x2="240" :y2="130" color="#a5b4fc" :width="2.2" flow />
 <rect x="260" y="80" width="150" height="100" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.8" />
 <text x="335" y="120" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800">Cache client</text>
 <text x="335" y="142" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">or routing service</text>
 <text x="335" y="162" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">picks the node</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M420 105 H480" stroke="#5eead4" stroke-width="1.8" />
-<path d="M420 130 H480" stroke="#5eead4" stroke-width="1.8" />
-<path d="M420 155 H480" stroke="#5eead4" stroke-width="1.8" />
+<ScArrow :x1="420" :y1="105" :x2="480" :y2="105" color="#5eead4" :width="1.8" />
+<ScArrow :x1="420" :y1="130" :x2="480" :y2="130" color="#5eead4" :width="1.8" />
+<ScArrow :x1="420" :y1="155" :x2="480" :y2="155" color="#5eead4" :width="1.8" />
 <rect x="490" y="40" width="120" height="55" rx="12" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
 <text x="550" y="73" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Node A</text>
 <rect x="490" y="110" width="120" height="55" rx="12" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
@@ -243,15 +237,13 @@ section: Request Path
 <text x="115" y="48" text-anchor="middle" fill="#bae6fd" style="font-size: 15px" font-weight="800">App</text>
 <text x="115" y="68" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">1 · build key</text>
 
-<path d="M200 52 H245" stroke="#93a6bd" stroke-width="2.2" />
-<polygon points="245,47 257,52 245,57" fill="#93a6bd" />
+<ScArrow :x1="200" :y1="52" :x2="245" :y2="52" color="#93a6bd" :width="2.2" />
 
 <rect x="265" y="20" width="160" height="64" rx="12" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="1.8" />
 <text x="345" y="48" text-anchor="middle" fill="#c7d2fe" style="font-size: 14px" font-weight="800">Cache client</text>
 <text x="345" y="68" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">2 · route to node</text>
 
-<path d="M435 52 H480" stroke="#93a6bd" stroke-width="2.2" />
-<polygon points="480,47 492,52 480,57" fill="#93a6bd" />
+<ScArrow :x1="435" :y1="52" :x2="480" :y2="52" color="#93a6bd" :width="2.2" />
 
 <rect x="500" y="20" width="160" height="64" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8" />
 <text x="580" y="48" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Cache node</text>
@@ -267,12 +259,10 @@ section: Request Path
 <rect x="40" y="105" width="840" height="62" rx="14" fill="rgba(52,211,153,0.08)" stroke="#34d399" stroke-width="1.6" />
 <rect x="55" y="118" width="70" height="36" rx="10" fill="rgba(52,211,153,0.2)" stroke="#34d399" />
 <text x="90" y="141" text-anchor="middle" fill="#a7f3d0" style="font-size: 14px" font-weight="800">HIT</text>
-<path d="M145 136 H220" stroke="#34d399" stroke-width="2.2" />
-<polygon points="220,131 232,136 220,141" fill="#34d399" />
+<ScArrow :x1="145" :y1="136" :x2="220" :y2="136" color="#34d399" :width="2.2" flow />
 <text x="290" y="132" text-anchor="middle" fill="#d5e0ee" style="font-size: 13px" font-weight="700">Node has the value</text>
 <text x="290" y="152" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">3 · return to App · skip Database</text>
-<path d="M430 136 H520" stroke="#34d399" stroke-width="2.2" stroke-dasharray="6 4" />
-<polygon points="520,131 532,136 520,141" fill="#34d399" />
+<ScArrow :x1="430" :y1="136" :x2="520" :y2="136" color="#34d399" :width="2.2" dashed />
 <text x="640" y="141" fill="#a7f3d0" style="font-size: 13px" font-weight="700">fast path · no DB round trip</text>
 </g>
 
@@ -284,13 +274,11 @@ section: Request Path
 
 <text x="175" y="218" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">3</text>
 <text x="175" y="238" text-anchor="middle" fill="#d5e0ee" style="font-size: 12px" font-weight="600">App → DB</text>
-<path d="M230 226 H270" stroke="#fb7185" stroke-width="2" />
-<polygon points="270,221 282,226 270,231" fill="#fb7185" />
+<ScArrow :x1="230" :y1="226" :x2="270" :y2="226" color="#fb7185" :width="2" />
 
 <text x="345" y="218" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">4</text>
 <text x="345" y="238" text-anchor="middle" fill="#d5e0ee" style="font-size: 12px" font-weight="600">populate node (TTL)</text>
-<path d="M450 226 H490" stroke="#5eead4" stroke-width="2" />
-<polygon points="490,221 502,226 490,231" fill="#5eead4" />
+<ScArrow :x1="450" :y1="226" :x2="490" :y2="226" color="#5eead4" :width="2" flow />
 
 <text x="580" y="218" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">5</text>
 <text x="580" y="238" text-anchor="middle" fill="#d5e0ee" style="font-size: 12px" font-weight="600">return value to caller</text>
@@ -432,7 +420,7 @@ section: Shard vs Replica
 <rect x="520" y="40" width="120" height="90" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="580" y="78" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">Primary</text>
 <text x="580" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">keys A–F</text>
-<path d="M650 85 H700" stroke="#f4c14a" stroke-width="2" stroke-dasharray="4 3" />
+<ScArrow :x1="650" :y1="85" :x2="700" :y2="85" color="#f4c14a" :width="2" dashed />
 <rect x="710" y="40" width="100" height="90" rx="12" fill="rgba(244,193,74,0.08)" stroke="#f4c14a" stroke-dasharray="5 3" />
 <text x="760" y="78" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">Replica</text>
 <text x="760" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">same A–F</text>
@@ -523,10 +511,7 @@ section: Shared Cache
 <div class="sc-lead">Several app servers talk to one cache cluster — and a database behind it.</div>
 
 <svg viewBox="0 0 920 180" class="sc-svg mt-1">
-<defs>
-<marker id="sc-teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-<marker id="sc-gold" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#f4c14a"/></marker>
-</defs>
+
 <g class="sc-in" style="--d:.06s">
 <rect x="30" y="20" width="90" height="40" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="75" y="45" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">App 1</text>
@@ -536,15 +521,15 @@ section: Shared Cache
 <text x="75" y="145" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">App 3</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M130 40 H230" stroke="#5eead4" stroke-width="1.8" marker-end="url(#sc-teal)" />
-<path d="M130 90 H230" stroke="#5eead4" stroke-width="1.8" marker-end="url(#sc-teal)" />
-<path d="M130 140 H230" stroke="#5eead4" stroke-width="1.8" marker-end="url(#sc-teal)" />
+<ScArrow :x1="130" :y1="40" :x2="230" :y2="40" color="#5eead4" :width="1.8" flow />
+<ScArrow :x1="130" :y1="90" :x2="230" :y2="90" color="#5eead4" :width="1.8" flow />
+<ScArrow :x1="130" :y1="140" :x2="230" :y2="140" color="#5eead4" :width="1.8" flow />
 <rect x="230" y="45" width="280" height="90" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.8" />
 <text x="370" y="78" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Shared cache cluster</text>
 <text x="370" y="104" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">N1 · N2 · N3 · …</text>
 </g>
 <g class="sc-in" style="--d:.14s">
-<path d="M520 90 H610" stroke="#f4c14a" stroke-width="2" marker-end="url(#sc-gold)" />
+<ScArrow :x1="520" :y1="90" :x2="610" :y2="90" color="#f4c14a" :width="2" flow />
 <rect x="620" y="55" width="140" height="70" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="690" y="95" text-anchor="middle" fill="#fde68a" style="font-size: 15px" font-weight="800">Database</text>
 </g>
@@ -610,8 +595,7 @@ section: Local Cache
 <text x="620" y="95" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="700">Local cache</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M760 80 H800" stroke="#f4c14a" stroke-width="2" />
-<polygon points="800,75 812,80 800,85" fill="#f4c14a" />
+<ScArrow :x1="760" :y1="80" :x2="800" :y2="80" color="#f4c14a" :width="2" flow />
 <rect x="820" y="45" width="70" height="70" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
 <text x="855" y="85" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">DB</text>
 </g>
@@ -655,24 +639,21 @@ section: L1 L2
 <text x="105" y="132" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">request</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M180 115 H230" stroke="#5eead4" stroke-width="2.2" />
-<polygon points="230,110 242,115 230,120" fill="#5eead4" />
+<ScArrow :x1="180" :y1="115" :x2="230" :y2="115" color="#5eead4" :width="2.2" flow />
 <rect x="250" y="70" width="150" height="90" rx="14" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="1.8" />
 <text x="325" y="105" text-anchor="middle" fill="#99f6e4" style="font-size: 15px" font-weight="800">L1 · Local</text>
 <text x="325" y="128" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">in-process</text>
 <text x="325" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">very fast</text>
 </g>
 <g class="sc-in" style="--d:.14s">
-<path d="M410 115 H460" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="460,110 472,115 460,120" fill="#f4c14a" />
+<ScArrow :x1="410" :y1="115" :x2="460" :y2="115" color="#f4c14a" :width="2.2" flow />
 <rect x="480" y="70" width="170" height="90" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.8" />
 <text x="565" y="105" text-anchor="middle" fill="#fde68a" style="font-size: 15px" font-weight="800">L2 · Shared</text>
 <text x="565" y="128" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">distributed cache</text>
 <text x="565" y="148" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">cluster</text>
 </g>
 <g class="sc-in" style="--d:.18s">
-<path d="M660 115 H720" stroke="#fb7185" stroke-width="2.2" />
-<polygon points="720,110 732,115 720,120" fill="#fb7185" />
+<ScArrow :x1="660" :y1="115" :x2="720" :y2="115" color="#fb7185" :width="2.2" />
 <rect x="740" y="80" width="130" height="70" rx="14" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
 <text x="805" y="112" text-anchor="middle" fill="#fecaca" style="font-size: 15px" font-weight="800">DB</text>
 <text x="805" y="132" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">source</text>
@@ -753,9 +734,9 @@ section: Hot Keys
 <g class="sc-in" style="--d:.06s">
 <rect x="40" y="35" width="100" height="55" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="90" y="68" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="700">Traffic</text>
-<path d="M150 55 H220" stroke="#fb7185" stroke-width="3" />
-<path d="M150 70 H220" stroke="#fb7185" stroke-width="3" />
-<path d="M150 85 H220" stroke="#2a3f5c" stroke-width="1.5" />
+<ScArrow :x1="150" :y1="55" :x2="220" :y2="55" color="#fb7185" :width="3" />
+<ScArrow :x1="150" :y1="70" :x2="220" :y2="70" color="#fb7185" :width="3" />
+<ScArrow :x1="150" :y1="85" :x2="220" :y2="85" color="#2a3f5c" :width="1.5" />
 <rect x="230" y="25" width="120" height="75" rx="12" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="2" />
 <text x="290" y="58" text-anchor="middle" fill="#fecaca" style="font-size: 14px" font-weight="800">Hot node</text>
 <text x="290" y="80" text-anchor="middle" fill="#fda4af" style="font-size: 12px">celebrity key</text>

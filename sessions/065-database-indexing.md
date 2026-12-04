@@ -61,7 +61,7 @@ class: sc text-left
 <rect x="28" y="154" width="160" height="18" rx="4" fill="rgba(148,163,184,0.16)" />
 <rect x="28" y="178" width="160" height="18" rx="4" fill="rgba(148,163,184,0.12)" />
 <rect x="28" y="202" width="160" height="18" rx="4" fill="rgba(148,163,184,0.1)" />
-<path d="M20 67 H188" stroke="#fb7185" stroke-width="2" stroke-dasharray="3 3" />
+<ScArrow :x1="20" :y1="67" :x2="188" :y2="67" color="#fb7185" :width="2" dashed />
 <text x="108" y="246" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">row-by-row traversal</text>
 </g>
 <g class="sc-in" style="--d:.22s">
@@ -69,12 +69,10 @@ class: sc text-left
 <text x="340" y="42" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Indexed Path</text>
 <rect x="260" y="62" width="160" height="36" rx="8" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc" stroke-width="1.5" />
 <text x="340" y="85" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">Sorted Index</text>
-<path d="M340 98 V130" stroke="#5eead4" stroke-width="2" />
-<polygon points="340,140 334,128 346,128" fill="#5eead4" />
+<ScArrow :x1="340" :y1="98" :x2="340" :y2="130" color="#5eead4" :width="2" flow />
 <rect x="260" y="142" width="160" height="36" rx="8" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.6" />
 <text x="340" y="165" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Row Pointer</text>
-<path d="M340 178 V210" stroke="#34d399" stroke-width="2" />
-<polygon points="340,220 334,208 346,208" fill="#34d399" />
+<ScArrow :x1="340" :y1="178" :x2="340" :y2="210" color="#34d399" :width="2" flow />
 <rect x="280" y="222" width="120" height="28" rx="7" fill="rgba(244,193,74,0.16)" stroke="#f4c14a" />
 <text x="340" y="241" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">Target Row</text>
 </g>
@@ -122,8 +120,7 @@ section: Problem
 <text x="207" y="46" text-anchor="middle" fill="#fecaca" style="font-size: 11px" font-weight="700">Page 3</text>
 <rect x="254" y="20" width="70" height="44" rx="7" fill="rgba(148,163,184,0.16)" stroke="#64748b" />
 <text x="289" y="46" text-anchor="middle" fill="#94a3b8" style="font-size: 11px" font-weight="700">…</text>
-<path d="M20 80 H310" stroke="#fb7185" stroke-width="2" />
-<polygon points="320,80 308,74 308,86" fill="#fb7185" />
+<ScArrow :x1="20" :y1="80" :x2="310" :y2="80" color="#fb7185" :width="2" />
 <text x="165" y="102" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">scan until match or end</text>
 </svg>
 </div>
@@ -164,9 +161,9 @@ section: Index Basics
 <text x="110" y="67" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">bob@… → row 3</text>
 <rect x="10" y="86" width="200" height="28" rx="6" fill="rgba(125,211,252,0.18)" stroke="#7dd3fc" stroke-width="1.6" />
 <text x="110" y="105" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">carol@… → row 9</text>
-<path d="M220 24 H270" stroke="#5eead4" stroke-width="1.5" />
-<path d="M220 62 H270" stroke="#5eead4" stroke-width="1.5" />
-<path d="M220 100 H270" stroke="#5eead4" stroke-width="1.5" />
+<ScArrow :x1="220" :y1="24" :x2="270" :y2="24" color="#5eead4" :width="1.5" />
+<ScArrow :x1="220" :y1="62" :x2="270" :y2="62" color="#5eead4" :width="1.5" />
+<ScArrow :x1="220" :y1="100" :x2="270" :y2="100" color="#5eead4" :width="1.5" />
 </svg>
 </div>
 <div v-click class="sc-card" style="padding: 0.55rem 0.7rem">
@@ -209,28 +206,26 @@ section: Lookup
 <div class="sc-lead" style="font-size: 0.88rem">Find the key in the index, then follow the row reference to fetch full table rows.</div>
 
 <svg viewBox="0 0 920 220" class="sc-svg mt-2">
-<defs>
-<marker id="lk-a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <g v-click class="sc-in" style="--d:.05s">
 <rect x="10" y="70" width="150" height="70" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="1.6" />
 <text x="85" y="100" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Query</text>
 <text x="85" y="120" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">WHERE email = …</text>
 </g>
 <g v-click class="sc-in" style="--d:.12s">
-<path d="M160 105 H210" stroke="#5eead4" stroke-width="2" marker-end="url(#lk-a)" />
+<ScArrow :x1="160" :y1="105" :x2="210" :y2="105" color="#5eead4" :width="2" flow />
 <rect x="220" y="55" width="190" height="100" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.6" />
 <text x="315" y="95" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Index on email</text>
 <text x="315" y="118" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">fast binary / tree search</text>
 </g>
 <g v-click class="sc-in" style="--d:.2s">
-<path d="M410 105 H460" stroke="#5eead4" stroke-width="2" marker-end="url(#lk-a)" />
+<ScArrow :x1="410" :y1="105" :x2="460" :y2="105" color="#5eead4" :width="2" flow />
 <rect x="470" y="70" width="150" height="70" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.6" />
 <text x="545" y="100" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">Row Ref</text>
 <text x="545" y="120" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">pointer / TID</text>
 </g>
 <g v-click class="sc-in" style="--d:.28s">
-<path d="M620 105 H670" stroke="#5eead4" stroke-width="2" marker-end="url(#lk-a)" />
+<ScArrow :x1="620" :y1="105" :x2="670" :y2="105" color="#5eead4" :width="2" flow />
 <rect x="680" y="55" width="220" height="100" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.6" />
 <text x="790" y="95" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="800">Users Table</text>
 <text x="790" y="118" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">fetch full row → result</text>
@@ -268,14 +263,14 @@ section: B-Tree
 <svg viewBox="0 0 400 180" class="sc-svg mt-2">
 <rect x="140" y="8" width="120" height="32" rx="8" fill="rgba(125,211,252,0.18)" stroke="#7dd3fc" stroke-width="1.6" />
 <text x="200" y="29" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="800">Root</text>
-<path d="M200 40 V56" stroke="#7dd3fc" stroke-width="1.5" />
-<path d="M80 56 H320" stroke="#7dd3fc" stroke-width="1.5" />
-<path d="M80 56 V70" stroke="#7dd3fc" /><path d="M200 56 V70" stroke="#7dd3fc" /><path d="M320 56 V70" stroke="#7dd3fc" />
+<ScArrow :points="[[200,40],[200,55],[80,55],[80,70]]" color="#7dd3fc" :width="1.5" flow />
+<ScArrow :points="[[200,40],[200,70]]" color="#7dd3fc" :width="1.5" flow />
+<ScArrow :points="[[200,40],[200,55],[320,55],[320,70]]" color="#7dd3fc" :width="1.5" flow />
 <rect x="30" y="70" width="100" height="28" rx="6" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <rect x="150" y="70" width="100" height="28" rx="6" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <rect x="270" y="70" width="100" height="28" rx="6" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
 <text x="200" y="88" text-anchor="middle" fill="#93a6bd" style="font-size: 10px">Intermediate pages</text>
-<path d="M80 98 V112" stroke="#34d399" /><path d="M200 98 V112" stroke="#34d399" /><path d="M320 98 V112" stroke="#34d399" />
+<ScArrow :x1="80" :y1="98" :x2="80" :y2="112" color="#34d399" flow /><ScArrow :x1="200" :y1="98" :x2="200" :y2="112" color="#34d399" flow /><ScArrow :x1="320" :y1="98" :x2="320" :y2="112" color="#34d399" flow />
 <rect x="10" y="112" width="120" height="36" rx="7" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
 <rect x="140" y="112" width="120" height="36" rx="7" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
 <rect x="270" y="112" width="120" height="36" rx="7" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
@@ -321,9 +316,9 @@ section: Traversal
 <text x="460" y="34" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">Root · [300K | 700K]</text>
 </g>
 <!-- Level 2 guides -->
-<path d="M460 48 V68" stroke="#64748b" stroke-width="1.2" />
-<path d="M180 68 H740" stroke="#64748b" stroke-width="1.2" />
-<path d="M180 68 V84" stroke="#64748b" /><path d="M460 68 V84" stroke="#7dd3fc" stroke-width="2" /><path d="M740 68 V84" stroke="#64748b" />
+<ScArrow :points="[[460,48],[460,84]]" color="#7dd3fc" :width="2" flow />
+<ScArrow :points="[[460,48],[460,68],[180,68],[180,84]]" color="#64748b" :width="1.2" dashed />
+<ScArrow :points="[[460,48],[460,68],[740,68],[740,84]]" color="#64748b" :width="1.2" dashed />
 <!-- Level 2 nodes -->
 <g>
 <rect x="100" y="84" width="160" height="36" rx="8" fill="rgba(71,85,105,0.35)" stroke="#64748b" stroke-dasharray="4 3" />
@@ -336,9 +331,9 @@ section: Traversal
 <text x="740" y="107" text-anchor="middle" fill="#64748b" style="font-size: 12px">&gt; 700K</text>
 </g>
 <!-- Level 3 guides -->
-<path d="M460 120 V140" stroke="#64748b" stroke-width="1.2" />
-<path d="M300 140 H620" stroke="#64748b" stroke-width="1.2" />
-<path d="M300 140 V156" stroke="#64748b" /><path d="M460 140 V156" stroke="#34d399" stroke-width="2" /><path d="M620 140 V156" stroke="#64748b" />
+<ScArrow :points="[[460,120],[460,156]]" color="#34d399" :width="2" flow />
+<ScArrow :points="[[460,120],[460,140],[300,140],[300,156]]" color="#64748b" :width="1.2" dashed />
+<ScArrow :points="[[460,120],[460,140],[620,140],[620,156]]" color="#64748b" :width="1.2" dashed />
 <!-- Leaves -->
 <g>
 <rect x="220" y="156" width="160" height="36" rx="8" fill="rgba(71,85,105,0.3)" stroke="#64748b" stroke-dasharray="4 3" />
@@ -382,13 +377,13 @@ section: Ranges
 <svg viewBox="0 0 400 120" class="sc-svg mt-2">
 <rect x="10" y="30" width="90" height="40" rx="8" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
 <text x="55" y="55" text-anchor="middle" fill="#bae6fd" style="font-size: 11px" font-weight="700">Jan 01</text>
-<path d="M100 50 H130" stroke="#34d399" stroke-width="2" />
+<ScArrow :x1="100" :y1="50" :x2="130" :y2="50" color="#34d399" :width="2" />
 <rect x="130" y="30" width="90" height="40" rx="8" fill="rgba(52,211,153,0.16)" stroke="#34d399" />
 <text x="175" y="55" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">Jan …</text>
-<path d="M220 50 H250" stroke="#34d399" stroke-width="2" />
+<ScArrow :x1="220" :y1="50" :x2="250" :y2="50" color="#34d399" :width="2" />
 <rect x="250" y="30" width="90" height="40" rx="8" fill="rgba(52,211,153,0.16)" stroke="#34d399" />
 <text x="295" y="55" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">Jan 31</text>
-<path d="M340 50 H370" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" />
+<ScArrow :x1="340" :y1="50" :x2="370" :y2="50" color="#64748b" :width="1.5" dashed />
 <text x="200" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">seek once · scan neighboring leaves</text>
 </svg>
 </div>
@@ -509,15 +504,13 @@ section: Prefix
 
 <div v-click class="sc-card mt-2" style="padding: 0.45rem 0.85rem">
 <svg viewBox="0 0 880 54" class="sc-svg">
-<defs>
-<marker id="prefix-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#5eead4"/></marker>
-</defs>
+
 <rect x="20" y="8" width="200" height="38" rx="9" fill="rgba(125,211,252,0.16)" stroke="#7dd3fc" />
 <text x="120" y="33" text-anchor="middle" fill="#bae6fd" style="font-size: 13px" font-weight="800">Country</text>
-<path d="M220 27 H255" stroke="#5eead4" stroke-width="2" marker-end="url(#prefix-arr)" />
+<ScArrow :x1="220" :y1="27" :x2="255" :y2="27" color="#5eead4" :width="2" flow />
 <rect x="260" y="8" width="200" height="38" rx="9" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
 <text x="360" y="33" text-anchor="middle" fill="#99f6e4" style="font-size: 13px" font-weight="800">City</text>
-<path d="M460 27 H495" stroke="#5eead4" stroke-width="2" marker-end="url(#prefix-arr)" />
+<ScArrow :x1="460" :y1="27" :x2="495" :y2="27" color="#5eead4" :width="2" flow />
 <rect x="500" y="8" width="200" height="38" rx="9" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
 <text x="600" y="33" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="800">Date</text>
 <text x="780" y="33" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">skip → scatter</text>
@@ -551,7 +544,7 @@ section: Covering
 <svg viewBox="0 0 360 120" class="sc-svg mt-2">
 <rect x="20" y="20" width="120" height="44" rx="9" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
 <text x="80" y="47" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">Index (id)</text>
-<path d="M140 42 H190" stroke="#fb7185" stroke-width="2" />
+<ScArrow :x1="140" :y1="42" :x2="190" :y2="42" color="#fb7185" :width="2" />
 <rect x="190" y="20" width="150" height="44" rx="9" fill="rgba(251,113,133,0.14)" stroke="#fb7185" />
 <text x="265" y="47" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">Fetch Heap Row</text>
 <text x="180" y="100" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">extra random I/O</text>
@@ -599,10 +592,10 @@ section: Write Cost
 <text x="95" y="105" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">INSERT</text>
 </g>
 <g v-click>
-<path d="M170 85 H230" stroke="#fb7185" stroke-width="2" />
-<path d="M170 100 H230" stroke="#7dd3fc" stroke-width="2" />
-<path d="M170 115 H230" stroke="#5eead4" stroke-width="2" />
-<path d="M170 130 H230" stroke="#34d399" stroke-width="2" />
+<ScArrow :x1="170" :y1="85" :x2="230" :y2="85" color="#fb7185" :width="2" />
+<ScArrow :x1="170" :y1="100" :x2="230" :y2="100" color="#7dd3fc" :width="2" />
+<ScArrow :x1="170" :y1="115" :x2="230" :y2="115" color="#5eead4" :width="2" />
+<ScArrow :x1="170" :y1="130" :x2="230" :y2="130" color="#34d399" :width="2" />
 </g>
 <g v-click>
 <rect x="240" y="18" width="200" height="42" rx="9" fill="rgba(251,113,133,0.14)" stroke="#fb7185" />
@@ -613,7 +606,7 @@ section: Write Cost
 <text x="340" y="153" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">idx_users_signup_date</text>
 <rect x="480" y="72" width="240" height="42" rx="9" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
 <text x="600" y="99" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">idx_users_country_city</text>
-<path d="M440 93 H480" stroke="#34d399" stroke-width="2" />
+<ScArrow :x1="440" :y1="93" :x2="480" :y2="93" color="#34d399" :width="2" />
 </g>
 <g v-click>
 <rect x="760" y="70" width="140" height="60" rx="12" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="1.8" />
@@ -714,9 +707,8 @@ section: Optimizer
 <svg viewBox="0 0 360 150" class="sc-svg mt-1">
 <rect x="100" y="8" width="160" height="32" rx="8" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="180" y="29" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="800">Optimizer</text>
-<path d="M180 40 V56" stroke="#93a6bd" />
-<path d="M80 56 H280" stroke="#93a6bd" />
-<path d="M80 56 V72" stroke="#fb7185" /><path d="M280 56 V72" stroke="#34d399" />
+<ScArrow :points="[[180,40],[180,56],[80,56],[80,72]]" color="#fb7185" :width="2" />
+<ScArrow :points="[[180,40],[180,56],[280,56],[280,72]]" color="#34d399" :width="2" flow />
 <rect x="10" y="72" width="140" height="44" rx="9" fill="rgba(251,113,133,0.14)" stroke="#fb7185" />
 <text x="80" y="99" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">Seq Scan</text>
 <rect x="210" y="72" width="140" height="44" rx="9" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
@@ -756,7 +748,7 @@ section: Constraints
 <svg viewBox="0 0 340 80" class="sc-svg mt-2">
 <rect x="20" y="18" width="120" height="40" rx="8" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
 <text x="80" y="43" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">PK Index</text>
-<path d="M140 38 H190" stroke="#5eead4" stroke-width="2" />
+<ScArrow :x1="140" :y1="38" :x2="190" :y2="38" color="#5eead4" :width="2" />
 <rect x="190" y="18" width="130" height="40" rx="8" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
 <text x="255" y="43" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Row Hit</text>
 </svg>
@@ -810,13 +802,13 @@ section: Strategy
 <svg viewBox="0 0 360 168" class="sc-svg mt-1">
 <rect x="40" y="8" width="280" height="28" rx="7" fill="rgba(125,211,252,0.14)" stroke="#7dd3fc" />
 <text x="180" y="27" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="700">1 · Hot query?</text>
-<path d="M180 36 V48" stroke="#64748b" />
+<ScArrow :x1="180" :y1="36" :x2="180" :y2="48" color="#64748b" />
 <rect x="40" y="48" width="280" height="28" rx="7" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
 <text x="180" y="67" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="700">2 · Selective enough?</text>
-<path d="M180 76 V88" stroke="#64748b" />
+<ScArrow :x1="180" :y1="76" :x2="180" :y2="88" color="#64748b" />
 <rect x="40" y="88" width="280" height="28" rx="7" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
 <text x="180" y="107" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">3 · EXPLAIN baseline</text>
-<path d="M180 116 V128" stroke="#64748b" />
+<ScArrow :x1="180" :y1="116" :x2="180" :y2="128" color="#64748b" />
 <rect x="40" y="128" width="280" height="28" rx="7" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
 <text x="180" y="147" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">4 · Create · re-measure · prune</text>
 </svg>
