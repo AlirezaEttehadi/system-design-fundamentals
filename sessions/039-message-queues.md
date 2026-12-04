@@ -494,30 +494,31 @@ section: Monitor
 
 <div class="sc-kicker">Ops · Backlog Signals</div>
 
-# Monitoring Backlog
+<h1 style="font-size: 2.1rem; line-height: 1.1; margin-bottom: 0.2rem">Monitoring Backlog</h1>
 
-<div class="sc-lead">Watch queue depth and age of the oldest message — depth alone can hide delay.</div>
+<div class="sc-lead" style="font-size: 1.05rem">Watch queue depth and age of the oldest message — depth alone can hide delay.</div>
 
-<svg viewBox="0 0 920 300" class="sc-svg mt-1">
+<svg viewBox="0 0 920 270" class="sc-svg mt-1" style="max-height: 17rem">
 <g class="sc-in" style="--d:.08s">
-<rect x="40" y="50" width="400" height="200" rx="18" fill="rgba(216,180,254,0.1)" stroke="#d8b4fe" stroke-width="1.7" />
-<text x="240" y="95" text-anchor="middle" fill="#e9d5ff" style="font-size: 18px" font-weight="800">Queue depth</text>
-<text x="240" y="130" text-anchor="middle" fill="#93a6bd" style="font-size: 14px">How many messages are waiting</text>
-<rect x="100" y="160" width="280" height="50" rx="12" fill="rgba(216,180,254,0.2)" stroke="#d8b4fe" />
-<text x="240" y="191" text-anchor="middle" fill="#e9d5ff" style="font-size: 16px" font-weight="700">count of pending work</text>
+<rect x="40" y="20" width="400" height="160" rx="16" fill="rgba(216,180,254,0.1)" stroke="#d8b4fe" stroke-width="1.7" />
+<text x="240" y="60" text-anchor="middle" fill="#e9d5ff" style="font-size: 17px" font-weight="800">Queue depth</text>
+<text x="240" y="90" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">How many messages are waiting</text>
+<rect x="80" y="115" width="320" height="44" rx="12" fill="rgba(216,180,254,0.2)" stroke="#d8b4fe" />
+<text x="240" y="142" text-anchor="middle" fill="#e9d5ff" style="font-size: 14px" font-weight="700">count of pending work</text>
 </g>
 <g class="sc-in" style="--d:.2s">
-<rect x="480" y="50" width="400" height="200" rx="18" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" stroke-width="1.7" />
-<text x="680" y="95" text-anchor="middle" fill="#fde68a" style="font-size: 18px" font-weight="800">Age of oldest message</text>
-<text x="680" y="130" text-anchor="middle" fill="#93a6bd" style="font-size: 14px">How long the oldest wait has been</text>
-<rect x="540" y="160" width="280" height="50" rx="12" fill="rgba(244,193,74,0.2)" stroke="#f4c14a" />
-<text x="680" y="191" text-anchor="middle" fill="#fde68a" style="font-size: 15px" font-weight="700">can reveal delay even if depth looks modest</text>
+<rect x="480" y="20" width="400" height="160" rx="16" fill="rgba(244,193,74,0.1)" stroke="#f4c14a" stroke-width="1.7" />
+<text x="680" y="60" text-anchor="middle" fill="#fde68a" style="font-size: 17px" font-weight="800">Age of oldest message</text>
+<text x="680" y="90" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">How long the oldest wait has been</text>
+<rect x="510" y="110" width="340" height="52" rx="12" fill="rgba(244,193,74,0.2)" stroke="#f4c14a" />
+<text x="680" y="132" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">reveals delay even when</text>
+<text x="680" y="150" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="700">depth looks modest</text>
+</g>
+<g class="sc-in" style="--d:.32s">
+<rect x="40" y="205" width="840" height="48" rx="12" fill="rgba(251,113,133,0.1)" stroke="#fb7185" stroke-width="1.5" />
+<text x="460" y="235" text-anchor="middle" fill="#fecaca" style="font-size: 14px" font-weight="700">A continually growing backlog can exhaust queue storage and raise user wait time</text>
 </g>
 </svg>
-
-<div class="sc-card bad sc-in mt-1" style="--d:.32s; padding: 0.55rem 0.9rem; text-align: center">
-<div style="font-size: 0.9rem; color: #fecaca; font-weight: 600">A backlog that continually grows can exhaust queue storage and increase user wait time</div>
-</div>
 <!--
 <div dir="rtl">
 
@@ -590,43 +591,43 @@ section: Order
 
 <div class="sc-kicker">Ordering · Not Automatic</div>
 
-# Ordering Is Not Automatic
+<h1 style="font-size: 2.1rem; line-height: 1.1; margin-bottom: 0.2rem">Ordering Is Not Automatic</h1>
 
-<div class="sc-lead">FIFO wording does not guarantee end-to-end processing order with multiple consumers, delays, and retries.</div>
+<div class="sc-lead" style="font-size: 1.0rem">FIFO wording does not guarantee end-to-end processing order with multiple consumers, delays, and retries.</div>
 
-<svg viewBox="0 0 920 310" class="sc-svg mt-1">
+<svg viewBox="0 0 920 268" class="sc-svg mt-1" style="max-height: 17rem">
 <g class="sc-in" style="--d:.08s">
-<text x="220" y="28" text-anchor="middle" fill="#e9d5ff" style="font-size: 13px" font-weight="700">Delivered as M1 → M2 → M3</text>
-<rect x="40" y="50" width="70" height="40" rx="8" fill="rgba(216,180,254,0.25)" stroke="#d8b4fe" />
-<text x="75" y="75" text-anchor="middle" fill="#e9d5ff" style="font-size: 13px" font-weight="800">M1</text>
-<rect x="125" y="50" width="70" height="40" rx="8" fill="rgba(216,180,254,0.25)" stroke="#d8b4fe" />
-<text x="160" y="75" text-anchor="middle" fill="#e9d5ff" style="font-size: 13px" font-weight="800">M2</text>
-<rect x="210" y="50" width="70" height="40" rx="8" fill="rgba(216,180,254,0.25)" stroke="#d8b4fe" />
-<text x="245" y="75" text-anchor="middle" fill="#e9d5ff" style="font-size: 13px" font-weight="800">M3</text>
+<text x="200" y="22" text-anchor="middle" fill="#e9d5ff" style="font-size: 12px" font-weight="700">Delivered as M1 → M2 → M3</text>
+<rect x="40" y="38" width="64" height="36" rx="8" fill="rgba(216,180,254,0.25)" stroke="#d8b4fe" />
+<text x="72" y="61" text-anchor="middle" fill="#e9d5ff" style="font-size: 13px" font-weight="800">M1</text>
+<rect x="120" y="38" width="64" height="36" rx="8" fill="rgba(216,180,254,0.25)" stroke="#d8b4fe" />
+<text x="152" y="61" text-anchor="middle" fill="#e9d5ff" style="font-size: 13px" font-weight="800">M2</text>
+<rect x="200" y="38" width="64" height="36" rx="8" fill="rgba(216,180,254,0.25)" stroke="#d8b4fe" />
+<text x="232" y="61" text-anchor="middle" fill="#e9d5ff" style="font-size: 13px" font-weight="800">M3</text>
 </g>
 <g v-click class="sc-in" style="--d:.14s">
-<path d="M75 90 V120" stroke="#34d399" stroke-width="1.8" />
-<path d="M160 90 V150" stroke="#34d399" stroke-width="1.8" />
-<path d="M245 90 V120" stroke="#34d399" stroke-width="1.8" />
-<rect x="30" y="125" width="90" height="50" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
-<text x="75" y="155" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Worker A</text>
-<rect x="115" y="155" width="90" height="50" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
-<text x="160" y="185" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Worker B</text>
-<rect x="200" y="125" width="90" height="50" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
-<text x="245" y="155" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Worker C</text>
-<text x="160" y="230" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="700">Finish order may be M2 → M3 → M1</text>
+<path d="M72 74 V100" stroke="#34d399" stroke-width="1.8" />
+<path d="M152 74 V128" stroke="#34d399" stroke-width="1.8" />
+<path d="M232 74 V100" stroke="#34d399" stroke-width="1.8" />
+<rect x="28" y="104" width="88" height="42" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
+<text x="72" y="130" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Worker A</text>
+<rect x="108" y="132" width="88" height="42" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
+<text x="152" y="158" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Worker B</text>
+<rect x="188" y="104" width="88" height="42" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
+<text x="232" y="130" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">Worker C</text>
+<text x="160" y="198" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="700">Finish order may be M2 → M3 → M1</text>
 </g>
 <g v-click class="sc-in" style="--d:.22s">
-<line x1="360" y1="40" x2="360" y2="250" stroke="#2a3f5c" />
-<rect x="400" y="40" width="480" height="90" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.5" />
-<text x="640" y="75" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Order often does not matter</text>
-<text x="640" y="105" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">Independent video transcodes</text>
+<line x1="340" y1="28" x2="340" y2="220" stroke="#2a3f5c" />
+<rect x="370" y="28" width="510" height="78" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="1.5" />
+<text x="625" y="58" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Order often does not matter</text>
+<text x="625" y="84" text-anchor="middle" fill="#93a6bd" style="font-size: 13px">Independent video transcodes</text>
 </g>
 <g v-click class="sc-in" style="--d:.3s">
-<rect x="400" y="150" width="480" height="100" rx="14" fill="rgba(251,113,133,0.1)" stroke="#fb7185" stroke-width="1.5" />
-<text x="640" y="185" text-anchor="middle" fill="#fda4af" style="font-size: 14px" font-weight="800">Order-sensitive work</text>
-<text x="640" y="215" text-anchor="middle" fill="#d5e0ee" style="font-size: 13px">Update shipping address, then ship</text>
-<text x="640" y="238" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Retries can let newer messages overtake older ones</text>
+<rect x="370" y="124" width="510" height="96" rx="14" fill="rgba(251,113,133,0.1)" stroke="#fb7185" stroke-width="1.5" />
+<text x="625" y="155" text-anchor="middle" fill="#fda4af" style="font-size: 14px" font-weight="800">Order-sensitive work</text>
+<text x="625" y="180" text-anchor="middle" fill="#d5e0ee" style="font-size: 13px">Update shipping address, then ship</text>
+<text x="625" y="202" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Retries can let newer messages overtake older ones</text>
 </g>
 </svg>
 <!--
