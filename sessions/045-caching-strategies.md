@@ -450,32 +450,32 @@ section: Write-Through
 
 <div class="sc-lead">App writes to the cache; the cache <b>synchronously</b> writes the database. Success only after the DB update succeeds.</div>
 
-<svg viewBox="0 0 920 275" class="sc-svg mt-1">
+<svg viewBox="0 0 920 240" class="sc-svg mt-1">
 <g class="sc-in" style="--d:.06s">
-<rect x="40" y="90" width="140" height="70" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
-<text x="110" y="122" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">App</text>
-<text x="110" y="142" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">write</text>
-<rect x="360" y="80" width="160" height="90" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
-<text x="440" y="118" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Cache</text>
-<text x="440" y="140" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">holds + forwards</text>
-<rect x="720" y="90" width="140" height="70" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
-<text x="790" y="122" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">DB</text>
-<text x="790" y="142" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">durable store</text>
+<rect x="40" y="40" width="140" height="64" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
+<text x="110" y="68" text-anchor="middle" fill="#bae6fd" style="font-size: 14px" font-weight="800">App</text>
+<text x="110" y="88" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">write</text>
+<rect x="360" y="30" width="160" height="84" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+<text x="440" y="64" text-anchor="middle" fill="#99f6e4" style="font-size: 14px" font-weight="800">Cache</text>
+<text x="440" y="86" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">holds + forwards</text>
+<rect x="720" y="40" width="140" height="64" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
+<text x="790" y="68" text-anchor="middle" fill="#fde68a" style="font-size: 14px" font-weight="800">DB</text>
+<text x="790" y="88" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">durable store</text>
 </g>
 <g class="sc-in" style="--d:.1s">
-<path d="M190 115 H350" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="350,110 362,115 350,120" fill="#f4c14a" />
-<text x="270" y="102" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">1 · write</text>
-<path d="M530 115 H710" stroke="#f4c14a" stroke-width="2.2" />
-<polygon points="710,110 722,115 710,120" fill="#f4c14a" />
-<text x="620" y="102" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">2 · sync DB</text>
+<path d="M190 65 H350" stroke="#f4c14a" stroke-width="2.2" />
+<polygon points="350,60 362,65 350,70" fill="#f4c14a" />
+<text x="270" y="52" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">1 · write</text>
+<path d="M530 65 H710" stroke="#f4c14a" stroke-width="2.2" />
+<polygon points="710,60 722,65 710,70" fill="#f4c14a" />
+<text x="620" y="52" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">2 · sync DB</text>
 </g>
 <g v-click class="sc-in" style="--d:.1s">
-<path d="M710 145 H530" stroke="#34d399" stroke-width="2" stroke-dasharray="5 3" />
-<path d="M350 145 H190" stroke="#34d399" stroke-width="2" stroke-dasharray="5 3" />
-<text x="460" y="172" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">3 · ACK only after DB success</text>
-<rect x="160" y="210" width="600" height="42" rx="10" fill="rgba(52,211,153,0.1)" stroke="#34d399" />
-<text x="460" y="237" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="600">Following read can find the updated value in cache</text>
+<path d="M790 114 V145 H110 V104" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5 3" />
+<polygon points="105,104 110,92 115,104" fill="#34d399" />
+<text x="450" y="138" text-anchor="middle" fill="#a7f3d0" style="font-size: 12px" font-weight="700">3 · ACK only after DB success</text>
+<rect x="160" y="175" width="600" height="42" rx="10" fill="rgba(52,211,153,0.1)" stroke="#34d399" />
+<text x="460" y="202" text-anchor="middle" fill="#a7f3d0" style="font-size: 13px" font-weight="600">Following read can find the updated value in cache</text>
 </g>
 </svg>
 <!--
