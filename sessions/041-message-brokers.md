@@ -52,52 +52,58 @@ class: sc text-left
 </div>
 </div>
 <div style="flex: 1">
-<svg viewBox="0 0 460 320" class="sc-svg">
+<svg viewBox="0 0 460 300" class="sc-svg">
 <g class="sc-in" style="--d:.08s">
-<text x="230" y="22" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="800">Direct connections</text>
-<rect x="18" y="36" width="78" height="36" rx="8" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
-<text x="57" y="59" text-anchor="middle" fill="#fde68a" style="font-size: 11px" font-weight="700">Order</text>
-<rect x="108" y="36" width="78" height="36" rx="8" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
-<text x="147" y="59" text-anchor="middle" fill="#fecaca" style="font-size: 11px" font-weight="700">Inventory</text>
-<rect x="198" y="36" width="78" height="36" rx="8" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
-<text x="237" y="59" text-anchor="middle" fill="#fecaca" style="font-size: 11px" font-weight="700">Billing</text>
-<rect x="288" y="36" width="78" height="36" rx="8" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
-<text x="327" y="59" text-anchor="middle" fill="#fecaca" style="font-size: 11px" font-weight="700">Shipping</text>
-<rect x="378" y="36" width="64" height="36" rx="8" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
-<text x="410" y="59" text-anchor="middle" fill="#fecaca" style="font-size: 10px" font-weight="700">Notify</text>
-<path d="M96 54 H108" stroke="#fb7185" stroke-width="1.4" />
-<path d="M186 54 H198" stroke="#fb7185" stroke-width="1.4" />
-<path d="M276 54 H288" stroke="#fb7185" stroke-width="1.4" />
-<path d="M366 54 H378" stroke="#fb7185" stroke-width="1.4" />
-<path d="M57 72 V96 H237 V72" stroke="#fb7185" stroke-width="1.2" fill="none" opacity="0.55" />
-<path d="M147 72 V88 H327" stroke="#fb7185" stroke-width="1.2" fill="none" opacity="0.45" />
+<text x="230" y="18" text-anchor="middle" fill="#fda4af" style="font-size: 12px" font-weight="800">Direct mesh</text>
+<rect x="30" y="30" width="88" height="36" rx="8" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
+<text x="74" y="53" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">Order</text>
+<rect x="186" y="30" width="88" height="36" rx="8" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
+<text x="230" y="53" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">Inventory</text>
+<rect x="342" y="30" width="88" height="36" rx="8" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
+<text x="386" y="53" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">Billing</text>
+<rect x="30" y="100" width="88" height="36" rx="8" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
+<text x="74" y="123" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">Shipping</text>
+<rect x="186" y="100" width="88" height="36" rx="8" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
+<text x="230" y="123" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">Notify</text>
+<rect x="342" y="100" width="88" height="36" rx="8" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
+<text x="386" y="123" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">Analytics</text>
+<path d="M118 48 H186" stroke="#fb7185" stroke-width="1.5" />
+<path d="M274 48 H342" stroke="#fb7185" stroke-width="1.5" />
+<path d="M74 66 V100" stroke="#fb7185" stroke-width="1.5" />
+<path d="M230 66 V100" stroke="#fb7185" stroke-width="1.5" />
+<path d="M386 66 V100" stroke="#fb7185" stroke-width="1.5" />
+<path d="M118 118 H186" stroke="#fb7185" stroke-width="1.5" />
+<path d="M274 118 H342" stroke="#fb7185" stroke-width="1.5" />
+<path d="M118 48 L186 118" stroke="#fb7185" stroke-width="1.3" opacity="0.55" />
+<path d="M274 48 L342 118" stroke="#fb7185" stroke-width="1.3" opacity="0.55" />
+<path d="M118 118 L186 48" stroke="#fb7185" stroke-width="1.3" opacity="0.45" />
+<path d="M274 118 L342 48" stroke="#fb7185" stroke-width="1.3" opacity="0.45" />
 </g>
-<g v-click class="sc-in" style="--d:.16s">
-<rect x="40" y="108" width="380" height="52" rx="12" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
-<text x="230" y="130" text-anchor="middle" fill="#fecaca" style="font-size: 12px" font-weight="700">Each sender solves: down receivers · retries · routing · slow consumers</text>
-<text x="230" y="150" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">Plus knowing every peer address</text>
+<g class="sc-in" style="--d:.16s">
+<rect x="40" y="148" width="380" height="28" rx="8" fill="rgba(251,113,133,0.1)" stroke="#fb7185" />
+<text x="230" y="167" text-anchor="middle" fill="#fecaca" style="font-size: 11px" font-weight="700">Each sender: down receivers · retries · routing · slow consumers</text>
 </g>
-<g v-click class="sc-in" style="--d:.28s">
-<line x1="30" y1="176" x2="430" y2="176" stroke="#2a3f5c" />
-<text x="230" y="198" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="800">Shared broker in the middle</text>
-<rect x="40" y="214" width="90" height="40" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
-<text x="85" y="239" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">Order</text>
-<rect x="40" y="264" width="90" height="40" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
-<text x="85" y="289" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">Billing</text>
-<path d="M130 234 H175" stroke="#d8b4fe" stroke-width="2" />
-<path d="M130 284 H175" stroke="#d8b4fe" stroke-width="2" />
-<polygon points="175,229 187,234 175,239" fill="#d8b4fe" />
-<polygon points="175,279 187,284 175,289" fill="#d8b4fe" />
-<rect x="190" y="228" width="110" height="72" rx="14" fill="rgba(216,180,254,0.14)" stroke="#d8b4fe" stroke-width="1.8" />
+<g class="sc-in" style="--d:.24s">
+<line x1="30" y1="188" x2="430" y2="188" stroke="#2a3f5c" />
+<text x="230" y="208" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="800">Shared broker in the middle</text>
+<rect x="40" y="220" width="90" height="34" rx="9" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
+<text x="85" y="242" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">Order</text>
+<rect x="40" y="262" width="90" height="34" rx="9" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
+<text x="85" y="284" text-anchor="middle" fill="#fde68a" style="font-size: 12px" font-weight="700">Billing</text>
+<path d="M130 237 H175" stroke="#d8b4fe" stroke-width="2" />
+<path d="M130 279 H175" stroke="#d8b4fe" stroke-width="2" />
+<polygon points="175,232 187,237 175,242" fill="#d8b4fe" />
+<polygon points="175,274 187,279 175,284" fill="#d8b4fe" />
+<rect x="190" y="230" width="110" height="66" rx="12" fill="rgba(216,180,254,0.14)" stroke="#d8b4fe" stroke-width="1.8" />
 <text x="245" y="268" text-anchor="middle" fill="#e9d5ff" style="font-size: 14px" font-weight="800">Broker</text>
 <path d="M300 248 H340" stroke="#34d399" stroke-width="2" />
-<path d="M300 280 H340" stroke="#34d399" stroke-width="2" />
+<path d="M300 278 H340" stroke="#34d399" stroke-width="2" />
 <polygon points="340,243 352,248 340,253" fill="#34d399" />
-<polygon points="340,275 352,280 340,285" fill="#34d399" />
-<rect x="355" y="214" width="90" height="40" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
-<text x="400" y="239" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">Inventory</text>
-<rect x="355" y="264" width="90" height="40" rx="10" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
-<text x="400" y="289" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">Analytics</text>
+<polygon points="340,273 352,278 340,283" fill="#34d399" />
+<rect x="355" y="220" width="90" height="34" rx="9" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
+<text x="400" y="242" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">Inventory</text>
+<rect x="355" y="262" width="90" height="34" rx="9" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
+<text x="400" y="284" text-anchor="middle" fill="#a7f3d0" style="font-size: 11px" font-weight="700">Analytics</text>
 </g>
 </svg>
 </div>
@@ -877,42 +883,29 @@ section: Choose
 
 <div class="sc-lead">Pick from requirements first. Ordering holds within a Kafka partition or an SQS FIFO message group.</div>
 
-<svg viewBox="0 0 920 310" class="sc-svg mt-1">
-<g class="sc-in" style="--d:.08s">
-<rect x="300" y="10" width="320" height="40" rx="10" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
-<text x="460" y="36" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Start with requirements</text>
-</g>
-<g v-click class="sc-in" style="--d:.12s">
-<path d="M300 50 H160 V70" stroke="#d8b4fe" stroke-width="1.6" fill="none" />
-<rect x="40" y="75" width="240" height="70" rx="12" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" />
-<text x="160" y="105" text-anchor="middle" fill="#c7d2fe" style="font-size: 12px" font-weight="800">Background tasks · once</text>
-<text x="160" y="128" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">→ RabbitMQ or SQS</text>
-</g>
-<g v-click class="sc-in" style="--d:.16s">
-<path d="M380 50 V70" stroke="#d8b4fe" stroke-width="1.6" />
-<rect x="250" y="75" width="220" height="70" rx="12" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" />
-<text x="360" y="105" text-anchor="middle" fill="#c7d2fe" style="font-size: 12px" font-weight="800">Attribute-based routing</text>
-<text x="360" y="128" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">→ RabbitMQ exchanges</text>
-</g>
-<g v-click class="sc-in" style="--d:.2s">
-<path d="M540 50 H620 V70" stroke="#5eead4" stroke-width="1.6" fill="none" />
-<path d="M620 50 H760 V70" stroke="#5eead4" stroke-width="1.6" fill="none" />
-<rect x="500" y="75" width="240" height="70" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
-<text x="620" y="105" text-anchor="middle" fill="#99f6e4" style="font-size: 12px" font-weight="800">Throughput · retain · replay</text>
-<text x="620" y="128" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">→ Kafka / log-based</text>
-</g>
-<g v-click class="sc-in" style="--d:.24s">
-<rect x="760" y="75" width="140" height="70" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
-<text x="830" y="105" text-anchor="middle" fill="#bae6fd" style="font-size: 12px" font-weight="800">Limited ops</text>
-<text x="830" y="128" text-anchor="middle" fill="#93a6bd" style="font-size: 11px">→ managed</text>
-</g>
-<g v-click class="sc-in" style="--d:.3s">
-<rect x="80" y="170" width="760" height="110" rx="14" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" />
-<text x="460" y="205" text-anchor="middle" fill="#fde68a" style="font-size: 13px" font-weight="800">Ordering scope</text>
-<text x="460" y="232" text-anchor="middle" fill="#d5e0ee" style="font-size: 13px">Kafka: within a partition · SQS FIFO: within a message group</text>
-<text x="460" y="258" text-anchor="middle" fill="#93a6bd" style="font-size: 12px">Both trade parallelism for that order · teams often run Kafka streams + a simpler task queue</text>
-</g>
-</svg>
+<div class="sc-grid-2 mt-1" style="gap: 0.45rem">
+<div v-click class="sc-card sc-in" style="--d:.08s; padding: 0.45rem 0.7rem; border-color: rgba(165,180,252,0.45)">
+<div class="sc-chip" style="font-size: 0.52rem; border-color: rgba(165,180,252,0.5); color: #c7d2fe">Background tasks · once</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.8rem">→ RabbitMQ or SQS</div>
+</div>
+<div v-click class="sc-card sc-in" style="--d:.12s; padding: 0.45rem 0.7rem; border-color: rgba(165,180,252,0.45)">
+<div class="sc-chip" style="font-size: 0.52rem; border-color: rgba(165,180,252,0.5); color: #c7d2fe">Attribute-based routing</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.8rem">→ RabbitMQ exchanges</div>
+</div>
+<div v-click class="sc-card sc-in" style="--d:.16s; padding: 0.45rem 0.7rem; border-color: rgba(94,234,212,0.45)">
+<div class="sc-chip teal" style="font-size: 0.52rem">Throughput · retain · replay</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.8rem">→ Kafka / log-based system</div>
+</div>
+<div v-click class="sc-card sc-in" style="--d:.2s; padding: 0.45rem 0.7rem; border-color: rgba(125,211,252,0.45)">
+<div class="sc-chip" style="font-size: 0.52rem; border-color: rgba(125,211,252,0.5); color: #bae6fd">Limited ops capacity</div>
+<div class="sc-card-sub mt-1" style="font-size: 0.8rem">→ consider a managed service</div>
+</div>
+</div>
+
+<div v-click class="sc-card sc-in mt-2" style="--d:.28s; padding: 0.45rem 0.75rem; text-align: center">
+<div style="font-size: 0.8rem; color: #fde68a; font-weight: 700">Ordering: Kafka partition · SQS FIFO message group</div>
+<div style="font-size: 0.72rem; color: #93a6bd; margin-top: 0.25rem">Trades parallelism for order · often Kafka streams + a simpler task queue</div>
+</div>
 <!--
 <div dir="rtl" lang="fa">
 
