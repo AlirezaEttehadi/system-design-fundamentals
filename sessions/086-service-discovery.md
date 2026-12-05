@@ -47,16 +47,18 @@ class: sc text-left
 <div style="flex: 1">
 <svg viewBox="0 0 460 320" class="sc-svg">
   <g class="sc-in" style="--d:.08s">
-    <ScGlyph kind="app" :x="70" :y="150" :scale="0.7" label="Caller" :labelSize="13" />
+    <ScGlyph kind="app" :x="70" :y="160" :scale="0.7" label="Caller" :labelSize="13" />
   </g>
   <g class="sc-in" style="--d:.2s">
-    <ScArrow :x1="110" :y1="130" :x2="190" :y2="80" color="#f4c14a" :width="2.2" />
+    <ScArrow :x1="70" :y1="160" :x2="265" :y2="75" color="#f4c14a" :width="2.2" :gap1="28" :gap2="8" />
     <rect x="200" y="40" width="130" height="70" rx="14" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="2" />
     <text x="265" y="70" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">Registry</text>
     <text x="265" y="92" text-anchor="middle" fill="#93a6bd" style="font-size:12px">by service name</text>
   </g>
   <g class="sc-in" style="--d:.34s">
-    <ScArrow :x1="110" :y1="165" :x2="250" :y2="200" color="#5eead4" :width="2.2" flow />
+    <ScArrow :x1="70" :y1="160" :x2="310" :y2="145" color="#5eead4" :width="2.1" flow :gap1="28" :gap2="20" />
+    <ScArrow :x1="70" :y1="160" :x2="390" :y2="200" color="#5eead4" :width="2.1" flow :gap1="28" :gap2="20" />
+    <ScArrow :x1="70" :y1="160" :x2="310" :y2="255" color="#5eead4" :width="2.1" flow :gap1="28" :gap2="20" />
     <ScGlyph kind="app" :x="310" :y="145" :scale="0.55" label="payment-1" :labelSize="11" />
     <ScGlyph kind="app" :x="390" :y="200" :scale="0.55" label="payment-2" :labelSize="11" />
     <ScGlyph kind="app" :x="310" :y="255" :scale="0.55" label="payment-3" :labelSize="11" />
@@ -99,8 +101,8 @@ section: Problem
     <text x="90" y="233" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">10.0.1.5:8080</text>
   </g>
   <g class="sc-in" style="--d:.18s">
-    <ScArrow :x1="140" :y1="140" :x2="280" :y2="140" color="#f87171" :width="2.2" />
-    <text x="210" y="120" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">stale</text>
+    <ScArrow :x1="90" :y1="140" :x2="340" :y2="140" color="#f87171" :width="2.2" :gap1="28" :gap2="24" />
+    <text x="215" y="120" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">stale</text>
   </g>
   <g class="sc-in" style="--d:.28s">
     <ScGlyph kind="app" :x="340" :y="140" :scale="0.6" state="hot" label="gone" :labelSize="12" />
@@ -156,24 +158,26 @@ section: Concept
     <ScGlyph kind="app" :x="100" :y="150" :scale="0.7" label="Caller" :labelSize="13" />
   </g>
   <g class="sc-in" style="--d:.2s">
-    <ScArrow :x1="145" :y1="130" :x2="280" :y2="80" color="#f4c14a" :width="2.3" />
-    <text x="200" y="90" fill="#fde68a" style="font-size:13px" font-weight="700">1. Ask</text>
+    <ScArrow :x1="100" :y1="150" :x2="400" :y2="80" color="#f4c14a" :width="2.3" :gap1="28" :gap2="12" />
+    <text x="220" y="95" fill="#fde68a" style="font-size:13px" font-weight="700">1. Ask</text>
     <rect x="300" y="30" width="200" height="100" rx="16" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="2" />
     <text x="400" y="70" text-anchor="middle" fill="#fde68a" style="font-size:16px" font-weight="800">Registry</text>
     <text x="400" y="98" text-anchor="middle" fill="#eaf0f8" style="font-size:14px">payment → …</text>
   </g>
   <g class="sc-in" style="--d:.34s">
-    <ScArrow :x1="500" :y1="80" :x2="620" :y2="80" color="#5eead4" :width="2.3" />
-    <text x="560" y="60" fill="#99f6e4" style="font-size:13px" font-weight="700">2. Get list</text>
+    <ScArrow :x1="500" :y1="80" :x2="700" :y2="50" color="#5eead4" :width="2.2" :gap1="4" :gap2="18" />
+    <ScArrow :x1="500" :y1="80" :x2="800" :y2="50" color="#5eead4" :width="2.2" :gap1="4" :gap2="18" />
+    <ScArrow :x1="500" :y1="80" :x2="750" :y2="130" color="#5eead4" :width="2.2" :gap1="4" :gap2="18" />
+    <text x="580" y="55" fill="#99f6e4" style="font-size:13px" font-weight="700">2. Get list</text>
     <ScGlyph kind="app" :x="700" :y="50" :scale="0.5" state="ok" label="pay-1" :labelSize="11" />
     <ScGlyph kind="app" :x="800" :y="50" :scale="0.5" state="ok" label="pay-2" :labelSize="11" />
     <ScGlyph kind="app" :x="750" :y="130" :scale="0.5" state="ok" label="pay-3" :labelSize="11" />
   </g>
   <g class="sc-in" style="--d:.48s">
-    <ScArrow :x1="145" :y1="170" :x2="680" :y2="220" color="#a5b4fc" :width="2.3" flow />
-    <text x="400" y="220" fill="#c7d2fe" style="font-size:13px" font-weight="700">3. Call one</text>
-    <rect x="250" y="250" width="420" height="40" rx="12" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" />
-    <text x="460" y="276" text-anchor="middle" fill="#93a6bd" style="font-size:13px">Registry + lookup / use mechanism</text>
+    <ScArrow :points="[[100,170],[100,220],[750,220],[750,150]]" color="#a5b4fc" :width="2.3" flow :gap1="8" :gap2="18" />
+    <text x="420" y="245" fill="#c7d2fe" style="font-size:13px" font-weight="700">3. Call one</text>
+    <rect x="250" y="260" width="420" height="34" rx="12" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" />
+    <text x="460" y="282" text-anchor="middle" fill="#93a6bd" style="font-size:13px">Registry + lookup / use mechanism</text>
   </g>
 </svg>
 
@@ -256,11 +260,11 @@ section: Registration
     <ScGlyph kind="app" :x="140" :y="120" :scale="0.75" label="payment instance" :labelSize="12" />
   </g>
   <g class="sc-in" style="--d:.2s">
-    <ScArrow :x1="195" :y1="100" :x2="380" :y2="70" color="#5eead4" :width="2.3" flow />
-    <text x="280" y="70" fill="#99f6e4" style="font-size:13px" font-weight="700">Register</text>
-    <ScArrow :x1="195" :y1="130" :x2="380" :y2="130" color="#f4c14a" :width="2.3" flow />
-    <text x="280" y="155" fill="#fde68a" style="font-size:13px" font-weight="700">Heartbeat</text>
-    <text x="280" y="175" fill="#93a6bd" style="font-size:12px">e.g., every 10 s</text>
+    <ScArrow :x1="140" :y1="120" :x2="500" :y2="70" color="#5eead4" :width="2.3" flow :gap1="28" :gap2="12" />
+    <text x="290" y="65" fill="#99f6e4" style="font-size:13px" font-weight="700">Register</text>
+    <ScArrow :x1="140" :y1="120" :x2="500" :y2="130" color="#f4c14a" :width="2.3" flow :gap1="28" :gap2="12" />
+    <text x="290" y="155" fill="#fde68a" style="font-size:13px" font-weight="700">Heartbeat</text>
+    <text x="290" y="175" fill="#93a6bd" style="font-size:12px">e.g., every 10 s</text>
   </g>
   <g class="sc-in" style="--d:.34s">
     <rect x="400" y="40" width="200" height="120" rx="16" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="2" />
@@ -268,8 +272,8 @@ section: Registration
     <text x="500" y="125" text-anchor="middle" fill="#93a6bd" style="font-size:13px">tracks liveness</text>
   </g>
   <g class="sc-in" style="--d:.48s">
-    <ScArrow :x1="195" :y1="160" :x2="380" :y2="230" color="#f87171" :width="2.2" />
-    <text x="280" y="220" fill="#fecaca" style="font-size:13px" font-weight="700">Crash → no heartbeat</text>
+    <ScArrow :points="[[140,150],[140,235],[400,235]]" color="#f87171" :width="2.2" :gap1="18" :gap2="4" />
+    <text x="250" y="215" fill="#fecaca" style="font-size:13px" font-weight="700">Crash → no heartbeat</text>
     <rect x="400" y="200" width="420" height="70" rx="14" fill="rgba(248,113,113,0.12)" stroke="#f87171" />
     <text x="610" y="230" text-anchor="middle" fill="#fecaca" style="font-size:15px" font-weight="800">Missed heartbeats → remove</text>
     <text x="610" y="255" text-anchor="middle" fill="#93a6bd" style="font-size:12px">e.g., remove after 30 s · illustrative, not a default</text>
@@ -321,20 +325,20 @@ section: Registration
 
 <svg viewBox="0 0 920 110" class="sc-svg mt-2">
   <g class="sc-in" style="--d:.34s">
-    <rect x="40" y="10" width="160" height="80" rx="12" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" />
-    <text x="120" y="45" text-anchor="middle" fill="#c7d2fe" style="font-size:13px" font-weight="700">Platform</text>
-    <text x="120" y="68" text-anchor="middle" fill="#93a6bd" style="font-size:12px">start / stop</text>
-    <ScArrow :x1="210" :y1="50" :x2="290" :y2="50" color="#5eead4" :width="2.2" />
-    <rect x="300" y="10" width="180" height="80" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
-    <text x="390" y="45" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="700">Registrar</text>
-    <text x="390" y="68" text-anchor="middle" fill="#93a6bd" style="font-size:12px">observes &amp; updates</text>
-    <ScArrow :x1="490" :y1="50" :x2="570" :y2="50" color="#f4c14a" :width="2.2" />
-    <rect x="580" y="10" width="140" height="80" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
-    <text x="650" y="55" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="700">Registry</text>
-    <ScArrow :x1="210" :y1="80" :x2="760" :y2="80" color="#94a3b8" :width="1.6" />
-    <rect x="760" y="20" width="120" height="60" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
-    <text x="820" y="45" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="700">App</text>
-    <text x="820" y="65" text-anchor="middle" fill="#93a6bd" style="font-size:11px">no reg. code</text>
+    <rect x="30" y="15" width="150" height="80" rx="12" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" />
+    <text x="105" y="50" text-anchor="middle" fill="#c7d2fe" style="font-size:13px" font-weight="700">Platform</text>
+    <text x="105" y="73" text-anchor="middle" fill="#93a6bd" style="font-size:12px">start / stop</text>
+    <ScArrow :x1="180" :y1="55" :x2="250" :y2="55" color="#5eead4" :width="2.2" />
+    <rect x="250" y="15" width="170" height="80" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" />
+    <text x="335" y="50" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="700">Registrar</text>
+    <text x="335" y="73" text-anchor="middle" fill="#93a6bd" style="font-size:12px">observes &amp; updates</text>
+    <ScArrow :x1="420" :y1="55" :x2="490" :y2="55" color="#f4c14a" :width="2.2" />
+    <rect x="490" y="15" width="150" height="80" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
+    <text x="565" y="55" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="700">Registry</text>
+    <ScArrow :x1="640" :y1="55" :x2="720" :y2="55" color="#34d399" :width="2.2" dashed />
+    <rect x="720" y="15" width="170" height="80" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
+    <text x="805" y="50" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="700">App</text>
+    <text x="805" y="73" text-anchor="middle" fill="#93a6bd" style="font-size:12px">no registration code</text>
   </g>
 </svg>
 
@@ -368,7 +372,7 @@ section: Health
     <text x="120" y="160" text-anchor="middle" fill="#fecaca" style="font-size:12px">/health failing</text>
   </g>
   <g class="sc-in" style="--d:.2s">
-    <ScArrow :x1="175" :y1="90" :x2="300" :y2="60" color="#f87171" :width="2.2" />
+    <ScArrow :x1="120" :y1="100" :x2="430" :y2="65" color="#f87171" :width="2.2" :gap1="28" :gap2="10" />
     <rect x="310" y="20" width="240" height="90" rx="14" fill="rgba(248,113,113,0.12)" stroke="#f87171" />
     <text x="430" y="55" text-anchor="middle" fill="#fecaca" style="font-size:15px" font-weight="800">Unhealthy</text>
     <text x="430" y="82" text-anchor="middle" fill="#93a6bd" style="font-size:13px">removed from discovery</text>
@@ -418,21 +422,23 @@ section: Patterns
     <ScGlyph kind="app" :x="110" :y="130" :scale="0.7" label="Order Service" :labelSize="12" />
   </g>
   <g class="sc-in" style="--d:.2s">
-    <ScArrow :x1="160" :y1="110" :x2="300" :y2="60" color="#f4c14a" :width="2.3" />
-    <text x="220" y="70" fill="#fde68a" style="font-size:12px" font-weight="700">1. Query</text>
+    <ScArrow :x1="110" :y1="130" :x2="395" :y2="60" color="#f4c14a" :width="2.3" :gap1="28" :gap2="12" />
+    <text x="230" y="75" fill="#fde68a" style="font-size:12px" font-weight="700">1. Query</text>
     <rect x="310" y="20" width="170" height="80" rx="14" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="2" />
     <text x="395" y="65" text-anchor="middle" fill="#fde68a" style="font-size:15px" font-weight="800">Registry</text>
   </g>
   <g class="sc-in" style="--d:.34s">
-    <ScArrow :x1="480" :y1="60" :x2="600" :y2="60" color="#5eead4" :width="2.2" />
-    <text x="540" y="45" fill="#99f6e4" style="font-size:12px" font-weight="700">healthy list</text>
+    <ScArrow :x1="480" :y1="60" :x2="680" :y2="40" color="#5eead4" :width="2.2" :gap1="4" :gap2="18" />
+    <ScArrow :x1="480" :y1="60" :x2="800" :y2="40" color="#5eead4" :width="2.2" :gap1="4" :gap2="18" />
+    <ScArrow :x1="480" :y1="60" :x2="740" :y2="115" color="#5eead4" :width="2.2" :gap1="4" :gap2="18" />
+    <text x="560" y="40" fill="#99f6e4" style="font-size:12px" font-weight="700">healthy list</text>
     <ScGlyph kind="app" :x="680" :y="40" :scale="0.48" state="ok" label="pay-1" :labelSize="11" />
     <ScGlyph kind="app" :x="800" :y="40" :scale="0.48" state="ok" label="pay-2" :labelSize="11" />
     <ScGlyph kind="app" :x="740" :y="115" :scale="0.48" state="ok" label="pay-3" :labelSize="11" />
   </g>
   <g class="sc-in" style="--d:.48s">
-    <ScArrow :x1="160" :y1="150" :x2="700" :y2="200" color="#a5b4fc" :width="2.4" flow />
-    <text x="400" y="200" fill="#c7d2fe" style="font-size:13px" font-weight="700">2–3. Choose · Call directly</text>
+    <ScArrow :points="[[110,155],[110,200],[740,200],[740,135]]" color="#a5b4fc" :width="2.4" flow :gap1="8" :gap2="18" />
+    <text x="420" y="190" fill="#c7d2fe" style="font-size:13px" font-weight="700">2–3. Choose · Call directly</text>
   </g>
   <g class="sc-in" style="--d:.58s">
     <rect x="40" y="230" width="840" height="40" rx="12" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" />
@@ -469,19 +475,19 @@ section: Patterns
     <ScGlyph kind="app" :x="100" :y="140" :scale="0.7" label="Client" :labelSize="13" />
   </g>
   <g class="sc-in" style="--d:.22s">
-    <ScArrow :x1="145" :y1="140" :x2="280" :y2="140" color="#5eead4" :width="2.4" flow />
-    <text x="210" y="120" fill="#99f6e4" style="font-size:12px" font-weight="700">stable address</text>
+    <ScArrow :x1="100" :y1="140" :x2="350" :y2="140" color="#5eead4" :width="2.4" flow :gap1="28" :gap2="28" />
+    <text x="225" y="120" fill="#99f6e4" style="font-size:12px" font-weight="700">stable address</text>
     <ScGlyph kind="lb" :x="350" :y="140" :scale="0.8" state="ok" label="Load balancer / router" :labelSize="12" />
   </g>
   <g class="sc-in" style="--d:.36s">
-    <ScArrow :x1="350" :y1="90" :x2="350" :y2="55" color="#f4c14a" :width="2" />
+    <ScArrow :x1="350" :y1="140" :x2="350" :y2="30" color="#f4c14a" :width="2" :gap1="28" :gap2="8" />
     <rect x="250" y="10" width="200" height="40" rx="10" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
     <text x="350" y="36" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="700">Registry</text>
   </g>
   <g class="sc-in" style="--d:.48s">
-    <ScArrow :x1="400" :y1="120" :x2="560" :y2="60" color="#a5b4fc" :width="2.2" flow />
-    <ScArrow :x1="410" :y1="140" :x2="560" :y2="140" color="#a5b4fc" :width="2.2" flow />
-    <ScArrow :x1="400" :y1="160" :x2="560" :y2="220" color="#a5b4fc" :width="2.2" flow />
+    <ScArrow :x1="350" :y1="140" :x2="640" :y2="55" color="#a5b4fc" :width="2.2" flow :gap1="28" :gap2="20" />
+    <ScArrow :x1="350" :y1="140" :x2="640" :y2="140" color="#a5b4fc" :width="2.2" flow :gap1="28" :gap2="20" />
+    <ScArrow :x1="350" :y1="140" :x2="640" :y2="225" color="#a5b4fc" :width="2.2" flow :gap1="28" :gap2="20" />
     <ScGlyph kind="app" :x="640" :y="55" :scale="0.55" state="ok" label="payment-1" :labelSize="11" />
     <ScGlyph kind="app" :x="640" :y="140" :scale="0.55" state="ok" label="payment-2" :labelSize="11" />
     <ScGlyph kind="app" :x="640" :y="225" :scale="0.55" state="ok" label="payment-3" :labelSize="11" />
@@ -525,7 +531,9 @@ section: DNS
     <text x="450" y="105" text-anchor="middle" fill="#93a6bd" style="font-size:12px">resolves → IPs</text>
   </g>
   <g class="sc-in" style="--d:.34s">
-    <ScArrow :x1="540" :y1="85" :x2="620" :y2="85" color="#5eead4" :width="2.2" />
+    <ScArrow :x1="530" :y1="85" :x2="700" :y2="50" color="#5eead4" :width="2.2" :gap1="4" :gap2="18" />
+    <ScArrow :x1="530" :y1="85" :x2="820" :y2="50" color="#5eead4" :width="2.2" :gap1="4" :gap2="18" />
+    <ScArrow :x1="530" :y1="85" :x2="760" :y2="130" color="#f87171" :width="2" dashed :gap1="4" :gap2="18" />
     <ScGlyph kind="app" :x="700" :y="50" :scale="0.5" state="ok" label="10.0.2.11" :labelSize="11" />
     <ScGlyph kind="app" :x="820" :y="50" :scale="0.5" state="ok" label="10.0.2.18" :labelSize="11" />
     <ScGlyph kind="app" :x="760" :y="130" :scale="0.5" state="dim" label="old · removed" :labelSize="11" />
@@ -569,25 +577,25 @@ section: Kubernetes
     <ScGlyph kind="app" :x="100" :y="140" :scale="0.65" label="Order Pod" :labelSize="12" />
   </g>
   <g class="sc-in" style="--d:.2s">
-    <ScArrow :x1="145" :y1="120" :x2="280" :y2="70" color="#7dd3fc" :width="2.2" />
+    <ScArrow :x1="100" :y1="140" :x2="370" :y2="65" color="#7dd3fc" :width="2.2" :gap1="26" :gap2="10" />
     <rect x="290" y="30" width="160" height="70" rx="14" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" />
     <text x="370" y="60" text-anchor="middle" fill="#bae6fd" style="font-size:14px" font-weight="800">Cluster DNS</text>
     <text x="370" y="82" text-anchor="middle" fill="#93a6bd" style="font-size:12px">resolve “payment”</text>
   </g>
   <g class="sc-in" style="--d:.34s">
-    <ScArrow :x1="145" :y1="150" :x2="300" :y2="180" color="#5eead4" :width="2.3" flow />
+    <ScArrow :x1="100" :y1="140" :x2="420" :y2="185" color="#5eead4" :width="2.3" flow :gap1="26" :gap2="10" />
     <rect x="310" y="145" width="220" height="80" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="2" />
     <text x="420" y="175" text-anchor="middle" fill="#99f6e4" style="font-size:15px" font-weight="800">Service VIP</text>
     <text x="420" y="200" text-anchor="middle" fill="#93a6bd" style="font-size:12px">e.g. 10.96.0.100</text>
   </g>
   <g class="sc-in" style="--d:.48s">
-    <ScArrow :x1="540" :y1="170" :x2="650" :y2="80" color="#a5b4fc" :width="2.1" flow />
-    <ScArrow :x1="540" :y1="185" :x2="650" :y2="170" color="#a5b4fc" :width="2.1" flow />
-    <ScArrow :x1="540" :y1="200" :x2="650" :y2="260" color="#a5b4fc" :width="2.1" flow />
+    <ScArrow :x1="530" :y1="185" :x2="730" :y2="70" color="#a5b4fc" :width="2.1" flow :gap1="4" :gap2="18" />
+    <ScArrow :x1="530" :y1="185" :x2="730" :y2="160" color="#a5b4fc" :width="2.1" flow :gap1="4" :gap2="18" />
+    <ScArrow :x1="530" :y1="185" :x2="730" :y2="250" color="#a5b4fc" :width="2.1" flow :gap1="4" :gap2="18" />
     <ScGlyph kind="app" :x="730" :y="70" :scale="0.5" state="ok" label="Payment Pod" :labelSize="11" />
     <ScGlyph kind="app" :x="730" :y="160" :scale="0.5" state="ok" label="Payment Pod" :labelSize="11" />
     <ScGlyph kind="app" :x="730" :y="250" :scale="0.5" state="ok" label="Payment Pod" :labelSize="11" />
-    <text x="730" y="300" text-anchor="middle" fill="#93a6bd" style="font-size:12px">ready endpoints only</text>
+    <text x="730" y="295" text-anchor="middle" fill="#93a6bd" style="font-size:12px">ready endpoints only</text>
   </g>
 </svg>
 
@@ -727,7 +735,8 @@ section: Stale Data
     <text x="180" y="130" text-anchor="middle" fill="#93a6bd" style="font-size:12px">update lag</text>
   </g>
   <g class="sc-in" style="--d:.22s">
-    <ScArrow :x1="330" :y1="90" :x2="420" :y2="90" color="#f87171" :width="2.3" />
+    <ScArrow :x1="320" :y1="90" :x2="500" :y2="60" color="#f87171" :width="2.3" :gap1="4" :gap2="20" />
+    <ScArrow :x1="320" :y1="90" :x2="500" :y2="150" color="#34d399" :width="2.1" :gap1="4" :gap2="20" />
     <ScGlyph kind="app" :x="500" :y="60" :scale="0.55" state="hot" label="failed" :labelSize="11" />
     <ScGlyph kind="app" :x="500" :y="150" :scale="0.55" state="ok" label="healthy" :labelSize="11" />
   </g>
@@ -833,13 +842,13 @@ section: Service Mesh
     <text x="140" y="191" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="700">Sidecar Proxy</text>
   </g>
   <g class="sc-in" style="--d:.22s">
-    <ScArrow :x1="250" :y1="185" :x2="360" :y2="100" color="#f4c14a" :width="2.2" />
+    <ScArrow :x1="210" :y1="185" :x2="470" :y2="85" color="#f4c14a" :width="2.2" :gap1="4" :gap2="10" />
     <rect x="370" y="40" width="200" height="90" rx="14" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
     <text x="470" y="75" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">Mesh Control Plane</text>
     <text x="470" y="100" text-anchor="middle" fill="#93a6bd" style="font-size:12px">healthy instances</text>
   </g>
   <g class="sc-in" style="--d:.36s">
-    <ScArrow :x1="250" :y1="185" :x2="620" :y2="185" color="#5eead4" :width="2.4" flow />
+    <ScArrow :x1="210" :y1="185" :x2="760" :y2="165" color="#5eead4" :width="2.4" flow :gap1="4" :gap2="10" />
     <rect x="640" y="60" width="240" height="160" rx="16" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" />
     <text x="760" y="110" text-anchor="middle" fill="#c7d2fe" style="font-size:15px" font-weight="800">Payment Service</text>
     <rect x="690" y="145" width="140" height="40" rx="10" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
