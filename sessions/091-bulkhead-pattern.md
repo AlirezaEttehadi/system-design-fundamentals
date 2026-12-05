@@ -1,0 +1,1125 @@
+---
+theme: default
+title: Bulkhead Pattern
+info: |
+  Bulkhead Pattern — System Design Fundamentals, Session 91.
+  A Persian-narrated educational video covering shared-resource failures,
+  the ship-compartment analogy, thread-pool and semaphore isolation,
+  handling capacity limits, connection pools, sizing, service- and
+  tenant-level isolation, infrastructure examples, how bulkheads
+  complement circuit breakers, trade-offs, monitoring, and when to use
+  the pattern.
+  All slide text is English; speaker notes are Persian.
+highlighter: shiki
+colorSchema: dark
+transition: fade
+clickAnimation: fade-in
+lineNumbers: false
+drawings:
+  persist: false
+canvasWidth: 980
+aspectRatio: 16/9
+fonts:
+  sans: Outfit
+  serif: Fraunces
+  mono: JetBrains Mono
+presenter: true
+record: dev
+twoslash: false
+wakeLock: true
+duration: 14min
+timer: countdown
+defaults:
+  layout: default
+seoMeta:
+  ogTitle: Bulkhead Pattern
+  ogDescription: Isolate resources to contain failure
+layout: cover
+class: sc text-left
+---
+
+<div class="flex items-center gap-8 h-full">
+<div style="flex: 0 0 46%">
+<div class="sc-kicker">System Design Fundamentals · Session 91</div>
+<h1 style="font-size: 2.7rem; line-height: 1.05">Bulkhead<br><span style="color:#99f6e4">Pattern</span></h1>
+<div class="mt-4 text-xl muted leading-snug">Isolate resources to<br>contain failure</div>
+</div>
+<div style="flex: 1">
+<svg viewBox="0 0 460 320" class="sc-svg">
+  <!-- Ship compartments motif -->
+  <g class="sc-in" style="--d:.08s">
+    <rect x="20" y="40" width="200" height="120" rx="14" fill="rgba(21,35,56,0.85)" stroke="#2a3f5c" stroke-width="2" />
+    <text x="120" y="68" text-anchor="middle" fill="#93a6bd" style="font-size:12px" font-weight="700">Ship compartments</text>
+    <rect x="36" y="82" width="40" height="58" rx="6" fill="rgba(251,113,133,0.22)" stroke="#fb7185" />
+    <rect x="84" y="82" width="40" height="58" rx="6" fill="rgba(52,211,153,0.16)" stroke="#34d399" />
+    <rect x="132" y="82" width="40" height="58" rx="6" fill="rgba(52,211,153,0.16)" stroke="#34d399" />
+    <rect x="180" y="82" width="24" height="58" rx="6" fill="rgba(52,211,153,0.16)" stroke="#34d399" />
+  </g>
+  <!-- Service with isolated pools -->
+  <g class="sc-in" style="--d:.24s">
+    <rect x="240" y="40" width="200" height="240" rx="14" fill="rgba(165,180,252,0.1)" stroke="#a5b4fc" stroke-width="2" />
+    <text x="340" y="70" text-anchor="middle" fill="#c7d2fe" style="font-size:13px" font-weight="800">Product Service</text>
+    <rect x="258" y="90" width="164" height="48" rx="10" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
+    <text x="340" y="120" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="700">Inventory pool</text>
+    <rect x="258" y="150" width="164" height="48" rx="10" fill="rgba(94,234,212,0.14)" stroke="#5eead4" />
+    <text x="340" y="180" text-anchor="middle" fill="#99f6e4" style="font-size:13px" font-weight="700">Pricing pool</text>
+    <rect x="258" y="210" width="164" height="48" rx="10" fill="rgba(251,113,133,0.14)" stroke="#fb7185" />
+    <text x="340" y="240" text-anchor="middle" fill="#fda4af" style="font-size:13px" font-weight="700">Reviews pool</text>
+  </g>
+  <g class="sc-in" style="--d:.4s">
+    <text x="120" y="210" text-anchor="middle" fill="#fde68a" style="font-size:12px" font-weight="700">Contain flooding</text>
+    <text x="120" y="232" text-anchor="middle" fill="#93a6bd" style="font-size:11px">→ isolate capacity</text>
+  </g>
+</svg>
+</div>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+سلام و خوش آمدید به جلسه‌ی نود و یکم از مجموعه‌ی ⁨System Design Fundamentals⁩. موضوع این ویدیو الگوی ⁨Bulkhead⁩ است: چطور منابع را طوری جدا کنیم که خرابی یا کندی یک بخش، کل سرویس را از پا نیندازد.
+
+در سیستم‌های توزیع‌شده، سرویس‌ها اغلب از منابع محدود مشترک استفاده می‌کنند—نخ‌ها، اتصال‌ها، حافظه، یا سرورها. اگر یک وابستگی کند شود یا یک بار سنگین ظرفیت مشترک را پر کند، کارهای دیگر همان سرویس هم بی‌پاسخ می‌مانند، حتی وقتی خودشان سالم‌اند.
+
+در حدود دوازده تا پانزده دقیقه‌ی آینده، از همین مشکل ظرفیت مشترک شروع می‌کنیم، تشبیه کشتی را می‌بینیم، سپس ⁨thread-pool⁩ و ⁨semaphore bulkhead⁩، صف‌های محدود، ⁨fallback⁩، استخر اتصال، اندازه‌گذاری، جداسازی سطح سرویس و مستأجر، مثال‌های زیرساخت، و رابطه‌ی الگو با ⁨circuit breaker⁩ را مرور می‌کنیم. بیایید از مشکل شروع کنیم.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Problem
+---
+
+<div class="sc-kicker">Shared Capacity</div>
+
+# One Slow Dependency Can Consume Shared Capacity
+
+<div class="sc-lead"><b>200 shared threads</b> · Reviews: <b>50 ms → 10 s</b></div>
+
+<svg viewBox="0 0 920 300" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <rect x="30" y="40" width="260" height="220" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="2" />
+    <text x="160" y="75" text-anchor="middle" fill="#c7d2fe" style="font-size:15px" font-weight="800">Product Service</text>
+    <rect x="55" y="100" width="210" height="130" rx="12" fill="rgba(251,113,133,0.14)" stroke="#fb7185" stroke-width="2" />
+    <text x="160" y="145" text-anchor="middle" fill="#fda4af" style="font-size:14px" font-weight="800">Shared pool</text>
+    <text x="160" y="172" text-anchor="middle" fill="#fecaca" style="font-size:18px" font-weight="800">200 threads</text>
+    <text x="160" y="200" text-anchor="middle" fill="#93a6bd" style="font-size:12px">all occupied by reviews</text>
+  </g>
+  <g class="sc-in" style="--d:.2s">
+    <ScArrow :x1="300" :y1="100" :x2="400" :y2="70" color="#fb7185" :width="2" :gap1="4" :gap2="4" dashed />
+    <ScArrow :x1="300" :y1="150" :x2="400" :y2="150" color="#fb7185" :width="2" :gap1="4" :gap2="4" dashed />
+    <ScArrow :x1="300" :y1="200" :x2="400" :y2="230" color="#fb7185" :width="2" :gap1="4" :gap2="4" dashed />
+  </g>
+  <g class="sc-in" style="--d:.28s">
+    <rect x="410" y="30" width="200" height="70" rx="12" fill="rgba(248,113,113,0.1)" stroke="#f87171" />
+    <text x="510" y="60" text-anchor="middle" fill="#fecaca" style="font-size:14px" font-weight="800">Inventory</text>
+    <text x="510" y="82" text-anchor="middle" fill="#93a6bd" style="font-size:12px">no threads left</text>
+    <rect x="410" y="115" width="200" height="70" rx="12" fill="rgba(248,113,113,0.1)" stroke="#f87171" />
+    <text x="510" y="145" text-anchor="middle" fill="#fecaca" style="font-size:14px" font-weight="800">Pricing</text>
+    <text x="510" y="167" text-anchor="middle" fill="#93a6bd" style="font-size:12px">blocked too</text>
+    <rect x="410" y="200" width="200" height="70" rx="12" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="2" />
+    <text x="510" y="230" text-anchor="middle" fill="#fda4af" style="font-size:14px" font-weight="800">Reviews</text>
+    <text x="510" y="252" text-anchor="middle" fill="#fecaca" style="font-size:12px">50 ms → 10 s · filling pool</text>
+  </g>
+  <g class="sc-in" style="--d:.42s">
+    <rect x="650" y="100" width="240" height="100" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
+    <text x="770" y="140" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Non-critical dependency</text>
+    <text x="770" y="168" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">takes down the whole page</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+فرض کنید سرویس محصول برای موجودی، قیمت‌گذاری، و نظرات از یک استخر مشترک دویست‌نخی استفاده می‌کند. در حالت عادی نظرات حدود پنجاه میلی‌ثانیه طول می‌کشند؛ اما اگر کند شوند و به ده ثانیه برسند، درخواست‌هایی که منتظر نظرات‌اند می‌توانند همه‌ی دویست نخ را اشغال کنند.
+
+وقتی استخر پر است، حتی درخواست‌های موجودی و قیمت هم نخی برای اجرا ندارند. نظرات معمولاً غیرحیاتی‌اند، اما چون ظرفیت مشترک است، مشکل آن‌ها کل سرویس محصول را تحت تأثیر قرار می‌دهد.
+
+این همان الگوی خطرناک منابع مشترک است: یک وابستگی کند یا بار سنگین، ظرفیت لازم برای بقیه‌ی کارها را می‌بلعد. اسلاید بعد نشان می‌دهد کشتی‌ها چطور با جداسازی محفظه‌ها همین نوع آسیب را مهار می‌کنند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Analogy
+---
+
+<div class="sc-kicker">Ship Compartments</div>
+
+# Contain the Damage
+
+<div class="sc-lead"><b>Isolated compartments</b> · Flooding stays contained</div>
+
+<svg viewBox="0 0 920 300" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <path d="M80 80 L840 80 L800 240 L120 240 Z" fill="rgba(21,35,56,0.7)" stroke="#2a3f5c" stroke-width="2.5" />
+    <text x="460" y="60" text-anchor="middle" fill="#93a6bd" style="font-size:13px" font-weight="700">Watertight hull</text>
+  </g>
+  <g class="sc-in" style="--d:.2s">
+    <rect x="150" y="100" width="140" height="120" rx="8" fill="rgba(251,113,133,0.28)" stroke="#fb7185" stroke-width="2.2" />
+    <text x="220" y="155" text-anchor="middle" fill="#fda4af" style="font-size:14px" font-weight="800">Flooded</text>
+    <text x="220" y="180" text-anchor="middle" fill="#fecaca" style="font-size:12px">damage here</text>
+  </g>
+  <g class="sc-in" style="--d:.28s">
+    <rect x="310" y="100" width="140" height="120" rx="8" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="2.2" />
+    <text x="380" y="155" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">Dry</text>
+    <text x="380" y="180" text-anchor="middle" fill="#93a6bd" style="font-size:12px">still safe</text>
+  </g>
+  <g class="sc-in" style="--d:.34s">
+    <rect x="470" y="100" width="140" height="120" rx="8" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="2.2" />
+    <text x="540" y="155" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">Dry</text>
+    <text x="540" y="180" text-anchor="middle" fill="#93a6bd" style="font-size:12px">still safe</text>
+  </g>
+  <g class="sc-in" style="--d:.4s">
+    <rect x="630" y="100" width="140" height="120" rx="8" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="2.2" />
+    <text x="700" y="155" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">Dry</text>
+    <text x="700" y="180" text-anchor="middle" fill="#93a6bd" style="font-size:12px">still safe</text>
+  </g>
+  <g class="sc-in" style="--d:.52s">
+    <text x="460" y="280" text-anchor="middle" fill="#fde68a" style="font-size:15px" font-weight="700">One compartment floods — the rest of the hull stays afloat</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+نام الگو از کشتی‌ها می‌آید. کشتی‌های بزرگ محفظه‌های آب‌بندی‌شده دارند تا اگر یک بخش آسیب دید و آب وارد شد، سیلاب در همان محفظه بماند و کل بدنه را پر نکند.
+
+در تصویر، یک محفظه زیر آب است و سه محفظه‌ی دیگر خشک می‌مانند. آسیب محدود می‌شود؛ کشتی می‌تواند شناور بماند.
+
+در نرم‌افزار هم ایده‌ی مشابهی داریم: منابع را به استخرهای جدا تقسیم می‌کنیم تا مشکل یک ناحیه نتواند همه‌ی ظرفیت سیستم را مصرف کند. اسلاید بعد خود الگوی ⁨Bulkhead⁩ را تعریف می‌کند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Define
+---
+
+<div class="sc-kicker">Definition</div>
+
+# Partition Resources · Limit the Blast Radius
+
+<div class="sc-lead">Isolate capacity so one workload can exhaust only its own share</div>
+
+<div class="sc-chips mt-1" style="justify-content:center">
+<span class="sc-chip">Threads</span>
+<span class="sc-chip">Connections</span>
+<span class="sc-chip">Memory</span>
+<span class="sc-chip">Servers</span>
+</div>
+
+<svg viewBox="0 0 920 220" class="sc-svg mt-3">
+  <g class="sc-in" style="--d:.1s">
+    <rect x="40" y="20" width="840" height="180" rx="16" fill="rgba(165,180,252,0.08)" stroke="#a5b4fc" stroke-width="2" />
+    <text x="460" y="50" text-anchor="middle" fill="#c7d2fe" style="font-size:14px" font-weight="800">Product Service — partitioned capacity</text>
+  </g>
+  <g class="sc-in" style="--d:.22s">
+    <rect x="70" y="75" width="240" height="100" rx="12" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="2" />
+    <text x="190" y="120" text-anchor="middle" fill="#a7f3d0" style="font-size:16px" font-weight="800">Inventory</text>
+    <text x="190" y="148" text-anchor="middle" fill="#93a6bd" style="font-size:12px">own pool</text>
+  </g>
+  <g class="sc-in" style="--d:.3s">
+    <rect x="340" y="75" width="240" height="100" rx="12" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="2" />
+    <text x="460" y="120" text-anchor="middle" fill="#99f6e4" style="font-size:16px" font-weight="800">Pricing</text>
+    <text x="460" y="148" text-anchor="middle" fill="#93a6bd" style="font-size:12px">own pool</text>
+  </g>
+  <g class="sc-in" style="--d:.38s">
+    <rect x="610" y="75" width="240" height="100" rx="12" fill="rgba(251,113,133,0.14)" stroke="#fb7185" stroke-width="2" />
+    <text x="730" y="120" text-anchor="middle" fill="#fda4af" style="font-size:16px" font-weight="800">Reviews</text>
+    <text x="730" y="148" text-anchor="middle" fill="#93a6bd" style="font-size:12px">own pool</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+الگوی ⁨Bulkhead⁩ منابع را به استخرهای جداگانه تقسیم می‌کند تا مشکل یک ناحیه نتواند همه‌ی ظرفیت موجود سیستم را مصرف کند. هدف این است شعاع انفجار را محدود کنیم: یک بار کاری فقط سهم خودش را تمام کند، نه همه‌ی سرویس را.
+
+⁨Bulkhead⁩ می‌تواند نخ‌ها، اتصال‌ها، حافظه، سرورها، و دیگر ظرفیت‌ها را جدا کند. در مثال سرویس محصول، به‌جای یک استخر مشترک، برای موجودی، قیمت، و نظرات ظرفیت جدا می‌گذاریم.
+
+نتیجه این است که اگر نظرات استخر خودشان را پر کنند، موجودی و قیمت هنوز ظرفیت خودشان را دارند و صفحه‌ی محصول ممکن است بدون نظرات هم بارگذاری شود. حالا به شکل‌های رایج پیاده‌سازی می‌رسیم—اول ⁨thread-pool bulkhead⁩.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Thread Pool
+---
+
+<div class="sc-kicker">Thread-Pool Bulkhead</div>
+
+# A Dedicated Pool per Dependency
+
+<div class="sc-lead">Illustrative: Inventory <b>80</b> · Pricing <b>80</b> · Reviews <b>40</b></div>
+
+<svg viewBox="0 0 920 290" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <rect x="20" y="20" width="200" height="250" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="2" />
+    <text x="120" y="55" text-anchor="middle" fill="#c7d2fe" style="font-size:14px" font-weight="800">Product</text>
+    <text x="120" y="78" text-anchor="middle" fill="#93a6bd" style="font-size:12px">Service</text>
+    <rect x="45" y="100" width="150" height="40" rx="8" fill="rgba(52,211,153,0.16)" stroke="#34d399" />
+    <text x="120" y="126" text-anchor="middle" fill="#a7f3d0" style="font-size:12px" font-weight="700">Inv · 80</text>
+    <rect x="45" y="155" width="150" height="40" rx="8" fill="rgba(94,234,212,0.16)" stroke="#5eead4" />
+    <text x="120" y="181" text-anchor="middle" fill="#99f6e4" style="font-size:12px" font-weight="700">Price · 80</text>
+    <rect x="45" y="210" width="150" height="40" rx="8" fill="rgba(251,113,133,0.2)" stroke="#fb7185" />
+    <text x="120" y="236" text-anchor="middle" fill="#fda4af" style="font-size:12px" font-weight="700">Rev · 40 FULL</text>
+  </g>
+  <g class="sc-in" style="--d:.2s">
+    <ScArrow :x1="230" :y1="120" :x2="320" :y2="80" color="#34d399" :width="2" :gap1="4" :gap2="4" />
+    <ScArrow :x1="230" :y1="175" :x2="320" :y2="175" color="#5eead4" :width="2" :gap1="4" :gap2="4" />
+    <ScArrow :x1="230" :y1="230" :x2="320" :y2="250" color="#fb7185" :width="2" :gap1="4" :gap2="4" dashed />
+  </g>
+  <g class="sc-in" style="--d:.28s">
+    <rect x="330" y="40" width="180" height="80" rx="12" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="2" />
+    <text x="420" y="75" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">Inventory</text>
+    <text x="420" y="98" text-anchor="middle" fill="#93a6bd" style="font-size:12px">still available</text>
+    <rect x="330" y="135" width="180" height="80" rx="12" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="2" />
+    <text x="420" y="170" text-anchor="middle" fill="#99f6e4" style="font-size:14px" font-weight="800">Pricing</text>
+    <text x="420" y="193" text-anchor="middle" fill="#93a6bd" style="font-size:12px">still available</text>
+    <rect x="330" y="230" width="180" height="50" rx="12" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="2" />
+    <text x="420" y="261" text-anchor="middle" fill="#fda4af" style="font-size:13px" font-weight="800">Reviews · saturated</text>
+  </g>
+  <g class="sc-in" style="--d:.42s">
+    <rect x="560" y="90" width="330" height="120" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
+    <text x="725" y="135" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">Page can still load</text>
+    <text x="725" y="165" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">stock + price without reviews</text>
+    <text x="725" y="190" text-anchor="middle" fill="#93a6bd" style="font-size:12px">80 / 80 / 40 are illustrative</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+در ⁨thread-pool bulkhead⁩، برای هر وابستگی یک استخر نخ اختصاصی می‌گذاریم. در مثال منبع، موجودی هشتاد نخ، قیمت‌گذاری هشتاد، و نظرات چهل نخ می‌گیرند. این اعداد فقط طراحی را نشان می‌دهند؛ پیش‌فرض جهانی نیستند.
+
+اگر تماس‌های نظرات استخر چهل‌نخی خودشان را پر کنند، موجودی و قیمت هنوز ظرفیت جدا دارند. صفحه‌ی محصول ممکن است بدون نظرات هم بارگذاری شود—دقیقاً همان جداسازی قوی‌ای که می‌خواهیم.
+
+این شکل جداسازی قوی می‌دهد، اما حافظه و تأخیر انتقال بین نخ‌ها را اضافه می‌کند و چند استخر یعنی پیچیدگی پیکربندی و عملیات بیشتر. برای تماس‌های مسدودکننده—مثل بعضی ⁨HTTP client⁩های قدیمی، ⁨JDBC driver⁩ها، یا کتابخانه‌هایی که نمی‌توان غیرمسدود کرد—گزینه‌ی مناسبی است. اسلاید بعد نکته‌ی مهمی درباره‌ی ⁨timeout⁩ و نخ کارگر می‌گوید.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Timeout
+---
+
+<div class="sc-kicker">Timeout Behavior</div>
+
+# A Timeout Does Not Free a Blocked Worker
+
+<div class="sc-lead">Request stops waiting after <b>500 ms</b> · Pool thread may remain blocked</div>
+
+<svg viewBox="0 0 920 290" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <rect x="40" y="40" width="220" height="100" rx="14" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" stroke-width="2" />
+    <text x="150" y="80" text-anchor="middle" fill="#c7d2fe" style="font-size:14px" font-weight="800">Request thread</text>
+    <text x="150" y="108" text-anchor="middle" fill="#fde68a" style="font-size:13px">stops waiting @ 500 ms</text>
+  </g>
+  <g class="sc-in" style="--d:.18s">
+    <ScArrow :x1="270" :y1="90" :x2="360" :y2="90" color="#f4c14a" :width="2.2" :gap1="4" :gap2="4" label="timeout" :ly="-14" />
+  </g>
+  <g class="sc-in" style="--d:.24s">
+    <rect x="370" y="30" width="240" height="120" rx="14" fill="rgba(251,113,133,0.14)" stroke="#fb7185" stroke-width="2" />
+    <text x="490" y="70" text-anchor="middle" fill="#fda4af" style="font-size:14px" font-weight="800">Review-pool worker</text>
+    <text x="490" y="98" text-anchor="middle" fill="#fecaca" style="font-size:13px">still blocked</text>
+    <text x="490" y="122" text-anchor="middle" fill="#93a6bd" style="font-size:12px">waiting on Reviews</text>
+  </g>
+  <g class="sc-in" style="--d:.34s">
+    <ScArrow :x1="620" :y1="90" :x2="720" :y2="90" color="#fb7185" :width="2.2" :gap1="4" :gap2="4" dashed label="~10 s" :ly="-14" />
+  </g>
+  <g class="sc-in" style="--d:.4s">
+    <rect x="730" y="40" width="150" height="100" rx="14" fill="rgba(248,113,113,0.14)" stroke="#f87171" stroke-width="2" />
+    <text x="805" y="85" text-anchor="middle" fill="#fecaca" style="font-size:14px" font-weight="800">Reviews</text>
+    <text x="805" y="110" text-anchor="middle" fill="#93a6bd" style="font-size:12px">slow</text>
+  </g>
+  <g class="sc-in" style="--d:.5s">
+    <rect x="180" y="200" width="560" height="70" rx="14" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
+    <text x="460" y="242" text-anchor="middle" fill="#a7f3d0" style="font-size:15px" font-weight="700">Caller can render without reviews — worker stays in the review pool</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+در ⁨thread-pool bulkhead⁩، نخ درخواست و نخ کارگر دو چیز جدا هستند. درخواست می‌تواند با ⁨timeout⁩ منتظر نتیجه بماند—مثلاً پانصد میلی‌ثانیه. بعد از ⁨timeout⁩، نخ درخواست دیگر منتظر نمی‌ماند و می‌تواند صفحه را بدون نظرات رندر کند.
+
+اما نخ کارگر داخل استخر نظرات ممکن است تا وقتی سرویس نظرات—که حدود ده ثانیه طول می‌کشد—پاسخ بدهد، مسدود بماند. ⁨Timeout⁩ فراخواننده، نخ کارگر را آزاد نمی‌کند.
+
+همین‌جاست که جداسازی استخر اهمیت دارد: آن نخ‌های مسدود فقط سهم نظرات را می‌گیرند، نه ظرفیت موجودی یا قیمت را. اسلاید بعد شکل سبک‌تر را می‌بینیم: ⁨semaphore bulkhead⁩.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Semaphore
+---
+
+<div class="sc-kicker">Semaphore Bulkhead</div>
+
+# Limit Concurrent Calls with Permits
+
+<div class="sc-lead"><b>Acquire → call → release</b> · Reject when all permits are used</div>
+
+<svg viewBox="0 0 920 290" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <rect x="40" y="50" width="200" height="190" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="2" />
+    <text x="140" y="90" text-anchor="middle" fill="#c7d2fe" style="font-size:14px" font-weight="800">Caller threads</text>
+    <text x="140" y="130" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">T1 · T2 · T3 …</text>
+    <text x="140" y="165" text-anchor="middle" fill="#93a6bd" style="font-size:12px">run the call</text>
+    <text x="140" y="190" text-anchor="middle" fill="#93a6bd" style="font-size:12px">themselves</text>
+  </g>
+  <g class="sc-in" style="--d:.2s">
+    <ScArrow :x1="250" :y1="145" :x2="340" :y2="145" color="#f4c14a" :width="2.2" :gap1="4" :gap2="4" label="acquire" :ly="-14" />
+  </g>
+  <g class="sc-in" style="--d:.26s">
+    <rect x="350" y="40" width="240" height="210" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" stroke-width="2" />
+    <text x="470" y="75" text-anchor="middle" fill="#99f6e4" style="font-size:14px" font-weight="800">Semaphore</text>
+    <text x="470" y="100" text-anchor="middle" fill="#93a6bd" style="font-size:12px">up to 40 permits</text>
+    <circle cx="410" cy="150" r="14" fill="rgba(52,211,153,0.3)" stroke="#34d399" />
+    <circle cx="450" cy="150" r="14" fill="rgba(52,211,153,0.3)" stroke="#34d399" />
+    <circle cx="490" cy="150" r="14" fill="rgba(52,211,153,0.3)" stroke="#34d399" />
+    <circle cx="530" cy="150" r="14" fill="rgba(251,113,133,0.35)" stroke="#fb7185" />
+    <text x="470" y="200" text-anchor="middle" fill="#fda4af" style="font-size:13px" font-weight="700">all permits used</text>
+    <text x="470" y="225" text-anchor="middle" fill="#93a6bd" style="font-size:12px">next call → reject</text>
+  </g>
+  <g class="sc-in" style="--d:.38s">
+    <ScArrow :x1="600" :y1="145" :x2="690" :y2="145" color="#5eead4" :width="2.2" :gap1="4" :gap2="4" label="call" :ly="-14" />
+  </g>
+  <g class="sc-in" style="--d:.44s">
+    <rect x="700" y="90" width="180" height="110" rx="14" fill="rgba(251,113,133,0.14)" stroke="#fb7185" stroke-width="2" />
+    <text x="790" y="135" text-anchor="middle" fill="#fda4af" style="font-size:14px" font-weight="800">Reviews</text>
+    <text x="790" y="162" text-anchor="middle" fill="#93a6bd" style="font-size:12px">release on finish</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+⁨Semaphore bulkhead⁩ هم‌زمانی را با مجوز محدود می‌کند، بدون ساختن استخر نخ جدا. فراخواننده قبل از تماس یک مجوز می‌گیرد، تماس را روی نخ خودش اجرا می‌کند، و بعد از اتمام مجوز را آزاد می‌کند. اگر همه‌ی مجوزها در حال استفاده باشند، تماس جدید می‌تواند رد شود.
+
+هزینه‌ی سربار کمتر است—در اصل یک شمارنده—اما جداسازی ضعیف‌تر است چون تماس روی نخ خود فراخواننده اجرا می‌شود. بنابراین ⁨timeout⁩ مناسب حیاتی است تا نخ فراخواننده برای همیشه گیر نکند.
+
+⁨Resilience4j⁩ هم ⁨semaphore⁩ و هم ⁨thread-pool bulkhead⁩ را پشتیبانی می‌کند. در مثال رفتاری منبع، نظرات با سقف چهل مجوز و انتظار تا صد میلی‌ثانیه برای گرفتن مجوز کار می‌کنند؛ موجودی تا هشتاد نخ و صف تا بیست درخواست دارد. محتوا یا جزئیات ⁨YAML⁩ در منبع نیست، پس فقط همین رفتار را به‌خاطر بسپارید. اسلاید بعد این دو شکل را کنار هم می‌گذارد.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Compare
+---
+
+<div class="sc-kicker">Comparison</div>
+
+# Thread Pool vs. Semaphore
+
+<div class="sc-lead">Choose by call behavior and isolation needs — not a universal winner</div>
+
+<table class="sc-table flat mt-2" style="font-size:0.92rem">
+  <thead>
+    <tr>
+      <th></th>
+      <th class="up">Thread pool</th>
+      <th class="out">Semaphore</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Call runs on</td>
+      <td class="up">Pool thread</td>
+      <td class="out">Caller thread</td>
+    </tr>
+    <tr>
+      <td>Isolation</td>
+      <td class="up">Stronger</td>
+      <td class="out">Weaker · depends on timeout</td>
+    </tr>
+    <tr>
+      <td>Overhead</td>
+      <td class="up">Extra threads, memory, handoff</td>
+      <td class="out">Just a permit counter</td>
+    </tr>
+    <tr>
+      <td>Good fit</td>
+      <td class="up">Blocking calls &amp; libraries</td>
+      <td class="out">Non-blocking / async calls</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="sc-grid-2 mt-3" style="gap:0.85rem">
+<div class="sc-card sc-in" style="--d:.2s; padding:0.75rem 1rem; border-color:rgba(165,180,252,0.4)">
+<div class="sc-card-title" style="color:#c7d2fe; font-size:1rem">Thread-pool flow</div>
+<div class="mt-2 text-sm muted">Request → handoff → pool worker → dependency</div>
+</div>
+<div class="sc-card sc-in" style="--d:.3s; padding:0.75rem 1rem; border-color:rgba(94,234,212,0.4)">
+<div class="sc-card-title" style="color:#99f6e4; font-size:1rem">Semaphore flow</div>
+<div class="mt-2 text-sm muted">Request acquires permit → call on same thread → release</div>
+</div>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+مقایسه‌ی منبع روشن است. در ⁨thread pool⁩ تماس روی نخ استخر اجرا می‌شود، جداسازی قوی‌تر است، اما نخ و حافظه و انتقال اضافه می‌آورد و برای تماس‌های مسدودکننده و کتابخانه‌هایی که غیرمسدود نیستند مناسب‌تر است.
+
+در ⁨semaphore⁩ تماس روی نخ فراخواننده می‌ماند، جداسازی ضعیف‌تر و وابسته به ⁨timeout⁩ است، سربار فقط یک شمارنده‌ی مجوز است، و برای تماس‌های غیرمسدود یا ناهمزمان معمولاً انتخاب بهتری است.
+
+برنده‌ی جهانی وجود ندارد؛ انتخاب به رفتار تماس و نیاز جداسازی بستگی دارد. حالا ببینیم وقتی ⁨bulkhead⁩ پر است چه گزینه‌هایی داریم.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Full
+---
+
+<div class="sc-kicker">Capacity Limit</div>
+
+# What Happens When a Bulkhead Is Full?
+
+<div class="sc-lead"><b>Reject immediately</b> or <b>wait briefly</b> · Keep queues bounded</div>
+
+<svg viewBox="0 0 920 280" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <rect x="40" y="90" width="150" height="80" rx="12" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" />
+    <text x="115" y="135" text-anchor="middle" fill="#c7d2fe" style="font-size:13px" font-weight="800">New call</text>
+  </g>
+  <g class="sc-in" style="--d:.16s">
+    <ScArrow :x1="200" :y1="130" :x2="260" :y2="130" color="#f4c14a" :width="2" :gap1="4" :gap2="4" />
+  </g>
+  <g class="sc-in" style="--d:.22s">
+    <rect x="270" y="70" width="180" height="120" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" />
+    <text x="360" y="115" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Permit / slot</text>
+    <text x="360" y="140" text-anchor="middle" fill="#eaf0f8" style="font-size:12px">available?</text>
+  </g>
+  <g class="sc-in" style="--d:.3s">
+    <ScArrow :x1="460" :y1="100" :x2="540" :y2="60" color="#34d399" :width="2" :gap1="4" :gap2="4" label="yes" :ly="-12" />
+    <ScArrow :x1="460" :y1="150" :x2="540" :y2="200" color="#fb7185" :width="2" :gap1="4" :gap2="4" label="no" :ly="14" />
+  </g>
+  <g class="sc-in" style="--d:.36s">
+    <rect x="550" y="20" width="330" height="80" rx="12" fill="rgba(52,211,153,0.14)" stroke="#34d399" />
+    <text x="715" y="55" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">Call the service</text>
+    <text x="715" y="78" text-anchor="middle" fill="#93a6bd" style="font-size:12px">within the bulkhead</text>
+  </g>
+  <g class="sc-in" style="--d:.42s">
+    <rect x="550" y="140" width="330" height="120" rx="12" fill="rgba(251,113,133,0.12)" stroke="#fb7185" />
+    <text x="715" y="175" text-anchor="middle" fill="#fda4af" style="font-size:13px" font-weight="800">Short bounded queue → wait</text>
+    <text x="715" y="200" text-anchor="middle" fill="#eaf0f8" style="font-size:12px">then reject + fallback</text>
+    <text x="715" y="228" text-anchor="middle" fill="#93a6bd" style="font-size:12px">Avoid unbounded queues</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+وقتی ⁨bulkhead⁩ پر است، سیستم می‌تواند فوراً رد کند یا کوتاه در یک صف محدود منتظر بماند. صف کوچک می‌تواند جهش کوتاه را جذب کند؛ اما صف نامحدود فقط اضافه‌بار را به حافظه منتقل می‌کند، تأخیر را بالا می‌برد، و کاربر را بیشتر معطل می‌کند.
+
+معمولاً صف کوچک محدود و انتظار کوتاه امن‌تر است: یا جا باز می‌شود، یا سریع رد می‌شوید و به ⁨fallback⁩ مناسب می‌روید. اسلاید بعد نشان می‌دهد ⁨fallback⁩ باید با نوع عملیات جور باشد.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Fallback
+---
+
+<div class="sc-kicker">Fallbacks</div>
+
+# Choose a Safe Fallback
+
+<div class="sc-lead">Match the fallback to the operation — never fake success</div>
+
+<div class="sc-grid-2 mt-2" style="gap:0.85rem">
+<div class="sc-card good sc-in" style="--d:.1s; padding:0.95rem 1.05rem">
+<div class="sc-card-title" style="color:#a7f3d0; font-size:1.1rem">Safer degradations</div>
+<div class="mt-3 text-sm" style="color:#eaf0f8"><b>Optional:</b> omit reviews</div>
+<div class="mt-2 text-sm" style="color:#eaf0f8"><b>Stale OK:</b> serve cached data</div>
+<div class="mt-2 text-sm" style="color:#eaf0f8"><b>Later work:</b> durable queue</div>
+</div>
+<div class="sc-card bad sc-in" style="--d:.22s; padding:0.95rem 1.05rem">
+<div class="sc-card-title" style="color:#fda4af; font-size:1.1rem">Must not lie</div>
+<div class="mt-3 text-sm" style="color:#eaf0f8"><b>Required payment:</b></div>
+<div class="mt-2 text-sm" style="color:#fecaca">clear retryable error</div>
+<div class="mt-2 text-sm muted">Never report success if the call was never made</div>
+</div>
+</div>
+
+<svg viewBox="0 0 920 120" class="sc-svg mt-3">
+  <g class="sc-in" style="--d:.34s">
+    <rect x="40" y="20" width="400" height="80" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" />
+    <text x="240" y="55" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">Product page</text>
+    <text x="240" y="78" text-anchor="middle" fill="#eaf0f8" style="font-size:12px">stock + price · reviews omitted</text>
+  </g>
+  <g class="sc-in" style="--d:.44s">
+    <rect x="480" y="20" width="400" height="80" rx="12" fill="rgba(251,113,133,0.12)" stroke="#fb7185" />
+    <text x="680" y="55" text-anchor="middle" fill="#fda4af" style="font-size:14px" font-weight="800">Payment rejected by bulkhead</text>
+    <text x="680" y="78" text-anchor="middle" fill="#eaf0f8" style="font-size:12px">fail clearly — do not mark paid</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+⁨Fallback⁩ باید با عملیات جور باشد. نظرات یا پیشنهادهای اختیاری را می‌توان حذف کرد. اگر نتیجه‌ی کمی کهنه قابل قبول است، داده‌ی کش‌شده را برگردانید. کاری مثل ارسال ایمیل را می‌توان به صف پایدار سپرد تا بعداً انجام شود.
+
+اما اقدام‌های الزامی مثل پرداخت باید با خطای شفاف و قابل‌تلاش مجدد شکست بخورند. اگر تماس پرداخت هرگز انجام نشده، هرگز موفقیت گزارش نکنید. این تمایز حیاتی است: تنزل کنترل‌شده برای ویژگی اختیاری خوب است؛ دروغ گفتن درباره‌ی پرداخت خطرناک است.
+
+حالا به شکل دیگری از جداسازی می‌رسیم: استخر اتصال.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Connections
+---
+
+<div class="sc-kicker">Connection Pools</div>
+
+# Separate User Traffic from Reporting
+
+<div class="sc-lead">Illustrative: User pool <b>40</b> · Reporting pool <b>10</b> · DB limit <b>50</b></div>
+
+<svg viewBox="0 0 920 280" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <rect x="40" y="40" width="200" height="90" rx="12" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="2" />
+    <text x="140" y="75" text-anchor="middle" fill="#a7f3d0" style="font-size:14px" font-weight="800">User traffic</text>
+    <text x="140" y="100" text-anchor="middle" fill="#93a6bd" style="font-size:12px">customer requests</text>
+  </g>
+  <g class="sc-in" style="--d:.14s">
+    <rect x="40" y="160" width="200" height="90" rx="12" fill="rgba(251,113,133,0.14)" stroke="#fb7185" stroke-width="2" />
+    <text x="140" y="195" text-anchor="middle" fill="#fda4af" style="font-size:14px" font-weight="800">Reporting</text>
+    <text x="140" y="220" text-anchor="middle" fill="#93a6bd" style="font-size:12px">heavy queries</text>
+  </g>
+  <g class="sc-in" style="--d:.22s">
+    <ScArrow :x1="250" :y1="85" :x2="340" :y2="85" color="#34d399" :width="2" :gap1="4" :gap2="4" />
+    <ScArrow :x1="250" :y1="205" :x2="340" :y2="205" color="#fb7185" :width="2" :gap1="4" :gap2="4" />
+  </g>
+  <g class="sc-in" style="--d:.28s">
+    <rect x="350" y="30" width="200" height="100" rx="12" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="2" />
+    <text x="450" y="70" text-anchor="middle" fill="#a7f3d0" style="font-size:13px" font-weight="800">User pool</text>
+    <text x="450" y="95" text-anchor="middle" fill="#eaf0f8" style="font-size:16px" font-weight="800">40</text>
+    <text x="450" y="118" text-anchor="middle" fill="#93a6bd" style="font-size:11px">still available</text>
+    <rect x="350" y="150" width="200" height="100" rx="12" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="2" />
+    <text x="450" y="190" text-anchor="middle" fill="#fda4af" style="font-size:13px" font-weight="800">Reporting pool</text>
+    <text x="450" y="215" text-anchor="middle" fill="#fecaca" style="font-size:16px" font-weight="800">10 FULL</text>
+    <text x="450" y="238" text-anchor="middle" fill="#93a6bd" style="font-size:11px">saturated</text>
+  </g>
+  <g class="sc-in" style="--d:.4s">
+    <ScArrow :x1="560" :y1="85" :x2="650" :y2="140" color="#34d399" :width="2" :gap1="4" :gap2="4" />
+    <ScArrow :x1="560" :y1="200" :x2="650" :y2="160" color="#fb7185" :width="2" :gap1="4" :gap2="4" />
+  </g>
+  <g class="sc-in" style="--d:.46s">
+    <rect x="660" y="80" width="220" height="120" rx="14" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="2" />
+    <text x="770" y="125" text-anchor="middle" fill="#fde68a" style="font-size:15px" font-weight="800">Database</text>
+    <text x="770" y="155" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">limit 50 total</text>
+    <text x="770" y="178" text-anchor="middle" fill="#93a6bd" style="font-size:11px">40 + 10 ≤ 50</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+⁨Connection-pool bulkhead⁩ اتصال‌های پایگاه‌داده یا ⁨HTTP⁩ خروجی را جدا می‌کند. در مثال، برای ترافیک کاربر‌محور حدود چهل اتصال و برای گزارش‌گیری حدود ده اتصال می‌گذاریم تا گزارش سنگین نتواند اتصال‌های لازم برای درخواست مشتری را مصرف کند.
+
+نکته‌ی مهم: استخرهای جدا باید محدودیت زیرین را رعایت کنند. اگر پایگاه‌داده فقط پنجاه اتصال اجازه می‌دهد، مجموع استخر کاربر و گزارش باید داخل همان حد بماند؛ وگرنه جداسازی فقط ظاهری است.
+
+اعداد چهل و ده و پنجاه مثال منبع‌اند، نه توصیه‌ی جهانی. حالا به اندازه‌گذاری ظرفیت می‌رسیم.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Sizing
+---
+
+<div class="sc-kicker">Sizing</div>
+
+# In-Flight Work ≈ Arrival Rate × Duration
+
+<div class="sc-lead">Example: <b>100 calls/s × 0.2 s ≈ 20</b> in flight · <b>30–40</b> illustrative headroom</div>
+
+<svg viewBox="0 0 920 120" class="sc-svg mt-2">
+  <g class="sc-in" style="--d:.1s">
+    <rect x="60" y="20" width="800" height="80" rx="14" fill="rgba(94,234,212,0.1)" stroke="#5eead4" />
+    <text x="460" y="68" text-anchor="middle" fill="#99f6e4" style="font-size:20px" font-weight="800" font-family="var(--slidev-font-mono)">L ≈ λ × W</text>
+  </g>
+</svg>
+
+<div class="sc-grid-2 mt-3" style="gap:0.9rem">
+<div class="sc-card bad sc-in" style="--d:.22s; padding:0.9rem 1rem">
+<div class="sc-card-title" style="color:#fda4af; font-size:1.05rem">Too small</div>
+<div class="mt-2 text-sm" style="color:#eaf0f8">Rejects healthy traffic</div>
+</div>
+<div class="sc-card sc-in" style="--d:.3s; padding:0.9rem 1rem; border-color:rgba(244,193,74,0.4)">
+<div class="sc-card-title" style="color:#fde68a; font-size:1.05rem">Too large</div>
+<div class="mt-2 text-sm" style="color:#eaf0f8">Weakens protection · wastes capacity · may hide overload</div>
+</div>
+</div>
+
+<div class="sc-chips mt-3" style="justify-content:center">
+<span class="sc-chip gold">Use real traffic, latency, monitoring, and slow-dependency tests</span>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+برای شروع اندازه‌گذاری می‌توان از قانون لیتل استفاده کرد: کار در جریان تقریباً برابر است با نرخ ورود ضرب‌در مدت هر درخواست. مثال منبع: صد تماس موجودی در ثانیه ضرب‌در دو دهم ثانیه تقریباً بیست تماس هم‌زمان می‌شود. سقف سی یا چهل ممکن است برای جهش جا بگذارد—این‌ها فقط مثال‌اند، نه توصیه برای همه‌ی سیستم‌ها.
+
+اگر محدودیت هم‌زمانی، استخر، یا صف خیلی کوچک باشد، ترافیک سالم رد می‌شود. اگر خیلی بزرگ باشد، وابستگی کند می‌تواند ظرفیت زیادی بگیرد، هزینه‌ی حافظه و زمان‌بندی بالا برود، پایگاه‌داده زیر فشار برود، یا اضافه‌بار در صف‌ها پنهان شود.
+
+سقف نهایی باید از ترافیک واقعی، تأخیر، پایش تولید، و آزمایش رفتار وابستگی کند بیاید—نه از کپی کردن اعداد اسلاید. حالا جداسازی را یک سطح بالاتر می‌بریم: سطح سرویس.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Service
+---
+
+<div class="sc-kicker">Service Level</div>
+
+# Separate Critical Workloads
+
+<div class="sc-lead">Search capacity ≠ Checkout capacity</div>
+
+<svg viewBox="0 0 920 280" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <rect x="40" y="100" width="180" height="80" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="2" />
+    <text x="130" y="135" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">Load balancer</text>
+    <text x="130" y="158" text-anchor="middle" fill="#93a6bd" style="font-size:12px">routes by path</text>
+  </g>
+  <g class="sc-in" style="--d:.2s">
+    <ScArrow :x1="230" :y1="120" :x2="330" :y2="70" color="#fb7185" :width="2" :gap1="4" :gap2="4" label="/search" :ly="-12" />
+    <ScArrow :x1="230" :y1="160" :x2="330" :y2="210" color="#34d399" :width="2" :gap1="4" :gap2="4" label="/checkout" :ly="14" />
+  </g>
+  <g class="sc-in" style="--d:.28s">
+    <rect x="340" y="20" width="260" height="110" rx="14" fill="rgba(251,113,133,0.14)" stroke="#fb7185" stroke-width="2" />
+    <text x="470" y="60" text-anchor="middle" fill="#fda4af" style="font-size:15px" font-weight="800">Search servers</text>
+    <text x="470" y="88" text-anchor="middle" fill="#fecaca" style="font-size:13px">overloaded spike</text>
+    <text x="470" y="110" text-anchor="middle" fill="#93a6bd" style="font-size:12px">own capacity</text>
+  </g>
+  <g class="sc-in" style="--d:.36s">
+    <rect x="340" y="160" width="260" height="110" rx="14" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="2" />
+    <text x="470" y="200" text-anchor="middle" fill="#a7f3d0" style="font-size:15px" font-weight="800">Checkout servers</text>
+    <text x="470" y="228" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">healthy</text>
+    <text x="470" y="250" text-anchor="middle" fill="#93a6bd" style="font-size:12px">protected capacity</text>
+  </g>
+  <g class="sc-in" style="--d:.48s">
+    <rect x="640" y="80" width="250" height="120" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" />
+    <text x="765" y="125" text-anchor="middle" fill="#c7d2fe" style="font-size:13px" font-weight="800">Also isolate sources</text>
+    <text x="765" y="155" text-anchor="middle" fill="#eaf0f8" style="font-size:12px">public API partners</text>
+    <text x="765" y="178" text-anchor="middle" fill="#eaf0f8" style="font-size:12px">vs company mobile app</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+⁨Bulkhead⁩ سطح سرویس می‌تواند جست‌وجو و تسویه را روی گروه‌های سرور جدا اجرا کند تا جهش ترافیک جست‌وجو نتواند ظرفیت لازم برای تسویه را مصرف کند. در تصویر، ⁨load balancer⁩ مسیر ⁨/search⁩ را به یک گروه و ⁨/checkout⁩ را به گروه دیگر می‌فرستد؛ جست‌وجو اشباع است، تسویه سالم می‌ماند.
+
+همین ایده برای منابع ترافیک مختلف هم کاربرد دارد—مثلاً شرکای ⁨API⁩ عمومی در برابر اپلیکیشن موبایل شرکت. جدا کردن ظرفیت، جریان حیاتی را از موج‌های کم‌اهمیت‌تر محافظت می‌کند.
+
+اسلاید بعد به جداسازی مستأجر و معماری سلولی می‌پردازد.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Tenants
+---
+
+<div class="sc-kicker">Tenant Isolation</div>
+
+# Contain Noisy Neighbors
+
+<div class="sc-lead">Separate tenant pools · Cell 1 / Cell 2 / Cell 3</div>
+
+<svg viewBox="0 0 920 280" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <rect x="40" y="90" width="180" height="100" rx="14" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" stroke-width="2" />
+    <text x="130" y="130" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">Tenant router</text>
+    <text x="130" y="155" text-anchor="middle" fill="#93a6bd" style="font-size:12px">assigns customers</text>
+  </g>
+  <g class="sc-in" style="--d:.2s">
+    <ScArrow :x1="230" :y1="110" :x2="320" :y2="60" color="#fb7185" :width="2" :gap1="4" :gap2="4" />
+    <ScArrow :x1="230" :y1="140" :x2="320" :y2="140" color="#34d399" :width="2" :gap1="4" :gap2="4" />
+    <ScArrow :x1="230" :y1="170" :x2="320" :y2="220" color="#34d399" :width="2" :gap1="4" :gap2="4" />
+  </g>
+  <g class="sc-in" style="--d:.28s">
+    <rect x="330" y="20" width="220" height="80" rx="12" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="2" />
+    <text x="440" y="55" text-anchor="middle" fill="#fda4af" style="font-size:15px" font-weight="800">Cell 1</text>
+    <text x="440" y="78" text-anchor="middle" fill="#fecaca" style="font-size:12px">incident · affected only</text>
+    <rect x="330" y="110" width="220" height="80" rx="12" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="2" />
+    <text x="440" y="145" text-anchor="middle" fill="#a7f3d0" style="font-size:15px" font-weight="800">Cell 2</text>
+    <text x="440" y="168" text-anchor="middle" fill="#93a6bd" style="font-size:12px">operating normally</text>
+    <rect x="330" y="200" width="220" height="70" rx="12" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="2" />
+    <text x="440" y="230" text-anchor="middle" fill="#a7f3d0" style="font-size:15px" font-weight="800">Cell 3</text>
+    <text x="440" y="252" text-anchor="middle" fill="#93a6bd" style="font-size:12px">operating normally</text>
+  </g>
+  <g class="sc-in" style="--d:.42s">
+    <rect x="590" y="70" width="290" height="140" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" />
+    <text x="735" y="115" text-anchor="middle" fill="#c7d2fe" style="font-size:14px" font-weight="800">Isolation options</text>
+    <text x="735" y="150" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">Limits for shared pools</text>
+    <text x="735" y="178" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">Dedicated for large / premium</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+جداسازی مستأجر اثر همسایه‌ی پرسر‌وصدا را کم می‌کند. مشتریان بزرگ یا ویژه ممکن است منابع اختصاصی بگیرند؛ مشتریان کوچک‌تر یک استخر مشترک داشته باشند و با سقف محدودیت، یک مستأجر نتواند بقیه را از پا بیندازد.
+
+معماری مبتنی بر سلول سیستم را به چند نسخه‌ی مستقل—⁨cell⁩—تقسیم می‌کند و مشتریان را به سلول‌ها اختصاص می‌دهد. حادثه در یک سلول فقط مشتریان همان سلول را تحت تأثیر قرار می‌دهد؛ بقیه به کار خود ادامه می‌دهند.
+
+این همان اصل ⁨bulkhead⁩ است، در مقیاس چندمستأجری. اسلاید بعد نشان می‌دهد همین اصل در زیرساخت هم ظاهر می‌شود.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Infra
+---
+
+<div class="sc-kicker">Infrastructure</div>
+
+# Bulkheads Throughout Infrastructure
+
+<div class="sc-lead">Same isolation idea · broader boundaries</div>
+
+<div class="sc-grid-3 mt-2" style="gap:0.75rem">
+<div class="sc-card sc-in" style="--d:.08s; padding:0.85rem 0.9rem; border-color:rgba(94,234,212,0.35)">
+<div class="sc-card-title" style="color:#99f6e4; font-size:1rem">Containers</div>
+<div class="mt-2 text-sm" style="color:#eaf0f8">CPU / memory limits</div>
+</div>
+<div class="sc-card sc-in" style="--d:.14s; padding:0.85rem 0.9rem; border-color:rgba(244,193,74,0.35)">
+<div class="sc-card-title" style="color:#fde68a; font-size:1rem">AZs</div>
+<div class="mt-2 text-sm" style="color:#eaf0f8">Contain zone failure</div>
+</div>
+<div class="sc-card sc-in" style="--d:.2s; padding:0.85rem 0.9rem; border-color:rgba(165,180,252,0.35)">
+<div class="sc-card-title" style="color:#c7d2fe; font-size:1rem">Databases</div>
+<div class="mt-2 text-sm" style="color:#eaf0f8">Separate load &amp; failures</div>
+</div>
+</div>
+
+<div class="sc-grid-2 mt-3" style="gap:0.75rem">
+<div class="sc-card sc-in" style="--d:.28s; padding:0.85rem 1rem; border-color:rgba(52,211,153,0.35)">
+<div class="sc-card-title" style="color:#a7f3d0; font-size:1rem">Node pools</div>
+<div class="mt-2 text-sm" style="color:#eaf0f8">Keep batch jobs away from API pods</div>
+</div>
+<div class="sc-card sc-in" style="--d:.34s; padding:0.85rem 1rem; border-color:rgba(216,180,254,0.35)">
+<div class="sc-card-title" style="color:#e9d5ff; font-size:1rem">Queues / topics</div>
+<div class="mt-2 text-sm" style="color:#eaf0f8">Prevent one message category from blocking another</div>
+</div>
+</div>
+
+<div class="sc-chips mt-3" style="justify-content:center">
+<span class="sc-chip gold">Infra isolates capacity — app chooses optional features &amp; fallbacks</span>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+همین اصل جداسازی در زیرساخت هم دیده می‌شود: محدودیت پردازنده و حافظه‌ی کانتینر؛ چند منطقه‌ی دسترس‌پذیری برای مهار خرابی یک منطقه؛ پایگاه‌داده‌های جدا برای ایزوله کردن بار و خرابی سرویس‌ها؛ استخر گره‌های جدا تا کارهای دسته‌ای از پادهای ⁨API⁩ دور بمانند؛ و صف‌ها یا موضوع‌های جدا تا یک دسته‌ی پیام پشت دسته‌ی دیگر معطل نماند.
+
+اما ⁨bulkhead⁩ زیرساختی جایگزین دانش سطح برنامه نمی‌شود. زیرساخت نمی‌داند کدام ویژگی اختیاری است و کدام ⁨fallback⁩ کسب‌وکاری درست است. آن تصمیم‌ها هنوز در منطق برنامه می‌مانند.
+
+حالا رابطه‌ی ⁨bulkhead⁩ با ⁨circuit breaker⁩ را روشن می‌کنیم—چون اغلب با هم به‌کار می‌روند و کار متفاوتی می‌کنند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Breaker
+---
+
+<div class="sc-kicker">Resilience Toolbox</div>
+
+# Bulkhead vs. Circuit Breaker
+
+<div class="sc-lead">Bulkhead limits capacity · Breaker stops calls after unhealthy outcomes</div>
+
+<svg viewBox="0 0 920 160" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <rect x="20" y="30" width="160" height="100" rx="12" fill="rgba(251,113,133,0.14)" stroke="#fb7185" />
+    <text x="100" y="70" text-anchor="middle" fill="#fda4af" style="font-size:13px" font-weight="800">Reviews</text>
+    <text x="100" y="95" text-anchor="middle" fill="#fecaca" style="font-size:12px">slows down</text>
+  </g>
+  <g class="sc-in" style="--d:.16s">
+    <ScArrow :x1="190" :y1="80" :x2="250" :y2="80" color="#f4c14a" :width="2" :gap1="2" :gap2="2" />
+  </g>
+  <g class="sc-in" style="--d:.2s">
+    <rect x="260" y="30" width="160" height="100" rx="12" fill="rgba(165,180,252,0.14)" stroke="#a5b4fc" />
+    <text x="340" y="70" text-anchor="middle" fill="#c7d2fe" style="font-size:13px" font-weight="800">Bulkhead</text>
+    <text x="340" y="95" text-anchor="middle" fill="#eaf0f8" style="font-size:12px">caps at 40</text>
+  </g>
+  <g class="sc-in" style="--d:.28s">
+    <ScArrow :x1="430" :y1="80" :x2="490" :y2="80" color="#f4c14a" :width="2" :gap1="2" :gap2="2" />
+  </g>
+  <g class="sc-in" style="--d:.32s">
+    <rect x="500" y="30" width="180" height="100" rx="12" fill="rgba(244,193,74,0.14)" stroke="#f4c14a" />
+    <text x="590" y="65" text-anchor="middle" fill="#fde68a" style="font-size:13px" font-weight="800">Fail / timeout</text>
+    <text x="590" y="90" text-anchor="middle" fill="#eaf0f8" style="font-size:12px">outcomes observed</text>
+  </g>
+  <g class="sc-in" style="--d:.4s">
+    <ScArrow :x1="690" :y1="80" :x2="750" :y2="80" color="#fb7185" :width="2" :gap1="2" :gap2="2" />
+  </g>
+  <g class="sc-in" style="--d:.44s">
+    <rect x="760" y="30" width="140" height="100" rx="12" fill="rgba(251,113,133,0.18)" stroke="#fb7185" />
+    <text x="830" y="70" text-anchor="middle" fill="#fda4af" style="font-size:13px" font-weight="800">Breaker</text>
+    <text x="830" y="95" text-anchor="middle" fill="#fecaca" style="font-size:12px">opens</text>
+  </g>
+</svg>
+
+<table class="sc-table flat mt-2" style="font-size:0.9rem">
+  <thead>
+    <tr>
+      <th>Pattern</th>
+      <th>Question</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="up">Timeout</td>
+      <td>How long one call can wait</td>
+    </tr>
+    <tr>
+      <td style="color:#c7d2fe">Bulkhead</td>
+      <td>How much capacity a dependency can use</td>
+    </tr>
+    <tr>
+      <td style="color:#fde68a">Circuit breaker</td>
+      <td>Whether to call a dependency right now</td>
+    </tr>
+    <tr>
+      <td class="out">Rate limiter</td>
+      <td>How much traffic a client can send over time</td>
+    </tr>
+  </tbody>
+</table>
+
+<!--
+<div dir="rtl" lang="fa">
+
+⁨Bulkhead⁩ و ⁨circuit breaker⁩ مسائل متفاوتی را حل می‌کنند. ⁨Bulkhead⁩ محدود می‌کند یک وابستگی—سالم یا ناسالم—چقدر از منابع را مصرف کند. ⁨Circuit breaker⁩ نتیجه‌ها را پایش می‌کند و بعد از شکست یا پاسخ کند کافی، تماس‌ها را متوقف می‌کند.
+
+در مثال، ⁨bulkhead⁩ تماس نظرات را در چهل نگه می‌دارد؛ وقتی تماس‌ها شکست می‌خورند یا ⁨timeout⁩ می‌شوند، بریکر ممکن است باز شود و تماس‌های جدید را بدون تلاش شبکه‌ای رد کند. ⁨Bulkhead⁩ ممکن است حتی وقتی وابستگی سالم است هم تماس را رد کند—صرفاً چون استخر محلی پر است. این رفتار مورد انتظار است: از ظرفیت فراخواننده محافظت می‌کند، نه از وابستگی.
+
+جدول چهار الگو را کنار هم می‌گذارد: ⁨timeout⁩ مدت یک انتظار، ⁨bulkhead⁩ مقدار ظرفیت، ⁨circuit breaker⁩ اجازه‌ی تماس الان، و ⁨rate limiter⁩ مقدار ترافیک در طول زمان. اسلاید بعد هزینه‌ها و اشتباه‌های رایج را می‌بیند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Trade-offs
+---
+
+<div class="sc-kicker">Trade-offs</div>
+
+# Isolation Trades Utilization for Resilience
+
+<div class="sc-lead">Stronger containment · less pooling efficiency · more configuration</div>
+
+<div class="sc-grid-2 mt-2" style="gap:0.85rem">
+<div class="sc-card sc-in" style="--d:.1s; padding:0.9rem 1rem; border-color:rgba(52,211,153,0.4)">
+<div class="sc-card-title" style="color:#a7f3d0; font-size:1.1rem">You gain</div>
+<div class="mt-3 text-sm" style="color:#eaf0f8">Contained blast radius</div>
+<div class="mt-2 text-sm" style="color:#eaf0f8">Critical work keeps capacity</div>
+</div>
+<div class="sc-card sc-in" style="--d:.2s; padding:0.9rem 1rem; border-color:rgba(244,193,74,0.4)">
+<div class="sc-card-title" style="color:#fde68a; font-size:1.1rem">You pay</div>
+<div class="mt-3 text-sm" style="color:#eaf0f8">Idle capacity cannot always be borrowed</div>
+<div class="mt-2 text-sm" style="color:#eaf0f8">Every pool needs size, timeout, rejection policy</div>
+</div>
+</div>
+
+<div class="sc-chips mt-3" style="justify-content:center; gap:0.55rem">
+<span class="sc-chip bad">Avoid unbounded queues</span>
+<span class="sc-chip bad">Don’t skip timeouts</span>
+<span class="sc-chip bad">Watch hidden shared limits</span>
+<span class="sc-chip gold">Start with the riskiest deps</span>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+⁨Bulkhead⁩ بخشی از بهره‌وری اشتراک منابع را با جداسازی قوی‌تر عوض می‌کند. ظرفیت بیکار یک استخر معمولاً خودکار به استخر دیگر قرض داده نمی‌شود. هر استخر نیاز به اندازه‌گذاری، ⁨timeout⁩، و سیاست رد دارد؛ استخرهای زیاد کوچک پیچیدگی و هدررفت ظرفیت می‌آورند. استخر بداندازه‌گذاری‌شده خودش می‌تواند ترافیک سالم را رد کند.
+
+شروع کنید با وابستگی‌ها یا بارهایی که بیشتر احتمال کند شدن یا اضافه‌بار دارند—نه با جدا کردن همه‌چیز با اعداد حدسی. از صف نامحدود، نبود ⁨timeout⁩، محدودیت مشترک پنهان زیر استخرهای ظاهراً جدا، و ایزوله کردن همه‌چیز یک‌جا پرهیز کنید.
+
+اسلاید بعد نشان می‌دهد چه چیزهایی را باید پایش کنید تا این مبادله را درست نگه دارید.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Monitor
+---
+
+<div class="sc-kicker">Observability</div>
+
+# Monitoring Bulkheads
+
+<div class="sc-lead">Utilization · Rejected requests · Queue wait · Timeouts per dependency</div>
+
+<svg viewBox="0 0 920 260" class="sc-svg mt-1">
+  <g class="sc-in" style="--d:.08s">
+    <rect x="40" y="20" width="420" height="220" rx="14" fill="rgba(21,35,56,0.85)" stroke="#2a3f5c" stroke-width="2" />
+    <text x="250" y="55" text-anchor="middle" fill="#c7d2fe" style="font-size:14px" font-weight="800">Pool utilization (illustrative)</text>
+    <rect x="70" y="80" width="360" height="28" rx="6" fill="rgba(42,63,92,0.8)" />
+    <rect x="70" y="80" width="250" height="28" rx="6" fill="rgba(52,211,153,0.55)" />
+    <text x="250" y="100" text-anchor="middle" fill="#eaf0f8" style="font-size:12px" font-weight="700">Inventory 70%</text>
+    <rect x="70" y="125" width="360" height="28" rx="6" fill="rgba(42,63,92,0.8)" />
+    <rect x="70" y="125" width="220" height="28" rx="6" fill="rgba(94,234,212,0.55)" />
+    <text x="250" y="145" text-anchor="middle" fill="#eaf0f8" style="font-size:12px" font-weight="700">Pricing 60%</text>
+    <rect x="70" y="170" width="360" height="28" rx="6" fill="rgba(42,63,92,0.8)" />
+    <rect x="70" y="170" width="340" height="28" rx="6" fill="rgba(251,113,133,0.65)" />
+    <text x="250" y="190" text-anchor="middle" fill="#fecaca" style="font-size:12px" font-weight="700">Reviews 95% · near full</text>
+    <text x="250" y="225" text-anchor="middle" fill="#93a6bd" style="font-size:11px">Example dashboard values only</text>
+  </g>
+  <g class="sc-in" style="--d:.24s">
+    <rect x="500" y="20" width="380" height="220" rx="14" fill="rgba(21,35,56,0.85)" stroke="#2a3f5c" stroke-width="2" />
+    <text x="690" y="55" text-anchor="middle" fill="#fde68a" style="font-size:14px" font-weight="800">Watch for</text>
+    <text x="690" y="95" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">Rejected request rate</text>
+    <text x="690" y="125" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">Queue length &amp; wait time</text>
+    <text x="690" y="155" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">Timeouts per dependency</text>
+    <text x="690" y="195" text-anchor="middle" fill="#93a6bd" style="font-size:12px">Alert urgency ≠ same for all pools</text>
+  </g>
+</svg>
+
+<!--
+<div dir="rtl" lang="fa">
+
+پایش مفید ⁨bulkhead⁩ شامل بهره‌برداری—نخ، مجوز، یا اتصال در برابر سقف—درخواست‌های ردشده، طول صف و زمان انتظار، و ⁨timeout⁩ به‌ازای هر وابستگی است. اعداد داشبورد این اسلاید فقط برای تصویرسازی‌اند.
+
+اگر استخری در ترافیک عادی مدام نزدیک پر باشد، شاید خیلی کوچک است. جهش ناگهانی رد شدن‌ها می‌تواند نشانه‌ی وابستگی کند یا ترافیک غیرمنتظره باشد. فوریت هشدار باید با اهمیت کار جور باشد: پر شدن استخر نظرات معمولاً کمتر اضطراری است از پر شدن استخر تسویه یا پرداخت.
+
+با این سیگنال‌ها می‌فهمید استخر را بزرگ‌تر کنید، وابستگی را بررسی کنید، یا ترافیک را مدیریت کنید. اسلاید بعد جمع می‌کند کجا این الگو بیشترین ارزش را دارد.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Fit
+---
+
+<div class="sc-kicker">When It Helps</div>
+
+# When Should You Use the Pattern?
+
+<div class="sc-lead">Isolate where criticality or reliability differs</div>
+
+<div class="sc-grid-2 mt-2" style="gap:0.9rem">
+<div class="sc-card good sc-in" style="--d:.1s; padding:1rem 1.1rem">
+<div class="sc-card-title" style="color:#a7f3d0; font-size:1.15rem">Strong fit</div>
+<div class="mt-3 text-sm" style="color:#eaf0f8">Several deps, different criticality</div>
+<div class="mt-2 text-sm" style="color:#eaf0f8">Optional features beside checkout</div>
+<div class="mt-2 text-sm" style="color:#eaf0f8">User-facing + background work</div>
+<div class="mt-2 text-sm" style="color:#eaf0f8">Shared multi-tenant resources</div>
+</div>
+<div class="sc-card sc-in" style="--d:.24s; padding:1rem 1.1rem; border-color:rgba(244,193,74,0.4)">
+<div class="sc-card-title" style="color:#fde68a; font-size:1.15rem">Less benefit</div>
+<div class="mt-3 text-sm" style="color:#eaf0f8">Only one dependency</div>
+<div class="mt-2 text-sm" style="color:#eaf0f8">All work equally critical</div>
+<div class="mt-2 text-sm muted">Splitting capacity may add complexity without much gain</div>
+</div>
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+⁨Bulkhead⁩ وقتی بیشترین فایده را دارد که سرویس چند وابستگی با اهمیت یا قابلیت اطمینان متفاوت داشته باشد؛ وقتی ویژگی‌های اختیاری نباید جریان‌های حیاتی مثل تسویه را بخوابانند؛ وقتی درخواست‌های کاربر‌محور با کارهای پس‌زمینه منابع مشترک دارند؛ یا وقتی مستأجرها زیرساخت مشترک دارند.
+
+اگر سرویس فقط یک وابستگی دارد، یا همه‌ی کارها به‌یک اندازه حیاتی‌اند، جدا کردن ظرفیت ممکن است پیچیدگی اضافه کند بدون سود زیاد. در آن حالت، ابتدا روی ⁨timeout⁩ و شاید ⁨circuit breaker⁩ تمرکز کنید و فقط وقتی تفاوت اهمیت یا ریسک روشن شد ⁨bulkhead⁩ اضافه کنید.
+
+اسلاید آخر مبادله‌ی مرکزی الگو را جمع می‌کند.
+
+</div>
+-->
+
+---
+layout: default
+class: sc
+section: Close
+---
+
+<div class="sc-kicker">Closing</div>
+
+# Contain the Failure, Preserve the Rest
+
+<div class="sc-lead"><b>Isolate capacity</b> · Limit the blast radius · Size, monitor, and pair with timeouts</div>
+
+<svg viewBox="0 0 920 200" class="sc-svg mt-2">
+  <g class="sc-in" style="--d:.08s">
+    <rect x="40" y="30" width="200" height="140" rx="14" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="2" />
+    <text x="140" y="85" text-anchor="middle" fill="#a7f3d0" style="font-size:15px" font-weight="800">Inventory</text>
+    <text x="140" y="115" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">operating</text>
+  </g>
+  <g class="sc-in" style="--d:.16s">
+    <rect x="270" y="30" width="200" height="140" rx="14" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="2" />
+    <text x="370" y="85" text-anchor="middle" fill="#99f6e4" style="font-size:15px" font-weight="800">Pricing</text>
+    <text x="370" y="115" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">operating</text>
+  </g>
+  <g class="sc-in" style="--d:.24s">
+    <rect x="500" y="30" width="200" height="140" rx="14" fill="rgba(251,113,133,0.16)" stroke="#fb7185" stroke-width="2" />
+    <text x="600" y="85" text-anchor="middle" fill="#fda4af" style="font-size:15px" font-weight="800">Reviews</text>
+    <text x="600" y="115" text-anchor="middle" fill="#fecaca" style="font-size:13px">pool full</text>
+  </g>
+  <g class="sc-in" style="--d:.32s">
+    <rect x="730" y="30" width="150" height="140" rx="14" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="2" />
+    <text x="805" y="85" text-anchor="middle" fill="#a7f3d0" style="font-size:15px" font-weight="800">Checkout</text>
+    <text x="805" y="115" text-anchor="middle" fill="#eaf0f8" style="font-size:13px">protected</text>
+  </g>
+</svg>
+
+<div class="mt-3 text-center text-xl" style="color:#eaf0f8; font-weight:600">
+Which dependency or workload should you isolate first?
+</div>
+
+<!--
+<div dir="rtl" lang="fa">
+
+مبادله‌ی مرکزی ⁨Bulkhead⁩ این است: مهار بهتر خرابی در برابر کمی کاهش بهره‌وری اشتراک منابع و کار عملیاتی بیشتر برای اندازه‌گذاری، ⁨timeout⁩، و پایش. استخر نظرات پر می‌شود؛ موجودی، قیمت، و تسویه به کار ادامه می‌دهند.
+
+الگو را با ⁨timeout⁩ جفت کنید، در صورت نیاز کنار ⁨circuit breaker⁩ بگذارید، صف‌ها را محدود نگه دارید، و اعداد مثال را برای سیستم خودتان با داده و آزمایش تنظیم کنید—نه به‌عنوان پیش‌فرض جهانی.
+
+سؤال پایانی برای سیستم شماست: کدام وابستگی یا بار کاری را باید اول جدا کنید؟ همان‌جا که اهمیت متفاوت است یا خطر کند شدن بالاست، معمولاً بهترین نقطه‌ی شروع است. ممنون که تا پایان همراه بودید.
+
+</div>
+-->
