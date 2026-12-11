@@ -104,49 +104,49 @@ section: The Problem
 
 <div class="sc-lead"><b>“A few thousand users”</b> → <b>“10 million daily users”</b></div>
 
-<svg viewBox="0 0 880 305" class="sc-svg mt-2">
+<svg viewBox="0 0 880 268" class="sc-svg mt-1">
   <!-- Before: Single server -->
-  <rect x="12" y="16" width="356" height="270" rx="18" fill="rgba(16,27,43,0.85)" stroke="#2a3f5c" stroke-width="1.8" />
-  <text x="34" y="48" style="font-size:15px" font-weight="700" fill="#7dd3fc">A FEW THOUSAND USERS</text>
-  <ScGlyph kind="user" :x="76" :y="155" :scale="0.95" label="Users" :labelSize="15" />
-  <ScArrow :x1="76" :y1="155" :x2="190" :y2="155" :gap1="36" :gap2="14" color="#7dd3fc" flow />
-  <rect x="184" y="78" width="160" height="156" rx="14" fill="rgba(165,180,252,0.10)" stroke="#a5b4fc" stroke-width="2" />
-  <text x="264" y="106" text-anchor="middle" style="font-size:16px" font-weight="700" fill="#eaf0f8">Single Server</text>
-  <rect x="202" y="120" width="124" height="28" rx="8" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" stroke-width="1.2" />
-  <text x="264" y="139" text-anchor="middle" style="font-size:14px" font-weight="600" fill="#a5b4fc">App code</text>
-  <rect x="202" y="156" width="124" height="28" rx="8" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" stroke-width="1.2" />
-  <text x="264" y="175" text-anchor="middle" style="font-size:14px" font-weight="600" fill="#f4c14a">Database</text>
-  <rect x="202" y="192" width="124" height="28" rx="8" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" stroke-width="1.2" />
-  <text x="264" y="211" text-anchor="middle" style="font-size:14px" font-weight="600" fill="#fb923c">Photos</text>
+  <rect x="12" y="10" width="356" height="248" rx="18" fill="rgba(16,27,43,0.85)" stroke="#2a3f5c" stroke-width="1.8" />
+  <text x="34" y="40" style="font-size:15px" font-weight="700" fill="#7dd3fc">A FEW THOUSAND USERS</text>
+  <ScGlyph kind="user" :x="76" :y="140" :scale="0.9" label="Users" :labelSize="15" />
+  <ScArrow :x1="76" :y1="140" :x2="190" :y2="140" :gap1="36" :gap2="14" color="#7dd3fc" flow />
+  <rect x="184" y="68" width="160" height="146" rx="14" fill="rgba(165,180,252,0.10)" stroke="#a5b4fc" stroke-width="2" />
+  <text x="264" y="94" text-anchor="middle" style="font-size:16px" font-weight="700" fill="#eaf0f8">Single Server</text>
+  <rect x="202" y="108" width="124" height="26" rx="8" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" stroke-width="1.2" />
+  <text x="264" y="126" text-anchor="middle" style="font-size:14px" font-weight="600" fill="#a5b4fc">App code</text>
+  <rect x="202" y="142" width="124" height="26" rx="8" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" stroke-width="1.2" />
+  <text x="264" y="160" text-anchor="middle" style="font-size:14px" font-weight="600" fill="#f4c14a">Database</text>
+  <rect x="202" y="176" width="124" height="26" rx="8" fill="rgba(21,35,56,0.95)" stroke="#2a3f5c" stroke-width="1.2" />
+  <text x="264" y="194" text-anchor="middle" style="font-size:14px" font-weight="600" fill="#fb923c">Photos</text>
 
   <!-- Transition arrow -->
   <g v-click="1">
-    <ScArrow :x1="380" :y1="152" :x2="436" :y2="152" color="#f4c14a" :width="3.2" />
+    <ScArrow :x1="380" :y1="140" :x2="436" :y2="140" color="#f4c14a" :width="3.2" />
   </g>
 
   <!-- After: 10M daily users -->
   <g v-click="1">
-    <rect x="448" y="16" width="420" height="270" rx="18" fill="rgba(248,113,113,0.06)" stroke="rgba(248,113,113,0.45)" stroke-width="1.8" />
-    <text x="470" y="48" style="font-size:15px" font-weight="700" fill="#fb7185">10 MILLION DAILY USERS</text>
-    <text x="470" y="72" style="font-size:14px" fill="#93a6bd">Growing needs that a single server cannot solve alone:</text>
-
-    <rect x="470" y="92" width="182" height="78" rx="12" fill="rgba(21,35,56,0.92)" stroke="#fb923c" stroke-width="1.5" />
-    <text x="488" y="122" style="font-size:17px" font-weight="700" fill="#fb923c">Storage</text>
-    <text x="488" y="148" style="font-size:13.5px" fill="#d5e0ee">Massive volume of photos</text>
-
-    <rect x="666" y="92" width="182" height="78" rx="12" fill="rgba(21,35,56,0.92)" stroke="#f87171" stroke-width="1.5" />
-    <text x="684" y="122" style="font-size:17px" font-weight="700" fill="#f87171">Failures</text>
-    <text x="684" y="148" style="font-size:13.5px" fill="#d5e0ee">One server crash stops all</text>
-
-    <rect x="470" y="186" width="182" height="78" rx="12" fill="rgba(21,35,56,0.92)" stroke="#5eead4" stroke-width="1.5" />
-    <text x="488" y="216" style="font-size:17px" font-weight="700" fill="#5eead4">Distance</text>
-    <text x="488" y="242" style="font-size:13.5px" fill="#d5e0ee">Users far from the server</text>
-
-    <rect x="666" y="186" width="182" height="78" rx="12" fill="rgba(21,35,56,0.92)" stroke="#f4c14a" stroke-width="1.5" />
-    <text x="684" y="216" style="font-size:17px" font-weight="700" fill="#f4c14a">Traffic spikes</text>
-    <text x="684" y="242" style="font-size:13.5px" fill="#d5e0ee">Sudden bursts of load</text>
+    <rect x="448" y="10" width="420" height="248" rx="18" fill="rgba(248,113,113,0.06)" stroke="rgba(248,113,113,0.45)" stroke-width="1.8" />
+    <text x="470" y="40" style="font-size:15px" font-weight="700" fill="#fb7185">10 MILLION DAILY USERS</text>
+    <text x="470" y="62" style="font-size:13.5px" fill="#93a6bd">Growing needs that a single server cannot solve alone:</text>
+    <rect x="470" y="78" width="182" height="72" rx="12" fill="rgba(21,35,56,0.92)" stroke="#fb923c" stroke-width="1.5" />
+    <text x="488" y="106" style="font-size:17px" font-weight="700" fill="#fb923c">Storage</text>
+    <text x="488" y="130" style="font-size:13px" fill="#d5e0ee">Photos fill one machine</text>
+    <rect x="666" y="78" width="182" height="72" rx="12" fill="rgba(21,35,56,0.92)" stroke="#f87171" stroke-width="1.5" />
+    <text x="684" y="106" style="font-size:17px" font-weight="700" fill="#f87171">Failures</text>
+    <text x="684" y="130" style="font-size:13px" fill="#d5e0ee">One crash stops everyone</text>
+    <rect x="470" y="166" width="182" height="72" rx="12" fill="rgba(21,35,56,0.92)" stroke="#5eead4" stroke-width="1.5" />
+    <text x="488" y="194" style="font-size:17px" font-weight="700" fill="#5eead4">Distance</text>
+    <text x="488" y="218" style="font-size:13px" fill="#d5e0ee">Far users wait on photos</text>
+    <rect x="666" y="166" width="182" height="72" rx="12" fill="rgba(21,35,56,0.92)" stroke="#f4c14a" stroke-width="1.5" />
+    <text x="684" y="194" style="font-size:17px" font-weight="700" fill="#f4c14a">Traffic spikes</text>
+    <text x="684" y="218" style="font-size:13px" fill="#d5e0ee">Bursts overwhelm one server</text>
   </g>
 </svg>
+
+<div v-click="2" class="panel-gold mt-2 text-center" style="border-radius: 12px; padding: 0.65rem 1rem">
+  <span class="font-semibold text-base" style="color: #fde68a">None of these is fixed by changing a function or improving a loop — they are whole-system problems.</span>
+</div>
 
 <!--
 <div dir="rtl">
