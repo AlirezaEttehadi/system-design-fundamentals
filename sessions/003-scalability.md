@@ -67,11 +67,11 @@ class: sc text-left
 <!--
 <div dir="rtl">
 
-سلام و خوش اومدید. توی این ویدیو درباره‌ی Scalability در System Design صحبت می‌کنیم.
+سلام، خوش اومدید. توی این ویدیو می‌خوایم درباره‌ی Scalability توی System Design حرف بزنیم.
 
-برای اینکه مفهوم‌ها ملموس بشن، یک social media app رو در نظر می‌گیریم که با یک server ساده شروع می‌کنه و کم‌کم رشد می‌کنه. توی هر مرحله می‌بینیم چه چیزی به limit خودش می‌رسه و چه تغییری لازمه.
+برای اینکه مفهوم‌ها رو حس کنی، یه social media app رو دنبال می‌کنیم که با یه server ساده شروع می‌کنه و کم‌کم رشد می‌کنه. توی هر مرحله می‌بینیم چی به limit خودش می‌رسه و چه تغییری لازمه.
 
-همون‌طور که روی اسلاید می‌بینید، system از یک server شروع می‌شه و به مجموعه‌ای از components مختلف می‌رسه. بیایید از سؤال اصلی شروع کنیم.
+همون‌طور که روی اسلاید می‌بینی، system از یه server شروع می‌شه و می‌رسه به مجموعه‌ای از componentهای مختلف. بذار از سؤال اصلی شروع کنیم.
 
 </div>
 -->
@@ -116,11 +116,11 @@ section: The Problem
 <!--
 <div dir="rtl">
 
-حالا به سؤال اصلی ویدیو می‌رسیم. server اولمون رو در نظر بگیرید: اول کار فقط چند user داره و همه‌چیز خوب کار می‌کنه.
+خب، سؤال اصلی ویدیو اینه. server اولمون رو در نظر بگیر. اول کار فقط چند user داره و همه‌چیز خوب کار می‌کنه.
 
-اما وقتی app محبوب‌تر می‌شه، سه چیز با هم بزرگ می‌شن: تعداد users، traffic volume، و data volume. هر کدوم از این‌ها می‌تونه capacity همون settings اولیه رو پر کنه.
+ولی وقتی app محبوب‌تر می‌شه، سه چیز با هم بزرگ می‌شن: تعداد users، traffic volume، و data volume. هر کدوم از اینا می‌تونه capacity همون تنظیمات اولیه رو پر کنه.
 
-پس سؤال اینه: وقتی system از اولین server بزرگ‌تر می‌شه، چه اتفاقی می‌افته؟ برای جواب دادن، اول خود system کوچیک رو دقیق نگاه می‌کنیم.
+پس سؤال اینه: وقتی system از اولین server بزرگ‌تر می‌شه، چه اتفاقی می‌افته؟ برای جواب، اول خودِ system کوچیک رو دقیق نگاه می‌کنیم.
 
 </div>
 -->
@@ -151,11 +151,11 @@ section: The Problem
 <!--
 <div dir="rtl">
 
-شروع کار ساده‌ست: users به app request می‌فرستن، app از database می‌خونه و توش می‌نویسه، و هر دو روی یک machine هستن، یعنی یک server.
+شروع کار ساده‌ست. userها به app درخواست می‌فرستن، app از database می‌خونه و توش می‌نویسه، و هر دو روی یه machine هستن. یعنی یه server.
 
-این طراحی اول کار منطقیه. چیزی برای هماهنگ کردن بین چند machine وجود نداره، فهمیدنش راحته، و debug کردنش هم ساده‌ست. تا وقتی traffic کمه، همین یک server کافیه.
+این طراحی اول کار منطقیه. چیزی برای هماهنگ کردن بین چند machine نیست، فهمیدنش راحته، و debug کردنش هم ساده‌ست. تا وقتی traffic کمه، همین یه server کافیه.
 
-ولی ببینیم وقتی load بالا می‌ره، روی همین server چه اتفاقی می‌افته.
+حالا ببینیم وقتی load بالا می‌ره، روی همین server چه اتفاقی می‌افته.
 
 </div>
 -->
@@ -190,9 +190,9 @@ section: The Problem
 <!--
 <div dir="rtl">
 
-وقتی load از capacity یک server بیشتر می‌شه، چند علامت پشت سر هم ظاهر می‌شن. اول requestها توی queue منتظر می‌مونن، چون server نمی‌رسه سریع response بده.
+وقتی load از capacity یه server بیشتر می‌شه، چند تا علامت پشت سر هم میان. اول requestها توی queue منتظر می‌مونن، چون server نمی‌رسه سریع response بده.
 
-بعد CPU به ۱۰۰ درصد می‌رسه. نتیجه‌ش برای user اینه که pages کند باز می‌شن، و اگه از یه حد بیشتر طول بکشه، requestها timeout می‌شن.
+بعد CPU می‌رسه به ۱۰۰ درصد. برای user یعنی pageها کند باز می‌شن، و اگه از یه حد بیشتر طول بکشه، requestها timeout می‌شن.
 
 یعنی user مستقیم مشکل رو حس می‌کنه. حالا که مشکل رو دیدیم، باید دقیق بگیم scalability یعنی چی.
 
@@ -232,9 +232,9 @@ section: The Problem
 <!--
 <div dir="rtl">
 
-Scalability یعنی بتونیم با اضافه کردن resources، load بیشتری رو تحمل کنیم. مثلاً از 1,000 requests/s به 5,000 requests/s برسیم.
+Scalability یعنی بتونیم با اضافه کردن resource، load بیشتری رو تحمل کنیم. مثلاً از 1,000 requests/s برسیم به 5,000 requests/s.
 
-نکته‌ی مهم اینه که فقط تحمل کردن load کافی نیست. response time هم باید در محدوده‌ی موردنیاز بمونه، اینجا همون 50 ms. یعنی resourceهای جدید باید واقعاً capacity مفید اضافه کنن.
+یه چیزی رو یادت باشه. فقط تحمل کردن load کافی نیست. response time هم باید توی محدوده‌ی مورد نیاز بمونه. اینجا همون 50 ms. یعنی resourceهای جدید باید واقعاً capacity مفید اضافه کنن.
 
 حالا برای اینکه بدونیم چقدر resource لازمه، اول باید load رو measure کنیم.
 
@@ -285,11 +285,11 @@ section: Measure
 <!--
 <div dir="rtl">
 
-Load فقط یک عدد نیست. سه metric اصلی داریم که انواع مختلف رشد رو نشون می‌دن. اولی Requests per second است، که می‌گه چقدر traffic می‌رسه.
+Load فقط یه عدد نیست. سه تا metric اصلی داریم که انواع مختلف رشد رو نشون می‌دن. اولی Requests per second هست، که می‌گه چقدر traffic می‌رسه.
 
-دومی Concurrent users است، یعنی کسایی که همین الان active هستن. و سومی Data volume است، یعنی چقدر data store و جابه‌جا می‌شه.
+دومی Concurrent users هست، یعنی کسایی که همین الان active هستن. سومی Data volume هست، یعنی چقدر data ذخیره و جابه‌جا می‌شه.
 
-یه نکته: Registered accounts با Active users یکی نیست. ممکنه تعداد accountهای registered خیلی بیشتر از تعداد active users باشه. پس همیشه ببینید دقیقاً چی رو اندازه می‌گیرید.
+یه نکته: Registered accounts با Active users یکی نیست. ممکنه تعداد accountهای registered خیلی بیشتر از active userها باشه. پس همیشه ببین دقیقاً چی رو اندازه می‌گیری.
 
 </div>
 -->
@@ -329,11 +329,11 @@ section: Measure
 <!--
 <div dir="rtl">
 
-حتی اگه تعداد requestها رو بدونیم، هنوز تصویر کامل نیست، چون همه‌ی requestها cost‌ی یکسانی ندارن.
+حتی اگه تعداد requestها رو بدونیم، هنوز تصویر کامل نیست. چون همه‌ی requestها cost یکسانی ندارن.
 
-Profile read کار سبکیه. Feed load سنگین‌تره. و Video upload از همه سنگین‌تره. هر کدوم به شکل متفاوتی از CPU، Storage و database work استفاده می‌کنن.
+Profile read کار سبکیه. Feed load سنگین‌تره. Video upload از همه سنگین‌تره. هر کدوم به شکل متفاوتی از CPU، Storage و کار database استفاده می‌کنن.
 
-پس هزار requests/s از نوع profile read، با هزار requests/s از نوع video upload خیلی فرق داره. برای همین فقط شمردن requestها کافی نیست و باید بفهمیم کدوم resource واقعاً داره پر می‌شه.
+پس هزار requests/s از نوع profile read، با هزار requests/s از نوع video upload خیلی فرق داره. برای همین فقط شمردن requestها کافی نیست. باید بفهمیم کدوم resource واقعاً داره پر می‌شه.
 
 </div>
 -->
@@ -372,11 +372,11 @@ section: Measure
 <!--
 <div dir="rtl">
 
-برای اینکه جای درست رو تقویت کنیم، یک loop ساده داریم: measure کن، bottleneck رو پیدا کن، فقط یک چیز رو تغییر بده، و دوباره measure کن.
+برای اینکه جای درست رو تقویت کنیم، یه loop ساده داریم. measure کن، bottleneck رو پیدا کن، فقط یه چیز رو تغییر بده، و دوباره measure کن.
 
-bottleneck می‌تونه CPU باشه، memory، disk، یا حتی یک slow query در database. این تشخیص مهمه، چون راه‌حل‌ها فرق دارن. مثلاً اگه مشکل یک slow query توی database باشه، اضافه کردن app server اون رو درست نمی‌کنه.
+bottleneck می‌تونه CPU باشه، memory، disk، یا حتی یه slow query توی database. این تشخیص مهمه، چون راه‌حل‌ها فرق دارن. مثلاً اگه مشکل یه slow query توی database باشه، اضافه کردن app server درستش نمی‌کنه.
 
-و یادتون باشه: وقتی یک bottleneck رو رفع می‌کنید، ممکنه bottleneck بعدی خودش رو نشون بده. برای همین loop تکرار می‌شه. حالا اولین راه‌حل رو ببینیم: قوی‌تر کردن همین machine.
+و یادت باشه: وقتی یه bottleneck رو رفع می‌کنی، ممکنه bottleneck بعدی خودش رو نشون بده. برای همین loop تکرار می‌شه. حالا اولین راه‌حل رو ببینیم: قوی‌تر کردن همین machine.
 
 </div>
 -->
@@ -417,9 +417,9 @@ section: Scale Up
 <!--
 <div dir="rtl">
 
-اولین راهکار، Vertical scaling یا Scale Up هست: همون یک machine رو قوی‌تر می‌کنیم. مثلاً از 4 cores و 16 GB RAM، به 8 cores و 32 GB RAM می‌رسیم.
+اولین راهکار، Vertical scaling یا همون Scale Up هست. همون یه machine رو قوی‌تر می‌کنیم. مثلاً از 4 cores و 16 GB RAM می‌رسیم به 8 cores و 32 GB RAM.
 
-این کار وقتی مفیده که resourceای که پر شده رو بزرگ‌تر کرده باشیم. اگه مشکل CPU بود، core بیشتر کمک می‌کنه. اگه memory بود، RAM بیشتر. upgradeای که به bottleneck ربط نداشته باشه، cost رو هدر می‌ده.
+این کار وقتی مفیده که همون resourceای که پر شده رو بزرگ‌تر کرده باشیم. اگه مشکل CPU بود، core بیشتر کمک می‌کنه. اگه memory بود، RAM بیشتر. upgradeای که به bottleneck ربط نداشته باشه، فقط cost رو هدر می‌ده.
 
 این روش ساده به نظر می‌رسه، ولی trade-offهای خودش رو داره.
 
@@ -459,11 +459,11 @@ section: Scale Up
 <!--
 <div dir="rtl">
 
-مزیت اصلی Vertical scaling سادگیه. معمولاً تغییر زیادی توی code لازم نیست، و چون همه‌چیز روی یک machine است، communication بین components از طریق network نیست.
+مزیت اصلی Vertical scaling سادگیه. معمولاً تغییر زیادی توی code لازم نیست، و چون همه‌چیز روی یه machine هست، ارتباط componentها از شبکه‌ی جدا رد نمی‌شه.
 
-اما limit داره. بزرگ‌ترین machine موجود یک hardware ceiling مشخص داره و cost هم با بزرگ‌تر شدن بالا می‌ره. ممکنه برای upgrade مجبور بشیم service رو موقتاً قطع کنیم.
+ولی limit داره. بزرگ‌ترین machine موجود یه hardware ceiling مشخص داره، و cost هم با بزرگ‌تر شدن بالا می‌ره. ممکنه برای upgrade مجبور بشیم service رو یه مدت کوتاه قطع کنیم.
 
-و مهم‌تر از همه، redundancy اضافه نمی‌کنه. اگه همین یک machine از کار بیفته، کل system از کار می‌افته. این همون single point of failure هست.
+و مهم‌تر از همه، redundancy اضافه نمی‌کنه. اگه همین یه machine از کار بیفته، کل system از کار می‌افته. این همون single point of failure هست.
 
 </div>
 -->
@@ -516,11 +516,11 @@ section: Scale Up
 <!--
 <div dir="rtl">
 
-وقتی app و database روی یک machine هستن، سر resourceها با هم رقابت می‌کنن. یکی CPU می‌خواد، اون یکی memory و disk.
+وقتی app و database روی یه machine هستن، سر resourceها با هم رقابت می‌کنن. یکی CPU می‌خواد، اون یکی memory و disk.
 
-اگه database رو به یک server جدا ببریم، هر machine رو می‌تونیم دقیقاً برای کار خودش بزرگ کنیم. app server بیشتر به CPU نیاز داره، و database server به memory و disk.
+اگه database رو ببریم روی یه server جدا، هر machine رو می‌تونیم دقیقاً برای کار خودش بزرگ کنیم. app server بیشتر به CPU نیاز داره، database server به memory و disk.
 
-یک نکته: این هنوز Vertical scaling است. تعداد app serverها همون یکی مونده و فقط کارها بین دو machine تقسیم شده. برای اینکه از limit یک machine رد بشیم، باید به سراغ Horizontal scaling بریم.
+یه نکته: این هنوز Vertical scaling هست. تعداد app serverها همون یکیه، فقط کارها بین دو machine تقسیم شده. برای اینکه از limit یه machine رد بشیم، باید بریم سراغ Horizontal scaling.
 
 </div>
 -->
@@ -556,11 +556,11 @@ section: Scale Out
 <!--
 <div dir="rtl">
 
-حالا به جای قوی‌تر کردن یک server، چند server اضافه می‌کنیم و یک load balancer جلوشون می‌ذاریم.
+حالا به‌جای قوی‌تر کردن یه server، چند تا server اضافه می‌کنیم و یه load balancer جلوشون می‌ذاریم.
 
-users به load balancer request می‌دن، و اون traffic رو بین app serverها پخش می‌کنه. هر وقت capacity بیشتری لازم داشتیم، یک server دیگه به مجموعه اضافه می‌کنیم.
+userها request رو به load balancer می‌دن، و اون traffic رو بین app serverها پخش می‌کنه. هر وقت capacity بیشتری خواستیم، یه server دیگه به مجموعه اضافه می‌کنیم.
 
-شنیدن ماجرا ساده‌ست، ولی یک مشکل پنهان داره که سر راه ما قرار می‌گیره: اگه request بعدی یک user به server دیگه‌ای برسه، چه اتفاقی می‌افته؟
+شنیدنش ساده‌ست، ولی یه مشکل پنهان سر راهه. اگه request بعدی یه user به server دیگه‌ای برسه، چه اتفاقی می‌افته؟
 
 </div>
 -->
@@ -608,11 +608,11 @@ section: Scale Out
 <!--
 <div dir="rtl">
 
-فرض کنید user login می‌کنه و requestش به server شماره‌ی یک می‌رسه. اطلاعات session، مثلاً اینکه این user login کرده، توی memory همون server store می‌شه.
+فرض کن user لاگین می‌کنه و requestش می‌ره به server شماره‌ی یک. اطلاعات session، مثلاً اینکه این user لاگین کرده، توی memory همون server ذخیره می‌شه.
 
-request بعدی همین user ممکنه توسط load balancer به server شماره‌ی دو برسه. اون server هیچ اطلاعاتی از این session نداره، پس user ناگهان از account خودش خارج شده به نظر می‌رسه.
+request بعدی همین user ممکنه load balancer بفرستتش به server شماره‌ی دو. اون server هیچی از این session نمی‌دونه، پس user یهو انگار از account خودش خارج شده.
 
-ریشه‌ی مشکل اینه که state روی هر server به‌صورت local نگه داشته شده. این با ایده‌ی «هر serverای که healthy می‌تونه request رو جواب بده» نمی‌خونه. راه‌حلش رو در اسلاید بعد می‌بینیم.
+ریشه‌ی مشکل اینه که state روی هر server به‌صورت local نگه داشته شده. این با ایده‌ی «هر server سالمی می‌تونه request رو جواب بده» جور درنمیاد. راه‌حلش رو اسلاید بعد می‌بینیم.
 
 </div>
 -->
@@ -654,11 +654,11 @@ section: Scale Out
 <!--
 <div dir="rtl">
 
-راه‌حل اینه که app serverها رو stateless کنیم. یعنی sessionها رو توی یک shared store مثل Redis نگه می‌داریم، و files، مثل photos و videos uploaded، رو توی یک shared storage مثل S3.
+راه‌حل اینه که app serverها رو stateless کنیم. یعنی sessionها رو توی یه shared store مثل Redis نگه داریم، و fileها، مثل photo و video که upload شدن، رو توی یه shared storage مثل S3.
 
-نتیجه اینه که هر server healthy می‌تونه هر request رو جواب بده، چون هیچ اطلاعات منحصربه‌فردی روی خودش نداره.
+نتیجه اینه که هر server سالم می‌تونه هر request رو جواب بده، چون هیچ اطلاعات منحصربه‌فردی روی خودش نداره.
 
-یک نکته‌ی مهم: stateless بودن app serverها به این معنی نیست که کل system هیچ state ای نداره. state هنوز هست، فقط از app serverها بیرون رفته و توی components shared نگه داشته می‌شه.
+یه نکته‌ی مهم: stateless بودن app serverها این معنی رو نمی‌ده که کل system هیچ stateای نداره. state هنوز هست. فقط از روی app serverها رفته بیرون و توی componentهای shared نگه داشته می‌شه.
 
 </div>
 -->
@@ -690,11 +690,11 @@ section: Scale Out
 <!--
 <div dir="rtl">
 
-بیایید دو روش رو کنار هم بذاریم. Vertical scaling یعنی یک machine رو بزرگ‌تر کنیم، و Horizontal scaling یعنی machineهای بیشتری اضافه کنیم.
+بذار این دو تا روش رو کنار هم بذاریم. Vertical scaling یعنی یه machine رو بزرگ‌تر کنیم. Horizontal scaling یعنی machineهای بیشتری اضافه کنیم.
 
-Vertical ساده‌تره و معمولاً code کمتری عوض می‌شه، اما به hardware ceiling می‌خوره و یک single point of failure داره. Horizontal جای بیشتری برای رشد می‌ده و failure behavior بهتری داره، چون اگه یک server از کار بیفته، بقیه به کارشون ادامه می‌دن.
+Vertical ساده‌تره و معمولاً code کمتری عوض می‌شه، ولی به hardware ceiling می‌خوره و یه single point of failure داره. Horizontal جای بیشتری برای رشد می‌ده و failure behavior بهتری داره، چون اگه یه server از کار بیفته، بقیه به کارشون ادامه می‌دن.
 
-در عوض، باید machineهای بیشتری رو مدیریت کنیم و shared partsهایی مثل sessionها و storage رو هم نگه داریم. هیچ‌کدوم همیشه بهتر نیست؛ انتخاب به نیاز بستگی داره. حالا بریم سراغ کم کردن کار تکراری با cache.
+ولی خب باید machineهای بیشتری رو مدیریت کنیم، و shared partهایی مثل sessionها و storage رو هم نگه داریم. هیچ‌کدوم همیشه بهتر نیست. انتخاب به نیاز بستگی داره. حالا بریم سراغ کم کردن کار تکراری با cache.
 
 </div>
 -->
@@ -740,11 +740,11 @@ section: Data & Work
 <!--
 <div dir="rtl">
 
-حالا بیایید ببینیم چطور می‌شه کار تکراری رو کم کرد. بسیاری از requestها یک data‌ی یکسان رو بارها می‌خونن، و هر بار رفتن سراغ database cost داره. اینجا cache به کمکمون میاد.
+حالا ببینیم چطور می‌شه کار تکراری رو کم کرد. خیلی از requestها یه data یکسان رو بارها می‌خونن، و هر بار رفتن سراغ database cost داره. اینجا cache به کار میاد.
 
-الگوی cache-aside این‌طوریه: اول app server، cache رو چک می‌کنه. اگه data اونجا نبود، که بهش cache miss می‌گیم، از database می‌خونه. بعد نتیجه رو توی cache store می‌کنه تا دفعه‌ی بعد سریع‌تر جواب بده.
+الگوی cache-aside این‌جوریه. اول app server، cache رو چک می‌کنه. اگه data اونجا نبود، بهش می‌گیم cache miss، از database می‌خونه. بعد نتیجه رو توی cache ذخیره می‌کنه تا دفعه‌ی بعد سریع‌تر جواب بده.
 
-ولی یادتون باشه که data‌ی cache‌شده می‌تونه stale بشه. پس باید یک expiration یا update strategy داشته باشیم تا نتیجه‌ی stale به user نرسه.
+ولی یادت باشه dataی cache شده می‌تونه stale بشه. پس باید یه expiration یا update strategy داشته باشیم تا نتیجه‌ی stale به user نرسه.
 
 </div>
 -->
@@ -785,11 +785,11 @@ section: Data & Work
 <!--
 <div dir="rtl">
 
-وقتی یک cache دیگه کافی نیست، می‌تونیم چند cache node داشته باشیم و keyها رو بینشون پخش کنیم. هر key مثلاً user:42 به یکی از nodeها تعلق می‌گیره.
+وقتی یه cache دیگه کافی نیست، می‌تونیم چند تا cache node داشته باشیم و keyها رو بینشون پخش کنیم. هر key، مثلاً user:42، به یکی از nodeها تعلق می‌گیره.
 
-نتیجه‌ش اینه که total cache capacity بیشتر می‌شه، چون هر node بخشی از data رو نگه می‌داره. علاوه بر اون، nodeهای مختلف می‌تونن requestها رو به‌صورت parallel جواب بدن.
+نتیجه‌ش اینه که total cache capacity بیشتر می‌شه، چون هر node بخشی از data رو نگه می‌داره. علاوه بر اون، nodeهای مختلف می‌تونن requestها رو parallel جواب بدن.
 
-حالا که cache رو پوشش دادیم، به خود database برگردیم، چون readهای زیاد هنوز می‌تونن فشار بیارن.
+حالا که cache رو گفتیم، برگردیم سراغ خود database، چون readهای زیاد هنوز می‌تونن فشار بیارن.
 
 </div>
 -->
@@ -827,11 +827,11 @@ section: Data & Work
 <!--
 <div dir="rtl">
 
-یکی از ساده‌ترین راه‌ها برای scale کردن database وقتی readها زیاد هستن، read replica هست. یک database اصلی داریم که primary نام داره و همه‌ی writeها به اون می‌رن. تغییرات از طریق replication به copies دیگه کپی می‌شه، و readها رو می‌تونیم به اون replicaها بفرستیم.
+یکی از ساده‌ترین راه‌ها برای scale کردن database وقتی readها زیاده، read replica هست. یه database اصلی داریم به اسم primary که همه‌ی writeها به اون می‌رن. تغییرات از طریق replication به copyهای دیگه کپی می‌شه، و readها رو می‌تونیم بفرستیم سمت اون replicaها.
 
-نتیجه اینه که read capacity بیشتر می‌شه، اما write capacity خود primary تغییری نمی‌کنه. همه‌ی writeها هنوز از یک جا عبور می‌کنن.
+نتیجه اینه که read capacity بیشتر می‌شه، ولی write capacity خود primary تغییری نمی‌کنه. همه‌ی writeها هنوز از یه جا رد می‌شن.
 
-یک نکته‌ی مهم هم داریم: replication lag. ممکنه replicaها کمی از primary عقب باشن. پس اگه جایی لازمه آخرین write user حتماً دیده بشه، باید اون read رو از primary انجام بدیم.
+یه نکته‌ی مهم هم هست: replication lag. ممکنه replicaها یه کم از primary عقب باشن. پس اگه جایی لازمه آخرین write کاربر حتماً دیده بشه، باید اون read رو از primary انجام بدیم.
 
 </div>
 -->
@@ -872,11 +872,11 @@ section: Data & Work
 <!--
 <div dir="rtl">
 
-وقتی writeها یا data volume از capacity یک database بیشتر می‌شن، read replicaها کافی نیستن. اینجا Sharding وارد می‌شه: data رو با یک key، که بهش shard key می‌گیم، بین چند database تقسیم می‌کنیم.
+وقتی writeها یا data volume از capacity یه database بیشتر می‌شن، read replicaها کافی نیستن. اینجا Sharding میاد وسط. data رو با یه key، بهش می‌گیم shard key، بین چند database تقسیم می‌کنیم.
 
-مثلاً بر اساس user_id تصمیم می‌گیریم record هر user توی کدوم shard store بشه. app serverها هم باید request رو به shard درست بفرستن. نتیجه اینه که هم data stored و هم write load بین چند database پخش می‌شه.
+مثلاً بر اساس user_id تصمیم می‌گیریم record هر user توی کدوم shard ذخیره بشه. app serverها هم باید request رو به shard درست بفرستن. نتیجه اینه که هم data ذخیره‌شده و هم write load بین چند database پخش می‌شه.
 
-اما cost هم داره. queryهایی که چند shard رو درگیر می‌کنن پیچیده‌تر می‌شن، چون باید از چند جا data جمع کنیم. پس sharding رو با فکر انتخاب کنید.
+ولی cost هم داره. queryهایی که چند shard رو درگیر می‌کنن پیچیده‌تر می‌شن، چون باید data رو از چند جا جمع کنیم. پس sharding رو با فکر انتخاب کن.
 
 </div>
 -->
@@ -923,11 +923,11 @@ section: Data & Work
 <!--
 <div dir="rtl">
 
-فرض کنید user یک post منتشر می‌کنه. ما باید post رو store کنیم، و بعد برای followerها notification بفرستیم. لازم نیست user منتظر بمونه تا همه‌ی notificationها ارسال بشن.
+فرض کن user یه post منتشر می‌کنه. ما باید post رو ذخیره کنیم، و بعد برای followerها notification بفرستیم. لازم نیست user منتظر بمونه تا همه‌ی notificationها برن.
 
-پس app server، post رو توی database store می‌کنه، یک job توی queue می‌ذاره، و فوراً به user جواب می‌ده. بعد، workerها اون jobها رو از queue برمی‌دارن و notificationها رو می‌فرستن.
+پس app server، post رو توی database ذخیره می‌کنه، یه job توی queue می‌ذاره، و فوری به user جواب می‌ده. بعد workerها اون jobها رو از queue برمی‌دارن و notificationها رو می‌فرستن.
 
-دقت کنید که queue کار رو از بین نمی‌بره. فقط کاری رو که فوری نیست از مسیر request user بیرون می‌بره. هنوز باید workerها capacity کافی برای انجام اون کارها داشته باشن.
+دقت کن که queue کار رو حذف نمی‌کنه. فقط کاری رو که فوری نیست از مسیر request کاربر بیرون می‌بره. هنوز باید workerها capacity کافی برای انجام اون کارها داشته باشن.
 
 </div>
 -->
@@ -960,11 +960,11 @@ section: Verify & Iterate
 <!--
 <div dir="rtl">
 
-نکته‌ی آخر: هر تغییری رو باید با measurement بسنجیم. این مثال از منبع آموزشی آمده: قبل از تغییر، 1,000 requests/s با median latency برابر 50 ms، p99 latency برابر 500 ms و 2% failed requests. بعد از تغییر، 5,000 requests/s، median 45 ms، p99 120 ms و 0.1% failed requests.
+نکته‌ی آخر: هر تغییری رو باید با measurement بسنجیم. این مثال از منبع آموزشی اومده. قبل از تغییر: 1,000 requests/s، median latency برابر 50 ms، p99 latency برابر 500 ms، و 2% failed requests. بعد از تغییر: 5,000 requests/s، median 45 ms، p99 120 ms، و 0.1% failed requests.
 
-دقت کنید که فقط throughput مهم نیست. tail latency یعنی p99 نشون می‌ده کندترین requestها چه حالی دارن. failed requests، cost، و correctness هم مهم هستن.
+دقت کن که فقط throughput مهم نیست. tail latency، یعنی p99، نشون می‌ده کندترین requestها چه حالی دارن. failed requests، cost، و correctness هم مهمن.
 
-این اعداد فقط یک مثال از منبع آموزشی هستن و نتیجه‌ی همگانی نیستن. همیشه باید با یک representative workload از system واقعی خودتون test کنید و نتیجه رو measure کنید.
+این عددها فقط یه مثال از منبع آموزشی‌ان، نتیجه‌ی همگانی نیستن. همیشه باید با یه representative workload از system واقعی خودت test کنی و نتیجه رو measure کنی.
 
 </div>
 -->
@@ -995,11 +995,11 @@ section: Verify & Iterate
 <!--
 <div dir="rtl">
 
-یک اشتباه رایج اینه که فکر کنیم برای هر تعداد user یک architecture ثابت وجود داره، مثلاً «با ده هزار user باید cache بذاری». این‌طوری نیست و هیچ تعداد user ثابتی برای هر مرحله‌ی scaling وجود نداره.
+یه اشتباه رایج اینه که فکر کنیم برای هر تعداد user یه architecture ثابت وجود داره. مثلاً «با ده هزار user باید cache بذاری». این‌طوری نیست. هیچ تعداد user ثابتی برای هر مرحله‌ی scaling وجود نداره.
 
-architecture مناسب به workload و requirementها بستگی داره. مسیر واقعی اینه: یک bottleneck پیدا می‌کنیم، یک تغییر هدفمند می‌دیم، نتیجه رو measure می‌کنیم، و بعد bottleneck بعدی رو پیدا می‌کنیم.
+architecture مناسب به workload و requirementها بستگی داره. مسیر واقعی اینه: یه bottleneck پیدا می‌کنیم، یه تغییر هدفمند می‌دیم، نتیجه رو measure می‌کنیم، و بعد bottleneck بعدی رو پیدا می‌کنیم.
 
-حالا بیایید ببینیم app ما در طول این مسیر به چه چیزی تبدیل شد.
+حالا ببینیم app ما توی این مسیر به چی تبدیل شد.
 
 </div>
 -->
@@ -1069,11 +1069,11 @@ section: Verify & Iterate
 <!--
 <div dir="rtl">
 
-بیایید مسیر رو مرور کنیم. شروع کار با یک server بود. وقتی app بزرگ شد، load balancer و چند app server اضافه کردیم، و برای اینکه serverها قابل جایگزینی باشن، sessionها رو توی Redis و files رو توی object storage بردیم.
+بذار مسیر رو مرور کنیم. شروع با یه server بود. وقتی app بزرگ شد، load balancer و چند app server اضافه کردیم. برای اینکه serverها قابل جایگزینی باشن، sessionها رو بردیم توی Redis و fileها رو توی object storage.
 
-برای کم کردن کار تکراری، cache node اضافه کردیم. برای فشار read و write، read replica و sharding data رو داریم. و برای کارهای غیرفوری، queue و workerها وارد شدن.
+برای کم کردن کار تکراری، cache node اضافه کردیم. برای فشار read و write، read replica و sharding data رو داریم. و برای کارهای غیرفوری، queue و workerها اومدن وسط.
 
-نکته اینه که هر جزء جواب یک bottleneck مشخص بود. هیچ‌کدوم رو از اول بی‌دلیل اضافه نکردیم. architecture نهایی نتیجه‌ی حل یک مشکل در هر مرحله‌ست.
+نکته اینه که هر جزء جواب یه bottleneck مشخص بود. هیچ‌کدوم رو از اول بی‌دلیل اضافه نکردیم. architecture نهایی نتیجه‌ی حل یه مشکل توی هر مرحله‌ست.
 
 </div>
 -->
@@ -1097,11 +1097,11 @@ section: Verify & Iterate
 <!--
 <div dir="rtl">
 
-حالا نوبت شماست. یک real-world application انتخاب کنید، مثلاً یک online store، یک messaging app یا یک video service. بعد از خودتون بپرسید: اول از همه چه چیزی به limit می‌رسه؟ چه تغییری می‌دید؟ و چطور موفقیت اون تغییر رو measure می‌کنید؟
+حالا نوبت توئه. یه application واقعی انتخاب کن. مثلاً یه online store، یه messaging app، یا یه video service. بعد از خودت بپرس: اول از همه چی به limit می‌رسه؟ چه تغییری می‌دی؟ و چطور موفقیت اون تغییر رو measure می‌کنی؟
 
-نیازی نیست جواب کامل باشه؛ مهم اینه که به‌جای حدس زدن، با bottleneck و measurement فکر کنید.
+لازم نیست جواب کامل باشه. مهم اینه که به‌جای حدس زدن، با bottleneck و measurement فکر کنی.
 
-ایده‌ی اصلی این ویدیو رو یادتون باشه: bottleneck رو پیدا کنید، با یک تغییر هدفمند بهش جواب بدید، و نتیجه رو measure کنید. ممنون که تا آخر همراه بودید.
+ایده‌ی اصلی این ویدیو رو یادت باشه: bottleneck رو پیدا کن، با یه تغییر هدفمند بهش جواب بده، و نتیجه رو measure کن. ممنون که تا آخر همراه بودی.
 
 </div>
 -->

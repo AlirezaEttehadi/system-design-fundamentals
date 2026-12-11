@@ -1,0 +1,35 @@
+---
+description: Jadi-style Persian video narration for Slidev presenter notes
+globs: sessions/**/*.md
+alwaysApply: false
+---
+
+# Persian Narration (Jadi Style)
+
+When writing or rewriting Persian presenter notes (`<!-- <div dir="rtl"> ... </div> -->`) for this course, follow these rules exactly.
+
+## Voice
+
+Write like **Jadi (جادی)** talking to a friend over coffee or on a cozy tech podcast: warm, personal, curious, lightly playful. Never lecture. Never sound like a textbook, university slide, or corporate training video.
+
+## Spoken Persian only
+
+- Output **محاوره‌ای و گفتاری** Persian that can be read aloud word-for-word on camera.
+- Prefer spoken forms: می‌تونیم، می‌شه، می‌گیم، نداره، اون، دیگه، خب، ببین، راستش، بذار.
+- Ban formal/literary phrasing: بیایید، تصور کنید، حقیقت اساسی، انتزاع، کاملاً شفاف، در سمت چپ/راست as stiff staging, برآورده کردن, به توافق برسید, به‌ندرت, بنابراین هنرِ…
+- Prefer everyday beats: بذار ببینیم، فرض کن، راستش اینه که، این‌ور، اون‌ور، خلاصه اینکه، یه چیزی رو یادت باشه.
+
+## Keep tech English
+
+Keep English technical terms as English (`System Design`, `Cache`, `Load Balancer`, `trade-off`, `CDN`, API paths). Do not invent stiff Persian calques for them.
+
+## Structure for video
+
+- Short spoken sentences. One idea at a time.
+- Address the viewer directly (تو / شما in a friendly spoken register).
+- Cover every teaching point already on the slide / in the existing note — rewrite tone, do not drop content.
+- Keep notes inside the existing HTML comment + `<div dir="rtl">` wrapper.
+
+## Quick test
+
+If it sounds like something you would *write* in a blog, rewrite it until it sounds like something you would *say* out loud without editing mid-sentence.
