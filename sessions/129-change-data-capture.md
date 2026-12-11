@@ -76,7 +76,7 @@ How modern architectures synchronize search engines, caches, and microservices w
 <!--
 <div dir="rtl" lang="fa">
 
-سلام، خوش اومدی به جلسه‌ی صد و بیست‌ونهم از مجموعه‌ی <bdi dir="ltr">System Design Fundamentals</bdi>. موضوع این ویدیو <bdi dir="ltr">Change Data Capture</bdi>، یا همون <bdi dir="ltr">CDC</bdi>، هست. چطور تغییرات پایگاه داده رو به‌صورت جریان زنده بگیریم، نه با <bdi dir="ltr">polling</bdi> دسته‌ای و سنگین.
+سلام، خوش اومدید به جلسه‌ی صد و بیست‌ونهم از مجموعه‌ی <bdi dir="ltr">System Design Fundamentals</bdi>. موضوع این ویدیو <bdi dir="ltr">Change Data Capture</bdi>، یا همون <bdi dir="ltr">CDC</bdi>، هست. چطور تغییرات پایگاه داده رو به‌صورت جریان زنده بگیریم، نه با <bdi dir="ltr">polling</bdi> دسته‌ای و سنگین.
 
 تو سیستم‌های واقعی، پایگاه داده تنها نیست. هر چیزی که تو پایگاه اصلی نوشته می‌شه، باید تو موتور جستجو، <bdi dir="ltr">cache</bdi>، انبار داده، و سرویس‌های پایین‌دستی هم بازتاب پیدا کنه. روش قدیمی این بود که هر چند دقیقه یا هر چند ساعت دوباره جدول رو پرس‌وجو کنیم. روش مدرن اینه که از لاگ <bdi dir="ltr">commit</bdi> پایگاه استفاده کنیم و تغییرات رو مثل یه جریان رویداد پخش کنیم. بدون اینکه مسیر نوشتن اپلیکیشن رو شلوغ کنیم یا بیفتیم تو دام <bdi dir="ltr">dual-write</bdi>.
 
@@ -381,9 +381,9 @@ ORDER BY updated_at ASC;</code></pre>
 <!--
 <div dir="rtl" lang="fa">
 
-رویکرد اول، <bdi dir="ltr">CDC</bdi> مبتنی بر <bdi dir="ltr">timestamp</bdi> هست. در واقع همون <bdi dir="ltr">polling</bdi> هوشمندتر. یه زمان آخرین همگام‌سازی نگه می‌داری و ردیف‌هایی رو می‌خونی که <bdi dir="ltr">updated_at</bdi>شون بعد از اون زمانه، معمولاً با <bdi dir="ltr">ORDER BY updated_at ASC</bdi>.
+رویکرد اول، <bdi dir="ltr">CDC</bdi> مبتنی بر <bdi dir="ltr">timestamp</bdi> هست. در واقع همون <bdi dir="ltr">polling</bdi> هوشمندتر. یه زمان آخرین همگام‌سازی نگه می‌دارید و ردیف‌هایی رو می‌خونید که <bdi dir="ltr">updated_at</bdi>شون بعد از اون زمانه، معمولاً با <bdi dir="ltr">ORDER BY updated_at ASC</bdi>.
 
-نقطه‌قوتش سادگی مطلقه. تقریباً روی هر پایگاه <bdi dir="ltr">SQL</bdi> قدیمی کار می‌کنه، نیازی به دسترسی لاگ یا افزونه‌ی خاص نداره، و برای نمونه‌سازی عالیه. ولی این رو به‌عنوان <bdi dir="ltr">event-driven capture</bdi> واقعی حساب نکن. هنوز <bdi dir="ltr">polling</bdi> هست. فقط برای سیستم‌های کوچیک و کم‌ریسک مناسبه که تأخیر و از دست رفتن حالت‌های میانی قابل تحمل باشه. حالا تله‌های پنهانش رو ببینیم.
+نقطه‌قوتش سادگی مطلقه. تقریباً روی هر پایگاه <bdi dir="ltr">SQL</bdi> قدیمی کار می‌کنه، نیازی به دسترسی لاگ یا افزونه‌ی خاص نداره، و برای نمونه‌سازی عالیه. ولی این رو به‌عنوان <bdi dir="ltr">event-driven capture</bdi> واقعی حساب نکنید. هنوز <bdi dir="ltr">polling</bdi> هست. فقط برای سیستم‌های کوچیک و کم‌ریسک مناسبه که تأخیر و از دست رفتن حالت‌های میانی قابل تحمل باشه. حالا تله‌های پنهانش رو ببینیم.
 
 </div>
 -->
@@ -426,7 +426,7 @@ section: Approaches
 <!--
 <div dir="rtl" lang="fa">
 
-این رویکرد تو پروداکشن تله‌های ظریف داره. <bdi dir="ltr">Hard delete</bdi> ردیف رو حذف می‌کنه. دیگه چیزی برای <bdi dir="ltr">poll</bdi> نیست، مگر <bdi dir="ltr">soft-delete</bdi> داشته باشی. اگه بین دو تا <bdi dir="ltr">poll</bdi> یه ردیف سه بار عوض بشه، فقط حالت نهایی دیده می‌شه و به‌روزرسانی‌های میانی از بین می‌رن.
+این رویکرد تو پروداکشن تله‌های ظریف داره. <bdi dir="ltr">Hard delete</bdi> ردیف رو حذف می‌کنه. دیگه چیزی برای <bdi dir="ltr">poll</bdi> نیست، مگر <bdi dir="ltr">soft-delete</bdi> داشته باشید. اگه بین دو تا <bdi dir="ltr">poll</bdi> یه ردیف سه بار عوض بشه، فقط حالت نهایی دیده می‌شه و به‌روزرسانی‌های میانی از بین می‌رن.
 
 بدون ایندکس مناسب روی <bdi dir="ltr">updated_at</bdi>، پرس‌وجو به اسکن خیلی بدِ جدول تبدیل می‌شه. هم‌زمانی میلی‌ثانیه‌ای یا <bdi dir="ltr">clock skew</bdi> باعث از دست رفتن یا تکرار می‌شه. و بدتر از همه، اگه اپلیکیشن یادش بره <bdi dir="ltr">updated_at</bdi> رو به‌روز کنه، تغییر بی‌صدا از پنجره‌ی همگام‌سازی می‌افته. برای همین برای سیستم‌های جدی معمولاً می‌ریم سراغ رویکردهای قوی‌تر.
 
@@ -483,9 +483,9 @@ section: Approaches
 <!--
 <div dir="rtl" lang="fa">
 
-رویکرد دوم، <bdi dir="ltr">trigger-based CDC</bdi> هست. روی جدول، <bdi dir="ltr">trigger</bdi>های <bdi dir="ltr">AFTER INSERT OR UPDATE OR DELETE</bdi> می‌ذاری که قبل و بعد و حذف رو تو جدول <bdi dir="ltr">audit_log</bdi> یا <bdi dir="ltr">outbox</bdi> بنویسن.
+رویکرد دوم، <bdi dir="ltr">trigger-based CDC</bdi> هست. روی جدول، <bdi dir="ltr">trigger</bdi>های <bdi dir="ltr">AFTER INSERT OR UPDATE OR DELETE</bdi> می‌ذارید که قبل و بعد و حذف رو تو جدول <bdi dir="ltr">audit_log</bdi> یا <bdi dir="ltr">outbox</bdi> بنویسن.
 
-مزیتش وفاداری کامله. تصویر قبل و بعد و <bdi dir="ltr">hard delete</bdi> رو بومی می‌گیره و می‌تونی برای هر جدول سفارشی کنی. ولی هزینه جدیِ. <bdi dir="ltr">trigger</bdi> هم‌زمان داخل تراکنش نوشتن کاربر اجرا می‌شه، پس روی <bdi dir="ltr">OLTP</bdi> پرترافیک تأخیر نوشتن رو بالا می‌بره. ضمن اینکه با هر تغییر شمای جدول، اسکریپت‌های <bdi dir="ltr">trigger</bdi> شکننده می‌شن و نگهداری‌شون دردسر داره. برای تولید تو مقیاس بالا معمولاً رویکرد سوم رو ترجیح می‌دیم.
+مزیتش وفاداری کامله. تصویر قبل و بعد و <bdi dir="ltr">hard delete</bdi> رو بومی می‌گیره و می‌تونید برای هر جدول سفارشی کنید. ولی هزینه جدیِ. <bdi dir="ltr">trigger</bdi> هم‌زمان داخل تراکنش نوشتن کاربر اجرا می‌شه، پس روی <bdi dir="ltr">OLTP</bdi> پرترافیک تأخیر نوشتن رو بالا می‌بره. ضمن اینکه با هر تغییر شمای جدول، اسکریپت‌های <bdi dir="ltr">trigger</bdi> شکننده می‌شن و نگهداری‌شون دردسر داره. برای تولید تو مقیاس بالا معمولاً رویکرد سوم رو ترجیح می‌دیم.
 
 </div>
 -->
@@ -601,9 +601,9 @@ section: Approaches
 <!--
 <div dir="rtl" lang="fa">
 
-اگه بخوایم جمع کنیم. <bdi dir="ltr">timestamp</bdi> راه‌اندازی آسون داره ولی بدهی پرس‌وجو و از دست رفتن حذف سخت و حالت میانی رو می‌پذیره. <bdi dir="ltr">trigger</bdi> وفاداری بالا می‌ده ولی مستقیم روی تأخیر نوشتن <bdi dir="ltr">OLTP</bdi> اثر می‌ذاره و نگهداری‌ش سخته. <bdi dir="ltr">log-based</bdi> کمترین اثر رو روی نوشتن داره، حذف و حالت‌های میانی رو حفظ می‌کنه، ولی باید زیرساخت لاگ، <bdi dir="ltr">slot</bdi>، نگهداری و کانکتور رو اداره کنی.
+اگه بخوایم جمع کنیم. <bdi dir="ltr">timestamp</bdi> راه‌اندازی آسون داره ولی بدهی پرس‌وجو و از دست رفتن حذف سخت و حالت میانی رو می‌پذیره. <bdi dir="ltr">trigger</bdi> وفاداری بالا می‌ده ولی مستقیم روی تأخیر نوشتن <bdi dir="ltr">OLTP</bdi> اثر می‌ذاره و نگهداری‌ش سخته. <bdi dir="ltr">log-based</bdi> کمترین اثر رو روی نوشتن داره، حذف و حالت‌های میانی رو حفظ می‌کنه، ولی باید زیرساخت لاگ، <bdi dir="ltr">slot</bdi>، نگهداری و کانکتور رو اداره کنید.
 
-معمار باید بر اساس محدودیت عملیاتی انتخاب کنه. اگه سیستم کوچیک و کم‌ریسکه، <bdi dir="ltr">timestamp</bdi> کافیه. اگه به fidelity کامل داخل پایگاه نیاز داری، <bdi dir="ltr">trigger</bdi>. برای <bdi dir="ltr">OLTP</bdi> پرترافیک، معمولاً <bdi dir="ltr">log-based</bdi> استاندارده. حالا مفاهیم نزدیک ولی متفاوت رو از هم جدا کنیم.
+معمار باید بر اساس محدودیت عملیاتی انتخاب کنه. اگه سیستم کوچیک و کم‌ریسکه، <bdi dir="ltr">timestamp</bdi> کافیه. اگه به fidelity کامل داخل پایگاه نیاز دارید، <bdi dir="ltr">trigger</bdi>. برای <bdi dir="ltr">OLTP</bdi> پرترافیک، معمولاً <bdi dir="ltr">log-based</bdi> استاندارده. حالا مفاهیم نزدیک ولی متفاوت رو از هم جدا کنیم.
 
 </div>
 -->
@@ -699,7 +699,7 @@ section: Outbox
 
 مسئله‌ی کلاسیک <bdi dir="ltr">dual-write</bdi> اینه. اپلیکیشن تو پایگاه می‌نویسه، بعد می‌خواد به <bdi dir="ltr">Kafka</bdi> هم منتشر کنه. اگه شبکه قطع بشه یا <bdi dir="ltr">timeout</bdi> بخوره، یکی موفق می‌شه و دیگری نه. ناسازگاری.
 
-الگوی <bdi dir="ltr">Transactional Outbox</bdi> این شکاف رو می‌بنده. تو یه تراکنش <bdi dir="ltr">ACID</bdi>، هم داده‌ی کسب‌وکار رو تو <bdi dir="ltr">orders</bdi> می‌نویسی و هم رویداد رو تو <bdi dir="ltr">outbox_events</bdi>. بعد کانکتور <bdi dir="ltr">CDC</bdi> فقط جدول <bdi dir="ltr">outbox</bdi> رو می‌خونه و رویدادهای دامنه رو امن به <bdi dir="ltr">Kafka</bdi> می‌فرسته. بدون <bdi dir="ltr">two-phase commit</bdi>، وضعیت پایگاه و رویدادهای منتشرشده هم‌راستا می‌مونن. این ترکیب یکی از قوی‌ترین الگوهای معماری مدرنه.
+الگوی <bdi dir="ltr">Transactional Outbox</bdi> این شکاف رو می‌بنده. تو یه تراکنش <bdi dir="ltr">ACID</bdi>، هم داده‌ی کسب‌وکار رو تو <bdi dir="ltr">orders</bdi> می‌نویسید و هم رویداد رو تو <bdi dir="ltr">outbox_events</bdi>. بعد کانکتور <bdi dir="ltr">CDC</bdi> فقط جدول <bdi dir="ltr">outbox</bdi> رو می‌خونه و رویدادهای دامنه رو امن به <bdi dir="ltr">Kafka</bdi> می‌فرسته. بدون <bdi dir="ltr">two-phase commit</bdi>، وضعیت پایگاه و رویدادهای منتشرشده هم‌راستا می‌مونن. این ترکیب یکی از قوی‌ترین الگوهای معماری مدرنه.
 
 </div>
 -->
@@ -742,7 +742,7 @@ section: Use Cases
 
 دو تا کاربرد خیلی رایج. برای ایندکس جستجو. <bdi dir="ltr">PostgreSQL</bdi> به <bdi dir="ltr">Debezium</bdi>، بعد <bdi dir="ltr">Kafka</bdi>، بعد مصرف‌کننده‌ای که <bdi dir="ltr">Elasticsearch</bdi> رو به‌روز می‌کنه. ایندکس سریع تازه می‌مونه، بدون اینکه تأخیر خوشه‌ی جستجو روی درخواست کاربر بشینه.
 
-برای انبار داده و <bdi dir="ltr">lakehouse</bdi>. تغییرات <bdi dir="ltr">OLTP</bdi> به‌صورت پیوسته می‌رن به <bdi dir="ltr">Snowflake</bdi>، <bdi dir="ltr">BigQuery</bdi> یا <bdi dir="ltr">Databricks</bdi>. نماهای تحلیلی تقریباً زیر دقیقه‌ای تازه می‌مونن و دیگه لازم نیست شب‌ها <bdi dir="ltr">ETL</bdi> سنگین روی کلاستر تراکنشی اصلی اجرا کنی. موتور جستجو و انبار تازه می‌مونن، بدون فشار تحلیلی روی پایگاه عملیاتی.
+برای انبار داده و <bdi dir="ltr">lakehouse</bdi>. تغییرات <bdi dir="ltr">OLTP</bdi> به‌صورت پیوسته می‌رن به <bdi dir="ltr">Snowflake</bdi>، <bdi dir="ltr">BigQuery</bdi> یا <bdi dir="ltr">Databricks</bdi>. نماهای تحلیلی تقریباً زیر دقیقه‌ای تازه می‌مونن و دیگه لازم نیست شب‌ها <bdi dir="ltr">ETL</bdi> سنگین روی کلاستر تراکنشی اصلی اجرا کنید. موتور جستجو و انبار تازه می‌مونن، بدون فشار تحلیلی روی پایگاه عملیاتی.
 
 </div>
 -->
@@ -783,7 +783,7 @@ section: Use Cases
 
 برای <bdi dir="ltr">cache</bdi>، <bdi dir="ltr">CDC</bdi> تغییرات ردیف رو به یه <bdi dir="ltr">worker</bdi> باطل‌ساز می‌فرسته و کلیدها رو از <bdi dir="ltr">Redis</bdi> یا <bdi dir="ltr">Memcached</bdi> بیرون می‌ندازه. باطل‌سازی معمولاً امن‌تر از به‌روزرسانی مشتاقانه‌ی <bdi dir="ltr">cache</bdi> هست، چون ریسک حالت کهنه و ناسازگار رو کمتر می‌کنه.
 
-برای مدل خواندن مایکروسرویس‌ها هم سرویس <bdi dir="ltr">A</bdi> رویدادهای <bdi dir="ltr">CDC</bdi> می‌ده و سرویس <bdi dir="ltr">B</bdi> یه نمای محلی بهینه‌شده می‌سازه. ولی هشدار مهم. اگه ساختار خام جدول پایگاه رو بین سرویس‌های مستقل به اشتراک بذاری، <bdi dir="ltr">encapsulation</bdi> می‌شکنه. مگر اینکه با قرارداد پایدار <bdi dir="ltr">outbox</bdi> این مرز رو مدیریت کنی. حالا می‌ریم سراغ ابزارهای رایج تولید.
+برای مدل خواندن مایکروسرویس‌ها هم سرویس <bdi dir="ltr">A</bdi> رویدادهای <bdi dir="ltr">CDC</bdi> می‌ده و سرویس <bdi dir="ltr">B</bdi> یه نمای محلی بهینه‌شده می‌سازه. ولی هشدار مهم. اگه ساختار خام جدول پایگاه رو بین سرویس‌های مستقل به اشتراک بذارید، <bdi dir="ltr">encapsulation</bdi> می‌شکنه. مگر اینکه با قرارداد پایدار <bdi dir="ltr">outbox</bdi> این مرز رو مدیریت کنید. حالا می‌ریم سراغ ابزارهای رایج تولید.
 
 </div>
 -->
@@ -871,9 +871,9 @@ section: Ops
 <!--
 <div dir="rtl" lang="fa">
 
-دو تا گلوگاه عملیاتی مهم. اول، <bdi dir="ltr">initial snapshot</bdi>. وقتی می‌خوای جدول‌های عظیم تاریخی رو برای پایین‌دستی‌ها بذر اولیه بزنی، مثلاً صدها میلیون ردیف، باید مراقب حافظه‌ی پایگاه و قفل جدول باشی. اگه بی‌احتیاط <bdi dir="ltr">backfill</bdi> کنی، هم پایگاه و هم مصرف‌کننده‌های پایین‌دستی زیر فشار می‌ترکن.
+دو تا گلوگاه عملیاتی مهم. اول، <bdi dir="ltr">initial snapshot</bdi>. وقتی می‌خواید جدول‌های عظیم تاریخی رو برای پایین‌دستی‌ها بذر اولیه بزنید، مثلاً صدها میلیون ردیف، باید مراقب حافظه‌ی پایگاه و قفل جدول باشید. اگه بی‌احتیاط <bdi dir="ltr">backfill</bdi> کنید، هم پایگاه و هم مصرف‌کننده‌های پایین‌دستی زیر فشار می‌ترکن.
 
-دوم، پایش <bdi dir="ltr">replication lag</bdi>. فاصله‌ی کانکتور از موقعیت فعلی <bdi dir="ltr">WAL/binlog</bdi>، سن قدیمی‌ترین رویداد پردازش‌نشده، <bdi dir="ltr">consumer lag</bdi> روی <bdi dir="ltr">topic</bdi>های <bdi dir="ltr">Kafka</bdi>، نرخ خطای <bdi dir="ltr">sink</bdi>، و حجم <bdi dir="ltr">Dead-Letter Queue</bdi>. بدون این متریک‌ها، دیر می‌فهمی سیستم عقب افتاده. اسلاید بعد می‌ره سراغ نگهداری لاگ و خطر پر شدن دیسک.
+دوم، پایش <bdi dir="ltr">replication lag</bdi>. فاصله‌ی کانکتور از موقعیت فعلی <bdi dir="ltr">WAL/binlog</bdi>، سن قدیمی‌ترین رویداد پردازش‌نشده، <bdi dir="ltr">consumer lag</bdi> روی <bdi dir="ltr">topic</bdi>های <bdi dir="ltr">Kafka</bdi>، نرخ خطای <bdi dir="ltr">sink</bdi>، و حجم <bdi dir="ltr">Dead-Letter Queue</bdi>. بدون این متریک‌ها، دیر می‌فهمید سیستم عقب افتاده. اسلاید بعد می‌ره سراغ نگهداری لاگ و خطر پر شدن دیسک.
 
 </div>
 -->
@@ -914,7 +914,7 @@ section: Ops
 
 یکی از فاجعه‌های رایج <bdi dir="ltr">PostgreSQL</bdi> اینه. یه <bdi dir="ltr">replication slot</bdi> یتیم یا غیرفعال مانع بازیافت <bdi dir="ltr">WAL</bdi> می‌شه. فایل‌های <bdi dir="ltr">WAL</bdi> روی دیسک جمع می‌شن تا فضا تموم بشه و خود پایگاه از کار بیفته. در حالی که <bdi dir="ltr">CDC</bdi> شاید حتی خاموش باشه.
 
-تو <bdi dir="ltr">MySQL</bdi> باید دوره‌ی نگهداری <bdi dir="ltr">binlog</bdi> رو طوری تنظیم کنی که اگه کانکتور چند ساعت از دسترس خارج شد، هنوز بتونه از <bdi dir="ltr">offset</bdi> ذخیره‌شده بازیابی کنه. تعادل سخته. لاگ رو اون‌قدر نگه دار که بازیابی ممکن باشه، ولی نه اون‌قدر که دیسک رو بترکونی. پایش فضای دیسک و سلامت <bdi dir="ltr">slot</bdi> این‌جا حیاتیه.
+تو <bdi dir="ltr">MySQL</bdi> باید دوره‌ی نگهداری <bdi dir="ltr">binlog</bdi> رو طوری تنظیم کنید که اگه کانکتور چند ساعت از دسترس خارج شد، هنوز بتونه از <bdi dir="ltr">offset</bdi> ذخیره‌شده بازیابی کنه. تعادل سخته. لاگ رو اون‌قدر نگه دارید که بازیابی ممکن باشه، ولی نه اون‌قدر که دیسک رو بترکونید. پایش فضای دیسک و سلامت <bdi dir="ltr">slot</bdi> این‌جا حیاتیه.
 
 </div>
 -->
@@ -956,7 +956,7 @@ section: Ops
 
 ترتیب <bdi dir="ltr">commit</bdi> تو پایگاه حفظ می‌شه، ولی پایین‌دست می‌تونه اون رو به هم بزنه. پارتیشن‌بندی روی کلید تو <bdi dir="ltr">Kafka</bdi> یا استخرهای همزمان <bdi dir="ltr">worker</bdi> ممکنه ترتیب رسیدن پیام‌ها رو عوض کنه. راه‌حل اینه که مصرف‌کننده‌ها با <bdi dir="ltr">LSN</bdi> یا <bdi dir="ltr">timestamp</bdi> <bdi dir="ltr">idempotent</bdi> باشن و ترتیب رو خودشون بررسی کنن.
 
-برای حذف هم باید سیاست روشن داشته باشی. آیا پایین‌دست واقعاً <bdi dir="ltr">hard delete</bdi> می‌کنه؟ یا پرچم <bdi dir="ltr">soft-delete</bdi> می‌زنه؟ یا از <bdi dir="ltr">tombstone</bdi>های <bdi dir="ltr">Kafka</bdi> با <bdi dir="ltr">payload</bdi> تهی برای <bdi dir="ltr">log compaction</bdi> استفاده می‌کنی؟ بدون قرارداد صریح حذف، مدل‌های خواندن دیر یا زود منحرف می‌شن.
+برای حذف هم باید سیاست روشن داشته باشید. آیا پایین‌دست واقعاً <bdi dir="ltr">hard delete</bdi> می‌کنه؟ یا پرچم <bdi dir="ltr">soft-delete</bdi> می‌زنه؟ یا از <bdi dir="ltr">tombstone</bdi>های <bdi dir="ltr">Kafka</bdi> با <bdi dir="ltr">payload</bdi> تهی برای <bdi dir="ltr">log compaction</bdi> استفاده می‌کنید؟ بدون قرارداد صریح حذف، مدل‌های خواندن دیر یا زود منحرف می‌شن.
 
 </div>
 -->
@@ -997,9 +997,9 @@ section: Ops
 <!--
 <div dir="rtl" lang="fa">
 
-تغییر شما، اضافه، حذف یا تغییرنام ستون، روی همه‌ی مصرف‌کننده‌های پایین‌دست اثر می‌ذاره. بهتره تغییرات <bdi dir="ltr">backward-compatible</bdi> بدی و با <bdi dir="ltr">Schema Registry</bdi> نسخه‌بندی کنی تا شکست ناگهانی تو <bdi dir="ltr">sink</bdi> کمتر بشه.
+تغییر شما، اضافه، حذف یا تغییرنام ستون، روی همه‌ی مصرف‌کننده‌های پایین‌دست اثر می‌ذاره. بهتره تغییرات <bdi dir="ltr">backward-compatible</bdi> بدید و با <bdi dir="ltr">Schema Registry</bdi> نسخه‌بندی کنید تا شکست ناگهانی تو <bdi dir="ltr">sink</bdi> کمتر بشه.
 
-از نظر امنیت و حریم خصوصی، <bdi dir="ltr">CDC</bdi> به‌صورت پیش‌فرض تقریباً همه‌چیز رو می‌گیره. اگه <bdi dir="ltr">masking</bdi> ستون نداشته باشی، ممکنه کارت اعتباری، رمز هش‌شده، یا داده‌ی خصوصی کاربر وارد جریان بشه. حداقل دسترسی پایگاه، حذف یا ماسک ستون‌های حساس، رمزنگاری تو مسیر، و قوانین نگهداری <bdi dir="ltr">GDPR/CCPA</bdi> روی جریان تغییرات الزامی‌ان. اختیاری نیستن.
+از نظر امنیت و حریم خصوصی، <bdi dir="ltr">CDC</bdi> به‌صورت پیش‌فرض تقریباً همه‌چیز رو می‌گیره. اگه <bdi dir="ltr">masking</bdi> ستون نداشته باشید، ممکنه کارت اعتباری، رمز هش‌شده، یا داده‌ی خصوصی کاربر وارد جریان بشه. حداقل دسترسی پایگاه، حذف یا ماسک ستون‌های حساس، رمزنگاری تو مسیر، و قوانین نگهداری <bdi dir="ltr">GDPR/CCPA</bdi> روی جریان تغییرات الزامی‌ان. اختیاری نیستن.
 
 </div>
 -->
@@ -1050,7 +1050,7 @@ section: Practices
 <!--
 <div dir="rtl" lang="fa">
 
-چک‌لیست مهندسی رو یکی‌یکی مرور کنیم. برای <bdi dir="ltr">OLTP</bdi> پرترافیک، پیش‌فرض رو <bdi dir="ltr">log-based CDC</bdi> بذار. برای رویدادهای سطح کسب‌وکار از <bdi dir="ltr">Transactional Outbox</bdi> استفاده کن. مصرف‌کننده‌ها رو اکیداً <bdi dir="ltr">idempotent</bdi> طراحی کن. فقط جدول‌های لازم رو سفید کن و ستون‌های حساس رو ماسک کن. <bdi dir="ltr">replication slot</bdi>، فضای دیسک <bdi dir="ltr">WAL</bdi> و <bdi dir="ltr">lag</bdi> کانکتور رو پایش کن. قرارداد حذف و <bdi dir="ltr">tombstone</bdi> رو صریح بنویس. و قبل از پروداکشن، ری‌استارت، <bdi dir="ltr">replay</bdi> و شکست <bdi dir="ltr">snapshot</bdi> رو تمرین کن.
+چک‌لیست مهندسی رو یکی‌یکی مرور کنیم. برای <bdi dir="ltr">OLTP</bdi> پرترافیک، پیش‌فرض رو <bdi dir="ltr">log-based CDC</bdi> بذارید. برای رویدادهای سطح کسب‌وکار از <bdi dir="ltr">Transactional Outbox</bdi> استفاده کنید. مصرف‌کننده‌ها رو اکیداً <bdi dir="ltr">idempotent</bdi> طراحی کنید. فقط جدول‌های لازم رو سفید کنید و ستون‌های حساس رو ماسک کنید. <bdi dir="ltr">replication slot</bdi>، فضای دیسک <bdi dir="ltr">WAL</bdi> و <bdi dir="ltr">lag</bdi> کانکتور رو پایش کنید. قرارداد حذف و <bdi dir="ltr">tombstone</bdi> رو صریح بنویسید. و قبل از پروداکشن، ری‌استارت، <bdi dir="ltr">replay</bdi> و شکست <bdi dir="ltr">snapshot</bdi> رو تمرین کنید.
 
 <bdi dir="ltr">CDC</bdi> الگوی قوی‌ایه، ولی بدون بهداشت عملیاتی بالغ، خودش به منبع ناپایداری تبدیل می‌شه. حالا جمع‌بندی نهایی.
 
@@ -1095,9 +1095,9 @@ section: Recap
 <!--
 <div dir="rtl" lang="fa">
 
-جمع کنیم. <bdi dir="ltr">CDC</bdi> پایگاه ایستا رو به یه لاگ رویداد زنده تبدیل می‌کنه. باهاش می‌تونی <bdi dir="ltr">cache</bdi> رو باطل کنی، ایندکس جستجو رو تازه نگه داری، و تحلیل لحظه‌ای بسازی. بدون <bdi dir="ltr">dual-write</bdi> خطرناک. <bdi dir="ltr">Outbox</bdi> فاصله‌ی بین جهش خام جدول و رویداد غنی دامنه رو پل می‌زنه. و موفقیت واقعی تو پروداکشن به بلوغ عملیاتی بستگی داره. <bdi dir="ltr">lag</bdi>، <bdi dir="ltr">slot</bdi>، نگهداری لاگ، شما، و حریم خصوصی.
+جمع کنیم. <bdi dir="ltr">CDC</bdi> پایگاه ایستا رو به یه لاگ رویداد زنده تبدیل می‌کنه. باهاش می‌تونید <bdi dir="ltr">cache</bdi> رو باطل کنید، ایندکس جستجو رو تازه نگه دارید، و تحلیل لحظه‌ای بسازید. بدون <bdi dir="ltr">dual-write</bdi> خطرناک. <bdi dir="ltr">Outbox</bdi> فاصله‌ی بین جهش خام جدول و رویداد غنی دامنه رو پل می‌زنه. و موفقیت واقعی تو پروداکشن به بلوغ عملیاتی بستگی داره. <bdi dir="ltr">lag</bdi>، <bdi dir="ltr">slot</bdi>، نگهداری لاگ، شما، و حریم خصوصی.
 
-ممنون که همراه بودی. اگه با <bdi dir="ltr">Debezium</bdi>، <bdi dir="ltr">Kafka Connect</bdi> یا <bdi dir="ltr">Outbox</bdi> تجربه داری، تو کامنت‌ها بنویس. کجا خوب کار کرد و کجا غافلگیرت کرد. سؤال و بازخوردت برای بهتر شدن جلسه‌های بعدی خیلی به درد می‌خوره. تا ویدیوی بعد مراقب سیستم‌هات باش.
+ممنون که همراه بودید. اگه با <bdi dir="ltr">Debezium</bdi>، <bdi dir="ltr">Kafka Connect</bdi> یا <bdi dir="ltr">Outbox</bdi> تجربه دارید، تو کامنت‌ها بنویسید. کجا خوب کار کرد و کجا غافلگیرتون کرد. سؤال و بازخوردتون برای بهتر شدن جلسه‌های بعدی خیلی به درد می‌خوره. تا ویدیوی بعد مراقب سیستم‌هاتون باشید.
 
 </div>
 -->

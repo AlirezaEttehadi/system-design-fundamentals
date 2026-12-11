@@ -10,14 +10,24 @@ When writing or rewriting Persian presenter notes (`<!-- <div dir="rtl"> ... </d
 
 ## Voice
 
-Write like **Jadi (جادی)** talking to a friend over coffee or on a cozy tech podcast: warm, personal, curious, lightly playful. Never lecture. Never sound like a textbook, university slide, or corporate training video.
+Write like **Jadi (جادی)** talking to friends over coffee or on a cozy tech podcast: warm, personal, curious, lightly playful. Never lecture. Never sound like a textbook, university slide, or corporate training video.
+
+## Address the audience in 2nd-person plural only
+
+Always speak as if explaining to **several people**, never to one person.
+
+- Use **دوم شخص جمع**: `شما`, verb endings `-ید` / spoken `-ین`, and plural clitics (`-تون`).
+- Prefer: `فرض کنید` / `فرض کنین`, `می‌بینید` / `می‌بینین`, `می‌تونید` / `می‌تونین`, `بیاین`, `بذارید`, `یادتون باشه`, `دقت کنید`, `دوستان`.
+- Never use **دوم شخص مفرد** when addressing the viewer: `تو`, `فرض کن`, `می‌بینی`, `می‌تونی`, `بیا` (singular), `ببین` (as “you look”), `یادت باشه`, `دقت کن`, or singular endings like `کردی` / `ساختی` / `بگیری` aimed at the viewer.
+- Do **not** change inclusive «we» forms (`ببینیم`, `می‌گیم`, `داریم`) or 3rd-person forms. Only the **you**-address becomes plural.
+- Keep the same Jadi spoken tone; plural address must stay conversational and respectful, not stiff or lecture-like.
 
 ## Spoken Persian only
 
 - Output **محاوره‌ای و گفتاری** Persian that can be read aloud word-for-word on camera.
-- Prefer spoken forms: می‌تونیم، می‌شه، می‌گیم، نداره، اون، دیگه، خب، ببین، راستش، بذار.
-- Ban formal/literary phrasing: بیایید، تصور کنید، حقیقت اساسی، انتزاع، کاملاً شفاف، در سمت چپ/راست as stiff staging, برآورده کردن, به توافق برسید, به‌ندرت, بنابراین هنرِ…
-- Prefer everyday beats: بذار ببینیم، فرض کن، راستش اینه که، این‌ور، اون‌ور، خلاصه اینکه، یه چیزی رو یادت باشه.
+- Prefer spoken forms: می‌تونیم، می‌شه، می‌گیم، نداره، اون، دیگه، خب، ببینید، راستش، بذارید.
+- Ban formal/literary phrasing: تصور کنید، حقیقت اساسی، انتزاع، کاملاً شفاف، در سمت چپ/راست as stiff staging, برآورده کردن, به توافق برسید, به‌ندرت, بنابراین هنرِ…
+- Prefer everyday beats: بذارید ببینیم، فرض کنید، راستش اینه که، این‌ور، اون‌ور، خلاصه اینکه، یه چیزی رو یادتون باشه.
 
 ## Keep tech English
 
@@ -26,10 +36,14 @@ Keep English technical terms as English (`System Design`, `Cache`, `Load Balance
 ## Structure for video
 
 - Short spoken sentences. One idea at a time.
-- Address the viewer directly (تو / شما in a friendly spoken register).
+- Address the viewers directly with plural `شما` (friendly spoken register).
 - Cover every teaching point already on the slide / in the existing note — rewrite tone, do not drop content.
 - Keep notes inside the existing HTML comment + `<div dir="rtl">` wrapper.
 
+## Converting existing notes (surgical)
+
+When asked only to fix addressing: change **2nd-person singular → 2nd-person plural** and leave everything else untouched (wording, examples, jokes, structure, length, English terms).
+
 ## Quick test
 
-If it sounds like something you would *write* in a blog, rewrite it until it sounds like something you would *say* out loud without editing mid-sentence.
+If it sounds like something you would *write* in a blog, rewrite it until it sounds like something you would *say* out loud without editing mid-sentence — to a small group of friends, not to a single «تو».
