@@ -570,44 +570,35 @@ section: Request Flows
   <text x="20" y="24" style="font-size:13px" font-weight="700" fill="#93a6bd" letter-spacing="0.1em">FEED POST DATA</text>
   <ScGlyph kind="user" :x="68" :y="108" :scale="0.84" label="Open feed" :labelSize="14" />
   <ScGlyph kind="app" :x="234" :y="108" :scale="0.84" label="App Server" :labelSize="14" />
-
   <!-- Decision diamond -->
   <g transform="translate(416 108)">
     <polygon points="0,-42 66,0 0,42 -66,0" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2" />
     <text x="0" y="5" text-anchor="middle" style="font-size:14px" font-weight="700" fill="#fde68a">Cache hit?</text>
   </g>
-
   <ScGlyph kind="cache" :x="656" :y="54" :scale="0.78" label="Return cached posts" :labelSize="13.5" />
   <ScGlyph kind="db" :x="656" :y="168" :scale="0.78" label="Read database" :labelSize="13.5" />
-
   <g transform="translate(822 112)">
     <rect x="-58" y="-26" width="116" height="52" rx="12" fill="rgba(251,113,133,0.10)" stroke="#fb7185" stroke-width="1.8" />
     <text x="0" y="-3" text-anchor="middle" style="font-size:13.5px" font-weight="700" fill="#fecdd3">Store in</text>
     <text x="0" y="16" text-anchor="middle" style="font-size:13.5px" font-weight="700" fill="#fecdd3">cache</text>
   </g>
-
   <ScArrow :x1="68" :y1="108" :x2="234" :y2="108" :gap="30" color="#7dd3fc" flow />
   <ScArrow :x1="234" :y1="108" :x2="348" :y2="108" :gap1="30" :gap2="4" color="#a5b4fc" />
   <ScArrow :x1="482" :y1="102" :x2="626" :y2="58" color="#34d399" label="Yes" :ly="-10" :labelSize="13.5" />
   <ScArrow :x1="482" :y1="114" :x2="626" :y2="164" color="#f4c14a" label="No (miss)" :ly="18" :labelSize="13.5" />
   <ScArrow :points="[[686, 168], [822, 168], [822, 140]]" color="#fb7185" />
   <ScArrow :points="[[822, 84], [822, 54], [688, 54]]" color="#fb7185" dashed />
-
   <!-- Divider -->
   <line x1="20" y1="226" x2="880" y2="226" stroke="#2a3f5c" stroke-width="1.2" stroke-dasharray="6 6" />
-
   <!-- Track 2: Image delivery -->
   <text x="20" y="250" style="font-size:13px" font-weight="700" fill="#93a6bd" letter-spacing="0.1em">IMAGE DELIVERY</text>
   <g v-click="1">
     <rect x="44" y="262" width="124" height="38" rx="10" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.6" />
     <text x="106" y="286" text-anchor="middle" style="font-size:14.5px" font-weight="700" fill="#eaf0f8">Client</text>
-
     <rect x="366" y="262" width="160" height="38" rx="10" fill="rgba(94,234,212,0.14)" stroke="#5eead4" stroke-width="1.8" />
     <text x="446" y="286" text-anchor="middle" style="font-size:14.5px" font-weight="700" fill="#5eead4">CDN (near users)</text>
-
     <rect x="706" y="262" width="160" height="38" rx="10" fill="rgba(251,146,60,0.12)" stroke="#fb923c" stroke-width="1.6" />
     <text x="786" y="286" text-anchor="middle" style="font-size:14.5px" font-weight="700" fill="#fb923c">Object Storage</text>
-
     <ScArrow :x1="172" :y1="281" :x2="362" :y2="281" color="#5eead4" both flow label="Load images from CDN" :ly="-12" :labelSize="13" />
     <ScArrow :x1="702" :y1="281" :x2="530" :y2="281" color="#fb923c" dashed label="Origin fetch if needed" :ly="-12" :labelSize="12.5" />
   </g>
