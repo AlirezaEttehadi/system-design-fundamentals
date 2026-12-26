@@ -1,18 +1,28 @@
 # Slide guidelines for System Design Fundamentals
 
-## Most important rule — make a word-for-word read sound spontaneous
+Apply these rules when creating or editing any of the 159 Slidev sessions. Change only the sessions the user requests.
+
+## Content preservation — highest priority
+
+The original session is the single source of truth. **Content preservation takes priority over every other guideline in this file.** Change content only when the user explicitly requests it, and limit changes to what they request.
+
+When editing an existing session without a request to change its content, follow these rules.
+
+- Preserve every topic, concept, example, scenario, analogy, technical detail, assumption, number, and takeaway.
+- Preserve the original teaching sequence and reasoning.
+- Never add, remove, replace, simplify away, or reinterpret educational content.
+- Never invent stories, characters, examples, technical explanations, or trade-offs.
+- Limit improvements to visual presentation, animation, layout, and the naturalness of the narration.
+- Apply storytelling and narration guidelines only when compatible with the original content. Keep multiple examples if the session uses them.
+- Report potential content improvements separately without applying them.
+
+## Narration goal — make a word-for-word read sound spontaneous
 
 **Even if I read every word of the script, the viewer should feel like I’m explaining it to them off the cuff.**
 
 **Write for the ear.** Imagine a lightly edited transcript of an excellent spontaneous explanation. Every word should be ready to read aloud. The viewer should feel that Alireza is working through the idea with them, right there in the moment.
 
 Write the complete narration in Alireza’s voice, as if he’s explaining the idea to one person. Keep that voice consistent across the course. If a line needs improvisation to sound natural, rewrite it before recording.
-
-Apply these rules when creating or editing any of the 159 Slidev sessions. Change only the sessions the user requests.
-
-## Preserve session content
-
-**Do not change a session’s content unless the user explicitly requests a content change.** When editing slides or narration, preserve the topics, examples, technical meaning, and takeaways.
 
 ## Final slide rule
 
