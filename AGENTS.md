@@ -8,6 +8,10 @@ Write the complete narration in Alireza’s voice, as if he’s explaining the i
 
 Apply these rules when creating or editing any of the 159 Slidev sessions. Change only the sessions the user requests.
 
+## Preserve session content
+
+**Do not change a session’s content unless the user explicitly requests a content change.** When editing slides or narration, preserve the topics, examples, technical meaning, and takeaways.
+
 ## Final slide rule
 
 **The last slide must show only a recap of the current session.** This rule covers the title, visuals, on-screen text, and every click state. The only exception in the speaker notes is a brief farewell after the recap.
