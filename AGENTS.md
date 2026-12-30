@@ -16,6 +16,12 @@ When editing an existing session without a request to change its content, follow
 - Apply storytelling and narration guidelines only when compatible with the original content. Keep multiple examples if the session uses them.
 - Report potential content improvements separately without applying them.
 
+## Every Slide Must Earn Its Place
+
+- [ ] Identify what each slide helps the viewer understand, practice or remember. Ask what the viewer would lose if the slide were removed.
+- [ ] Consider whether the idea would work as another click on the previous slide or whether combining slides would improve the explanation. Describe the proposed change and its effect on the lesson.
+- [ ] **Always obtain Alireza’s explicit approval for each specific deletion or merge before removing or combining any content or slides.** This includes folding a slide into a click on another slide. General permission to improve a lesson does not authorize these changes.
+
 ## Narration goal — make a word-for-word read sound spontaneous
 
 **Even if I read every word of the script, the viewer should feel like I’m explaining it to them off the cuff.**
@@ -34,14 +40,97 @@ Write the complete narration in Alireza’s voice, as if he’s explaining the i
 - End every session’s narration with one short, natural farewell, such as **“Take care!”** Keep the recap on screen as you say it. Add no on-screen farewell or extra click.
 - The recap is the end screen. Do not add another slide after it. During review, check the last slide and its narration separately.
 
+### Close the learning loop
+
+- Answer the session’s central question directly or show how the learning objective was met. Reuse familiar visuals from the lesson’s example to make one main takeaway clear without narration. When the session teaches a definition, keep the term and its concise definition visible together in the final frame.
+
 ## Visual design
 
 - [ ] Keep the 16:9 aspect ratio and a base canvas width of 980 pixels. For mobile readability, aim for titles around 47 px, body text at 24–28 px, and important labels at 18 px or larger.
-- [ ] Present one concept per slide. Move detailed explanations into the speaker notes. If the frame still feels crowded, split the content across several click states or slides.
+- [ ] Present one concept per slide. A group of related ideas can be one concept when the goal is to understand how they fit together. Move detailed explanations into the speaker notes. If the frame still feels crowded, split the content across several click states or slides.
+- [ ] When teaching a group, show the full set under a shared heading first unless the lesson builds the set progressively. Keep visible labels in stable positions as you highlight each item and show its example. If the group spans slides, carry a compact overview forward so viewers can still place each item in the set. Return to the full overview before changing topics.
 - [ ] Hide the footer and slide number in the audience view. Keep the bottom 80 px of the canvas clear for subtitles.
 - [ ] Use the course’s shared fonts, colors, and icons. Keep the color and symbol for each role in a diagram consistent across all steps.
 - [ ] Check the contrast of text, arrows, and the active path against the dark background. Pair status colors with labels or symbols.
 - [ ] Vary the layout to suit the topic. Use architecture diagrams, comparisons, large numbers, timelines, charts, questions, and recaps.
+
+## Visual Hierarchy Across the Entire Lesson
+
+- [ ] Give the core concepts the most time and visual emphasis. Check that supporting examples and technical details serve the main learning objective.
+- [ ] At the end of the review, look at the whole session in sequence. Compare the slide count, click states and estimated speaking time for each topic with its teaching importance. Flag any imbalance and suggest adjustments.
+
+## Concept first, example second
+
+- [ ] Match visual prominence to teaching importance. Use size, contrast and placement to make the main point easy to identify at a glance. Give numbers, durations and other supporting details less emphasis unless they carry the lesson’s main point. Check what draws the eye first in each frame.
+- [ ] When teaching a concept through an example, give the concept visual priority. Keep its main ideas easy to find and use the example to demonstrate each one. Highlight the relevant part of the example as the explanation progresses.
+- [ ] Give each visual a teaching purpose. When explaining behavior, show what changes in the example and how it affects the user. Keep familiar visual cues when they help the viewer follow the story. Remove decorative details that compete with the explanation.
+
+## Definition visibility
+
+- [ ] When introducing a core term, show its name and a short, accurate definition on screen as you explain it. Preserve the meaning of the original lesson. Leave the definition visible long enough to read before moving on.
+
+## Preserve conceptual relationships
+
+- [ ] Keep related concepts together when learners need to compare them, see how they fit into a category or understand how one depends on another. Split them across slides only when it improves understanding. If you split them, keep their relationship visible and bring them back together before moving on.
+
+## Show the reasoning behind decisions
+
+- [ ] When the lesson explains an architecture decision, show which requirement or problem motivates it and how the proposed component helps. Preserve any assumptions, alternatives and uncertainty. Keep optional choices visibly optional and use only reasoning supported by the session.
+- [ ] Distinguish an observed symptom from a confirmed cause. When several explanations or remedies are possible, label the options accordingly. Match the certainty of the on-screen wording and diagrams to the evidence and narration.
+- [ ] When teaching a process or skill, use the lesson’s existing example when available to show what the learner would ask, do or decide at each step. Preserve assumptions and leave unknown values open.
+
+## Structured comparisons
+
+- [ ] Name the criteria for a comparison and align matching details across the alternatives. Highlight the relevant criterion as you explain it, preserve the original teaching order and finish with the complete comparison visible.
+
+## Visual continuity
+
+- [ ] When consecutive slides revisit the same system, keep recurring elements recognizable through consistent labels, icons, colors and positions. Start from the previous view when it helps viewers follow the change.
+- [ ] Keep existing rows, diagrams and captions in place when new content appears. Reserve space for later reveals when needed, including a closing takeaway. Check positions before and after each click on desktop and mobile.
+
+## Architecture consistency across slides
+
+- [ ] Compare the overview with each detailed flow. Keep component responsibilities and data paths consistent. Group interchangeable instances when drawing shared connections. If a simplified view omits a step, make sure it still shows who sends and receives the data correctly.
+
+## Progressive disclosure in architecture diagrams
+
+- [ ] When explaining both structure and behavior would crowd a frame, give each its own slide. Build the overview with the main connections and explain why each component belongs. Reuse the same diagram for the walkthrough, keeping positions, sizes, colors and labels stable across the transition.
+- [ ] Trace one interaction at a time. Show extra arrows and labels only while they help explain that interaction. Check how much the viewer has to follow in each frame, including the final overview and the transition between flows.
+
+## Match depth to the learning objective
+
+- [ ] Check whether a technical detail helps the viewer answer the lesson’s main question. Flag tangents separately and suggest where a shorter explanation would help. Preserve the existing content unless the user explicitly approves the specific cuts.
+
+## Diagram semantic accuracy
+
+- [ ] Give every arrow a clear meaning. Match its direction, label and animation to the interaction it represents. Distinguish requests from responses, control messages from file transfers and conditional paths from paths used every time. Show one destination per request when illustrating load balancing.
+- [ ] Use motion to communicate a specific change. Reserve travel along a path for something that actually moves. For a relationship such as a problem and a possible solution, use a static connector and briefly reveal the new item. Use emphasis to guide attention and labeled state changes to show status.
+
+## Introduce abbreviations clearly
+
+- [ ] When teaching an abbreviation for the first time, briefly show its full name alongside it when that helps the viewer. Use the same abbreviation consistently afterward.
+
+## Visualize abstraction levels
+
+- [ ] When moving between a part and the whole, identify the part in context before zooming in and show where it fits when zooming out. Keep the relationship clear with labels or a static view when motion is reduced.
+
+## Visual focus
+
+- [ ] Make the subject of each step clear even with the sound off and the cursor hidden. Apply this to grouped concepts, architecture components, process steps, comparisons and diagram paths.
+- [ ] When space allows, enlarge the active item slightly (about 8% for a card), strengthen its outline and gently dim its peers. Keep labels readable and surrounding items in place. For dense diagrams, highlight the relevant node or path without moving its connections.
+- [ ] Move focus with the narration using a short transition (about 300 ms). Keep the emphasis visible after the motion stops and with reduced motion enabled. Restore the original sizes and emphasis when returning to the overview.
+- [ ] Check for overlap and clipping during transitions as well as at rest, including on mobile.
+
+## Visual–narration synchronization
+
+- [ ] Show each change when the narration reaches it. Give separate problems their own beats. Keep the current example visible through a prediction and its pause, then reveal the outcome on the next click.
+- [ ] Check each click against the spoken lines. The diagram, highlighted item and caption should all describe the same event.
+
+## Progressive accumulation
+
+- [ ] When a lesson builds a list of problems or results, reveal each item in order and keep earlier items visible when space allows. Emphasize the current item and keep the shared context in view.
+- [ ] Show the complete set together when the narration draws a conclusion about it. If an initial overview would give away a prediction, introduce the shared question first and build the overview as the answers emerge.
+- [ ] Simplify the view as the explanation progresses. Once a detail has served its purpose, replace it with a short label or result if the viewer still needs the context. In a summary, keep the relationships and conclusions visible and leave step-specific diagrams and explanations in their original steps.
 
 ## Animation and diagrams
 
@@ -52,6 +141,12 @@ Write the complete narration in Alireza’s voice, as if he’s explaining the i
 - [ ] Start with a simple architecture and expand it gradually. Keep unchanged components in the same positions across slides and explain why each new component is needed.
 - [ ] Keep slide transitions short and smooth. Use `fade` by default and respect reduced-motion preferences.
 - [ ] Match each visual change to the corresponding sentence in the narration. Add one `[click]` marker to the notes for each manual step. Check that the markers match the steps defined by `clicks`, `v-click`, and `$clicks`.
+
+## Design Meaningful Learning Exercises
+
+- [ ] Tie each exercise to the lesson’s main example and make the decision or task clear. Present the options legibly with equal visual weight.
+- [ ] Before asking the viewer to choose, show all options together and clear any emphasis left from the walkthrough. Keep the choices visible during `[Pause for a moment.]` in the speaker notes.
+- [ ] When several answers are valid, ask viewers to explain their choice and the trade-offs they would accept. Make clear how the decision depends on the requirements and avoid implying that one answer always wins.
 
 ## Content and narration
 
@@ -68,6 +163,12 @@ Write the complete narration in Alireza’s voice, as if he’s explaining the i
 - [ ] Read the narration aloud with the slides. Rewrite any line that sounds robotic, overly formal, or awkward to say. Preserve the technical meaning and check that the story flows across slide changes.
 - [ ] Build curiosity within the lesson and resolve the opening problem by the end of the session. Finish with a visual recap.
 
+## Opening slide identity
+
+- [ ] Use **SYSTEM DESIGN FUNDAMENTALS** as the yellow course label above the main title on every opening slide. Use the shared `.chapter` style.
+- [ ] Name the session’s topic in the main title. Add a short subtitle that tells viewers what they’ll learn. Keep both focused on the broader topic unless the session is about a specific case study.
+- [ ] Choose a visual from the session’s main example and introduce that example in the opening narration. Keep the typography, colors and placement of the course label, title and subtitle consistent across sessions. Adapt the visual to the story.
+
 ## YouTube visual identity
 
 - [ ] Show the title briefly during the opening story. Keep the greeting in the narration only. Mark chapter changes within the lesson with a short heading and a visual transition consistent with the course.
@@ -81,6 +182,7 @@ Write the complete narration in Alireza’s voice, as if he’s explaining the i
 - [ ] Use `layout: video` with the [video layout](shared/layouts/video.vue) and [shared styles](shared/styles/video.css). Centralize common settings in `shared/` and check how changes affect other sessions.
 - [ ] Preview the session with `pnpm dev 009` and check the build with `pnpm build 009`. Replace `009` with the target session number. For recording, open the audience view with `?studio` and verify that the controls and cursor are hidden.
 - [ ] Run automated browser checks on the initial frame and every click state. Check for overflow, overlap between text and diagrams, and content entering the subtitle area. Follow up with a visual review.
+- [ ] Review grouped concepts without narration. Can viewers tell what connects the items, which one is in focus and where it fits in the whole set?
 - [ ] Check readability at a mobile viewport size such as 640×360. When testing recordings, play back samples at 1920×1080 and 3840×2160 to check text clarity, motion, and timing.
 - [ ] Remove temporary test files. Leave no incidental output, captured frames, videos, or temporary scripts in the project. Report only tests that actually ran.
 

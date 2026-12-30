@@ -1,86 +1,131 @@
 <script setup>
 import { computed } from 'vue'
 
-const props = defineProps({ step: Number, overview: Boolean })
-const descriptions = [
-  'DNS resolves the domain name to a network address.',
-  'The load balancer routes each request to an app server.',
-  'The database holds metadata. Object storage holds the photos.',
-  'The cache speeds up repeated reads.',
-  'The CDN serves photos and static content closer to users.',
-  'Workers take slow jobs off the request path.',
-  'The requirements determine which components belong here.',
+const props = defineProps({ step: Number, flow: Boolean, overviewCaption: String })
+
+const structure = [
+  'The app server runs the code. The database stores photo details.',
+  'A load balancer spreads traffic across app servers.',
+  'Object storage gives us room for a growing photo collection.',
+  'A cache can save repeated trips to the database.',
+  'A CDN (Content Delivery Network) serves photos closer to users.',
+  'Workers handle queued jobs so users don’t have to wait.',
+  'Every component should have a reason to exist.',
 ]
-const show = n => props.overview || props.step >= n
-const focus = (...steps) => !props.overview && steps.includes(props.step)
-const multiple = computed(() => !props.overview)
+
+const nodes = [
+  { id: 'user', label: 'Client', x: 60, y: 115, above: true, from: 0 },
+  { id: 'lb', label: 'Load balancer', x: 219, y: 115, above: true, from: 1 },
+  { id: 'db', label: 'Database', x: 600, y: 115, from: 0 },
+  { id: 'storage', label: 'Object storage', x: 600, y: 221, from: 2 },
+  { id: 'cache', label: 'Cache', x: 600, y: 32, from: 3 },
+  { id: 'cdn', label: 'CDN', x: 219, y: 202, from: 4 },
+  { id: 'queue', label: 'Message queue', x: 789, y: 182, from: 5 },
+  { id: 'worker', label: 'Workers', x: 789, y: 62, above: true, from: 5 },
+]
+
+const links = {
+  request: { from: 1, color: '#7dd3fc', points: [[94,115],[185,115]] },
+  first:   { from: 1, color: '#5eead4', points: [[253,115],[357,78]] },
+  second:  { from: 1, color: '#5eead4', points: [[253,115],[357,144]] },
+  details: { from: 1, color: '#f4c14a', points: [[458,115],[566,115]] },
+  upload:  { from: 2, color: '#fb923c', points: [[40,149],[40,249],[485,249],[566,226]] },
+  lookup:  { from: 3, color: '#fb7185', points: [[458,61],[566,32]] },
+  photo:   { from: 4, color: '#5eead4', points: [[169,210],[66,210],[66,149]] },
+  getPhoto: { color: '#7dd3fc', points: [[85,149],[85,189],[169,189]] },
+  job:     { from: 5, color: '#d8b4fe', points: [[458,151],[516,182],[755,182]] },
+  work:    { from: 5, color: '#34d399', points: [[789,148],[789,96]] },
+}
+
+const flows = [
+  { caption: 'What happens when you upload a photo and open your feed?' },
+  { caption: 'The app saves photo metadata in the database.',
+    nodes: ['user','lb','app','db'], path: ['request','first','details'] },
+  { caption: 'Your phone uploads the file directly to object storage.',
+    nodes: ['user','storage'], path: ['upload'] },
+  { caption: 'A worker picks up a job to create thumbnails.',
+    nodes: ['app','queue','worker'], path: ['job','work'] },
+  { caption: 'The app checks the cache for the list of posts.',
+    nodes: ['user','lb','app','cache'], path: ['request','first','lookup'] },
+  { caption: 'Your phone receives the posts and image addresses.',
+    nodes: ['cache','app','lb','user'], path: ['lookup','first','request'], reverse: true },
+  { caption: 'Your phone downloads the photos from the CDN.',
+    nodes: ['user','cdn'], path: ['getPhoto','photo'] },
+  { caption: 'Photo files and post details travel separately.' },
+]
+
+const scene = computed(() => props.flow ? flows[props.step] : null)
+const stage = computed(() => props.flow || props.overviewCaption ? structure.length - 1 : props.step)
+const caption = computed(() => props.overviewCaption ?? scene.value?.caption ?? structure[props.step])
+const overview = computed(() => stage.value === structure.length - 1 && !scene.value?.path)
+const visibleNodes = computed(() => nodes.filter(n => n.from <= stage.value))
+const visibleLinks = computed(() => Object.entries(links).filter(([id, link]) =>
+  link.from != null ? link.from <= stage.value : scene.value?.path?.includes(id),
+))
+
+function emphasis(id, from) {
+  const active = !overview.value && (props.flow ? scene.value.nodes.includes(id) : from === stage.value)
+  return { active, quiet: !active && !overview.value }
+}
 </script>
 
 <template>
-  <div class="stage stack" style="gap: 8px">
-    <svg viewBox="0 0 880 280" width="880" role="img" aria-label="Example photo app architecture">
-      <g class="camera" :class="{ lookup: focus(0), routing: focus(1) }">
-        <g v-if="multiple" class="focusable" :class="{ quiet: step > 0 && step < 6 }">
-          <rect x="14" y="12" width="78" height="44" rx="12" stroke="#7dd3fc" fill="#162e42" stroke-width="2" />
-          <text x="53" y="41" fill="#7dd3fc">DNS</text>
-          <ScArrow :points="[[53,92],[53,60]]" :flow="focus(0)" color="#7dd3fc" />
+  <div class="stage stack architecture">
+    <svg viewBox="0 0 880 282" width="880" role="img" :aria-label="caption">
+      <g class="camera" :class="{ core: stage < 5, simple: stage === 0 }">
+        <g v-if="stage" class="unit focusable" :class="emphasis('app', 1)">
+          <rect x="325" y="12" width="133" height="172" rx="16" stroke="#818dcb" fill="#16233b" />
+          <text x="391" y="40" fill="#c7d2fe">App servers</text>
+          <ScGlyph kind="app" :x="391" :y="78" :scale=".9" />
+          <ScGlyph kind="app" :x="391" :y="144" :scale=".9"
+            :state="scene?.path?.includes('first') ? 'dim' : 'normal'" />
         </g>
-        <ScGlyph kind="user" :x="53" :y="127" :label-size="19" label="Client" />
-        <g v-if="show(1)" class="arrive">
-          <ScArrow :points="[[87,127],[190,127]]" color="#7dd3fc" :flow="focus(1) || (overview && step >= 2)" />
-          <ScGlyph kind="lb" :x="225" :y="127" :label-size="19" label="Load balancer" />
-          <template v-if="multiple">
-            <ScArrow v-for="y in [91,163]" :key="y" :points="[[259,127],[361,y]]" color="#5eead4" :flow="focus(1)" />
-            <ScGlyph kind="app" :x="396" :y="91" label="App servers" label-pos="above" :label-size="19" />
-            <ScGlyph kind="app" :x="396" :y="163" />
+        <g v-else>
+          <ScGlyph kind="app" :x="391" :y="115" label="App server" label-pos="above" :label-size="20" />
+          <ScArrow :points="[[94,115],[357,115]]" color="#7dd3fc" />
+          <ScArrow :points="[[425,115],[566,115]]" color="#f4c14a" />
+        </g>
+
+        <g v-if="stage" :key="flow ? step : 'overview'">
+          <template v-for="[id, link] in visibleLinks" :key="id">
+            <PhotoFlow v-if="scene?.path" :points="link.points" :color="link.color"
+              :phase="scene.path.indexOf(id)" :hops="scene.path.length" :reverse="scene.reverse" />
+            <ScArrow v-else :points="link.points" :color="link.color" class="focusable"
+              :class="{ quiet: !overview && stage !== link.from, jobs: !overviewCaption && link.from === 5 }" />
           </template>
-          <template v-else>
-            <ScArrow :points="[[259,127],[361,127]]" color="#5eead4" :flow="step >= 2" />
-            <ScGlyph kind="app" :x="396" :y="127" label="App server" :label-size="19" />
+        </g>
+
+        <g v-for="node in visibleNodes" :key="node.id" class="unit focusable"
+          :class="[emphasis(node.id, node.from), { jobs: !flow && !overviewCaption && node.from === 5 }]">
+          <template v-if="node.id === 'cdn'">
+            <rect x="177" y="176" width="84" height="52" rx="12" stroke="#5eead4" fill="#102f39" stroke-width="2" />
+            <text x="219" y="209" fill="#5eead4">CDN</text>
           </template>
-        </g>
-        <g v-if="show(2)" class="arrive">
-          <ScArrow :points="[[431,multiple ? 91 : 127],[567,multiple ? 116 : 127]]" :both="overview" :flow="focus(2) || (overview && step === 3)" color="#f4c14a" />
-          <ScArrow v-if="multiple" :points="[[431,156],[567,139]]" :flow="focus(2) || (overview && step === 3)" color="#f4c14a" />
-          <ScArrow :points="[[431,multiple ? 181 : 143],[567,211]]" :flow="focus(2) || (overview && step === 3)" color="#fb923c" />
-          <ScGlyph kind="db" :x="600" :y="127" label="Database" :label-size="19" :scale=".9" />
-          <ScGlyph kind="storage" :x="600" :y="226" label="Object storage" :label-size="19" :scale=".9" />
-        </g>
-        <g v-if="show(3)" class="arrive">
-          <ScArrow :points="[[431,multiple ? 82 : 111],[567,29]]" color="#fb7185" :flow="focus(3)" />
-          <ScGlyph kind="cache" :x="600" :y="29" :scale=".9" label="Cache" :label-size="19" />
-        </g>
-        <g v-if="multiple && show(4)" class="arrive">
-          <rect x="185" y="204" width="80" height="44" rx="12" stroke="#5eead4" fill="#102f39" stroke-width="2" />
-          <text x="225" y="233" fill="#5eead4">CDN</text>
-          <ScArrow :points="[[53,188],[53,226],[178,226]]" color="#5eead4" :flow="focus(4)" />
-          <ScArrow :points="[[272,226],[567,226]]" dashed color="#5eead4" />
-        </g>
-        <g v-if="multiple && show(5)" class="arrive">
-          <ScArrow :points="[[431,171],[487,185],[753,185]]" color="#d8b4fe" :flow="focus(5)" />
-          <ScGlyph kind="queue" :x="788" :y="185" label="Message queue" :label-size="19" />
-          <ScArrow :points="[[788,150],[788,101]]" color="#34d399" :flow="focus(5)" />
-          <ScGlyph kind="worker" :x="788" :y="66" label="Workers" label-pos="above" :label-size="19" />
-        </g>
-        <g v-if="overview">
-          <text x="138" y="108" fill="#7dd3fc">Request</text>
-          <text x="310" y="108" fill="#5eead4">Route</text>
-          <g v-for="(label,i) in ['Choose parts','Assign roles','Connect them','Trace data']" :key="label">
-            <text x="842" :y="74 + i*43" text-anchor="end" :fill="step === i || step === 4 ? '#5eead4' : '#9aafc9'">{{ label }}</text>
-          </g>
+          <ScGlyph v-else :kind="node.id" :x="node.x" :y="node.y" :scale=".92"
+            :label="node.label" :label-size="20" :label-pos="node.above ? 'above' : 'below'" />
         </g>
       </g>
     </svg>
-    <div v-if="overview" :key="step" class="arrive accent">
-      {{ ['Which components do we need?', 'What does each one do?', 'How do they communicate?', 'Where does the data go?', 'Together, do they meet the requirements?'][step] }}
+    <div :key="step" :class="overview ? 'accent' : 'arrive'">
+      <strong v-if="scene?.path" :class="step <= 3 ? 'highlight' : 'accent'">{{ step <= 3 ? 'Write path' : 'Read path' }}</strong>
+      {{ caption }}
     </div>
-    <div v-else :key="step" class="arrive">{{ descriptions[step] }}</div>
   </div>
 </template>
 
 <style scoped>
-svg { flex: none; font-weight: 600; font-size: 19px; text-anchor: middle }
+.stage.architecture { gap: 8px; font-size: 24px }
+svg { flex: none; font-weight: 600; font-size: 20px; text-anchor: middle }
 .camera { transition: transform .42s ease-in-out }
-.lookup { transform: translate(327px, 13px) scale(1.37) }
-.routing { transform: translate(145px, 15px) scale(1.27) }
+.core { transform: translateX(86px) }
+.simple { transform: translate(86px, 36px) }
+/* Leave room for the right column before revealing its nodes and arrows. */
+.jobs { animation: reveal-jobs .2s ease-out .42s backwards }
+@keyframes reveal-jobs {
+  from { opacity: 0; visibility: hidden }
+  to { opacity: 1; visibility: visible }
+}
+.unit { transform-box: fill-box; transform-origin: center }
+.unit.active { transform: scale(1.08) }
+strong { margin-right: 14px }
 </style>
