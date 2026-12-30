@@ -101,7 +101,7 @@ const rows = [
 </template>
 
 <style scoped>
-.levels {
+.stage.levels {
   display: grid;
   grid-template-columns: 272px 584px;
   grid-template-rows: 250px 1fr;

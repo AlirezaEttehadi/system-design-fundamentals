@@ -44,7 +44,7 @@ const steps = ['Clarify requirements', 'Estimate scale', 'Sketch the design', 'E
         <template v-else-if="step === 4">
           <b>Where should we go deeper?</b>
           <div>How does the upload work?<br>How do we store photo details?<br>What if a server fails?</div>
-          <div><b>Should we cache the feed?</b><br>Faster reads, possibly stale posts.</div>
+          <b>Could caching help the feed open<br>in under 200 ms?</b>
         </template>
         <strong v-else class="highlight">Explain each choice<br>and its trade-offs.</strong>
       </div>

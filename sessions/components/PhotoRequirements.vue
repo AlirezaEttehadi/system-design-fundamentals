@@ -28,7 +28,7 @@ const groups = [
     items: [
       { step: 5, icon: Timer, text: 'Feed load target < 200 ms' },
       { step: 6, icon: Availability, text: 'Stay available if a server fails' },
-      { step: 7, icon: Protection, text: 'Never lose an uploaded photo' },
+      { step: 7, icon: Protection, text: 'Durability', detail: 'Never lose an uploaded photo' },
     ],
   },
 ]
@@ -47,7 +47,11 @@ const groups = [
           :aria-current="step === item.step ? 'step' : undefined"
           :class="{ quiet: step !== item.step && step < 8 }">
           <component :is="item.icon" aria-hidden="true" />
-          {{ item.text }}
+          <span v-if="item.detail" class="with-detail">
+            <strong>{{ item.text }}</strong>
+            <span>{{ item.detail }}</span>
+          </span>
+          <template v-else>{{ item.text }}</template>
         </li>
       </ul>
     </div>
@@ -103,6 +107,9 @@ const groups = [
   }
 }
 .group li.quiet { opacity: .76 }
+.group li:has(.with-detail) { height: 65px }
+.with-detail { display: grid }
+.with-detail span { font-size: 21px }
 .group li::before { content: none }
 .group svg { flex: none; color: var(--tone); font-size: 26px }
 .takeaway {

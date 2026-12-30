@@ -21,7 +21,7 @@ presenter: true
 record: dev
 twoslash: false
 wakeLock: true
-duration: 14min
+duration: 23min
 timer: countdown
 defaults:
   layout: video
@@ -230,7 +230,9 @@ We also want the app to stay available<br>
 if a server goes down.<br>
 <br>
 [click]<br>
-And once you’ve uploaded a photo, we can’t lose it.<br>
+And once we’ve saved your photo,<br>
+it needs to stay safe even if a server fails.<br>
+That’s **durability**.<br>
 These are our **non-functional requirements**.<br>
 <br>
 [click]<br>
@@ -687,15 +689,13 @@ Where would we go deeper?<br>
 We could trace that upload in more detail,<br>
 look at how we’d design the database,<br>
 or ask what happens if a server fails.<br>
-If we’re worried about feed speed, I’d start with caching.<br>
-We can read posts faster that way,<br>
-but you might see an older version of a post.<br>
+If the feed’s too slow, I’d ask,<br>
+“Would caching help us meet that target?”<br>
 <br>
 [click]<br>
-Did you notice how I explained<br>
-why I’d use a cache and what we might give up?<br>
-That’s what I mean by thinking out loud.<br>
-Do that as you make each choice, through all four steps.
+I’d think out loud through all four steps.<br>
+That way, the interviewer can follow each choice<br>
+and hear what I’d give up to make it.
 -->
 
 ---

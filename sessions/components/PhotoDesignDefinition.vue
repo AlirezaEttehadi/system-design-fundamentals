@@ -78,7 +78,7 @@ const stores = [
 </template>
 
 <style scoped>
-.definition {
+.stage.definition {
   display: grid;
   grid-template-columns: 272px 584px;
   grid-template-rows: 250px 1fr;
