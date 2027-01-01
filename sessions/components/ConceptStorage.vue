@@ -63,9 +63,19 @@ const cache = [
     <div class="cue">{{ step === 4 ? 'Invalidation and write policies affect how fresh the cached copy is.' : cache[step][1] }}</div>
   </div>
 
+  <div v-else-if="topic === 'blob'" class="scene">
+    <div class="explain"><strong>Blob storage</strong> keeps large files as objects.</div>
+    <svg viewBox="0 0 880 148">
+      <ScGlyph kind="db" :x="158" :y="64" label="Database" :label-size="22" />
+      <ScGlyph kind="storage" :x="722" :y="64" label="Object store" :label-size="22" />
+      <ScArrow :x1="196" :x2="684" :y1="64" :y2="64" dashed color="#fb923c" label="URL points to file" :label-size="22" />
+    </svg>
+    <div class="cue">Photos, videos and documents live outside the database.</div>
+  </div>
+
   <div v-else class="scene">
     <div class="pair">
-      <div :class="step === 2 ? 'soft' : 'active'">
+      <div class="active">
         <strong class="feature">Denormalization</strong>
         <div>Copy fields to avoid costly joins</div>
         <div class="copies">

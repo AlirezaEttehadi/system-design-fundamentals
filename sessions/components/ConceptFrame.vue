@@ -2,8 +2,9 @@
 import { computed } from 'vue'
 import { groups } from './conceptGroups.js'
 
-const props = defineProps({ group: Number, focus: Array })
-const item = computed(() => groups[props.group - 1])
+const props = defineProps({ group: String, step: Number })
+const item = computed(() => groups.find(g => g.verb === props.group))
+const focusing = computed(() => item.value.terms.some(([, , click]) => click === props.step))
 </script>
 
 <template>
@@ -13,10 +14,9 @@ const item = computed(() => groups[props.group - 1])
     </div>
     <div class="stage">
       <slot>
-        <div class="terms" :class="{ storage: group === 3 }">
-          <div v-for="[id, name, meaning, task] in item.terms" :key="id"
-            class="term" :class="{ lit: focus?.includes(id), soft: focus?.length && !focus.includes(id) }">
-            <b v-if="group === 3">{{ task }}</b><small>{{ id }}</small>
+        <div class="terms">
+          <div v-for="[name, meaning, click] in item.terms" :key="name"
+            class="term" :class="{ lit: step === click, soft: focusing && step !== click }">
             <strong>{{ name }}</strong><span>{{ meaning }}</span>
           </div>
         </div>
@@ -27,21 +27,18 @@ const item = computed(() => groups[props.group - 1])
 
 <style>
 .concept-frame .verbs {
-  position: absolute; top: 34px; right: 50px; display: flex; gap: 17px;
+  position: absolute; top: 34px; right: 50px; display: flex; gap: 14px;
   color: #a6b9d1; font-size: 18px; line-height: 24px;
 }
 .concept-frame .here { color: var(--tone); font-weight: 600; border-bottom: 2px solid }
 .concept-frame .stage { display: block }
 .concept-frame .terms { height: 100%; display: grid; grid-auto-rows: 1fr }
 .concept-frame .term {
-  display: grid; align-items: center; grid-template-columns: 58px 300px 1fr;
+  display: grid; align-items: center; grid-template-columns: 306px 1fr; padding: 0 16px;
   font-size: 21px; line-height: 1.18; transition: opacity .3s, background .3s;
 }
 .concept-frame .term + .term { border-top: 1px solid #30445a }
-.concept-frame .term small { color: var(--tone); text-align: center; font-size: 19px }
 .concept-frame .term strong { color: var(--tone); font-size: 23px; font-weight: 600 }
-.concept-frame .term b { font-size: 19px; padding-left: 12px }
-.concept-frame .storage .term { grid-template-columns: 115px 52px 237px 1fr }
 .concept-frame .lit { box-shadow: inset 4px 0 var(--tone); background: #152d42 }
 .concept-frame .soft { opacity: .72 }
 .concept-frame .scene {
@@ -63,7 +60,7 @@ const item = computed(() => groups[props.group - 1])
 }
 .concept-frame .pair > .active { border-color: var(--tone) }
 .concept-frame .pair > .active > strong { transform: scale(1.04); transform-origin: left }
-.concept-frame .pair > div > strong { transition: transform .3s; transform-origin: left }
+.concept-frame .pair > div > strong { justify-self: start; transition: transform .3s; transform-origin: left }
 .concept-frame svg { display: block; overflow: visible }
 .concept-frame svg text { font-family: inherit }
 .concept-frame .note { font-size: 21px; color: #c0d2e7; line-height: 1.25 }

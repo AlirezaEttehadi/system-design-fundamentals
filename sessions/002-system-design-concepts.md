@@ -1,8 +1,8 @@
 ---
 theme: default
-title: 30 Must-Know System Design Concepts
+title: Core Concepts of System Design
 info: |
-  Six groups of system design concepts for interviews and real systems.
+  System design concepts for interviews and real systems.
   English narration and slides.
 highlighter: shiki
 colorSchema: dark
@@ -26,8 +26,8 @@ timer: countdown
 defaults:
   layout: video
 seoMeta:
-  ogTitle: 30 Must-Know System Design Concepts
-  ogDescription: How six groups of concepts guide decisions in interviews and real systems
+  ogTitle: Core Concepts of System Design
+  ogDescription: How system design concepts guide decisions in interviews and real systems
 layout: video
 ---
 
@@ -35,7 +35,7 @@ layout: video
 
 <!--
 Hi, I’m Alireza.<br>
-Today, I want to talk about thirty system design concepts.<br>
+Today, I want to talk about the core concepts of system design.<br>
 <br>
 Let’s say you’re in a system design interview.<br>
 You’re designing an app where people read data<br>
@@ -52,17 +52,17 @@ both in interviews and on real projects.<br>
 And once you recognize the problem,<br>
 it’s much easier to see which tools might help.<br>
 <br>
-I’d group those thirty concepts by the problems they solve.<br>
+So I’d start with the problem each concept helps us solve.<br>
 That way, you can see where each one fits<br>
 without having to learn how to implement every tool.
 -->
 
 ---
 section: The big picture
-clicks: 6
+clicks: 7
 ---
 
-# Six groups of system design concepts
+# What problems do we need to solve?
 
 <ConceptMap :step="$clicks" />
 
@@ -80,7 +80,11 @@ That’s where APIs come in.<br>
 <br>
 [click]<br>
 The app needs somewhere to keep the data,<br>
-and we’d like to read it quickly.<br>
+and that choice depends on how we use it.<br>
+<br>
+[click]<br>
+In our app, reads are much more common than writes.<br>
+How can we make those reads faster?<br>
 <br>
 [click]<br>
 As traffic picks up and the data grows,<br>
@@ -102,43 +106,42 @@ a request still starts with those two machines.
 -->
 
 ---
-section: Group 1 of 6
+section: Networking
 clicks: 4
 ---
 
-# Networking foundations
+# How do machines communicate?
 
-<ConceptFrame :group="1" :focus="[[], ['01','02','03'], ['04','05'], ['06'], []][$clicks]" />
+<ConceptFrame group="Connect" :step="$clicks" />
 
 <!--
 Every request in a distributed system<br>
 depends on the network.<br>
 <br>
 [click]<br>
-The first three concepts explain how your browser<br>
-finds the right server.<br>
-<br>
-[click]<br>
-Then there’s what happens along the way.<br>
-A request can pass through other machines,<br>
-and all of that takes time.<br>
+Before your browser can send a request,<br>
+it needs to find the right server.<br>
 <br>
 [click]<br>
 On the web, there’s also a protocol<br>
 for the exchange itself.<br>
 <br>
 [click]<br>
+A request can pass through other machines along the way,<br>
+and all of that takes time.<br>
+<br>
+[click]<br>
 Let’s follow one request and see how those pieces fit.
 -->
 
 ---
-section: Networking · 01–03
+section: Networking
 clicks: 7
 ---
 
 # How does a browser find the server?
 
-<ConceptFrame :group="1">
+<ConceptFrame group="Connect">
   <ConceptNetwork topic="dns" :step="$clicks" />
 </ConceptFrame>
 
@@ -180,13 +183,87 @@ the browser can connect directly to the server.
 -->
 
 ---
-section: Networking · 04
+section: Networking
+clicks: 4
+---
+
+# What’s in an HTTP exchange?
+
+<ConceptFrame group="Connect">
+  <ConceptNetwork topic="http" :step="$clicks" />
+</ConceptFrame>
+
+<!--
+Those requests and responses on the web<br>
+follow a protocol called HTTP.<br>
+In HTTP one point one, you can read<br>
+the method, the headers and the status line as text.<br>
+<br>
+[click]<br>
+One detail that really helps us scale is that<br>
+HTTP is **stateless** by default.<br>
+The server doesn’t have to remember your last request<br>
+to understand this one.<br>
+<br>
+[click]<br>
+If we do need to remember something about you,<br>
+we can use cookies, tokens or sessions.<br>
+<br>
+[click]<br>
+The method tells the server what you want to do.<br>
+You’ll see GET, POST, PUT and DELETE all the time.<br>
+<br>
+[click]<br>
+The status code tells you how it went.<br>
+Two hundred means okay.<br>
+Four oh four means the server couldn’t find it.<br>
+Five hundred means something went wrong on the server.
+-->
+
+---
+section: Networking
+clicks: 5
+---
+
+# How HTTPS protects the exchange
+
+<ConceptFrame group="Connect">
+  <ConceptNetwork topic="tls" :step="$clicks" />
+</ConceptFrame>
+
+<!--
+When you see HTTPS,<br>
+that’s HTTP running over TLS.<br>
+It encrypts the data while it’s in transit.<br>
+<br>
+[click]<br>
+Before we send the actual request,<br>
+the client starts a TLS handshake.<br>
+<br>
+[click]<br>
+The server replies and provides its certificate.<br>
+<br>
+[click]<br>
+The client checks that certificate.<br>
+As part of the handshake,<br>
+the two sides agree on keys for this session.<br>
+<br>
+[click]<br>
+That setup takes a little extra time.<br>
+Now the client can send the encrypted HTTP request,<br>
+<br>
+[click]<br>
+and the response comes back encrypted too.
+-->
+
+---
+section: Networking
 clicks: 2
 ---
 
 # Who does the proxy act for?
 
-<ConceptFrame :group="1">
+<ConceptFrame group="Connect">
   <ConceptNetwork topic="proxies" :step="$clicks" />
 </ConceptFrame>
 
@@ -214,13 +291,13 @@ That’s part of the time you spend waiting.
 -->
 
 ---
-section: Networking · 05
+section: Networking
 clicks: 5
 ---
 
 # Where does the time go?
 
-<ConceptFrame :group="1">
+<ConceptFrame group="Connect">
   <ConceptNetwork topic="latency" :step="$clicks" />
 </ConceptFrame>
 
@@ -255,87 +332,13 @@ in a region closer to you.
 -->
 
 ---
-section: Networking · 06
-clicks: 4
----
-
-# What’s in an HTTP exchange?
-
-<ConceptFrame :group="1">
-  <ConceptNetwork topic="http" :step="$clicks" />
-</ConceptFrame>
-
-<!--
-Those requests and responses on the web<br>
-follow a protocol called HTTP.<br>
-In HTTP one point one, you can read<br>
-the method, the headers and the status line as text.<br>
-<br>
-[click]<br>
-One detail that really helps us scale is that<br>
-HTTP is **stateless** by default.<br>
-The server doesn’t have to remember your last request<br>
-to understand this one.<br>
-<br>
-[click]<br>
-If we do need to remember something about you,<br>
-we can use cookies, tokens or sessions.<br>
-<br>
-[click]<br>
-The method tells the server what you want to do.<br>
-You’ll see GET, POST, PUT and DELETE all the time.<br>
-<br>
-[click]<br>
-The status code tells you how it went.<br>
-Two hundred means okay.<br>
-Four oh four means the server couldn’t find it.<br>
-Five hundred means something went wrong on the server.
--->
-
----
-section: Networking · 06
-clicks: 5
----
-
-# How HTTPS protects the exchange
-
-<ConceptFrame :group="1">
-  <ConceptNetwork topic="tls" :step="$clicks" />
-</ConceptFrame>
-
-<!--
-When you see HTTPS,<br>
-that’s HTTP running over TLS.<br>
-It encrypts the data while it’s in transit.<br>
-<br>
-[click]<br>
-Before we send the actual request,<br>
-the client starts a TLS handshake.<br>
-<br>
-[click]<br>
-The server replies and provides its certificate.<br>
-<br>
-[click]<br>
-The client checks that certificate.<br>
-As part of the handshake,<br>
-the two sides agree on keys for this session.<br>
-<br>
-[click]<br>
-That setup takes a little extra time.<br>
-Now the client can send the encrypted HTTP request,<br>
-<br>
-[click]<br>
-and the response comes back encrypted too.
--->
-
----
-section: Group 2 of 6
+section: Communication
 clicks: 3
 ---
 
-# APIs and communication
+# How do applications exchange data?
 
-<ConceptFrame :group="2" :focus="[[], ['07','08','09'], ['10','11'], []][$clicks]" />
+<ConceptFrame group="Communicate" :step="$clicks" />
 
 <!--
 We can get a request to the server now.<br>
@@ -357,13 +360,13 @@ both sides need to know what to expect.
 -->
 
 ---
-section: APIs · 07–09
+section: Communication
 clicks: 5
 ---
 
 # How much data does the client need?
 
-<ConceptFrame :group="2">
+<ConceptFrame group="Communicate">
   <ConceptComparison topic="api" :step="$clicks" />
 </ConceptFrame>
 
@@ -376,7 +379,7 @@ You don’t need to know how the kitchen works.<br>
 That’s what an API does for two pieces of software.<br>
 <br>
 [click]<br>
-Two popular choices here are REST and GraphQL.<br>
+REST and GraphQL are popular choices here.<br>
 <br>
 With REST, each resource has its own address.<br>
 The standard HTTP methods fit the operations<br>
@@ -414,13 +417,13 @@ when it asks for data?
 -->
 
 ---
-section: Communication · 10–11
+section: Communication
 clicks: 4
 ---
 
 # How do updates reach you?
 
-<ConceptFrame :group="2">
+<ConceptFrame group="Communicate">
   <ConceptComparison topic="updates" :step="$clicks" />
 </ConceptFrame>
 
@@ -464,13 +467,13 @@ For the webhook, the event itself triggered the call.
 -->
 
 ---
-section: Group 3 of 6
-clicks: 4
+section: Data storage
+clicks: 3
 ---
 
-# Data storage
+# How do we store data?
 
-<ConceptFrame :group="3" :focus="[[], ['12','13','18'], ['14','15','17'], ['16'], []][$clicks]" />
+<ConceptFrame group="Store" :step="$clicks" />
 
 <!--
 Think back to that app with all those reads.<br>
@@ -483,28 +486,22 @@ It depends on what we store<br>
 and how we’re going to use it.<br>
 <br>
 [click]<br>
-Even with the same database,<br>
-the way we organize the data<br>
-can make a big difference to read speed.<br>
+And if we’re storing a large file,<br>
+we might keep the file itself outside the database.<br>
 <br>
 [click]<br>
-And for data people ask for all the time,<br>
-we can keep a copy in fast memory.<br>
-<br>
-[click]<br>
-That gives us three ways to think about these seven concepts.<br>
-Where we keep the data,<br>
-how we arrange it and how quickly we can serve it.
+Let’s start with the data we want to keep<br>
+in the database.
 -->
 
 ---
-section: Storage · 12
+section: Data storage
 clicks: 4
 ---
 
 # Which database fits the data?
 
-<ConceptFrame :group="3">
+<ConceptFrame group="Store">
   <ConceptComparison topic="stores" :step="$clicks" />
 </ConceptFrame>
 
@@ -534,13 +531,13 @@ we’ve narrowed the choice down by how we’ll use the data.
 -->
 
 ---
-section: Storage · 13
+section: Data storage
 clicks: 3
 ---
 
 # SQL or NoSQL?
 
-<ConceptFrame :group="3">
+<ConceptFrame group="Store">
   <ConceptComparison topic="database" :step="$clicks" />
 </ConceptFrame>
 
@@ -565,13 +562,65 @@ In practice, you’ll see plenty of systems that use both.
 -->
 
 ---
-section: Storage · 14–15
+section: Data storage
+---
+
+# Where do we keep large files?
+
+<ConceptFrame group="Store">
+  <ConceptStorage topic="blob" :step="$clicks" />
+</ConceptFrame>
+
+<!--
+What about a large file,<br>
+like a photo, a video or a document?<br>
+We can keep the file itself out of the database.<br>
+<br>
+We put it in **blob storage**,<br>
+also called object storage.<br>
+The database just holds the URL that points to it.
+-->
+
+---
+section: Faster reads
+clicks: 4
+---
+
+# How do we make reads faster?
+
+<ConceptFrame group="Optimize" :step="$clicks" />
+
+<!--
+We’ve looked at where to keep the data.<br>
+Now think about how often our app reads it.<br>
+<br>
+[click]<br>
+Even with the same database,<br>
+the way we organize the data<br>
+can make a big difference to read speed.<br>
+<br>
+[click]<br>
+And for data people ask for all the time,<br>
+we can keep a copy in fast memory.<br>
+<br>
+[click]<br>
+There’s also the distance between users and servers.<br>
+A CDN can help with that.<br>
+<br>
+[click]<br>
+Where we keep the data and how we arrange it<br>
+can both affect how quickly we serve it.<br>
+Let’s start with a single row.
+-->
+
+---
+section: Faster reads
 clicks: 5
 ---
 
-# Reading data faster
+# How do we speed up a database read?
 
-<ConceptFrame :group="3">
+<ConceptFrame group="Optimize">
   <ConceptStorage topic="rows" :step="$clicks" />
 </ConceptFrame>
 
@@ -617,13 +666,43 @@ The split changes which columns we keep together.
 -->
 
 ---
-section: Storage · 16
+section: Faster reads
+clicks: 2
+---
+
+# What belongs in the database?
+
+<ConceptFrame group="Optimize">
+  <ConceptStorage topic="copies" :step="$clicks" />
+</ConceptFrame>
+
+<!--
+Sometimes the expensive part of a read<br>
+is joining the same tables again and again.<br>
+<br>
+With **denormalization**, we deliberately copy a few fields<br>
+so we can skip some of those joins.<br>
+That can work well when reads far outnumber writes.<br>
+<br>
+[click]<br>
+But if one of those values changes,<br>
+we’ve got more than one copy to update.<br>
+Keeping them in sync makes writes more complicated.<br>
+<br>
+[click]<br>
+So we might keep an extra copy of a field<br>
+to speed up a read,<br>
+and keep just a reference to a large file.
+-->
+
+---
+section: Faster reads
 clicks: 4
 ---
 
 # What happens on a cache miss?
 
-<ConceptFrame :group="3">
+<ConceptFrame group="Optimize">
   <ConceptStorage topic="cache" :step="$clicks" />
 </ConceptFrame>
 
@@ -657,52 +736,50 @@ Two policies you’ll hear about are write-through and write-behind.
 -->
 
 ---
-section: Storage · 17–18
-clicks: 3
----
-
-# What belongs in the database?
-
-<ConceptFrame :group="3">
-  <ConceptStorage topic="copies" :step="$clicks" />
-</ConceptFrame>
-
-<!--
-Sometimes the expensive part of a read<br>
-is joining the same tables again and again.<br>
-<br>
-With **denormalization**, we deliberately copy a few fields<br>
-so we can skip some of those joins.<br>
-That can work well when reads far outnumber writes.<br>
-<br>
-[click]<br>
-But if one of those values changes,<br>
-we’ve got more than one copy to update.<br>
-Keeping them in sync makes writes more complicated.<br>
-<br>
-[click]<br>
-And with a large file,<br>
-like a photo, a video or a document,<br>
-we can keep the file itself out of the database.<br>
-<br>
-We put it in **blob storage**,<br>
-also called object storage.<br>
-The database just holds the URL that points to it.<br>
-<br>
-[click]<br>
-So we might keep an extra copy of a field<br>
-to speed up a read,<br>
-and keep just a reference to a large file.
--->
-
----
-section: Group 4 of 6
+section: Faster reads
 clicks: 4
 ---
 
-# Scaling
+# Serving files closer to users
 
-<ConceptFrame :group="4" :focus="[[], ['19','20'], ['21'], ['22','23'], []][$clicks]" />
+<ConceptFrame group="Optimize">
+  <ConceptDistribution topic="cdn" :step="$clicks" />
+</ConceptFrame>
+
+<!--
+We can cache files too.<br>
+Even when the network’s working,<br>
+the file you want might be a long way away.<br>
+<br>
+A **content delivery network** caches static files and media<br>
+on servers near users around the world.<br>
+Your request goes to one of those edge servers.<br>
+<br>
+[click]<br>
+The first time around, it might be a cache miss.<br>
+Then the edge asks the origin for the file.<br>
+<br>
+[click]<br>
+When the file comes back,<br>
+the edge keeps a copy<br>
+<br>
+[click]<br>
+and sends the file to you.<br>
+<br>
+[click]<br>
+Now someone else in your region asks for the same file.<br>
+This time the edge already has it,<br>
+so they can get it much faster.
+-->
+
+---
+section: Scaling
+clicks: 4
+---
+
+# How do we handle more traffic and data?
+
+<ConceptFrame group="Scale" :step="$clicks" />
 
 <!--
 Let’s say the app takes off.<br>
@@ -728,18 +805,19 @@ as we go from one machine to several.
 -->
 
 ---
-section: Scaling · 19–20
+section: Scaling
 clicks: 5
 ---
 
 # Scale up or scale out?
 
-<ConceptFrame :group="4">
+<ConceptFrame group="Scale">
   <ConceptComparison topic="scale" :step="$clicks" />
 </ConceptFrame>
 
 <!--
-We’ve got two main ways to grow.<br>
+We can upgrade the machine we have,<br>
+or we can add more machines.<br>
 <br>
 [click]<br>
 Early on, it’s tempting to give the machine<br>
@@ -778,13 +856,13 @@ as long as we can share the work.
 -->
 
 ---
-section: Scaling · 21–23
+section: Scaling
 clicks: 7
 ---
 
 # Sharing traffic and data
 
-<ConceptFrame :group="4">
+<ConceptFrame group="Scale">
   <ConceptDistribution topic="traffic" :step="$clicks" />
 </ConceptFrame>
 
@@ -849,13 +927,13 @@ On the right, we’re splitting up the data itself.
 -->
 
 ---
-section: Group 5 of 6
-clicks: 4
+section: Distributed systems
+clicks: 3
 ---
 
-# Distributed systems
+# What happens when things go wrong?
 
-<ConceptFrame :group="5" :focus="[[], ['24'], ['25'], ['26'], []][$clicks]" />
+<ConceptFrame group="Distribute" :step="$clicks" />
 
 <!--
 Those machines might be on different networks.<br>
@@ -868,10 +946,6 @@ We have to plan for both from the start.<br>
 The CAP theorem deals with that loss of contact.<br>
 <br>
 [click]<br>
-There’s also the distance between users and servers.<br>
-A CDN can help with that.<br>
-<br>
-[click]<br>
 And a network problem can make us send a request twice.<br>
 That brings us back to idempotency.<br>
 <br>
@@ -881,13 +955,13 @@ that can’t reach each other.
 -->
 
 ---
-section: Distributed systems · 24
+section: Distributed systems
 clicks: 3
 ---
 
 # The CAP theorem
 
-<ConceptFrame :group="5">
+<ConceptFrame group="Distribute">
   <ConceptDistribution topic="cap" :step="$clicks" />
 </ConceptFrame>
 
@@ -919,49 +993,13 @@ that we have to make the trade-off.
 -->
 
 ---
-section: Distributed systems · 25
-clicks: 4
----
-
-# Serving files closer to users
-
-<ConceptFrame :group="5">
-  <ConceptDistribution topic="cdn" :step="$clicks" />
-</ConceptFrame>
-
-<!--
-Even when the network’s working,<br>
-the file you want might be a long way away.<br>
-<br>
-A **content delivery network** caches static files and media<br>
-on servers near users around the world.<br>
-Your request goes to one of those edge servers.<br>
-<br>
-[click]<br>
-The first time around, it might be a cache miss.<br>
-Then the edge asks the origin for the file.<br>
-<br>
-[click]<br>
-When the file comes back,<br>
-the edge keeps a copy<br>
-<br>
-[click]<br>
-and sends the file to you.<br>
-<br>
-[click]<br>
-Now someone else in your region asks for the same file.<br>
-This time the edge already has it,<br>
-so they can get it much faster.
--->
-
----
-section: Distributed systems · 26
+section: Distributed systems
 clicks: 2
 ---
 
 # Retrying a payment safely
 
-<ConceptFrame :group="5">
+<ConceptFrame group="Distribute">
   <ConceptDistribution topic="payment" :step="$clicks" />
 </ConceptFrame>
 
@@ -987,13 +1025,13 @@ that take a payment or place an order.
 -->
 
 ---
-section: Group 6 of 6
-clicks: 4
+section: Architecture
+clicks: 5
 ---
 
-# Architecture patterns
+# How do we manage a large system?
 
-<ConceptFrame :group="6" :focus="[[], ['27'], ['28'], ['29','30'], []][$clicks]" />
+<ConceptFrame group="Organize" :step="$clicks" />
 
 <!--
 As the system gets bigger,<br>
@@ -1009,22 +1047,25 @@ And if a job takes a while,<br>
 we can let it run in the background.<br>
 <br>
 [click]<br>
-We also need a way to protect the system<br>
-and manage incoming requests in one place.<br>
+We can manage incoming requests in one place.<br>
 <br>
 [click]<br>
-These four patterns use the pieces we’ve already seen.<br>
+That also gives us a place to limit requests<br>
+and protect the system.<br>
+<br>
+[click]<br>
+These patterns use the pieces we’ve already seen.<br>
 Look at how they fit together.
 -->
 
 ---
-section: Architecture · 27–30
+section: Architecture
 clicks: 8
 ---
 
 # How the services work together
 
-<ConceptFrame :group="6">
+<ConceptFrame group="Organize">
   <ConceptArchitecture :step="$clicks" />
 </ConceptFrame>
 
@@ -1058,17 +1099,7 @@ the queue can hold the extra work.<br>
 <br>
 [click]<br>
 Back at the entrance to the system,<br>
-we need to keep one user<br>
-from taking more than their share.<br>
-**Rate limiting** helps us prevent abuse<br>
-and keep access fair.<br>
-<br>
-[click]<br>
-When the user goes over the limit,<br>
-we send back four twenty-nine, too many requests.<br>
-<br>
-[click]<br>
-We can apply that limit at the **API gateway**.<br>
+we can put an **API gateway** in front of the services.<br>
 The client has just one place to send requests,<br>
 and the gateway routes each one to the right service.<br>
 <br>
@@ -1078,6 +1109,17 @@ apply rate limits and transform requests<br>
 for the services behind it.<br>
 <br>
 [click]<br>
+We need to keep one user<br>
+from taking more than their share.<br>
+**Rate limiting** helps us prevent abuse<br>
+and keep access fair.<br>
+We can apply that limit at the gateway.<br>
+<br>
+[click]<br>
+When the user goes over the limit,<br>
+we send back four twenty-nine, too many requests.<br>
+<br>
+[click]<br>
 So the client has a simpler job,<br>
 and a service that sends work to the queue<br>
 doesn’t have to wait for the worker.
@@ -1085,7 +1127,7 @@ doesn’t have to wait for the worker.
 
 ---
 section: Putting it together
-clicks: 6
+clicks: 7
 ---
 
 # A checklist for design decisions
@@ -1094,10 +1136,9 @@ clicks: 6
 
 <!--
 If I’m looking at a new design,<br>
-I can go through those thirty concepts in six steps.<br>
+I like to follow a request through the system.<br>
 <br>
-First, connect.<br>
-The client needs to find the server.<br>
+First, the client needs to find the server.<br>
 <br>
 [click]<br>
 To communicate, the two sides agree<br>
@@ -1106,6 +1147,10 @@ on what they’ll send each other.<br>
 [click]<br>
 How we store the data depends on<br>
 how we’ll read and write it.<br>
+<br>
+[click]<br>
+If we need faster reads, we can look at<br>
+how we organize the data and what we cache.<br>
 <br>
 [click]<br>
 As usage grows, we may need to scale<br>
@@ -1123,7 +1168,7 @@ so we can keep running them as the system grows.<br>
 [click]<br>
 I’d use this as a checklist,<br>
 both in an interview and on a real project.<br>
-There’s no need to recite all thirty names.<br>
+There’s no need to recite a list of names.<br>
 The requirements and constraints tell you<br>
 which pieces you actually need.
 -->
@@ -1138,7 +1183,7 @@ clicks: 5
 <ConceptExercise :step="$clicks" />
 
 <!--
-Try that with these four situations.<br>
+Try that with the situations on screen.<br>
 You’ve got a few possible starting points for each one.<br>
 <br>
 [click]<br>
@@ -1188,7 +1233,6 @@ if we keep asking for the same data.<br>
 Which one we’d start with depends on<br>
 how people actually read the data.<br>
 <br>
-That’s how these six groups help.<br>
 Once you recognize a familiar problem inside a big design,<br>
 you can focus on the few concepts that fit.<br>
 The whole thing gets a lot easier to manage.<br>
