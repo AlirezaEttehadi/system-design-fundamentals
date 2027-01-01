@@ -2,9 +2,8 @@
 theme: default
 title: 30 Must-Know System Design Concepts
 info: |
-  30 Must-Know System Design Concepts — Session 002.
-  A Persian-narrated YouTube lesson covering the 6 foundational groups of system design.
-  All slide text is English; presenter notes are in Persian.
+  Six groups of system design concepts for interviews and real systems.
+  English narration and slides.
 highlighter: shiki
 colorSchema: dark
 transition: fade
@@ -22,1254 +21,1177 @@ presenter: true
 record: dev
 twoslash: false
 wakeLock: true
-duration: 15min
+duration: 29min
 timer: countdown
 defaults:
-  layout: default
+  layout: video
 seoMeta:
   ogTitle: 30 Must-Know System Design Concepts
-  ogDescription: A practical mental model for interviews and real systems
-layout: cover
-class: sc text-left
+  ogDescription: How six groups of concepts guide decisions in interviews and real systems
+layout: video
 ---
 
-<div class="flex items-center gap-8 h-full">
-<div style="flex: 0 0 54%">
-<div class="sc-kicker">Session 002 · System Design Foundations</div>
-<h1 style="font-size: 3.35rem; line-height: 1.04">30 Must-Know System Design Concepts</h1>
-<div class="mt-4 text-xl muted leading-snug">A practical mental model for interviews and real systems</div>
-<div class="mt-6 text-xs tracking-widest uppercase" style="color: #6d829b; letter-spacing: 0.11em">
-Networking • APIs • Data Storage • Scaling • Distributed Systems • Architecture
-</div>
-</div>
-<div style="flex: 1">
-<svg viewBox="0 0 400 340" class="sc-svg">
-<g class="sc-in" style="--d:.1s">
-  <rect x="20" y="10" width="360" height="44" rx="12" fill="rgba(125,211,252,0.10)" stroke="#7dd3fc" stroke-width="1.8" />
-  <text x="40" y="37" style="font-size:15px" font-weight="700" fill="#7dd3fc">01</text>
-  <text x="74" y="37" style="font-size:16px" font-weight="700" fill="#eaf0f8">Networking Foundations</text>
-  <text x="362" y="37" text-anchor="end" style="font-size:13px" fill="#93a6bd">6 concepts</text>
-</g>
-<g class="sc-in" style="--d:.2s">
-  <rect x="20" y="64" width="360" height="44" rx="12" fill="rgba(94,234,212,0.10)" stroke="#5eead4" stroke-width="1.8" />
-  <text x="40" y="91" style="font-size:15px" font-weight="700" fill="#5eead4">02</text>
-  <text x="74" y="91" style="font-size:16px" font-weight="700" fill="#eaf0f8">APIs &amp; Communication</text>
-  <text x="362" y="91" text-anchor="end" style="font-size:13px" fill="#93a6bd">5 concepts</text>
-</g>
-<g class="sc-in" style="--d:.3s">
-  <rect x="20" y="118" width="360" height="44" rx="12" fill="rgba(244,193,74,0.10)" stroke="#f4c14a" stroke-width="1.8" />
-  <text x="40" y="145" style="font-size:15px" font-weight="700" fill="#f4c14a">03</text>
-  <text x="74" y="145" style="font-size:16px" font-weight="700" fill="#eaf0f8">Data Storage</text>
-  <text x="362" y="145" text-anchor="end" style="font-size:13px" fill="#93a6bd">7 concepts</text>
-</g>
-<g class="sc-in" style="--d:.4s">
-  <rect x="20" y="172" width="360" height="44" rx="12" fill="rgba(165,180,252,0.10)" stroke="#a5b4fc" stroke-width="1.8" />
-  <text x="40" y="199" style="font-size:15px" font-weight="700" fill="#a5b4fc">04</text>
-  <text x="74" y="199" style="font-size:16px" font-weight="700" fill="#eaf0f8">Scaling</text>
-  <text x="362" y="199" text-anchor="end" style="font-size:13px" fill="#93a6bd">5 concepts</text>
-</g>
-<g class="sc-in" style="--d:.5s">
-  <rect x="20" y="226" width="360" height="44" rx="12" fill="rgba(251,113,133,0.10)" stroke="#fb7185" stroke-width="1.8" />
-  <text x="40" y="253" style="font-size:15px" font-weight="700" fill="#fb7185">05</text>
-  <text x="74" y="253" style="font-size:16px" font-weight="700" fill="#eaf0f8">Distributed Systems</text>
-  <text x="362" y="253" text-anchor="end" style="font-size:13px" fill="#93a6bd">3 concepts</text>
-</g>
-<g class="sc-in" style="--d:.6s">
-  <rect x="20" y="280" width="360" height="44" rx="12" fill="rgba(216,180,254,0.10)" stroke="#d8b4fe" stroke-width="1.8" />
-  <text x="40" y="307" style="font-size:15px" font-weight="700" fill="#d8b4fe">06</text>
-  <text x="74" y="307" style="font-size:16px" font-weight="700" fill="#eaf0f8">Architecture Patterns</text>
-  <text x="362" y="307" text-anchor="end" style="font-size:13px" fill="#93a6bd">4 concepts</text>
-</g>
-</svg>
-</div>
-</div>
+<ConceptMap cover />
 
 <!--
-<div dir="rtl">
-
-سلام، خوش اومدید به جلسه‌ی دوم. خیلی‌ها اولین بار که میان سراغ System Design، حس می‌کنن افتادن وسط یه اقیانوس اصطلاح و ابزار، و نمی‌دونن از کجا شروع کنن.
-
-ولی راستش اینه که بیشتر مسئله‌های System Design، چه توی مصاحبه چه توی سیستم واقعی، روی یه مجموعه‌ی محدود و تکرارشونده از building blockها سوارن. اگه این پایه‌ها رو خوب بشناسید، طراحی سیستم‌های پیچیده خیلی قابل مدیریت‌تر می‌شه.
-
-توی این ویدیو قرار نیست یه دایره‌المعارف کامل بسازیم، یا بریم تو جزئیات پیاده‌سازی هر ابزار. هدف اینه که یه نقشه‌ی ذهنی از ۳۰ تا مفهوم کلیدی داشته باشیم. بدونیم هر کدوم چه دردی رو دوا می‌کنه، و کجای تصویر کلی می‌شینه.
-
-</div>
+Hi, I’m Alireza.<br>
+Today, I want to talk about thirty system design concepts.<br>
+<br>
+Let’s say you’re in a system design interview.<br>
+You’re designing an app where people read data<br>
+much more often than they change it.<br>
+<br>
+Where would you start?<br>
+<br>
+If you’ve just started learning system design,<br>
+you’ve probably heard dozens of names for different tools.<br>
+It’s hard to tell which ones matter here.<br>
+<br>
+You run into the same few problems over and over,<br>
+both in interviews and on real projects.<br>
+And once you recognize the problem,<br>
+it’s much easier to see which tools might help.<br>
+<br>
+I’d group those thirty concepts by the problems they solve.<br>
+That way, you can see where each one fits<br>
+without having to learn how to implement every tool.
 -->
 
 ---
-layout: default
-class: sc
-section: The Big Picture
+section: The big picture
+clicks: 6
 ---
 
-<div class="sc-kicker">Roadmap</div>
+# Six groups of system design concepts
 
-# The 6 Groups of Concepts
-
-<div class="sc-lead">From low-level communication up to large-scale system architecture.</div>
-
-<svg viewBox="0 0 880 315" class="sc-svg mt-2">
-  <g>
-    <rect x="20" y="246" width="230" height="52" rx="12" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="2" />
-    <text x="40" y="278" style="font-size:17px" font-weight="700" fill="#7dd3fc">1. Networking Foundations</text>
-  </g>
-  <g v-click="1">
-    <rect x="135" y="198" width="235" height="52" rx="12" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="2" />
-    <text x="155" y="230" style="font-size:17px" font-weight="700" fill="#5eead4">2. APIs &amp; Communication</text>
-  </g>
-  <g v-click="2">
-    <rect x="255" y="150" width="215" height="52" rx="12" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2" />
-    <text x="275" y="182" style="font-size:17px" font-weight="700" fill="#f4c14a">3. Data Storage</text>
-  </g>
-  <g v-click="3">
-    <rect x="375" y="102" width="205" height="52" rx="12" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="2" />
-    <text x="395" y="134" style="font-size:17px" font-weight="700" fill="#a5b4fc">4. Scaling</text>
-  </g>
-  <g v-click="4">
-    <rect x="495" y="54" width="235" height="52" rx="12" fill="rgba(251,113,133,0.12)" stroke="#fb7185" stroke-width="2" />
-    <text x="515" y="86" style="font-size:17px" font-weight="700" fill="#fb7185">5. Distributed Systems</text>
-  </g>
-  <g v-click="5">
-    <rect x="615" y="6" width="245" height="52" rx="12" fill="rgba(216,180,254,0.12)" stroke="#d8b4fe" stroke-width="2" />
-    <text x="635" y="38" style="font-size:17px" font-weight="700" fill="#d8b4fe">6. Architecture Patterns</text>
-  </g>
-  <path d="M 35 220 L 585 26" stroke="#2a3f5c" stroke-width="2.5" stroke-dasharray="6 6" />
-  <polygon points="596,22 581,20 587,34" fill="#6d829b" />
-  <text x="230" y="105" transform="rotate(-19.5 230 105)" style="font-size:14px" font-weight="600" fill="#93a6bd">LOW-LEVEL BASICS → LARGE-SCALE ARCHITECTURE</text>
-</svg>
+<ConceptMap :step="$clicks" />
 
 <!--
-<div dir="rtl">
-
-برای اینکه این ۳۰ تا مفهوم توی ذهنتون قاطی نشه، چیدیمشون توی ۶ تا گروه. این دسته‌بندی تصادفی نیست. از پایین‌ترین لایه‌ی ارتباط شروع می‌شه و پله‌پله میاد بالا.
-
-اول Networking Foundations: دو تا ماشین اصلاً چطور همو پیدا می‌کنن و با هم حرف می‌زنن. بعد APIs & Communication: قراردادهایی که باهاشون داده رد و بدل می‌شه.
-
-پله‌ی سوم Data Storage هست. چطور داده رو ذخیره و بهینه کنیم. بعد می‌بینیم وقتی ترافیک و داده رشد می‌کنه، چطور سیستم رو Scale کنیم. بعد Distributed Systems و trade-offهاش. و آخرش Architecture Patterns: چطور یه سیستم بزرگ رو مرتب نگه داریم.
-
-</div>
+Start with just two machines.<br>
+Before one can ask the other for anything,<br>
+it has to find it.<br>
+That’s the networking part.<br>
+<br>
+[click]<br>
+Once they can talk, they need to agree<br>
+on what a request looks like<br>
+and what comes back.<br>
+That’s where APIs come in.<br>
+<br>
+[click]<br>
+The app needs somewhere to keep the data,<br>
+and we’d like to read it quickly.<br>
+<br>
+[click]<br>
+As traffic picks up and the data grows,<br>
+we have to figure out how to scale.<br>
+<br>
+[click]<br>
+And when the work spans several machines,<br>
+we’ve got some trade-offs to make,<br>
+especially if those machines lose contact.<br>
+<br>
+[click]<br>
+By the time the system gets large,<br>
+even keeping all the pieces organized takes some thought.<br>
+That’s what the architecture patterns are for.<br>
+<br>
+[click]<br>
+Even in a system that big,<br>
+a request still starts with those two machines.
 -->
 
 ---
-layout: default
-class: sc
-section: Networking Foundations
+section: Group 1 of 6
+clicks: 4
 ---
 
-<div class="sc-kicker">Group 1 · Concepts 01–06</div>
+# Networking foundations
 
-# Group 1 — Networking Foundations
-
-<div class="sc-lead">How machines find each other and exchange data across a network.</div>
-
-<div class="sc-grid-3 mt-4">
-  <div class="sc-card">
-    <div class="num">01</div>
-    <div class="sc-card-title mt-1">Client-Server Model</div>
-    <div class="sc-card-sub">Clients request, servers respond</div>
-  </div>
-  <div class="sc-card">
-    <div class="num">02</div>
-    <div class="sc-card-title mt-1">IP Address</div>
-    <div class="sc-card-sub">Unique network identity per machine</div>
-  </div>
-  <div class="sc-card">
-    <div class="num">03</div>
-    <div class="sc-card-title mt-1">DNS</div>
-    <div class="sc-card-sub">Maps domain names to IP addresses</div>
-  </div>
-  <div class="sc-card">
-    <div class="num">04</div>
-    <div class="sc-card-title mt-1">Proxy vs Reverse Proxy</div>
-    <div class="sc-card-sub">Intermediaries on client or server side</div>
-  </div>
-  <div class="sc-card">
-    <div class="num">05</div>
-    <div class="sc-card-title mt-1">Latency</div>
-    <div class="sc-card-sub">Time a request takes end-to-end</div>
-  </div>
-  <div class="sc-card">
-    <div class="num">06</div>
-    <div class="sc-card-title mt-1">HTTP / HTTPS</div>
-    <div class="sc-card-sub">Web request/response and TLS encryption</div>
-  </div>
-</div>
+<ConceptFrame :group="1" :focus="[[], ['01','02','03'], ['04','05'], ['06'], []][$clicks]" />
 
 <!--
-<div dir="rtl">
-
-گروه اول Networking Foundations هست. هر درخواستی توی یه سیستم توزیع‌شده، قبل از هر چیز، از پایه‌های شبکه شروع می‌شه.
-
-این ۶ تا مفهوم می‌گن ماشین‌ها چطور همدیگه رو پیدا می‌کنن، لایه‌های میانی چه کاری می‌کنن، چرا تأخیر پیش میاد، و ارتباط وب روی چه پروتکلی سواره. بذارید دوتای اول و DNS رو توی یه جریان ساده ببینیم.
-
-</div>
+Every request in a distributed system<br>
+depends on the network.<br>
+<br>
+[click]<br>
+The first three concepts explain how your browser<br>
+finds the right server.<br>
+<br>
+[click]<br>
+Then there’s what happens along the way.<br>
+A request can pass through other machines,<br>
+and all of that takes time.<br>
+<br>
+[click]<br>
+On the web, there’s also a protocol<br>
+for the exchange itself.<br>
+<br>
+[click]<br>
+Let’s follow one request and see how those pieces fit.
 -->
 
 ---
-layout: default
-class: sc
-section: Networking Foundations
+section: Networking · 01–03
+clicks: 7
 ---
 
-<div class="sc-kicker">Networking · 01–03</div>
+# How does a browser find the server?
 
-# From Client to Server
-
-<div class="sc-lead">A request needs a destination <b>IP</b>, and <b>DNS</b> translates names to IPs.</div>
-
-<svg viewBox="0 0 880 230" class="sc-svg mt-2">
-  <ScGlyph kind="user" :x="100" :y="145" :scale="1.15" label="Client" sub="Browser / App" />
-  <g v-click="1">
-    <rect x="335" y="14" width="210" height="62" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2" />
-    <text x="440" y="42" text-anchor="middle" style="font-size:18px" font-weight="700" fill="#fde68a">DNS</text>
-    <text x="440" y="63" text-anchor="middle" style="font-size:13px" fill="#93a6bd">example.com → 93.184.216.34</text>
-    <ScArrow :points="[[135, 110], [332, 48]]" color="#f4c14a" label="1. Resolve name" :ly="-12" />
-    <ScArrow :points="[[332, 62], [142, 125]]" color="#f4c14a" dashed label="2. IP address" :ly="20" />
-  </g>
-  <g v-click="2">
-    <ScGlyph kind="app" :x="760" :y="145" :scale="1.15" label="Server" sub="IP: 93.184.216.34" />
-    <ScArrow :x1="145" :y1="132" :x2="715" :y2="132" color="#7dd3fc" flow label="3. Request" :ly="-12" />
-    <ScArrow :x1="715" :y1="162" :x2="145" :y2="162" color="#5eead4" label="4. Response" :ly="22" />
-  </g>
-</svg>
-
-<div class="sc-chips mt-3">
-  <span class="sc-chip">Client → Request → Server → Response</span>
-  <span class="sc-chip gold">IP identifies a machine</span>
-  <span class="sc-chip teal">DNS maps domains to IPs</span>
-</div>
+<ConceptFrame :group="1">
+  <ConceptNetwork topic="dns" :step="$clicks" />
+</ConceptFrame>
 
 <!--
-<div dir="rtl">
-
-ساده‌ترین مدل توی وب، Client-Server هست. یه client، مرورگر یا اپ موبایل، درخواست می‌فرسته و server جواب برمی‌گردونه.
-
-برای اینکه این درخواست به جای درست برسه، هر ماشین روی شبکه یه IP address داره که هویتشه. ولی آدم‌ها IP حفظ نمی‌کنن. برای همین DNS هست که اسم دامنه رو به IP تبدیل کنه.
-
-پشت صحنه این‌جوریه. مرورگر دنبال یه دامنه می‌گرده، اول cache محلی خودش رو چک می‌کنه. اگه نبود، از DNS resolver می‌پرسه. resolver اگه لازم باشه مسیر رو پله‌پله می‌ره: از Root server به TLD، و آخرش Authoritative server، تا IP رو پیدا کنه. بعد نتیجه رو برای درخواست‌های بعدی cache می‌کنه. تازه بعد از گرفتن IP، client مستقیم به server وصل می‌شه.
-
-</div>
+In the **client–server model**, your browser is the client.<br>
+A mobile app could be the client too.<br>
+It sends a request, and the server sends back a response.<br>
+<br>
+[click]<br>
+To reach that server, we need its IP address.<br>
+That’s how we identify the machine on this network.<br>
+<br>
+[click]<br>
+It’s a lot easier to remember example dot com<br>
+than that whole string of numbers.<br>
+DNS translates that name into an IP address.<br>
+<br>
+[click]<br>
+Your browser first checks its own cache.<br>
+It might already have the address.<br>
+<br>
+[click]<br>
+If it doesn’t, it asks a DNS resolver.<br>
+<br>
+[click]<br>
+The resolver might have to ask a few more servers.<br>
+It starts with a root server.<br>
+That points it to the server for the top-level domain,<br>
+which points it to the authoritative server for that domain.<br>
+<br>
+[click]<br>
+Once it gets the address,<br>
+the resolver can cache it for future requests<br>
+and send it back to the browser.<br>
+<br>
+[click]<br>
+With the address in hand,<br>
+the browser can connect directly to the server.
 -->
 
 ---
-layout: default
-class: sc
-section: Networking Foundations
+section: Networking · 04
+clicks: 2
 ---
 
-<div class="sc-kicker">Networking · 04–05</div>
+# Who does the proxy act for?
 
-# Middle Layers and Delay
-
-<div class="sc-grid-2 mt-2">
-  <div class="sc-card">
-    <div class="sc-card-title" style="color: #7dd3fc">Forward Proxy</div>
-    <div class="sc-card-sub">Sits in front of the <b>client</b> — hides the client</div>
-    <svg viewBox="0 0 380 115" class="sc-svg mt-3">
-      <ScGlyph kind="user" :x="52" :y="52" :scale="0.78" label="Client" :labelSize="14" />
-      <ScGlyph kind="lb" :x="190" :y="52" :scale="0.78" label="Proxy" :labelSize="14" />
-      <ScGlyph kind="app" :x="328" :y="52" :scale="0.78" label="Server" :labelSize="14" />
-      <ScArrow :x1="52" :y1="52" :x2="190" :y2="52" :gap="30" color="#7dd3fc" flow />
-      <ScArrow :x1="190" :y1="52" :x2="328" :y2="52" :gap="30" color="#6d829b" />
-    </svg>
-  </div>
-  <div class="sc-card">
-    <div class="sc-card-title" style="color: #5eead4">Reverse Proxy</div>
-    <div class="sc-card-sub">Sits in front of the <b>server</b> — hides the server</div>
-    <svg viewBox="0 0 380 115" class="sc-svg mt-3">
-      <ScGlyph kind="user" :x="52" :y="52" :scale="0.78" label="Client" :labelSize="14" />
-      <ScGlyph kind="lb" :x="190" :y="52" :scale="0.78" label="Rev. Proxy" :labelSize="14" />
-      <ScGlyph kind="app" :x="328" :y="52" :scale="0.78" label="Servers" :labelSize="14" />
-      <ScArrow :x1="52" :y1="52" :x2="190" :y2="52" :gap="30" color="#6d829b" />
-      <ScArrow :x1="190" :y1="52" :x2="328" :y2="52" :gap="30" color="#5eead4" flow />
-    </svg>
-  </div>
-</div>
-
-<div class="sc-card mt-4" style="border-color: rgba(244,193,74,0.4)">
-  <div class="flex items-center justify-between gap-4">
-    <div>
-      <div class="sc-card-title" style="font-size: 1.15rem; color: #fde68a">Latency — Where Delay Comes From</div>
-      <div class="sc-card-sub">Every hop and processing step adds up to user-facing delay.</div>
-    </div>
-    <div class="sc-chips">
-      <span class="sc-chip gold">Distance</span>
-      <span class="sc-chip gold">Serialization</span>
-      <span class="sc-chip gold">Processing</span>
-      <span class="sc-chip gold">Queueing</span>
-    </div>
-  </div>
-</div>
+<ConceptFrame :group="1">
+  <ConceptNetwork topic="proxies" :step="$clicks" />
+</ConceptFrame>
 
 <!--
-<div dir="rtl">
-
-بین client و server معمولاً لایه‌های میانی هستن. Forward Proxy سمت client می‌شینه و هویت client رو از server قایم می‌کنه. معمولاً برای حریم خصوصی یا content filtering.
-
-برعکسش Reverse Proxy هست که جلوی serverها می‌شینه و سرورهای واقعی رو از دید client پنهان می‌کنه. توی System Design خیلی با Reverse Proxy کار داریم، چون کارهایی مثل routing، SSL termination، caching، compression و load balancing رو انجام می‌ده.
-
-بعدش Latency. یعنی زمانی که یه درخواست طول می‌کشه تا بره و برگرده. چهار تا منبع اصلی داره: فاصله‌ی جغرافیایی، serialization و تبدیل داده‌ها، زمان processing روی سرور، و queueing وقتی سیستم شلوغه. latency مستقیم روی تجربه‌ی کاربر اثر می‌ذاره. برای کم کردنش معمولاً از CDN، caching، و گذاشتن سرویس توی regionهای نزدیک‌تر به کاربر استفاده می‌کنیم.
-
-</div>
+Often there’s another machine in the middle.<br>
+Look at the request on the left.<br>
+<br>
+A **forward proxy** sends it on your behalf.<br>
+That can hide your identity from the server.<br>
+You might use one for privacy or to filter content.<br>
+<br>
+[click]<br>
+On the right, the client talks to a **reverse proxy**.<br>
+The actual servers are hidden behind it.<br>
+<br>
+We use these a lot in system design.<br>
+A reverse proxy can route requests,<br>
+handle the secure connection through SSL termination,<br>
+cache responses, compress data<br>
+and balance the load across servers.<br>
+<br>
+[click]<br>
+Either way, the request takes another hop.<br>
+That’s part of the time you spend waiting.
 -->
 
 ---
-layout: default
-class: sc
-section: Networking Foundations
+section: Networking · 05
+clicks: 5
 ---
 
-<div class="sc-kicker">Networking · 06</div>
+# Where does the time go?
 
-# Web Communication Basics
-
-<div class="sc-grid-2 mt-2">
-  <div class="sc-card">
-    <div class="sc-card-title">HTTP &amp; HTTPS</div>
-    <ul class="mt-3 space-y-2 text-base">
-      <li><b>HTTP</b>: text-based request / response protocol</li>
-      <li><b>HTTPS</b>: HTTP encrypted over <b>TLS</b></li>
-      <li><b>Stateless</b> by default — each request stands alone</li>
-    </ul>
-    <div class="mt-4">
-      <div class="text-xs uppercase tracking-widest muted mb-2">Common Methods</div>
-      <div class="sc-chips">
-        <span class="sc-chip teal sc-mono">GET</span>
-        <span class="sc-chip gold sc-mono">POST</span>
-        <span class="sc-chip sc-mono">PUT</span>
-        <span class="sc-chip bad sc-mono">DELETE</span>
-      </div>
-    </div>
-    <div class="mt-4">
-      <div class="text-xs uppercase tracking-widest muted mb-2">Common Status Codes</div>
-      <div class="sc-chips">
-        <span class="sc-chip good sc-mono">200 OK</span>
-        <span class="sc-chip gold sc-mono">404 Not Found</span>
-        <span class="sc-chip bad sc-mono">500 Server Error</span>
-      </div>
-    </div>
-  </div>
-  <div class="sc-card">
-    <div class="sc-card-title">HTTPS Flow (TLS Handshake)</div>
-    <div class="sc-card-sub">Agree on encryption keys before exchanging application data.</div>
-    <svg viewBox="0 0 380 215" class="sc-svg mt-3">
-      <ScGlyph kind="user" :x="62" :y="34" :scale="0.65" label="Client" :labelSize="13" />
-      <ScGlyph kind="app" :x="318" :y="34" :scale="0.65" label="Server" :labelSize="13" />
-      <line x1="62" y1="74" x2="62" y2="205" stroke="#2a3f5c" stroke-width="2" />
-      <line x1="318" y1="74" x2="318" y2="205" stroke="#2a3f5c" stroke-width="2" />
-      <ScArrow :x1="68" :y1="98" :x2="312" :y2="98" color="#f4c14a" label="1. TLS Handshake (Hello / Cert)" :labelSize="12" :ly="-8" />
-      <ScArrow :x1="312" :y1="128" :x2="68" :y2="128" color="#f4c14a" dashed label="2. Verify &amp; Session Keys" :labelSize="12" :ly="-8" />
-      <ScArrow :x1="68" :y1="164" :x2="312" :y2="164" color="#5eead4" flow label="3. Encrypted HTTP Request" :labelSize="12" :ly="-8" />
-      <ScArrow :x1="312" :y1="194" :x2="68" :y2="194" color="#5eead4" label="4. Encrypted HTTP Response" :labelSize="12" :ly="-8" />
-    </svg>
-  </div>
-</div>
+<ConceptFrame :group="1">
+  <ConceptNetwork topic="latency" :step="$clicks" />
+</ConceptFrame>
 
 <!--
-<div dir="rtl">
-
-حالا روی این زیرساخت شبکه، پروتکل اصلی وب یعنی HTTP می‌شینه. HTTP با request و response کار می‌کنه، و به‌صورت پیش‌فرض stateless هست. یعنی سرور ذاتاً یادش نمی‌مونه درخواست قبلی کاربر چی بوده. همین stateless بودن کمک بزرگی به scale کردن می‌کنه. ولی اگه لازم باشه وضعیت رو نگه داریم، باید بریم سراغ چیزهایی مثل cookies، tokens یا sessions.
-
-متدهای رایجش مثل GET، POST، PUT و DELETE می‌گن چه عملیاتی می‌خوایم انجام بدیم. status codeهایی مثل 200، 404 و 500 هم نتیجه‌ی کار رو گزارش می‌دن.
-
-نسخه‌ی امنش HTTPS هست. همون HTTP روی لایه‌ی TLS، تا داده‌ها موقع انتقال رمزنگاری بشن. قبل از فرستادن داده‌ی اصلی یه TLS handshake انجام می‌شه. یه کم overhead اضافه می‌کنه، ولی امنیت داده‌ها رو توی مسیر تضمین می‌کنه.
-
-</div>
+Start the clock when you send the request.<br>
+Stop it when you get the response.<br>
+That whole round trip is the **latency** you experience.<br>
+<br>
+[click]<br>
+Some of that time goes into covering the distance<br>
+between you and the server.<br>
+<br>
+[click]<br>
+There’s also the time it takes to convert the data<br>
+into a form we can send.<br>
+That’s serialization.<br>
+<br>
+[click]<br>
+The server needs time to process your request.<br>
+<br>
+[click]<br>
+And if it’s busy,<br>
+your request may spend time waiting in a queue<br>
+before the server even gets to it.<br>
+<br>
+[click]<br>
+All of that adds up.<br>
+To bring the wait down,<br>
+we might use a content delivery network, or CDN,<br>
+cache the data, or run the service<br>
+in a region closer to you.
 -->
 
 ---
-layout: default
-class: sc
-section: APIs & Communication
+section: Networking · 06
+clicks: 4
 ---
 
-<div class="sc-kicker">Group 2 · Concepts 07–11</div>
+# What’s in an HTTP exchange?
 
-# Group 2 — APIs &amp; Communication
-
-<div class="sc-lead">Contracts and patterns for how applications exchange data.</div>
-
-<div class="grid-5 mt-6">
-  <div class="sc-card">
-    <div class="num">07</div>
-    <div class="sc-card-title mt-1" style="font-size: 1.15rem">APIs</div>
-    <div class="sc-card-sub" style="font-size: 0.9rem">Contract between components</div>
-  </div>
-  <div class="sc-card">
-    <div class="num">08</div>
-    <div class="sc-card-title mt-1" style="font-size: 1.15rem">REST</div>
-    <div class="sc-card-sub" style="font-size: 0.9rem">Resource-based HTTP style</div>
-  </div>
-  <div class="sc-card">
-    <div class="num">09</div>
-    <div class="sc-card-title mt-1" style="font-size: 1.15rem">GraphQL</div>
-    <div class="sc-card-sub" style="font-size: 0.9rem">Client-driven exact queries</div>
-  </div>
-  <div class="sc-card">
-    <div class="num">10</div>
-    <div class="sc-card-title mt-1" style="font-size: 1.15rem">WebSockets</div>
-    <div class="sc-card-sub" style="font-size: 0.9rem">Persistent two-way channel</div>
-  </div>
-  <div class="sc-card">
-    <div class="num">11</div>
-    <div class="sc-card-title mt-1" style="font-size: 1.15rem">Webhooks</div>
-    <div class="sc-card-sub" style="font-size: 0.9rem">Event-driven HTTP callbacks</div>
-  </div>
-</div>
+<ConceptFrame :group="1">
+  <ConceptNetwork topic="http" :step="$clicks" />
+</ConceptFrame>
 
 <!--
-<div dir="rtl">
-
-وقتی لایه‌ی شبکه رو فهمیدیم، می‌رسیم به گروه دوم: APIs & Communication.
-
-اینجا اپلیکیشن‌ها یه قرارداد مشخص لازم دارن تا بدونن چطور با هم داده رد و بدل کنن. این ۵ تا مفهوم هم سبک‌های کلاسیک request-response مثل REST و GraphQL رو پوشش می‌دن، هم مدل‌های real-time و event-driven مثل WebSockets و Webhooks.
-
-</div>
+Those requests and responses on the web<br>
+follow a protocol called HTTP.<br>
+In HTTP one point one, you can read<br>
+the method, the headers and the status line as text.<br>
+<br>
+[click]<br>
+One detail that really helps us scale is that<br>
+HTTP is **stateless** by default.<br>
+The server doesn’t have to remember your last request<br>
+to understand this one.<br>
+<br>
+[click]<br>
+If we do need to remember something about you,<br>
+we can use cookies, tokens or sessions.<br>
+<br>
+[click]<br>
+The method tells the server what you want to do.<br>
+You’ll see GET, POST, PUT and DELETE all the time.<br>
+<br>
+[click]<br>
+The status code tells you how it went.<br>
+Two hundred means okay.<br>
+Four oh four means the server couldn’t find it.<br>
+Five hundred means something went wrong on the server.
 -->
 
 ---
-layout: default
-class: sc
-section: APIs & Communication
+section: Networking · 06
+clicks: 5
 ---
 
-<div class="sc-kicker">APIs · 07–09</div>
+# How HTTPS protects the exchange
 
-# API Styles and Trade-offs
-
-<div class="sc-lead">An <b>API</b> is the contract between software components.</div>
-
-<div class="sc-grid-2 mt-3">
-  <div class="sc-card" style="border-color: rgba(94,234,212,0.4)">
-    <div class="flex items-center justify-between">
-      <div class="sc-card-title" style="color: #5eead4">REST</div>
-      <span class="sc-chip teal" style="font-size: 0.8rem; padding: 0.2rem 0.65rem">Safer Default</span>
-    </div>
-    <ul class="mt-3 space-y-1.5 text-base">
-      <li>Resource-oriented URLs</li>
-      <li>Standard HTTP methods (CRUD)</li>
-      <li>Simple, stateless, cache-friendly</li>
-    </ul>
-    <pre class="mt-3 p-3 rounded-lg text-sm sc-mono" style="background: rgba(7,16,24,0.75); border: 1px solid #2a3f5c; color: #99f6e4">GET /users/123
-GET /users/123/orders</pre>
-  </div>
-  <div class="sc-card" style="border-color: rgba(216,180,254,0.4)">
-    <div class="flex items-center justify-between">
-      <div class="sc-card-title" style="color: #d8b4fe">GraphQL</div>
-      <span class="sc-chip" style="font-size: 0.8rem; padding: 0.2rem 0.65rem; border-color: rgba(216,180,254,0.5); color: #e9d5ff">Flexible Fetching</span>
-    </div>
-    <ul class="mt-3 space-y-1.5 text-base">
-      <li>Client asks for exact fields needed</li>
-      <li>One query can combine related data</li>
-      <li>More server-side complexity</li>
-    </ul>
-    <pre class="mt-3 p-3 rounded-lg text-sm sc-mono" style="background: rgba(7,16,24,0.75); border: 1px solid #2a3f5c; color: #e9d5ff">query {
-  user(id: "123") { name orders { id } }
-}</pre>
-  </div>
-</div>
+<ConceptFrame :group="1">
+  <ConceptNetwork topic="tls" :step="$clicks" />
+</ConceptFrame>
 
 <!--
-<div dir="rtl">
-
-خود API رو این‌جوری ببینید. مثل منوی یه رستوران. می‌گه چی می‌تونید سفارش بدید و چی تحویل می‌گیرید، بدون اینکه لازم باشه بدونید توی آشپزخونه چه خبره.
-
-دو سبک خیلی معروف برای APIها، REST و GraphQL هستن. REST منبع‌محوره. هر موجودیت یه آدرس مشخص داره، مثل `/users/123`، و خیلی طبیعی روی عملیات CRUD و متدهای استاندارد HTTP می‌شینه. ساده و stateless هست، و برای همین توی بیشتر طراحی‌های System Design گزینه‌ی پیش‌فرض و مطمئن‌تریه.
-
-توی GraphQL خود client دقیقاً می‌گه چه فیلدهایی می‌خواد، و می‌تونه با یه query داده‌های مرتبط رو با هم بگیره. این کار overfetching و چند درخواست پیاپی رو کم می‌کنه. هزینه‌اش چیه؟ پیچیدگی بیشتر سمت سرور برای resolverها، سخت‌تر شدن caching، و ریسک افت کارایی روی queryهای تودرتو. پس GraphQL وقتی ارزش داره که واقعاً به fetching انعطاف‌پذیر نیاز جدی داشته باشیم.
-
-</div>
+When you see HTTPS,<br>
+that’s HTTP running over TLS.<br>
+It encrypts the data while it’s in transit.<br>
+<br>
+[click]<br>
+Before we send the actual request,<br>
+the client starts a TLS handshake.<br>
+<br>
+[click]<br>
+The server replies and provides its certificate.<br>
+<br>
+[click]<br>
+The client checks that certificate.<br>
+As part of the handshake,<br>
+the two sides agree on keys for this session.<br>
+<br>
+[click]<br>
+That setup takes a little extra time.<br>
+Now the client can send the encrypted HTTP request,<br>
+<br>
+[click]<br>
+and the response comes back encrypted too.
 -->
 
 ---
-layout: default
-class: sc
-section: APIs & Communication
+section: Group 2 of 6
+clicks: 3
 ---
 
-<div class="sc-kicker">Communication · 10–11</div>
+# APIs and communication
 
-# Real-Time vs Event Notification
-
-<div class="sc-grid-2 mt-3">
-  <div class="sc-card">
-    <div class="sc-card-title" style="color: #7dd3fc">WebSockets</div>
-    <div class="sc-card-sub">Persistent bidirectional open connection</div>
-    <svg viewBox="0 0 380 110" class="sc-svg mt-3">
-      <ScGlyph kind="user" :x="58" :y="52" :scale="0.75" label="Client" :labelSize="14" />
-      <ScGlyph kind="app" :x="322" :y="52" :scale="0.75" label="Server" :labelSize="14" />
-      <ScArrow :x1="58" :y1="52" :x2="322" :y2="52" :gap="32" color="#7dd3fc" both flow label="Open 2-way pipe" :labelSize="13" :ly="-12" />
-    </svg>
-    <ul class="mt-2 space-y-1.5 text-base">
-      <li>Upgrades from HTTP and stays open</li>
-      <li>Great for chat, live scores, collaboration</li>
-      <li class="muted">Stateful connections complicate scaling</li>
-    </ul>
-  </div>
-  <div class="sc-card">
-    <div class="sc-card-title" style="color: #f4c14a">Webhooks</div>
-    <div class="sc-card-sub">Server sends an HTTP POST to a callback URL</div>
-    <svg viewBox="0 0 380 110" class="sc-svg mt-3">
-      <ScGlyph kind="app" :x="58" :y="52" :scale="0.75" label="Provider" :labelSize="14" />
-      <ScGlyph kind="worker" :x="322" :y="52" :scale="0.75" label="Your API" :labelSize="14" />
-      <ScArrow :x1="58" :y1="52" :x2="322" :y2="52" :gap="32" color="#f4c14a" flow label="POST /webhook (on event)" :labelSize="13" :ly="-12" />
-    </svg>
-    <ul class="mt-2 space-y-1.5 text-base">
-      <li>Replaces constant polling for integrations</li>
-      <li>Triggered only when an event happens</li>
-      <li class="muted">Needs retries, event logging, idempotency</li>
-    </ul>
-  </div>
-</div>
+<ConceptFrame :group="2" :focus="[[], ['07','08','09'], ['10','11'], []][$clicks]" />
 
 <!--
-<div dir="rtl">
-
-گاهی مدل معمولی request-response کافی نیست. اینجا دو تا الگوی متفاوت داریم: WebSockets و Webhooks.
-
-WebSocket با یه درخواست HTTP شروع می‌شه، بعد اتصال رو می‌بره بالا به یه کانال دائمی و دوطرفه. یعنی هم client هم server هر لحظه می‌تونن داده بفرستن. برای چت، نتیجه‌ی زنده‌ی مسابقه، یا ویرایش هم‌زمان عالیه. فقط یادتون باشه این اتصال‌ها باز و stateful هستن، و scale کردنشون نسبت به HTTP معمولی سخت‌تره.
-
-Webhookها داستانشون فرق داره. برای ارتباط بین سیستم‌ها و integrationها استفاده می‌شن. به‌جای اینکه سیستم ما مدام polling کنه و بپرسه «اتفاقی افتاد؟»، یه callback URL می‌دیم. هر وقت رویدادی رخ بده، سرور مقابل یه درخواست POST برامون می‌فرسته. نکته‌ی کلیدی اینجا اطمینان‌پذیریه. باید به retry، ثبت لاگ رویدادها، و idempotency فکر کنیم. تا اگه پیامی گم شد یا دوبار اومد، سیستم به هم نریزه.
-
-</div>
+We can get a request to the server now.<br>
+But how do we know what to ask for?<br>
+<br>
+[click]<br>
+The two applications need a contract.<br>
+With REST and GraphQL, for example,<br>
+the client asks for data and gets a response.<br>
+<br>
+[click]<br>
+Sometimes we need updates in real time,<br>
+or we want to hear about an event<br>
+as soon as it happens.<br>
+<br>
+[click]<br>
+Whichever way we do it,<br>
+both sides need to know what to expect.
 -->
 
 ---
-layout: default
-class: sc
-section: Data Storage
+section: APIs · 07–09
+clicks: 5
 ---
 
-<div class="sc-kicker">Group 3 · Concepts 12–18</div>
+# How much data does the client need?
 
-# Group 3 — Data Storage
-
-<div class="sc-lead">Storing, structuring, and accelerating access to application data.</div>
-
-<div class="sc-grid-3 mt-4">
-  <div class="sc-card" style="border-color: rgba(244,193,74,0.45)">
-    <div class="sc-kicker" style="margin-bottom: 0.6rem">Store</div>
-    <div class="space-y-3">
-      <div>
-        <div class="sc-card-title" style="font-size: 1.15rem"><span class="num mr-2">12</span>Databases</div>
-        <div class="sc-card-sub" style="font-size: 0.9rem">Match store to access pattern</div>
-      </div>
-      <div>
-        <div class="sc-card-title" style="font-size: 1.15rem"><span class="num mr-2">13</span>SQL vs NoSQL</div>
-        <div class="sc-card-sub" style="font-size: 0.9rem">Schema, ACID, joins vs scale</div>
-      </div>
-      <div>
-        <div class="sc-card-title" style="font-size: 1.15rem"><span class="num mr-2">18</span>Blob Storage</div>
-        <div class="sc-card-sub" style="font-size: 0.9rem">Large media &amp; object files</div>
-      </div>
-    </div>
-  </div>
-  <div class="sc-card" style="border-color: rgba(94,234,212,0.45)">
-    <div class="sc-kicker" style="color: #5eead4; margin-bottom: 0.6rem">Optimize</div>
-    <div class="space-y-3">
-      <div>
-        <div class="sc-card-title" style="font-size: 1.15rem"><span class="num mr-2">14</span>Indexing</div>
-        <div class="sc-card-sub" style="font-size: 0.9rem">Fast lookups via B-tree</div>
-      </div>
-      <div>
-        <div class="sc-card-title" style="font-size: 1.15rem"><span class="num mr-2">15</span>Vertical Partitioning</div>
-        <div class="sc-card-sub" style="font-size: 0.9rem">Split wide tables by usage</div>
-      </div>
-      <div>
-        <div class="sc-card-title" style="font-size: 1.15rem"><span class="num mr-2">17</span>Denormalization</div>
-        <div class="sc-card-sub" style="font-size: 0.9rem">Fewer joins, faster reads</div>
-      </div>
-    </div>
-  </div>
-  <div class="sc-card" style="border-color: rgba(251,113,133,0.45)">
-    <div class="sc-kicker" style="color: #fb7185; margin-bottom: 0.6rem">Serve Fast</div>
-    <div class="space-y-3">
-      <div>
-        <div class="sc-card-title" style="font-size: 1.15rem"><span class="num mr-2">16</span>Caching</div>
-        <div class="sc-card-sub" style="font-size: 0.9rem">Keep hot data in fast memory</div>
-      </div>
-    </div>
-  </div>
-</div>
+<ConceptFrame :group="2">
+  <ConceptComparison topic="api" :step="$clicks" />
+</ConceptFrame>
 
 <!--
-<div dir="rtl">
-
-می‌رسیم به گروه سوم، Data Storage. یکی از مهم‌ترین بخش‌های هر تصمیم معماری.
-
-هیچ دیتابیسی نیست که برای همه‌ی کارها بهترین باشه. همه‌چیز به context و الگوی دسترسی به داده بستگی داره. این ۷ تا مفهوم رو می‌تونیم توی سه دسته ببینیم. چطور داده رو ذخیره کنیم، چطور ساختار و خوندنش رو بهینه کنیم، و چطور با caching داده‌های پرمصرف رو خیلی سریع تحویل بدیم.
-
-</div>
+Think of an **API** as a restaurant menu.<br>
+You know what you can order<br>
+and what you’ll get back.<br>
+You don’t need to know how the kitchen works.<br>
+<br>
+That’s what an API does for two pieces of software.<br>
+<br>
+[click]<br>
+Two popular choices here are REST and GraphQL.<br>
+<br>
+With REST, each resource has its own address.<br>
+The standard HTTP methods fit the operations<br>
+we call CRUD.<br>
+Create, read, update and delete.<br>
+<br>
+[click]<br>
+Say you want a user’s name and the IDs of their orders.<br>
+Here we send a GET request for user one twenty-three,<br>
+then another one for that user’s orders.<br>
+<br>
+REST is simple, it’s stateless,<br>
+and it works well with caching.<br>
+For most designs, I’d start there.<br>
+<br>
+[click]<br>
+Look at how the GraphQL query on the right<br>
+asks for just the name and the order IDs.<br>
+We can get both in one trip.<br>
+<br>
+That cuts down on extra requests<br>
+and on **overfetching**,<br>
+where we get more data than we need.<br>
+<br>
+[click]<br>
+The server has more work to do, though.<br>
+The resolvers that fetch those fields get more complicated.<br>
+Caching gets harder too,<br>
+and deeply nested queries can be slow.<br>
+<br>
+[click]<br>
+So I’d want a good reason to pay that cost.<br>
+How much flexibility does the client really need<br>
+when it asks for data?
 -->
 
 ---
-layout: default
-class: sc
-section: Data Storage
+section: Communication · 10–11
+clicks: 4
 ---
 
-<div class="sc-kicker">Data Storage · 12–13</div>
+# How do updates reach you?
 
-# Choosing the Right Data Store
-
-<div class="grid grid-cols-4 gap-3 mt-2">
-  <div class="sc-card" style="padding: 0.75rem 0.9rem">
-    <div class="sc-card-title" style="font-size: 1.05rem; color: #f4c14a">Relational</div>
-    <div class="sc-card-sub" style="font-size: 0.88rem">PostgreSQL, MySQL</div>
-  </div>
-  <div class="sc-card" style="padding: 0.75rem 0.9rem">
-    <div class="sc-card-title" style="font-size: 1.05rem; color: #5eead4">Document</div>
-    <div class="sc-card-sub" style="font-size: 0.88rem">MongoDB</div>
-  </div>
-  <div class="sc-card" style="padding: 0.75rem 0.9rem">
-    <div class="sc-card-title" style="font-size: 1.05rem; color: #fb7185">Key-Value</div>
-    <div class="sc-card-sub" style="font-size: 0.88rem">Redis, DynamoDB</div>
-  </div>
-  <div class="sc-card" style="padding: 0.75rem 0.9rem">
-    <div class="sc-card-title" style="font-size: 1.05rem; color: #d8b4fe">Graph</div>
-    <div class="sc-card-sub" style="font-size: 0.88rem">Neo4j</div>
-  </div>
-</div>
-
-<div class="sc-grid-2 mt-4">
-  <div class="sc-card" style="border-color: rgba(244,193,74,0.4)">
-    <div class="sc-card-title" style="color: #fde68a">SQL</div>
-    <ul class="mt-2 space-y-1.5 text-base">
-      <li>Structured, predefined schema</li>
-      <li>ACID transactions &amp; strong integrity</li>
-      <li>Complex joins across related tables</li>
-    </ul>
-  </div>
-  <div class="sc-card" style="border-color: rgba(94,234,212,0.4)">
-    <div class="sc-card-title" style="color: #99f6e4">NoSQL</div>
-    <ul class="mt-2 space-y-1.5 text-base">
-      <li>Flexible schema for evolving data</li>
-      <li>Built for horizontal scaling</li>
-      <li>Often favors eventual consistency</li>
-    </ul>
-  </div>
-</div>
+<ConceptFrame :group="2">
+  <ConceptComparison topic="updates" :step="$clicks" />
+</ConceptFrame>
 
 <!--
-<div dir="rtl">
-
-وقتی می‌خواید دیتابیس انتخاب کنید، اول مدل داده و الگوی دسترسی رو ببینید. Relational مثل PostgreSQL و MySQL برای داده‌های ساختاریافته و رابطه‌دار عالین. Document مثل MongoDB برای اسناد انعطاف‌پذیر. Key-Value مثل Redis و DynamoDB برای دسترسی خیلی سریع با کلید. Graph مثل Neo4j برای داده‌هایی که روابط پیچیده دارن.
-
-مقایسه‌ی معروف SQL و NoSQL هم از همین‌جا میاد. اگه ساختار داده مشخصه، تراکنش ACID لازم دارید، و joinهای پیچیده می‌زنید، SQL انتخاب طبیعی‌تریه. اگه schema انعطاف‌پذیر می‌خواید، مقیاس‌پذیری افقی اولویتتونه، و eventual consistency براتون قابل قبوله، NoSQL به کار میاد. توی کار واقعی هم خیلی از سیستم‌ها هر دو رو کنار هم استفاده می‌کنن.
-
-</div>
+If you’re in a chat,<br>
+you want messages to show up as people send them.<br>
+<br>
+With a **WebSocket**, we start with an HTTP request<br>
+and upgrade to a connection that stays open.<br>
+Either side can send data at any time.<br>
+<br>
+[click]<br>
+That works well for live scores too,<br>
+or for people editing the same document together.<br>
+<br>
+Those open connections have state.<br>
+That makes them harder to scale<br>
+than ordinary HTTP requests.<br>
+<br>
+[click]<br>
+When we connect two systems, though,<br>
+we might only care about one particular event.<br>
+<br>
+We could keep asking, “Has it happened yet?”<br>
+That’s polling.<br>
+<br>
+With a **webhook**, we give the other system<br>
+a URL to call.<br>
+When the event happens, it sends us an HTTP POST.<br>
+<br>
+[click]<br>
+A message could get lost, or arrive twice.<br>
+So we need to log events, plan for retries<br>
+and make sure handling the same message twice<br>
+doesn’t repeat the effect.<br>
+That last part is called idempotency.<br>
+<br>
+[click]<br>
+For chat, we kept a channel open both ways.<br>
+For the webhook, the event itself triggered the call.
 -->
 
 ---
-layout: default
-class: sc
-section: Data Storage
+section: Group 3 of 6
+clicks: 4
 ---
 
-<div class="sc-kicker">Data Storage · 14–15</div>
+# Data storage
 
-# Reading Data Faster
-
-<div class="sc-grid-2 mt-3">
-  <div class="sc-card">
-    <div class="sc-card-title" style="color: #f4c14a">Indexing</div>
-    <div class="sc-card-sub">Avoid full table scans with fast lookups (usually B-tree)</div>
-    <svg viewBox="0 0 380 120" class="sc-svg mt-3">
-      <rect x="135" y="6" width="110" height="28" rx="8" fill="rgba(244,193,74,0.16)" stroke="#f4c14a" stroke-width="1.8" />
-      <text x="190" y="25" text-anchor="middle" style="font-size:13px" font-weight="700" fill="#fde68a">Index (B-tree)</text>
-      <rect x="30" y="74" width="90" height="28" rx="8" fill="rgba(147,166,189,0.12)" stroke="#6d829b" stroke-width="1.5" />
-      <text x="75" y="93" text-anchor="middle" style="font-size:12px" fill="#93a6bd">Rows 1–100</text>
-      <rect x="145" y="74" width="90" height="28" rx="8" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="2" />
-      <text x="190" y="93" text-anchor="middle" style="font-size:12px" font-weight="700" fill="#a7f3d0">Row 142 ✓</text>
-      <rect x="260" y="74" width="90" height="28" rx="8" fill="rgba(147,166,189,0.12)" stroke="#6d829b" stroke-width="1.5" />
-      <text x="305" y="93" text-anchor="middle" style="font-size:12px" fill="#93a6bd">Rows 201–300</text>
-      <ScArrow :x1="160" :y1="34" :x2="85" :y2="72" color="#6d829b" :head="7" />
-      <ScArrow :x1="190" :y1="34" :x2="190" :y2="72" color="#34d399" :head="7" />
-      <ScArrow :x1="220" :y1="34" :x2="295" :y2="72" color="#6d829b" :head="7" />
-    </svg>
-    <div class="sc-chips mt-2">
-      <span class="sc-chip good" style="font-size: 0.85rem">Faster reads</span>
-      <span class="sc-chip bad" style="font-size: 0.85rem">Slower writes + extra space</span>
-    </div>
-  </div>
-  <div class="sc-card">
-    <div class="sc-card-title" style="color: #5eead4">Vertical Partitioning</div>
-    <div class="sc-card-sub">Split wide tables by access pattern</div>
-    <svg viewBox="0 0 380 120" class="sc-svg mt-3">
-      <rect x="40" y="6" width="300" height="30" rx="8" fill="rgba(147,166,189,0.12)" stroke="#6d829b" stroke-width="1.6" />
-      <text x="190" y="26" text-anchor="middle" style="font-size:13px" font-weight="700" fill="#eaf0f8">Wide Users Table (all columns)</text>
-      <ScArrow :x1="115" :y1="38" :x2="70" :y2="72" color="#5eead4" :head="7" />
-      <ScArrow :x1="190" :y1="38" :x2="190" :y2="72" color="#5eead4" :head="7" />
-      <ScArrow :x1="265" :y1="38" :x2="310" :y2="72" color="#5eead4" :head="7" />
-      <rect x="18" y="74" width="104" height="34" rx="8" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8" />
-      <text x="70" y="96" text-anchor="middle" style="font-size:13px" font-weight="700" fill="#99f6e4">Profile</text>
-      <rect x="138" y="74" width="104" height="34" rx="8" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8" />
-      <text x="190" y="96" text-anchor="middle" style="font-size:13px" font-weight="700" fill="#99f6e4">Auth</text>
-      <rect x="258" y="74" width="104" height="34" rx="8" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="1.8" />
-      <text x="310" y="96" text-anchor="middle" style="font-size:13px" font-weight="700" fill="#99f6e4">Billing</text>
-    </svg>
-    <div class="sc-chips mt-2">
-      <span class="sc-chip teal" style="font-size: 0.85rem">Performance</span>
-      <span class="sc-chip teal" style="font-size: 0.85rem">Security isolation</span>
-    </div>
-  </div>
-</div>
+<ConceptFrame :group="3" :focus="[[], ['12','13','18'], ['14','15','17'], ['16'], []][$clicks]" />
 
 <!--
-<div dir="rtl">
-
-حالا چطور سرعت خوندن از دیتابیس رو بالا ببریم؟ اولین ابزار Indexing هست. بدون index، دیتابیس مجبوره کل جدول رو خط به خط بگرده. بهش می‌گن full table scan. با index، که معمولاً با ساختار B-tree پیاده می‌شه، مستقیم می‌ره سراغ ردیف مورد نظر.
-
-ولی این کار مجانی نیست. هر وقت داده‌ای اضافه یا ویرایش بشه، indexها هم باید آپدیت بشن، و فضا هم می‌خورن. پس ایندکس گذاشتن روی همه‌ی ستون‌ها ایده‌ی بدیه. trade-off بین سرعت خوندن و هزینه‌ی نوشتن رو باید رعایت کنید.
-
-تکنیک دوم Vertical Partitioning هست. وقتی یه جدول خیلی عریض دارید، ستون‌ها رو بر اساس الگوی دسترسی جدا می‌کنید. مثلاً جدول کاربران رو می‌شکنید به سه بخش: Profile، Auth و Billing. این کار سرعت queryها رو بالا می‌بره، داده‌های حساس‌تر رو بهتر ایزوله می‌کنه، و می‌ذاره هر بخش رو مستقل بهینه کنید.
-
-</div>
+Think back to that app with all those reads.<br>
+Choosing where to keep the data<br>
+is one of the biggest decisions in the design.<br>
+<br>
+[click]<br>
+There’s no single best database for every job.<br>
+It depends on what we store<br>
+and how we’re going to use it.<br>
+<br>
+[click]<br>
+Even with the same database,<br>
+the way we organize the data<br>
+can make a big difference to read speed.<br>
+<br>
+[click]<br>
+And for data people ask for all the time,<br>
+we can keep a copy in fast memory.<br>
+<br>
+[click]<br>
+That gives us three ways to think about these seven concepts.<br>
+Where we keep the data,<br>
+how we arrange it and how quickly we can serve it.
 -->
 
 ---
-layout: default
-class: sc
-section: Data Storage
+section: Storage · 12
+clicks: 4
 ---
 
-<div class="sc-kicker">Data Storage · 16–18</div>
+# Which database fits the data?
 
-# Optimizing Reads and Large Objects
-
-<div class="sc-grid-3 mt-3">
-  <div class="sc-card" style="border-color: rgba(251,113,133,0.4)">
-    <div class="sc-card-title" style="color: #fb7185">Caching</div>
-    <div class="sc-card-sub">Cache-aside pattern</div>
-    <ol class="mt-3 space-y-2 text-sm" style="color: #d5e0ee; list-style: decimal; padding-left: 1.2rem">
-      <li>Read from <b>cache</b> first</li>
-      <li>On miss, read from <b>DB</b></li>
-      <li>Store result in <b>cache</b></li>
-    </ol>
-    <div class="mt-4 pt-3 text-xs muted" style="border-top: 1px solid #2a3f5c">
-      Invalidation: TTL · Write-through · Write-behind
-    </div>
-  </div>
-  <div class="sc-card" style="border-color: rgba(244,193,74,0.4)">
-    <div class="sc-card-title" style="color: #fde68a">Denormalization</div>
-    <div class="sc-card-sub">Trade redundancy for read speed</div>
-    <ul class="mt-3 space-y-2 text-sm">
-      <li>Duplicate selected fields</li>
-      <li>Fewer expensive <b>JOINs</b></li>
-      <li>More update complexity &amp; redundancy</li>
-    </ul>
-    <div class="mt-4 pt-3 text-xs muted" style="border-top: 1px solid #2a3f5c">
-      Best when reads vastly outnumber writes
-    </div>
-  </div>
-  <div class="sc-card" style="border-color: rgba(251,146,60,0.45)">
-    <div class="sc-card-title" style="color: #fdba74">Blob Storage</div>
-    <div class="sc-card-sub">Object storage for large files</div>
-    <svg viewBox="0 0 240 86" class="sc-svg mt-2">
-      <ScGlyph kind="db" :x="55" :y="40" :scale="0.62" label="DB (URL)" :labelSize="12" />
-      <ScGlyph kind="storage" :x="185" :y="40" :scale="0.62" label="Object Store" :labelSize="12" />
-      <ScArrow :x1="55" :y1="40" :x2="185" :y2="40" :gap="28" color="#fb923c" dashed label="points to" :labelSize="11" :ly="-8" />
-    </svg>
-    <div class="mt-1 text-xs muted">
-      Keep images, videos &amp; files out of the database
-    </div>
-  </div>
-</div>
+<ConceptFrame :group="3">
+  <ConceptComparison topic="stores" :step="$clicks" />
+</ConceptFrame>
 
 <!--
-<div dir="rtl">
-
-سه تا تکنیک مهم دیگه توی لایه‌ی داده: Caching، Denormalization و Blob Storage.
-
-Caching یکی از قوی‌ترین بهینه‌سازی‌ها برای خوندنه. توی الگوی معروف cache-aside، اپلیکیشن اول cache رو چک می‌کنه. اگه نبود، یعنی cache miss، از دیتابیس می‌خونه و نتیجه رو برای دفعه‌ی بعد توی cache می‌ذاره. چالش اصلی invalidation هست. با روش‌هایی مثل TTL، write-through یا write-behind مدیریتش می‌کنیم.
-
-Denormalization یعنی آگاهانه یه کم تکرار داده اضافه کنید تا مجبور نشید مدام JOIN سنگین بزنید. سرعت خوندن رو به دست میارید، ولی آپدیت کردن پیچیده‌تر می‌شه، چون باید چند جا رو هماهنگ نگه دارید.
-
-و آخرش Blob Storage یا object storage. فایل‌های حجیم مثل عکس، ویدیو و سند رو مستقیم توی دیتابیس نمی‌ذاریم. فایل می‌ره توی object storage، و فقط URL یا آدرسش رو توی دیتابیس نگه می‌داریم.
-
-</div>
+I’d start with the data model<br>
+and the way the app reads and writes that data.<br>
+<br>
+For structured data with relationships between tables,<br>
+a relational database like Postgres or MySQL is a good fit.<br>
+<br>
+[click]<br>
+If the structure varies from one document to another,<br>
+a document database like MongoDB gives us more flexibility.<br>
+<br>
+[click]<br>
+When we’ve got a key<br>
+and we need the value for that key quickly,<br>
+we might use Redis or DynamoDB.<br>
+<br>
+[click]<br>
+And if it’s the relationships themselves that get complicated,<br>
+a graph database like Neo four jay can help.<br>
+<br>
+[click]<br>
+So even before we pick a product,<br>
+we’ve narrowed the choice down by how we’ll use the data.
 -->
 
 ---
-layout: default
-class: sc
-section: Scaling
+section: Storage · 13
+clicks: 3
 ---
 
-<div class="sc-kicker">Group 4 · Concepts 19–23</div>
+# SQL or NoSQL?
 
-# Group 4 — Scaling
-
-<div class="sc-lead">Growing from one machine to a multi-node system as traffic and data rise.</div>
-
-<svg viewBox="0 0 880 185" class="sc-svg mt-2">
-  <ScGlyph kind="app" :x="90" :y="90" :scale="1.05" label="Single Node" sub="Vertical limit" />
-  <ScArrow :x1="145" :y1="90" :x2="275" :y2="90" color="#6d829b" dashed label="Scale out" :ly="-12" />
-  <ScGlyph kind="lb" :x="325" :y="90" :scale="0.95" label="Load Balancer" />
-  <ScGlyph kind="app" :x="495" :y="42" :scale="0.68" labelPos="none" />
-  <ScGlyph kind="app" :x="495" :y="138" :scale="0.68" labelPos="none" />
-  <text x="495" y="176" text-anchor="middle" style="font-size:14px" font-weight="600" fill="#eaf0f8">App Fleet</text>
-  <ScArrow :x1="325" :y1="90" :x2="495" :y2="42" :gap="30" color="#5eead4" />
-  <ScArrow :x1="325" :y1="90" :x2="495" :y2="138" :gap="30" color="#5eead4" />
-  <ScGlyph kind="db" :x="690" :y="42" :scale="0.68" label="Replicas" :labelSize="14" />
-  <ScGlyph kind="db" :x="690" :y="138" :scale="0.68" label="Shards" :labelSize="14" />
-  <ScArrow :x1="525" :y1="42" :x2="660" :y2="42" color="#f4c14a" />
-  <ScArrow :x1="525" :y1="138" :x2="660" :y2="138" color="#f4c14a" />
-</svg>
-
-<div class="sc-chips mt-3">
-  <span class="sc-chip"><span class="n">19</span>Vertical Scaling</span>
-  <span class="sc-chip"><span class="n">20</span>Horizontal Scaling</span>
-  <span class="sc-chip"><span class="n">21</span>Load Balancers</span>
-  <span class="sc-chip"><span class="n">22</span>Replication</span>
-  <span class="sc-chip"><span class="n">23</span>Sharding</span>
-</div>
+<ConceptFrame :group="3">
+  <ConceptComparison topic="database" :step="$clicks" />
+</ConceptFrame>
 
 <!--
-<div dir="rtl">
-
-حالا فرض کنید سیستم محبوب شده. کاربر بیشتر شده، ترافیک رفته بالا، حجم داده رشد کرده. اینجاست که می‌ریم سراغ گروه چهارم: Scaling.
-
-یه چیزی رو یادتون باشه. scaling فقط مخصوص app serverها نیست. هم لایه‌ی اپلیکیشن استراتژی می‌خواد، هم لایه‌ی دیتابیس. این ۵ تا مفهوم مسیر رشد از یه ماشین ساده تا یه سیستم چندگرهی رو نشون می‌دن.
-
-</div>
+That’s also how I’d approach the choice<br>
+between SQL and NoSQL.<br>
+<br>
+[click]<br>
+If the structure is clear up front<br>
+and I need strong data integrity with ACID transactions,<br>
+I’d lean toward SQL.<br>
+Especially if I’m doing complex joins across related tables.<br>
+<br>
+[click]<br>
+But say the structure keeps changing<br>
+and scaling across machines is a priority.<br>
+If eventual consistency is okay for this app,<br>
+I’d also look at NoSQL.<br>
+<br>
+[click]<br>
+In practice, you’ll see plenty of systems that use both.
 -->
 
 ---
-layout: default
-class: sc
-section: Scaling
+section: Storage · 14–15
+clicks: 5
 ---
 
-<div class="sc-kicker">Scaling · 19–20</div>
+# Reading data faster
 
-# Scale Up or Scale Out?
-
-<div class="sc-grid-2 mt-3">
-  <div class="sc-card" style="border-color: rgba(165,180,252,0.45)">
-    <div class="flex items-center justify-between">
-      <div class="sc-card-title" style="color: #a5b4fc">Vertical Scaling (Scale Up)</div>
-      <span class="sc-chip" style="font-size: 0.8rem; padding: 0.2rem 0.65rem">Bigger Machine</span>
-    </div>
-    <svg viewBox="0 0 380 95" class="sc-svg mt-2">
-      <ScGlyph kind="app" :x="95" :y="48" :scale="0.65" labelPos="none" />
-      <ScArrow :x1="135" :y1="48" :x2="220" :y2="48" color="#a5b4fc" label="Upgrade" :labelSize="12" :ly="-10" />
-      <ScGlyph kind="app" :x="275" :y="48" :scale="1.15" labelPos="none" />
-    </svg>
-    <ul class="sc-list pros mt-2">
-      <li class="item" style="font-size: 1rem">Simple — no code or architecture rewrite</li>
-    </ul>
-    <ul class="sc-list cons mt-2">
-      <li class="item" style="font-size: 1rem">Hard hardware ceiling</li>
-      <li class="item" style="font-size: 1rem">Single point of failure</li>
-    </ul>
-  </div>
-  <div class="sc-card" style="border-color: rgba(94,234,212,0.45)">
-    <div class="flex items-center justify-between">
-      <div class="sc-card-title" style="color: #5eead4">Horizontal Scaling (Scale Out)</div>
-      <span class="sc-chip teal" style="font-size: 0.8rem; padding: 0.2rem 0.65rem">More Machines</span>
-    </div>
-    <svg viewBox="0 0 380 95" class="sc-svg mt-2">
-      <ScGlyph kind="app" :x="85" :y="48" :scale="0.72" labelPos="none" />
-      <ScGlyph kind="app" :x="190" :y="48" :scale="0.72" labelPos="none" />
-      <ScGlyph kind="app" :x="295" :y="48" :scale="0.72" labelPos="none" />
-    </svg>
-    <ul class="sc-list pros mt-2">
-      <li class="item" style="font-size: 1rem">No practical fixed ceiling</li>
-      <li class="item" style="font-size: 1rem">Better fault tolerance</li>
-    </ul>
-    <ul class="sc-list cons mt-2">
-      <li class="item" style="font-size: 1rem">Higher complexity · requires stateless services</li>
-    </ul>
-  </div>
-</div>
+<ConceptFrame :group="3">
+  <ConceptStorage topic="rows" :step="$clicks" />
+</ConceptFrame>
 
 <!--
-<div dir="rtl">
-
-دو راه اصلی برای scale کردن داریم. Vertical Scaling یا Scale Up، و Horizontal Scaling یا Scale Out.
-
-توی Vertical Scaling همون ماشین فعلی رو قوی‌تر می‌کنید. CPU و RAM بیشتر. اول کار جذابه، چون ساده‌ست و معماری رو پیچیده نمی‌کنه. ولی دو تا محدودیت جدی داره. یکی اینکه بالاخره به سقف سخت‌افزار می‌رسید. دوم اینکه هنوز یه single point of failure دارید. اگه همین یه ماشین بخوابه، کل سیستم از کار می‌افته.
-
-برای همین سیستم‌های بزرگ می‌رن سمت Horizontal Scaling. به‌جای یه ماشین غول‌پیکر، تعداد ماشین‌ها رو زیاد می‌کنن. اینجا سقف ثابتی ندارید، تحمل خطا بهتره، ولی پیچیدگی بالاتر می‌ره. سرویس‌ها باید stateless باشن. یعنی session و وضعیت کاربر رو نباید توی حافظه‌ی یه سرور خاص نگه دارید. باید ببریدش روی یه shared session storage.
-
-</div>
+Suppose we’re looking for row one forty-two.<br>
+Without a useful index, the database may have to<br>
+go through the table row by row.<br>
+That’s a full table scan.<br>
+<br>
+[click]<br>
+With an **index**, often a B-tree,<br>
+it can narrow the search down<br>
+and go straight to the row we want.<br>
+<br>
+So why wouldn’t we put an index on every column?<br>
+[Pause for a moment.]<br>
+<br>
+[click]<br>
+Think about what happens when you add a row<br>
+or change a value we’ve indexed.<br>
+The database has to update the index too.<br>
+Each index takes up space,<br>
+and that extra work can slow down writes.<br>
+<br>
+[click]<br>
+There’s another way to speed up a read.<br>
+Look at this wide users table.<br>
+We can split the columns into groups<br>
+based on which ones we use together.<br>
+<br>
+Here we’ve separated profile information,<br>
+authentication and billing.<br>
+That’s **vertical partitioning**.<br>
+<br>
+[click]<br>
+Queries can run faster,<br>
+we can isolate sensitive information,<br>
+and we can tune each part separately.<br>
+<br>
+[click]<br>
+The index helps us find a row.<br>
+The split changes which columns we keep together.
 -->
 
 ---
-layout: default
-class: sc
-section: Scaling
+section: Storage · 16
+clicks: 4
 ---
 
-<div class="sc-kicker">Scaling · 21–23</div>
+# What happens on a cache miss?
 
-# Distributing Traffic and Data
-
-<div class="sc-grid-3 mt-3">
-  <div class="sc-card">
-    <div class="sc-card-title" style="color: #5eead4">Load Balancer</div>
-    <svg viewBox="0 0 240 90" class="sc-svg mt-2">
-      <ScGlyph kind="lb" :x="45" :y="45" :scale="0.65" labelPos="none" />
-      <ScGlyph kind="app" :x="185" :y="22" :scale="0.52" labelPos="none" />
-      <ScGlyph kind="app" :x="185" :y="68" :scale="0.52" labelPos="none" />
-      <ScArrow :x1="45" :y1="45" :x2="185" :y2="22" :gap="22" color="#5eead4" flow />
-      <ScArrow :x1="45" :y1="45" :x2="185" :y2="68" :gap="22" color="#5eead4" flow />
-    </svg>
-    <ul class="mt-2 space-y-1.5 text-sm">
-      <li>Round Robin &amp; Least Connections</li>
-      <li>Continuous <b>health checks</b></li>
-      <li>Scales traffic &amp; improves availability</li>
-    </ul>
-  </div>
-  <div class="sc-card">
-    <div class="sc-card-title" style="color: #f4c14a">Replication</div>
-    <svg viewBox="0 0 240 90" class="sc-svg mt-2">
-      <ScGlyph kind="db" :x="48" :y="45" :scale="0.62" label="Primary" :labelSize="11" />
-      <ScGlyph kind="db" :x="188" :y="22" :scale="0.48" :dashed="true" labelPos="none" />
-      <ScGlyph kind="db" :x="188" :y="68" :scale="0.48" :dashed="true" labelPos="none" />
-      <ScArrow :x1="48" :y1="45" :x2="188" :y2="22" :gap="22" color="#f4c14a" dashed />
-      <ScArrow :x1="48" :y1="45" :x2="188" :y2="68" :gap="22" color="#f4c14a" dashed />
-    </svg>
-    <ul class="mt-2 space-y-1.5 text-sm">
-      <li>Primary handles <b>writes</b></li>
-      <li>Replicas serve <b>reads</b> &amp; failover</li>
-      <li class="rose">Watch for <b>replication lag</b></li>
-    </ul>
-  </div>
-  <div class="sc-card">
-    <div class="sc-card-title" style="color: #fb923c">Sharding</div>
-    <svg viewBox="0 0 240 90" class="sc-svg mt-2">
-      <ScGlyph kind="db" :x="48" :y="45" :scale="0.56" label="A–H" :labelSize="11" />
-      <ScGlyph kind="db" :x="120" :y="45" :scale="0.56" label="I–P" :labelSize="11" />
-      <ScGlyph kind="db" :x="192" :y="45" :scale="0.56" label="Q–Z" :labelSize="11" />
-    </svg>
-    <ul class="mt-2 space-y-1.5 text-sm">
-      <li>Split data across multiple nodes</li>
-      <li><b>Shard key</b> choice is critical</li>
-      <li class="rose">Risk of <b>hot shards</b></li>
-    </ul>
-  </div>
-</div>
+<ConceptFrame :group="3">
+  <ConceptStorage topic="cache" :step="$clicks" />
+</ConceptFrame>
 
 <!--
-<div dir="rtl">
-
-وقتی چند تا سرور دارید، باید ترافیک و داده رو بینشون پخش کنید.
-
-توی لایه‌ی اپلیکیشن، Load Balancer ترافیک رو با الگوریتم‌هایی مثل Round Robin یا Least Connections بین سرورها پخش می‌کنه. با health check مداوم هم مطمئن می‌شه ترافیک نره سمت سرور خراب. پس هم scalability می‌ده، هم availability.
-
-توی لایه‌ی دیتابیس، اول Replication. یه Primary همه‌ی writeها رو می‌گیره، چند تا Replica کپی داده رو نگه می‌دارن تا readها رو جواب بدن، و موقع خرابی برای failover آماده باشن. نکته‌ی ظریفش replication lag هست. یعنی ممکنه یه replica برای لحظاتی داده‌ی کمی قدیمی، یا همون stale، برگردونه.
-
-اگه حجم نوشتن یا خودِ داده از توان یه ماشین بیشتر بشه، می‌ریم سراغ Sharding و داده رو بین چند نود تقسیم می‌کنیم. انتخاب shard key خیلی حیاتیه. اگه بد انتخاب بشه، یه نود بیش از حد شلوغ می‌شه. بهش می‌گن hot shard. علاوه بر این، sharding پیچیدگی عملیاتی داره، و queryهایی که از چند shard رد می‌شن دردسر خودشون رو دارن.
-
-</div>
+For the reads we do over and over,<br>
+one of the biggest improvements can come from caching.<br>
+<br>
+In the **cache-aside** pattern,<br>
+the app looks in the cache first.<br>
+<br>
+[click]<br>
+If the data isn’t there, that’s a cache miss.<br>
+The app has to ask the database for it.<br>
+<br>
+[click]<br>
+Once the database sends the data back,<br>
+<br>
+[click]<br>
+the app puts a copy in the cache<br>
+so it’s there for the next read.<br>
+<br>
+[click]<br>
+The hard part is knowing<br>
+when we can’t use that copy anymore.<br>
+That’s cache invalidation.<br>
+<br>
+We can set a time limit on a cached entry,<br>
+called its time to live, or T T L.<br>
+How we handle writes matters too.<br>
+Two policies you’ll hear about are write-through and write-behind.
 -->
 
 ---
-layout: default
-class: sc
-section: Distributed Systems
+section: Storage · 17–18
+clicks: 3
 ---
 
-<div class="sc-kicker">Group 5 · Concepts 24–26</div>
+# What belongs in the database?
 
-# Group 5 — Distributed Systems
-
-<div class="sc-lead">When multiple machines cooperate, network partitions and failures are normal.</div>
-
-<div class="sc-grid-3 mt-5">
-  <div class="sc-card" style="border-color: rgba(251,113,133,0.45)">
-    <div class="num">24</div>
-    <div class="sc-card-title mt-1">CAP Theorem</div>
-    <div class="sc-card-sub">Trade-off between Consistency and Availability under partition</div>
-  </div>
-  <div class="sc-card" style="border-color: rgba(94,234,212,0.45)">
-    <div class="num">25</div>
-    <div class="sc-card-title mt-1">CDN</div>
-    <div class="sc-card-sub">Edge caching close to users worldwide</div>
-  </div>
-  <div class="sc-card" style="border-color: rgba(244,193,74,0.45)">
-    <div class="num">26</div>
-    <div class="sc-card-title mt-1">Idempotency</div>
-    <div class="sc-card-sub">Safe retries without duplicate side effects</div>
-  </div>
-</div>
+<ConceptFrame :group="3">
+  <ConceptStorage topic="copies" :step="$clicks" />
+</ConceptFrame>
 
 <!--
-<div dir="rtl">
-
-وقتی سیستم از یه ماشین می‌رسه به چند ماشین توی شبکه‌های مختلف، وارد دنیای Distributed Systems می‌شیم.
-
-اینجا هماهنگ کردن سخت می‌شه. باید از اول فرض کنید خرابی سرور و قطع شدن شبکه اتفاق‌های عادی‌ان، نه استثنا. توی گروه پنجم سه تا از پایه‌ای‌ترین مفهوم‌های این دنیا رو مرور می‌کنیم: CAP Theorem، CDN و Idempotency.
-
-</div>
+Sometimes the expensive part of a read<br>
+is joining the same tables again and again.<br>
+<br>
+With **denormalization**, we deliberately copy a few fields<br>
+so we can skip some of those joins.<br>
+That can work well when reads far outnumber writes.<br>
+<br>
+[click]<br>
+But if one of those values changes,<br>
+we’ve got more than one copy to update.<br>
+Keeping them in sync makes writes more complicated.<br>
+<br>
+[click]<br>
+And with a large file,<br>
+like a photo, a video or a document,<br>
+we can keep the file itself out of the database.<br>
+<br>
+We put it in **blob storage**,<br>
+also called object storage.<br>
+The database just holds the URL that points to it.<br>
+<br>
+[click]<br>
+So we might keep an extra copy of a field<br>
+to speed up a read,<br>
+and keep just a reference to a large file.
 -->
 
 ---
-layout: default
-class: sc
-section: Distributed Systems
+section: Group 4 of 6
+clicks: 4
 ---
 
-<div class="sc-kicker">Distributed Systems · 24–26</div>
+# Scaling
 
-# Core Distributed Systems Trade-offs
-
-<div class="sc-grid-3 mt-3">
-  <div class="sc-card" style="border-color: rgba(251,113,133,0.4)">
-    <div class="sc-card-title" style="color: #fb7185">CAP Theorem</div>
-    <svg viewBox="0 0 240 105" class="sc-svg mt-2">
-      <polygon points="120,12 42,92 198,92" fill="rgba(251,113,133,0.08)" stroke="#fb7185" stroke-width="2" />
-      <text x="120" y="10" text-anchor="middle" style="font-size:12px" font-weight="700" fill="#fde68a">Consistency</text>
-      <text x="36" y="103" text-anchor="middle" style="font-size:12px" font-weight="700" fill="#5eead4">Availability</text>
-      <text x="200" y="103" text-anchor="middle" style="font-size:12px" font-weight="700" fill="#fb7185">Partition Tol.</text>
-    </svg>
-    <ul class="mt-2 space-y-1 text-sm">
-      <li>Partitions are unavoidable</li>
-      <li>Under partition, choose <b>CP</b> or <b>AP</b></li>
-    </ul>
-  </div>
-  <div class="sc-card" style="border-color: rgba(94,234,212,0.4)">
-    <div class="sc-card-title" style="color: #5eead4">CDN</div>
-    <svg viewBox="0 0 240 105" class="sc-svg mt-2">
-      <ScGlyph kind="user" :x="35" :y="48" :scale="0.52" label="User" :labelSize="11" />
-      <ScGlyph kind="cache" :x="120" :y="48" :scale="0.56" label="Edge" :labelSize="11" />
-      <ScGlyph kind="app" :x="205" :y="48" :scale="0.52" label="Origin" :labelSize="11" />
-      <ScArrow :x1="35" :y1="48" :x2="120" :y2="48" :gap="22" color="#5eead4" flow />
-      <ScArrow :x1="120" :y1="48" :x2="205" :y2="48" :gap="22" color="#6d829b" dashed label="miss" :labelSize="11" :ly="-8" />
-    </svg>
-    <ul class="mt-2 space-y-1 text-sm">
-      <li>Edge caching near users</li>
-      <li>Faster static &amp; media delivery</li>
-    </ul>
-  </div>
-  <div class="sc-card" style="border-color: rgba(244,193,74,0.4)">
-    <div class="sc-card-title" style="color: #fde68a">Idempotency</div>
-    <div class="mt-3 p-2.5 rounded-lg text-xs sc-mono" style="background: rgba(7,16,24,0.75); border: 1px solid #2a3f5c; color: #fde68a">
-      POST /payments<br/>
-      Idempotency-Key: ord_9842
-    </div>
-    <ul class="mt-3 space-y-1 text-sm">
-      <li>Same request retried safely</li>
-      <li>Essential for dangerous <b>POST</b>s</li>
-    </ul>
-  </div>
-</div>
+<ConceptFrame :group="4" :focus="[[], ['19','20'], ['21'], ['22','23'], []][$clicks]" />
 
 <!--
-<div dir="rtl">
-
-اول CAP Theorem. سه تا ویژگی داریم: Consistency، Availability و Partition Tolerance. توی سیستم توزیع‌شده، قطع ارتباط شبکه، یا همون partition، بالاخره پیش میاد. پس وقتی partition اتفاق می‌افته، باید بین CP و AP انتخاب کنید. یا Consistency رو نگه دارید و بخشی از درخواست‌ها رو رد کنید، یا Availability رو نگه دارید و بپذیرید که ممکنه داده‌ی کمی ناهماهنگ برگرده.
-
-دوم CDN. محتوای استاتیک و مدیا رو روی سرورهای edge نزدیک کاربر cache می‌کنه. بار اول اگه cache miss بشه، از origin می‌گیره و روی edge ذخیره می‌کنه، تا کاربرهای بعدی همون منطقه خیلی سریع‌تر تحویل بگیرن.
-
-سوم Idempotency. یعنی اگه یه درخواست به‌خاطر timeout یا مشکل شبکه دوباره فرستاده بشه، اثر تکراری نسازه. مخصوصاً برای درخواست‌های حساس مثل POST پرداخت یا ثبت سفارش، یه idempotency key می‌فرستیم تا سرور بفهمه این همون درخواست قبلیه و دوبار از حساب کاربر پول کم نکنه.
-
-</div>
+Let’s say the app takes off.<br>
+More people are using it,<br>
+traffic is up and we’ve got more data to store.<br>
+<br>
+[click]<br>
+Do we need a more powerful machine,<br>
+or do we need more machines?<br>
+<br>
+[click]<br>
+If we run the app on several servers,<br>
+we’ll need to share the traffic between them.<br>
+<br>
+[click]<br>
+And the database has to keep up too.<br>
+We might need copies of the data,<br>
+or we might need to split it up.<br>
+<br>
+[click]<br>
+That’s why we need a plan for both layers<br>
+as we go from one machine to several.
 -->
 
 ---
-layout: default
-class: sc
-section: Architecture Patterns
+section: Scaling · 19–20
+clicks: 5
 ---
 
-<div class="sc-kicker">Group 6 · Concepts 27–30</div>
+# Scale up or scale out?
 
-# Group 6 — Architecture Patterns
-
-<div class="sc-lead">Organizing large systems for separation of concerns and operational control.</div>
-
-<div class="grid grid-cols-4 gap-4 mt-5">
-  <div class="sc-card" style="border-color: rgba(165,180,252,0.45)">
-    <div class="num">27</div>
-    <div class="sc-card-title mt-1" style="font-size: 1.15rem">Microservices</div>
-    <div class="sc-card-sub" style="font-size: 0.9rem">Independent services per capability</div>
-  </div>
-  <div class="sc-card" style="border-color: rgba(216,180,254,0.45)">
-    <div class="num">28</div>
-    <div class="sc-card-title mt-1" style="font-size: 1.15rem">Message Queues</div>
-    <div class="sc-card-sub" style="font-size: 0.9rem">Async decoupling &amp; spike buffering</div>
-  </div>
-  <div class="sc-card" style="border-color: rgba(251,113,133,0.45)">
-    <div class="num">29</div>
-    <div class="sc-card-title mt-1" style="font-size: 1.15rem">Rate Limiting</div>
-    <div class="sc-card-sub" style="font-size: 0.9rem">Protect APIs &amp; enforce fair use</div>
-  </div>
-  <div class="sc-card" style="border-color: rgba(94,234,212,0.45)">
-    <div class="num">30</div>
-    <div class="sc-card-title mt-1" style="font-size: 1.15rem">API Gateway</div>
-    <div class="sc-card-sub" style="font-size: 0.9rem">Single entry point &amp; shared policies</div>
-  </div>
-</div>
+<ConceptFrame :group="4">
+  <ConceptComparison topic="scale" :step="$clicks" />
+</ConceptFrame>
 
 <!--
-<div dir="rtl">
-
-آخرین گروه Architecture Patterns هست. این ۴ تا الگو از همون building blockهای قبلی استفاده می‌کنن تا سیستم‌های بزرگ قابل نگهداری، ایمن، و قابل کنترل بمونن.
-
-تمرکز اینجاست روی separation of concerns و کنترل عملیاتی. چطور سرویس‌ها رو از هم جدا کنیم، چطور کار زمان‌بر رو غیرهمزمان کنیم، و چطور ورودی سیستم رو محافظت کنیم و یه جا جمعش کنیم.
-
-</div>
+We’ve got two main ways to grow.<br>
+<br>
+[click]<br>
+Early on, it’s tempting to give the machine<br>
+more CPU power and more memory.<br>
+<br>
+That’s **vertical scaling**, or scaling up.<br>
+It’s simple, and we don’t have to rewrite our code<br>
+or change the architecture.<br>
+<br>
+[click]<br>
+Eventually we’ll hit a hardware limit.<br>
+And even with all those upgrades,<br>
+that machine is still a single point of failure.<br>
+If it goes down, the whole system goes with it.<br>
+<br>
+[click]<br>
+That’s why large systems often **scale out**.<br>
+We add more machines.<br>
+With horizontal scaling, we’re no longer limited<br>
+by what we can fit in one box.<br>
+We can tolerate failures better too.<br>
+<br>
+[click]<br>
+There’s more to manage, though.<br>
+For these app servers to be interchangeable,<br>
+we need them to be stateless.<br>
+<br>
+If your session only lives in one server’s memory,<br>
+the others can’t use it.<br>
+So we move it into a shared session store.<br>
+<br>
+[click]<br>
+An upgrade buys us time.<br>
+Adding machines gives us more room to grow,<br>
+as long as we can share the work.
 -->
 
 ---
-layout: default
-class: sc
-section: Architecture Patterns
+section: Scaling · 21–23
+clicks: 7
 ---
 
-<div class="sc-kicker">Architecture · 27–30</div>
+# Sharing traffic and data
 
-# Organizing Large Systems
-
-<svg viewBox="0 0 880 155" class="sc-svg mt-1">
-  <ScGlyph kind="user" :x="55" :y="78" :scale="0.72" label="Clients" :labelSize="14" />
-  <ScGlyph kind="lb" :x="220" :y="78" :scale="0.78" label="API Gateway" sub="Auth · Route · Limit" :labelSize="14" />
-  <ScGlyph kind="app" :x="425" :y="38" :scale="0.6" label="Service A" :labelSize="13" />
-  <ScGlyph kind="app" :x="425" :y="118" :scale="0.6" label="Service B" :labelSize="13" />
-  <ScGlyph kind="queue" :x="625" :y="78" :scale="0.72" label="Message Queue" :labelSize="14" />
-  <ScGlyph kind="worker" :x="815" :y="78" :scale="0.72" label="Async Consumers" :labelSize="14" />
-  <ScArrow :x1="55" :y1="78" :x2="220" :y2="78" :gap="32" color="#7dd3fc" flow />
-  <ScArrow :x1="220" :y1="78" :x2="425" :y2="38" :gap="28" color="#5eead4" />
-  <ScArrow :x1="220" :y1="78" :x2="425" :y2="118" :gap="28" color="#5eead4" />
-  <ScArrow :x1="425" :y1="118" :x2="625" :y2="78" :gap="28" color="#d8b4fe" flow />
-  <ScArrow :x1="625" :y1="78" :x2="815" :y2="78" :gap="32" color="#34d399" flow />
-</svg>
-
-<div class="grid grid-cols-4 gap-3 mt-2">
-  <div class="sc-card" style="padding: 0.7rem 0.85rem">
-    <div class="sc-card-title" style="font-size: 1rem; color: #a5b4fc">Microservices</div>
-    <div class="sc-card-sub" style="font-size: 0.84rem">Deploy &amp; scale independently; adds distributed complexity</div>
-  </div>
-  <div class="sc-card" style="padding: 0.7rem 0.85rem">
-    <div class="sc-card-title" style="font-size: 1rem; color: #d8b4fe">Message Queues</div>
-    <div class="sc-card-sub" style="font-size: 0.84rem">Decouple producers &amp; consumers; buffer traffic spikes</div>
-  </div>
-  <div class="sc-card" style="padding: 0.7rem 0.85rem">
-    <div class="sc-card-title" style="font-size: 1rem; color: #fb7185">Rate Limiting</div>
-    <div class="sc-card-sub" style="font-size: 0.84rem">Fair usage &amp; abuse protection; returns <code class="sc-mono">429</code></div>
-  </div>
-  <div class="sc-card" style="padding: 0.7rem 0.85rem">
-    <div class="sc-card-title" style="font-size: 1rem; color: #5eead4">API Gateway</div>
-    <div class="sc-card-sub" style="font-size: 0.84rem">Single entry point: auth, routing, rate limit, transform</div>
-  </div>
-</div>
+<ConceptFrame :group="4">
+  <ConceptDistribution topic="traffic" :step="$clicks" />
+</ConceptFrame>
 
 <!--
-<div dir="rtl">
-
-ببینید این ۴ تا الگو چطور کنار هم می‌شینن.
-
-توی Microservices، به‌جای یه monolith بزرگ، سیستم رو بر اساس قابلیت‌های کسب‌وکار می‌شکنید به سرویس‌های مستقل. هر تیم می‌تونه سرویس خودش رو جدا deploy و scale کنه. در عوض با پیچیدگی ارتباط شبکه‌ای و دیباگ کردن سیستم توزیع‌شده طرفی.
-
-وقتی یه سرویس نباید منتظر کار زمان‌بر سرویس بعدی بمونه، از Message Queue استفاده می‌کنیم. این صف producer و consumer رو از هم جدا می‌کنه، موج ناگهانی ترافیک رو جذب می‌کنه، و جریان async رو ممکن می‌کنه.
-
-Rate Limiting یه لایه‌ی محافظتیه برای جلوگیری از سوءاستفاده و حفظ استفاده‌ی منصفانه. وقتی کاربر از حد مجازش رد بشه، جواب `429 Too Many Requests` می‌گیره.
-
-و آخرش API Gateway. یه نقطه‌ی ورود واحد جلوی همه‌ی سرویس‌ها می‌سازه تا کارهای مشترک مثل احراز هویت، routing، rate limiting و تبدیل درخواست‌ها یک‌جا جمع بشه، و کار clientها هم ساده‌تر بشه.
-
-</div>
+For the app servers,<br>
+a **load balancer** decides where each request goes.<br>
+<br>
+It can take turns, which we call round robin,<br>
+or pick the server with the fewest open connections.<br>
+That’s least connections.<br>
+<br>
+[click]<br>
+It also keeps checking the health of the servers.<br>
+If one fails a check,<br>
+the load balancer can stop sending requests there.<br>
+So we can handle more traffic and improve availability.<br>
+<br>
+[click]<br>
+At the database, we can use **replication**.<br>
+In this setup, all writes go to the primary.<br>
+The replicas keep copies of the data.<br>
+They can serve reads,<br>
+and if the primary fails,<br>
+a replica can take over.<br>
+That’s failover.<br>
+<br>
+Suppose you’ve just written something to the primary<br>
+and you immediately read it from a replica.<br>
+Will you always see the change?<br>
+[Pause for a moment.]<br>
+<br>
+[click]<br>
+You might still get the old value.<br>
+It takes time for a change to reach the replica.<br>
+That delay is **replication lag**,<br>
+and the old data you read is called stale data.<br>
+<br>
+[click]<br>
+But what if the primary can’t handle all the writes,<br>
+or the data itself won’t fit on one machine?<br>
+<br>
+With **sharding**, we split the data across machines.<br>
+Look at the three ranges on the right.<br>
+Each shard holds a different part of the data.<br>
+<br>
+[click]<br>
+The shard key determines where the data goes.<br>
+Choose it poorly and one machine<br>
+can end up doing far more work than the others.<br>
+That’s a hot shard.<br>
+<br>
+[click]<br>
+There’s more to manage as well,<br>
+and queries that need data from several shards<br>
+get more complicated.<br>
+<br>
+[click]<br>
+Notice what we’re spreading out in each case.<br>
+On the left, it’s incoming requests.<br>
+In the middle, we can share the reads across copies.<br>
+On the right, we’re splitting up the data itself.
 -->
 
 ---
-layout: default
-class: sc
+section: Group 5 of 6
+clicks: 4
+---
+
+# Distributed systems
+
+<ConceptFrame :group="5" :focus="[[], ['24'], ['25'], ['26'], []][$clicks]" />
+
+<!--
+Those machines might be on different networks.<br>
+Getting them to work together gets a little trickier.<br>
+<br>
+[click]<br>
+Servers fail.<br>
+Machines lose contact with each other.<br>
+We have to plan for both from the start.<br>
+The CAP theorem deals with that loss of contact.<br>
+<br>
+[click]<br>
+There’s also the distance between users and servers.<br>
+A CDN can help with that.<br>
+<br>
+[click]<br>
+And a network problem can make us send a request twice.<br>
+That brings us back to idempotency.<br>
+<br>
+[click]<br>
+Let’s go back to those two machines<br>
+that can’t reach each other.
+-->
+
+---
+section: Distributed systems · 24
+clicks: 3
+---
+
+# The CAP theorem
+
+<ConceptFrame :group="5">
+  <ConceptDistribution topic="cap" :step="$clicks" />
+</ConceptFrame>
+
+<!--
+CAP stands for consistency, availability and partition tolerance.<br>
+<br>
+Sooner or later, two parts of a distributed system<br>
+will lose contact with each other.<br>
+That’s a **network partition**.<br>
+<br>
+While they’re cut off,<br>
+can we guarantee both consistency and availability?<br>
+[Pause for a moment.]<br>
+<br>
+[click]<br>
+We can’t.<br>
+If we keep consistency,<br>
+we may have to turn down some requests.<br>
+That’s the C P option.<br>
+<br>
+[click]<br>
+Or we can keep the system available<br>
+and accept that the two sides might give us different answers.<br>
+That’s A P.<br>
+<br>
+[click]<br>
+It’s during that partition<br>
+that we have to make the trade-off.
+-->
+
+---
+section: Distributed systems · 25
+clicks: 4
+---
+
+# Serving files closer to users
+
+<ConceptFrame :group="5">
+  <ConceptDistribution topic="cdn" :step="$clicks" />
+</ConceptFrame>
+
+<!--
+Even when the network’s working,<br>
+the file you want might be a long way away.<br>
+<br>
+A **content delivery network** caches static files and media<br>
+on servers near users around the world.<br>
+Your request goes to one of those edge servers.<br>
+<br>
+[click]<br>
+The first time around, it might be a cache miss.<br>
+Then the edge asks the origin for the file.<br>
+<br>
+[click]<br>
+When the file comes back,<br>
+the edge keeps a copy<br>
+<br>
+[click]<br>
+and sends the file to you.<br>
+<br>
+[click]<br>
+Now someone else in your region asks for the same file.<br>
+This time the edge already has it,<br>
+so they can get it much faster.
+-->
+
+---
+section: Distributed systems · 26
+clicks: 2
+---
+
+# Retrying a payment safely
+
+<ConceptFrame :group="5">
+  <ConceptDistribution topic="payment" :step="$clicks" />
+</ConceptFrame>
+
+<!--
+What if you’re making a payment<br>
+and the request times out?<br>
+Did the payment go through?<br>
+<br>
+If it did, you don’t want a retry<br>
+to charge you again.<br>
+<br>
+[click]<br>
+Look at the key on these two requests.<br>
+We send the same **idempotency key** with the retry,<br>
+even if a network problem caused the timeout.<br>
+<br>
+[click]<br>
+The server can recognize that it’s the same payment<br>
+and avoid charging you twice.<br>
+<br>
+That’s why idempotency matters so much for POST requests<br>
+that take a payment or place an order.
+-->
+
+---
+section: Group 6 of 6
+clicks: 4
+---
+
+# Architecture patterns
+
+<ConceptFrame :group="6" :focus="[[], ['27'], ['28'], ['29','30'], []][$clicks]" />
+
+<!--
+As the system gets bigger,<br>
+we’ve also got to keep it safe<br>
+and make it manageable for the teams running it.<br>
+<br>
+[click]<br>
+Part of that is separating responsibilities.<br>
+Each service can look after one part of the business.<br>
+<br>
+[click]<br>
+And if a job takes a while,<br>
+we can let it run in the background.<br>
+<br>
+[click]<br>
+We also need a way to protect the system<br>
+and manage incoming requests in one place.<br>
+<br>
+[click]<br>
+These four patterns use the pieces we’ve already seen.<br>
+Look at how they fit together.
+-->
+
+---
+section: Architecture · 27–30
+clicks: 8
+---
+
+# How the services work together
+
+<ConceptFrame :group="6">
+  <ConceptArchitecture :step="$clicks" />
+</ConceptFrame>
+
+<!--
+See those two services in the middle?<br>
+We could have kept everything together in one big monolith.<br>
+<br>
+With **microservices**, we split the system<br>
+by what each part of the business does.<br>
+<br>
+[click]<br>
+Each team can deploy its own service<br>
+and scale it independently.<br>
+<br>
+The cost is that those services<br>
+have to talk over the network.<br>
+And debugging a problem across several machines is harder.<br>
+<br>
+[click]<br>
+Look at service B.<br>
+It has some work that’ll take a while,<br>
+and we don’t want it waiting for that work to finish.<br>
+<br>
+It can put a message in a queue and carry on.<br>
+<br>
+[click]<br>
+A worker can pick up the message asynchronously.<br>
+That separates the producer from the consumer.<br>
+And if we get a sudden burst of traffic,<br>
+the queue can hold the extra work.<br>
+<br>
+[click]<br>
+Back at the entrance to the system,<br>
+we need to keep one user<br>
+from taking more than their share.<br>
+**Rate limiting** helps us prevent abuse<br>
+and keep access fair.<br>
+<br>
+[click]<br>
+When the user goes over the limit,<br>
+we send back four twenty-nine, too many requests.<br>
+<br>
+[click]<br>
+We can apply that limit at the **API gateway**.<br>
+The client has just one place to send requests,<br>
+and the gateway routes each one to the right service.<br>
+<br>
+[click]<br>
+That gives us a place to handle authentication,<br>
+apply rate limits and transform requests<br>
+for the services behind it.<br>
+<br>
+[click]<br>
+So the client has a simpler job,<br>
+and a service that sends work to the queue<br>
+doesn’t have to wait for the worker.
+-->
+
+---
+section: Putting it together
+clicks: 6
+---
+
+# A checklist for design decisions
+
+<ConceptMap recap :step="$clicks" />
+
+<!--
+If I’m looking at a new design,<br>
+I can go through those thirty concepts in six steps.<br>
+<br>
+First, connect.<br>
+The client needs to find the server.<br>
+<br>
+[click]<br>
+To communicate, the two sides agree<br>
+on what they’ll send each other.<br>
+<br>
+[click]<br>
+How we store the data depends on<br>
+how we’ll read and write it.<br>
+<br>
+[click]<br>
+As usage grows, we may need to scale<br>
+both the app and the database.<br>
+<br>
+[click]<br>
+Once we distribute the work,<br>
+we have to think about distance<br>
+and what happens when things go wrong.<br>
+<br>
+[click]<br>
+And we need to organize those services<br>
+so we can keep running them as the system grows.<br>
+<br>
+[click]<br>
+I’d use this as a checklist,<br>
+both in an interview and on a real project.<br>
+There’s no need to recite all thirty names.<br>
+The requirements and constraints tell you<br>
+which pieces you actually need.
+-->
+
+---
+section: Practice
+clicks: 5
+---
+
+# Which concepts would you start with?
+
+<ConceptExercise :step="$clicks" />
+
+<!--
+Try that with these four situations.<br>
+You’ve got a few possible starting points for each one.<br>
+<br>
+[click]<br>
+First, our app from the interview.<br>
+It gets many more reads than writes.<br>
+You could look at caching or indexing,<br>
+use read replicas, or consider denormalization.<br>
+<br>
+[click]<br>
+For real-time updates, would you want an open WebSocket<br>
+or a webhook that calls you when something happens?<br>
+If you keep connections open,<br>
+you’ll also have to scale those stateful connections.<br>
+<br>
+[click]<br>
+If your users are all over the world,<br>
+think about DNS and latency,<br>
+and how a CDN could cache content at the edge.<br>
+<br>
+[click]<br>
+And if several independent teams<br>
+are working on the same large system,<br>
+you’ve got microservices, an API gateway and message queues.<br>
+<br>
+[click]<br>
+For each situation, where would you start?<br>
+Why would that be your choice,<br>
+and what trade-off would you accept?<br>
+<br>
+[Pause for a moment.]
+-->
+
+---
 section: Recap
 ---
 
-<div class="sc-kicker">Putting It Together</div>
+# Match the concepts to the problem
 
-# A Reusable Mental Model
-
-<div class="sc-lead">Not a list to recite — a checklist to match against real constraints.</div>
-
-<svg viewBox="0 0 880 180" class="sc-svg mt-4">
-  <g>
-    <rect x="8" y="34" width="126" height="96" rx="14" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="2" />
-    <text x="71" y="74" text-anchor="middle" style="font-size:19px" font-weight="700" fill="#7dd3fc">Connect</text>
-    <text x="71" y="102" text-anchor="middle" style="font-size:12px" fill="#93a6bd">Networking</text>
-  </g>
-  <ScArrow :x1="136" :y1="82" :x2="156" :y2="82" color="#6d829b" :head="7" />
-  <g v-click="1">
-    <rect x="158" y="34" width="136" height="96" rx="14" fill="rgba(94,234,212,0.12)" stroke="#5eead4" stroke-width="2" />
-    <text x="226" y="74" text-anchor="middle" style="font-size:18px" font-weight="700" fill="#5eead4">Communicate</text>
-    <text x="226" y="102" text-anchor="middle" style="font-size:12px" fill="#93a6bd">APIs</text>
-  </g>
-  <ScArrow v-click="1" :x1="296" :y1="82" :x2="316" :y2="82" color="#6d829b" :head="7" />
-  <g v-click="2">
-    <rect x="318" y="34" width="122" height="96" rx="14" fill="rgba(244,193,74,0.12)" stroke="#f4c14a" stroke-width="2" />
-    <text x="379" y="74" text-anchor="middle" style="font-size:19px" font-weight="700" fill="#f4c14a">Store</text>
-    <text x="379" y="102" text-anchor="middle" style="font-size:12px" fill="#93a6bd">Data Storage</text>
-  </g>
-  <ScArrow v-click="2" :x1="442" :y1="82" :x2="462" :y2="82" color="#6d829b" :head="7" />
-  <g v-click="3">
-    <rect x="464" y="34" width="118" height="96" rx="14" fill="rgba(165,180,252,0.12)" stroke="#a5b4fc" stroke-width="2" />
-    <text x="523" y="74" text-anchor="middle" style="font-size:19px" font-weight="700" fill="#a5b4fc">Scale</text>
-    <text x="523" y="102" text-anchor="middle" style="font-size:12px" fill="#93a6bd">Scaling</text>
-  </g>
-  <ScArrow v-click="3" :x1="584" :y1="82" :x2="604" :y2="82" color="#6d829b" :head="7" />
-  <g v-click="4">
-    <rect x="606" y="34" width="126" height="96" rx="14" fill="rgba(251,113,133,0.12)" stroke="#fb7185" stroke-width="2" />
-    <text x="669" y="74" text-anchor="middle" style="font-size:19px" font-weight="700" fill="#fb7185">Distribute</text>
-    <text x="669" y="102" text-anchor="middle" style="font-size:12px" fill="#93a6bd">Distributed</text>
-  </g>
-  <ScArrow v-click="4" :x1="734" :y1="82" :x2="754" :y2="82" color="#6d829b" :head="7" />
-  <g v-click="5">
-    <rect x="756" y="34" width="118" height="96" rx="14" fill="rgba(216,180,254,0.12)" stroke="#d8b4fe" stroke-width="2" />
-    <text x="815" y="74" text-anchor="middle" style="font-size:19px" font-weight="700" fill="#d8b4fe">Organize</text>
-    <text x="815" y="102" text-anchor="middle" style="font-size:12px" fill="#93a6bd">Architecture</text>
-  </g>
-</svg>
+<ConceptMap summary />
 
 <!--
-<div dir="rtl">
-
-اگه بخوایم کل این ۳۰ تا مفهوم رو توی یه خط جمع کنیم، به این مدل ذهنی ۶ مرحله‌ای می‌رسیم: Connect، Communicate، Store، Scale، Distribute و Organize.
-
-توی مصاحبه‌ی System Design و پروژه‌ی واقعی، هدف این نیست که اسم هر ۳۰ تا مفهوم رو پشت هم ردیف کنید. هدف اینه که مثل یه چک‌لیست ازشون استفاده کنید، و بر اساس محدودیت‌ها و نیاز واقعی مسئله، دقیقاً همون building blockهایی رو انتخاب کنید که واقعاً لازمن.
-
-</div>
--->
-
----
-layout: default
-class: sc
-section: Closing
----
-
-<div class="sc-kicker">Apply the Model</div>
-
-# Which Concepts Would You Reach For First?
-
-<div class="sc-grid-2 mt-4">
-  <div v-click="1" class="sc-card" style="border-color: rgba(244,193,74,0.45)">
-    <div class="sc-card-title" style="color: #fde68a">For a read-heavy app?</div>
-    <div class="sc-card-sub">Think caching, indexing, read replicas, denormalization…</div>
-  </div>
-  <div v-click="2" class="sc-card" style="border-color: rgba(125,211,252,0.45)">
-    <div class="sc-card-title" style="color: #7dd3fc">For real-time updates?</div>
-    <div class="sc-card-sub">Think WebSockets vs webhooks and stateful scaling…</div>
-  </div>
-  <div v-click="3" class="sc-card" style="border-color: rgba(94,234,212,0.45)">
-    <div class="sc-card-title" style="color: #5eead4">For global users?</div>
-    <div class="sc-card-sub">Think DNS, latency, CDNs, edge caching…</div>
-  </div>
-  <div v-click="4" class="sc-card" style="border-color: rgba(216,180,254,0.45)">
-    <div class="sc-card-title" style="color: #d8b4fe">For many independent teams?</div>
-    <div class="sc-card-sub">Think microservices, API gateway, message queues…</div>
-  </div>
-</div>
-
-<!--
-<div dir="rtl">
-
-برای جمع کردن بحث، یه تمرین کوتاه براتون دارم. ببینید توی هر کدوم از این چهار تا سناریو، اول دستت می‌ره سمت کدوم مفهوم‌ها.
-
-یه اپ read-heavy؟ آپدیت‌های real-time؟ کاربرهایی که توی کل دنیا پخشن؟ یا وقتی چند تیم مستقل قراره هم‌زمان روی یه سیستم بزرگ کار کنن؟
-
-وقتی یه مسئله‌ی بزرگ System Design رو می‌شکنید به این الگوهای تکرارشونده، دیگه ترسناک نیست. منطقی و قابل مدیریته. ممنون که تا اینجا همراه بودید. توی جلسه‌های بعدی هر کدوم از این بحث‌ها رو عمیق‌تر باز می‌کنیم.
-
-</div>
+For our read-heavy app,<br>
+an index could help us find a row quickly.<br>
+A cache could save us a trip to the database<br>
+if we keep asking for the same data.<br>
+<br>
+Which one we’d start with depends on<br>
+how people actually read the data.<br>
+<br>
+That’s how these six groups help.<br>
+Once you recognize a familiar problem inside a big design,<br>
+you can focus on the few concepts that fit.<br>
+The whole thing gets a lot easier to manage.<br>
+<br>
+Take care!
 -->
