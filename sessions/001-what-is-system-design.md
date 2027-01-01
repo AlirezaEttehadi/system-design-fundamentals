@@ -44,15 +44,16 @@ layout: video
 Hi, I’m Alireza.<br>
 Today, I want to talk about system design.<br>
 <br>
-You’ve built a photo-sharing app.<br>
+Let’s say you’ve built a photo-sharing app.<br>
 You upload a photo, open your feed,<br>
 and there it is.<br>
 <br>
 Would you build it the same way<br>
-for ten million people a day?<br>
+if ten million people used it every day?<br>
 <br>
-You’ll hear that question in interviews<br>
-and in design discussions with your team.
+That’s the kind of question you’ll hear in an interview.<br>
+You’ll also talk it through with your team<br>
+when you’re working on the design.
 -->
 
 ---
@@ -65,35 +66,39 @@ clicks: 6
 <PhotoScale :step="$clicks" />
 
 <!--
-With a few thousand users,<br>
-one server can run the app and the database.<br>
-Even the photo files fit on that machine.<br>
-It works just fine.<br>
+With a few thousand users, we can keep things pretty simple.<br>
+One server runs the app and the database.<br>
+There’s even room on that machine for all the photos.<br>
+And it works just fine.<br>
 <br>
 [click]<br>
-Now imagine ten million people using it every day.<br>
-We’ve still got just one server.<br>
+Now suppose ten million people use the app every day.<br>
+We’re still running everything on that one server.<br>
 <br>
 [click]<br>
-All those photos can fill the disk pretty quickly.<br>
+Think about all the photos they’re uploading.<br>
+We could fill up that disk pretty quickly.<br>
 <br>
-If that server crashes, who can still use the app?<br>
+And if the server crashes,<br>
+who can still use the app?<br>
 [Pause for a moment.]<br>
 <br>
 [click]<br>
 **Nobody.**<br>
-Everything was on that one machine.<br>
+We had everything on that one machine.<br>
 <br>
 [click]<br>
-Even when the server’s running perfectly,<br>
-people far away can wait ages for photos to load.<br>
+Even if it’s running perfectly,<br>
+you could be waiting a long time for a photo<br>
+just because you’re so far from the server.<br>
 <br>
 [click]<br>
-And a sudden spike in traffic can overwhelm it.<br>
+And if a lot of people show up all at once,<br>
+that spike in traffic could overwhelm it.<br>
 <br>
 [click]<br>
-Changing a function or speeding up a loop<br>
-won’t solve those four problems.
+We could rewrite a function or speed up a loop.<br>
+We’d still have all four problems.
 -->
 
 ---
@@ -107,37 +112,39 @@ clicks: 5
 <PhotoDesignDefinition :step="$clicks" v-else />
 
 <!--
-We’ve got the app, the database and all those photos<br>
-on one machine.<br>
-To tackle these problems, we need to look at the whole system.<br>
+After all, we’re asking one machine to run the app,<br>
+run the database and store every photo.<br>
+To see what we could change,<br>
+we need to look at the whole system.<br>
 <br>
 [click]<br>
-Which components do we need?<br>
-Here’s one way we could split up the work.<br>
+If we split up that work, which components would we need?<br>
+Here’s one way we could do it.<br>
 <br>
 [click]<br>
-What job does each one have?<br>
+Each part needs a job.<br>
 The app servers run our code.<br>
-The cache speeds up repeated reads.<br>
+The cache can speed things up<br>
+when we read the same data again.<br>
 <br>
 [click]<br>
-How will they talk to each other?<br>
+Then we’ve got to decide how they talk to each other.<br>
 Follow this request from your device.<br>
-The load balancer sends it to one of the app servers.<br>
+It goes to the load balancer,<br>
+which sends it to one of the app servers.<br>
 <br>
 [click]<br>
-Now follow the data.<br>
-Where does the photo go?<br>
-Straight from your device to object storage.<br>
-And where do we keep the information about it?<br>
-In the database.<br>
+We also need to work out where the data goes.<br>
+Your device sends the photo straight to object storage.<br>
+The details about that photo go in the database.<br>
 <br>
 [click]<br>
-The point is to make those parts work together<br>
-to meet our requirements.<br>
 That’s **system design**.<br>
+We figure out how to make these parts work together<br>
+to meet our requirements.<br>
 <br>
-How will the app handle more traffic and more data?<br>
+How will the app keep up<br>
+as we get more traffic and store more data?<br>
 And if one part slows down or fails,<br>
 what happens to the rest of the system?
 -->
@@ -152,42 +159,43 @@ clicks: 7
 <PhotoDesignLevels :step="$clicks" />
 
 <!--
-Take this app server here.<br>
-What’s going on inside it?<br>
+Let’s take one of those app servers<br>
+and look at what’s going on inside it.<br>
 <br>
 [click]<br>
-When you’re writing code, you work with functions,<br>
-classes and data structures.<br>
+When you’re writing the code that runs here,<br>
+you’re working with functions, classes and data structures.<br>
 <br>
 [click]<br>
-One function calls another and gets a value back.<br>
+One function calls another,<br>
+and the second one returns a value to the first.<br>
 <br>
 [click]<br>
-Does the algorithm give you the right answer?<br>
-How much time and memory does it take?<br>
+You’d check whether your algorithm gives you the right answer.<br>
+You’d also look at how long it takes<br>
+and how much memory it uses.<br>
 <br>
 [click]<br>
-<br>
-Zoom out, and there’s our app server again.<br>
-Now you can see the rest of the system, too.<br>
-We’ve got servers, databases, caches,<br>
-queues and storage.<br>
+Now zoom out a bit.<br>
+There’s that same app server.<br>
+This time you can see where it fits<br>
+among all the servers, databases, caches, queues and storage.<br>
 <br>
 [click]<br>
-These components make network requests<br>
+These parts send requests over the network<br>
 and exchange messages.<br>
-We can also replicate data<br>
-from one database to another.<br>
+We can even replicate data from one database to another.<br>
 <br>
 [click]<br>
-Can the system handle the load?<br>
-Can it cope with failures?<br>
+At this level, I’d check whether the system<br>
+can handle the load we expect.<br>
+And if something fails, how well does the system cope?<br>
 <br>
 [click]<br>
-You still need good code.<br>
-With system design, you’re looking at the bigger picture.<br>
-How do all those parts work together<br>
-to give people what they need?
+You still need good code inside that server.<br>
+With system design, you’re also asking<br>
+how all these parts work together<br>
+to give people what they need.
 -->
 
 ---
@@ -200,46 +208,46 @@ clicks: 8
 <PhotoRequirements :step="$clicks" />
 
 <!--
-For our photo app, that comes down to two questions.<br>
-What do people need to be able to do?<br>
+For our photo app, I’d start with two questions.<br>
+What do you need to be able to do?<br>
 And how well does the app need to work?<br>
 <br>
 [click]<br>
-Well, you need to be able to upload a photo.<br>
+Well, you want to upload a photo.<br>
 <br>
 [click]<br>
-You can follow other people<br>
+You also want to follow other people<br>
 <br>
 [click]<br>
 and like their posts.<br>
 <br>
 [click]<br>
-You can also open your feed.<br>
-Those features are our **functional requirements**.<br>
+And of course, you want to open your feed.<br>
+Those are our **functional requirements**.<br>
 <br>
-But saying the feed opens<br>
-tells you nothing about how long you’ll wait.<br>
-<br>
-[click]<br>
-<br>
-Let’s aim for under two hundred milliseconds<br>
-to open the feed.<br>
+But if I tell you the feed opens,<br>
+you still have no idea how long you’ll have to wait.<br>
 <br>
 [click]<br>
-We also want the app to stay available<br>
-if a server goes down.<br>
+So let’s give ourselves a target.<br>
+We want that feed to open in under two hundred milliseconds.<br>
+<br>
+[click]<br>
+If a server goes down,<br>
+we want you to be able to keep using the app.<br>
 <br>
 [click]<br>
 And once we’ve saved your photo,<br>
-it needs to stay safe even if a server fails.<br>
+you shouldn’t lose it even if a server fails.<br>
 That’s **durability**.<br>
-These are our **non-functional requirements**.<br>
+<br>
+We call this second group **non-functional requirements**.<br>
 <br>
 [click]<br>
-Both kinds of requirements shape the architecture.<br>
-They help us decide which parts to use,<br>
-how much capacity we need<br>
-and how to handle failures.
+Both groups shape the architecture.<br>
+They help us decide which parts we need,<br>
+how much capacity to plan for<br>
+and what to do when something fails.
 -->
 
 ---
@@ -252,50 +260,49 @@ clicks: 8
 <PhotoFeatureMap :step="$clicks" />
 
 <!--
-Let’s look at the A P I for those four features.<br>
-For each one, what request does the app send?<br>
-And which parts of our system get involved?<br>
+We can use those four features to work out the A P I.<br>
+For each one, let’s follow the request the app sends<br>
+and see which parts of the system handle it.<br>
 <br>
 [click]<br>
-When you upload a photo, your device sends<br>
-a post request to slash photos.<br>
-The app server saves the details in the database.<br>
-The photo itself goes into object storage.<br>
+Say you upload a photo.<br>
+Your device sends a post request to slash photos.<br>
+The app server saves the details in the database,<br>
+and the file goes into object storage.<br>
 <br>
 [click]<br>
-What if you follow someone?<br>
-We post to slash follows.<br>
-The app server talks to the database.<br>
+When you follow someone, we post to slash follows.<br>
+That involves the app server and the database.<br>
 <br>
 [click]<br>
 For a like, we post to slash likes.<br>
-Different request, same two components.<br>
+Different request, same two parts.<br>
 <br>
 [click]<br>
-Now you open your feed.<br>
-That’s a get request to slash feed.<br>
+And when you open your feed,<br>
+the app sends a get request to slash feed.<br>
 The app server can read the posts from the database.<br>
 <br>
 [click]<br>
-Remember our target of under two hundred milliseconds?<br>
-A cache could help us get there<br>
-by speeding up repeated reads.<br>
-We might meet that target without one, too.<br>
+Would that be fast enough?<br>
+We want the feed to open in under two hundred milliseconds.<br>
+A cache could speed up repeated reads.<br>
+We might meet our target without one, though.<br>
 <br>
 [click]<br>
-See how the app server and the database<br>
-show up in all four rows?<br>
-For uploads, we also need somewhere to store the photo.<br>
+Look down that last column.<br>
+Every feature uses the app server and the database.<br>
+For uploads, we also need somewhere to put the file.<br>
 <br>
 [click]<br>
-Before we pick technologies, though,<br>
-how many writes do we expect?<br>
-Does traffic spike?<br>
-Which jobs can run asynchronously?<br>
+Before choosing a technology, I’d want to know a bit more.<br>
+How many writes do we expect?<br>
+I’d also check whether traffic comes in spikes<br>
+and which jobs we could run asynchronously.<br>
 <br>
 [click]<br>
-The answers help us decide which components we need.<br>
-Then we can choose the technologies to use.
+That helps us decide which components we actually need.<br>
+Then we can choose the technology for each one.
 -->
 
 ---
@@ -308,43 +315,44 @@ clicks: 6
 <PhotoArchitecture :step="$clicks" />
 
 <!--
-Remember the two parts we kept coming back to?<br>
+Let’s start with the two we saw in every row.<br>
 The app server runs our code,<br>
-and the database stores structured data,<br>
+and the database holds structured data,<br>
 like the details of each photo.<br>
 <br>
 [click]<br>
-Now, what happens when traffic spikes?<br>
+Earlier, a spike in traffic could overwhelm our one server.<br>
 With two app servers, we can share the work.<br>
 The load balancer sends each request to one of them.<br>
 <br>
 [click]<br>
-And remember how quickly one disk could fill up?<br>
-We can put the photos themselves in object storage.<br>
-That gives us room as the collection grows.<br>
+We were also worried about filling up that disk.<br>
+Putting the photos in object storage<br>
+gives us room as the collection grows.<br>
 <br>
 [click]<br>
-What about that feed we want to load quickly?<br>
-If we keep reading the same posts,<br>
-a cache can save us trips to the database.<br>
+For the feed, we want to keep the wait short.<br>
+If we’re reading the same posts over and over,<br>
+a cache can save us a lot of trips to the database.<br>
 <br>
 [click]<br>
-But what if you’re far from our server?<br>
-You might still be waiting for the photos to load.<br>
-A Content Delivery Network, or C D N,<br>
-serves photos and other static content closer to you.<br>
+You could still be a long way from our server, though,<br>
+waiting for the photos to load.<br>
+That’s where a content delivery network, or C D N, helps.<br>
+It serves photos and other static content<br>
+from somewhere closer to you.<br>
 <br>
 [click]<br>
-Do you need to wait for every thumbnail<br>
-before you can move on?<br>
+And do you really need to wait<br>
+for us to finish making every thumbnail?<br>
 We can put those jobs on a message queue<br>
-and let workers handle them in the background.<br>
+and let workers take care of them in the background.<br>
 <br>
 [click]<br>
 [Pause for a moment.]<br>
-We’ve got a reason for each part of this design.<br>
+We can point to a reason for every part here.<br>
 If our requirements change,<br>
-we might put these pieces together differently.<br>
+we might put the same pieces together differently.
 -->
 
 ---
@@ -357,46 +365,44 @@ clicks: 7
 <PhotoArchitecture flow :step="$clicks" />
 
 <!--
-Let’s follow the same photo through this system.<br>
+Let’s follow your photo through that design.<br>
 First you upload it, then you open your feed.<br>
 <br>
 [click]<br>
-When you upload a photo, you’re writing data.<br>
-Your request goes through the load balancer<br>
-to one app server.<br>
-It saves the photo’s **metadata** in the database.<br>
-That’s the owner, the caption and the timestamp.<br>
+When you upload a photo, you’re **writing** data.<br>
+Your request goes through the load balancer to one app server.<br>
+That server saves the photo’s **metadata** in the database.<br>
+That includes the owner, the caption and the timestamp.<br>
 <br>
 [click]<br>
 The file takes a different route.<br>
-Your phone uploads it straight to object storage.<br>
+Your phone sends it straight to object storage.<br>
 <br>
 [click]<br>
-Once the photo’s there,<br>
-the app server can queue up work<br>
-like making thumbnails or updating the feed.<br>
-A worker picks up the job while you move on.<br>
+Once it’s there, the app server can queue up a job<br>
+to make thumbnails or update the feed.<br>
+A worker picks it up, and you can move on.<br>
 <br>
 [click]<br>
-Now you open your feed.<br>
-This time you’re **reading** data.<br>
+When you open your feed, you’re **reading** data.<br>
 The app server checks the cache for the list of posts.<br>
 <br>
 [click]<br>
-Say the list’s already there.<br>
-Your phone gets the posts and the image addresses.<br>
+Let’s say it finds the list.<br>
+Your phone gets the posts and the addresses for the images.<br>
 <br>
-Do you have the photos yet?<br>
+At this point, does your phone have the photos?<br>
 [Pause for a moment.]<br>
 <br>
 [click]<br>
 Not yet.<br>
-Your phone uses those addresses to download the photos<br>
-from the C D N.<br>
+Your phone uses those addresses<br>
+to download the photos from the C D N.<br>
 <br>
 [click]<br>
-Notice how we handled the photo and its details separately,<br>
-both when you uploaded it and when you opened your feed.<br>
+So the file and the details about it took separate paths.<br>
+We saw that when you uploaded the photo,<br>
+and we saw it again when you opened your feed.
 -->
 
 ---
@@ -410,56 +416,57 @@ clicks: 8
 
 <!--
 We’ve seen what each part does.<br>
-But how well do they work together?<br>
-Here are seven ways to look at the same design.<br>
+To see how well they work together,<br>
+let’s look at seven qualities of this design.<br>
 <br>
 [click]<br>
-Think about the photo you uploaded.<br>
+Take the photo you just uploaded.<br>
 That worked fine with a few thousand users.<br>
-What about ten million a day?<br>
-Handling all that extra traffic and data<br>
+Can the app keep up with ten million people a day?<br>
+<br>
+Handling that extra traffic and data<br>
 is what we mean by **scalability**.<br>
 <br>
 [click]<br>
-Suppose one of the servers goes down.<br>
+Suppose one of our servers goes down.<br>
 Can you still open your feed?<br>
 That’s a question about **availability**.<br>
 <br>
 [click]<br>
-Now, the feed might open just fine.<br>
-But is your photo there?<br>
-Did it show up twice?<br>
-Is the file still intact?<br>
+Let’s say the feed opens.<br>
+Your photo could still be missing.<br>
+Or you might see it twice.<br>
+And we need to make sure the file itself is intact.<br>
 <br>
-**Reliability** is about whether we can count on the app<br>
+We want to be able to count on the app<br>
 to keep working correctly over time.<br>
+That’s **reliability**.<br>
 <br>
 [click]<br>
-How long did you wait for that feed to open?<br>
-That wait is the **latency**.<br>
+For performance, think about the time you spent<br>
+waiting for the feed to open.<br>
+That’s the **latency**.<br>
 We wanted to keep it under two hundred milliseconds.<br>
 <br>
-There’s another side to performance, too.<br>
-How much work can the system do in a second?<br>
-That’s **throughput**.<br>
+We also care about **throughput**.<br>
+That’s how much work the system can do in a second.<br>
 <br>
 [click]<br>
-What about the people looking at your post?<br>
+Now think about everyone looking at your post.<br>
 Do they all see the same up-to-date information?<br>
 That’s where **consistency** comes in.<br>
 <br>
 [click]<br>
-Then there’s the team running the app.<br>
-How easy is it to track down a bug,<br>
-make a change or add a feature?<br>
-That’s **maintainability**.<br>
+For the team running the app, **maintainability** matters, too.<br>
+That’s how easy it is to track down a bug,<br>
+make a change or add a feature.<br>
 <br>
 [click]<br>
-And we still have to pay for all of this.<br>
-Can we meet those requirements without wasting resources?<br>
+And of course, we’re paying to run this system.<br>
+We want to meet our requirements without wasting resources.<br>
 <br>
 [click]<br>
-Look at all seven together.<br>
+Look at those seven together.<br>
 If we make the feed faster, for example,<br>
 what might we give up?<br>
 [Pause for a moment.]
@@ -475,37 +482,37 @@ clicks: 5
 <PhotoTradeoffs :step="$clicks" />
 
 <!--
-Take the cache we used for your feed.<br>
-Right now, the post in the cache matches<br>
-the one in the database.<br>
-We can read the posts faster,<br>
-and the database has less work to do.<br>
+Take the cache we used for the feed.<br>
+Right now, the post in the cache<br>
+matches the one in the database.<br>
+We get faster reads, and the database does less work.<br>
 <br>
 [click]<br>
-Now suppose your post changes in the database.<br>
+But suppose we update your post in the database.<br>
 The cache might still have the old version.<br>
-That’s **stale data**.<br>
-So we’ve gained speed,<br>
-but we might give up some **consistency**.<br>
+We call that **stale data**.<br>
+So the speed we gained could cost us some **consistency**.<br>
 <br>
 [click]<br>
-Now look at the two database copies.<br>
-We call these copies **replicas**.<br>
+We could also keep two copies of the database,<br>
+like the ones you see here.<br>
+We call those copies **replicas**.<br>
 Having more than one can speed up reads.<br>
-What if one copy goes offline?<br>
+<br>
+What happens if one goes offline?<br>
 <br>
 [click]<br>
-We’ve still got the other copy.<br>
+We’ve still got the other one.<br>
 That’s **redundancy**, and it can help keep the app available.<br>
 <br>
 [click]<br>
-But we’re paying for those extra copies,<br>
-and the team has more to manage.<br>
+Of course, we pay for those extra copies,<br>
+and now the team has more to manage.<br>
 <br>
 [click]<br>
-No design is best at everything.<br>
-So which trade-offs make sense for our app?<br>
-That depends on which requirements matter most.<br>
+No single design is best at everything.<br>
+To decide which trade-offs make sense for our app,<br>
+we have to know which requirements matter most.
 -->
 
 ---
@@ -518,34 +525,34 @@ clicks: 4
 <PhotoGrowth :step="$clicks" />
 
 <!--
-Look at all the parts we’ve put together.<br>
-Would you build all of this on day one?<br>
+Looking at all these parts,<br>
+would you build the whole thing on day one?<br>
 [Pause for a moment.]<br>
 <br>
 I’d start simple.<br>
 As the app grows, we’ll run into bottlenecks.<br>
-What we add depends on where the bottleneck is.<br>
+I’d let the bottleneck guide what we add next.<br>
 <br>
 [click]<br>
-Say the database can’t keep up with all those reads.<br>
-We could consider a cache or read replicas.<br>
+If the database can’t keep up with all those reads,<br>
+we could look at a cache or read replicas.<br>
 <br>
 [click]<br>
-What if people wait too long for photos to load?<br>
-For users far from our server,<br>
-a C D N could help.<br>
+Maybe people are waiting too long for photos to load.<br>
+If they’re far from our server, a C D N could help.<br>
 <br>
 [click]<br>
-And if a job like making thumbnails<br>
-holds up the response,<br>
-we could put it on a message queue.<br>
+Or say we’re holding up the response<br>
+while we make thumbnails.<br>
+We could put that job on a message queue.<br>
 <br>
 [click]<br>
-Add all those parts too early,<br>
-and the app gets harder to run and debug.<br>
-You’re paying for complexity you don’t need yet.<br>
+If we add all these parts too early,<br>
+we make the app harder to run and debug.<br>
+We’re paying for complexity we don’t need yet.<br>
 <br>
-Meet today’s needs and leave room to grow.
+I’d build what we need today<br>
+and leave room for the app to grow.
 -->
 
 ---
@@ -573,30 +580,31 @@ Would you **cache** that count?<br>
 [Pause for a moment.]<br>
 <br>
 [click]<br>
-A cache can make those reads faster.<br>
-But look at what happens when someone likes the photo.<br>
-The database has the new count,<br>
-and the cache still has the old one.<br>
-I’d cache it if that brief delay is okay.<br>
+A cache could make those reads faster.<br>
+But watch the count when someone likes your photo.<br>
+The database has the new number.<br>
+The cache still has the old one.<br>
+<br>
+I’d cache the count if that short delay is okay.<br>
 <br>
 [click]<br>
-Now you tap the heart.<br>
-Should we update the count synchronously,<br>
+Now it’s your turn to tap the heart.<br>
+Should we update the count synchronously<br>
 or put the update on a queue?<br>
 With a queue, we can respond sooner,<br>
 but the team has more to run and monitor.<br>
 <br>
 [click]<br>
-What if the photo goes viral?<br>
-Look at all those requests coming in.<br>
-If the app servers can’t keep up,<br>
-adding more could help us handle the spike.<br>
-That would raise our infrastructure bill.<br>
+Say the photo goes viral.<br>
+Look at all the requests coming in.<br>
+If our app servers can’t keep up,<br>
+adding more could help us handle that spike.<br>
+It would also raise our infrastructure bill.<br>
 <br>
 [click]<br>
-Three trade-offs, just for a Like button.<br>
-Even a small backend feature like this<br>
-involves **system design**.<br>
+That’s three trade-offs for one Like button.<br>
+Even on a small backend feature like this,<br>
+you’re doing **system design**.
 -->
 
 ---
@@ -613,33 +621,33 @@ import PhotoInterview from './components/PhotoInterview.vue'
 <PhotoInterview :step="$clicks" />
 
 <!--
-That same reasoning matters in software engineering interviews, too.<br>
+That same kind of reasoning comes up in software engineering interviews.<br>
 An interviewer might ask you to design<br>
-the photo-sharing app we’ve been talking about.<br>
+the photo-sharing app we’ve been working on.<br>
 You’ll often have forty-five to sixty minutes<br>
 to work through an open-ended problem like that.<br>
 <br>
 [click]<br>
-Or they might ask you to design a U R L shortener<br>
+You might get a U R L shortener instead,<br>
 or a chat app.<br>
 <br>
 [click]<br>
-In an algorithm interview, you might write code<br>
+Think about an algorithm interview.<br>
+You might write some code<br>
 and run it against a set of test cases.<br>
 In a system design interview,<br>
 you talk through how the pieces fit together.<br>
 Both take reasoning, but the focus is different.<br>
 <br>
 [click]<br>
-The interviewer wants to follow your thinking.<br>
-How did you reach that decision?<br>
-Can you explain it clearly?<br>
-And what do you give up by making that choice?<br>
+The interviewer wants to hear how you got to a decision.<br>
+Can you explain it clearly,<br>
+including what you give up when you make that choice?<br>
 <br>
 [click]<br>
 Several designs could work for our photo app.<br>
-What matters is how you explain<br>
-why yours fits the requirements.<br>
+What matters is whether you can explain<br>
+why yours fits the requirements.
 -->
 
 ---
@@ -656,45 +664,50 @@ import PhotoInterviewSteps from './components/PhotoInterviewSteps.vue'
 <PhotoInterviewSteps :step="$clicks" />
 
 <!--
-So how would you answer that question<br>
-about the photo-sharing app?<br>
+If an interviewer asked me to design our photo app,<br>
 I’d work through it in four steps.<br>
 <br>
 [click]<br>
-First, I’d check with the interviewer.<br>
-“Can people upload photos, follow each other,<br>
+I’d start by asking,<br>
+“Should people be able to upload photos, follow each other,<br>
 like posts and open a feed?”<br>
-And how fast should that feed open?<br>
+<br>
+Then I’d ask how fast the feed needs to open.<br>
 “Can we aim for under two hundred milliseconds?”<br>
-That gives us the features and a performance target<br>
-we can agree on before we start designing.<br>
+That way, we agree on the features and a performance target<br>
+before we start designing.<br>
 <br>
 [click]<br>
-How many people use the app every day?<br>
+Next, I’d try to get a sense of the scale.<br>
+How many people use the app each day?<br>
 We said ten million.<br>
+<br>
+Then I’d ask about traffic and storage.<br>
 How many requests per second should we expect?<br>
 And how much storage will we need for the photos?<br>
-Even rough estimates can tell us<br>
+<br>
+Even rough estimates can help us spot<br>
 where we’re likely to run into trouble.<br>
 <br>
 [click]<br>
-Now I’d sketch the main pieces on the board.<br>
-Let’s start with a single app server.<br>
+With that in mind, I’d sketch the main pieces on the board.<br>
+I’d start with one app server.<br>
 Your phone sends it a request,<br>
-and the server saves the photo’s details in the database.<br>
-The file itself goes straight from your phone to object storage.<br>
+and the server saves the photo details in the database.<br>
+Your phone sends the file straight to object storage.<br>
 <br>
 [click]<br>
-Where would we go deeper?<br>
-We could trace that upload in more detail,<br>
-look at how we’d design the database,<br>
-or ask what happens if a server fails.<br>
+From there, we can pick an area to explore in more detail.<br>
+We could follow that upload step by step,<br>
+work through the database design<br>
+or look at what happens if a server fails.<br>
+<br>
 If the feed’s too slow, I’d ask,<br>
-“Would caching help us meet that target?”<br>
+“Could a cache help us meet our target?”<br>
 <br>
 [click]<br>
 I’d think out loud through all four steps.<br>
-That way, the interviewer can follow each choice<br>
+That way, the interviewer can follow each decision<br>
 and hear what I’d give up to make it.
 -->
 
@@ -712,38 +725,40 @@ import PhotoComponentChoice from './components/PhotoComponentChoice.vue'
 <PhotoComponentChoice :step="$clicks" />
 
 <!--
-What if the interviewer changes the requirements?<br>
-Or your team runs into a problem you’ve never seen before?<br>
-Knowing a famous app’s architecture by heart<br>
+Of course, the interviewer might change the requirements.<br>
+Or your team might run into a problem you’ve never seen before.<br>
+Knowing the architecture of a famous app by heart<br>
 only gets you so far.<br>
+<br>
 Think of these components as tools in a toolbox.<br>
-Which ones would you actually reach for?<br>
+How do you decide which one to reach for?<br>
 <br>
 [click]<br>
-Remember our goal for the feed?<br>
+Take our goal for the feed.<br>
 We want it to open in under two hundred milliseconds.<br>
-A cache might help.<br>
-I’d ask three questions before choosing it.<br>
+A cache might help us do that.<br>
+I’d ask three questions before deciding whether to use one.<br>
 <br>
 [click]<br>
 First, how does it work?<br>
-In our app, the cache keeps copies of posts.<br>
+In our case, the cache keeps copies of posts.<br>
 <br>
 [click]<br>
-How does that help you when you open your feed?<br>
-If the posts are already in the cache,<br>
-we can read them faster.<br>
+What problem does that solve for you?<br>
+When you open your feed,<br>
+we can read the posts faster<br>
+if they’re already in the cache.<br>
 <br>
 [click]<br>
-And what might you give up for that speed?<br>
-If someone edits a post,<br>
+And what could you give up for that speed?<br>
+Well, if someone edits a post,<br>
 you might still see the old version.<br>
 <br>
 [click]<br>
-You can ask those same questions about any of these tools.<br>
-That’s why you don’t need to memorize a whole architecture.<br>
-Start with the requirements and pick the tools that fit.<br>
-Then you can explain why each one belongs there.
+You can ask those three questions about any of these tools.<br>
+You don’t need to memorize an entire architecture.<br>
+Start with your requirements and choose the tools that fit.<br>
+Then you can explain why each one belongs in your design.
 -->
 
 ---
@@ -758,22 +773,21 @@ import PhotoPriorityChoice from './components/PhotoPriorityChoice.vue'
 <PhotoPriorityChoice :step="$clicks" />
 
 <!--
-Try that with our photo app.<br>
-If you were designing it yourself,<br>
-what would you prioritize first?<br>
+Now it’s your turn to design the photo app.<br>
+What would you focus on first?<br>
 <br>
 [click]<br>
-Would you start with how fast the feed opens?<br>
-We wanted it to take less than two hundred milliseconds.<br>
+You could start with how fast the feed opens.<br>
+Our target was under two hundred milliseconds.<br>
 <br>
 [click]<br>
-Or would you start by making sure<br>
-people can still use the app if a server goes down?<br>
+Or you could focus on keeping the app available<br>
+so people can still use it if a server goes down.<br>
 <br>
 [click]<br>
-What about the photos themselves?<br>
-How would you make sure nobody loses a photo<br>
-they’ve already uploaded?<br>
+Another option is to start with durability.<br>
+You’d work out how to make sure<br>
+nobody loses a photo they’ve already uploaded.<br>
 <br>
 [click]<br>
 All three matter.<br>
@@ -802,25 +816,26 @@ import PhotoRecap from './components/PhotoRecap.vue'
 <PhotoRecap :step="$clicks" />
 
 <!--
-For a few thousand users, one server was enough.<br>
-It ran our app and the database,<br>
-and it even stored all the photos.<br>
+For our first few thousand users, one server was enough.<br>
+It ran the app and the database,<br>
+and it stored all the photos.<br>
 <br>
 [click]<br>
-At ten million users a day, we split up the work.<br>
+For ten million people a day, we split up the work.<br>
 The app servers save the photo details in the database.<br>
 Your phone sends the photo itself straight to object storage.<br>
 <br>
 [click]<br>
-Getting those parts to work together<br>
-to meet our requirements is what **system design** is all about.<br>
-We choose the components, decide how they communicate,<br>
+That’s **system design**.<br>
+We figure out how the parts need to work together<br>
+to meet our requirements.<br>
+We choose the components, decide how they’ll communicate<br>
 and trace how the data moves between them.<br>
 <br>
 [click]<br>
 Our app has to handle real traffic, growth and failures.<br>
-What people need from it guides our decisions<br>
-and the trade-offs we’re willing to make.<br>
+What people need from it guides the decisions we make<br>
+and the trade-offs we’re willing to accept.<br>
 <br>
 Take care!
 -->

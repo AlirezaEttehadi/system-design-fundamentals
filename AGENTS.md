@@ -257,6 +257,13 @@ Treat the viewer as an intelligent colleague who may be new to this particular i
 - Choose a meaningful prediction in every session. Show enough information for a guess, ask the question, add `[Pause for a moment.]`, then reveal the answer. Keep it before the recap. Avoid turning every step into a quiz.
 - Stay with the main example. If a brief supporting analogy is already present or explicitly authorized, connect it back to the same person, goal, and decision immediately.
 
+#### Give each question a purpose
+
+- Keep questions that invite a prediction, bring out a real engineering choice, raise a concern the viewer might have, or let them practice. In an interview example, keep the questions that show how to clarify requirements and reason about the design.
+- Read across several clicks. If you hear a string of questions, keep the one that gives the viewer something to think about. Turn routine prompts into observations about the example, consequences for the user, or a short explanation of what you’d check and why. Preserve each point on its original click, including any uncertainty.
+- When presenting exercise options, explain each option in turn. Give the viewer a chance to choose once all the options are visible. Keep the pause and any request to explain the trade-off.
+- Review where questions cluster as well as how often they occur. For a lesson like Session 001, roughly 35–45 spoken questions in 22 minutes is a useful reference. Avoid a quota. A walkthrough can go several clicks without a question, while an interview or exercise may need several close together.
+
 ### 5. Format the notes for breathing and teleprompter use
 
 Write each line so Alireza can glance at it, look back at the diagram, and finish the thought comfortably.
@@ -483,7 +490,8 @@ Complete the following six passes on the requested session before finalizing it.
 ### Pass 2 — Conversational rewrite
 
 - [ ] Replace formal, robotic, or overly rehearsed lines with words Alireza would use with a colleague.
-- [ ] Remove stock transitions, repetitive questions, decorative filler, and predictable patterns. Let the viewer hear the reasoning.
+- [ ] Check the spoken questions across consecutive clicks and slides. Replace repetitive prompts with the reasoning behind them. Preserve predictions, pauses, decisions, interview questions and exercises.
+- [ ] Remove stock transitions, decorative filler and predictable patterns.
 - [ ] Check that reactions and personal judgments fit the evidence and the speaker’s voice.
 
 ### Pass 3 — Pronunciation and breathing
