@@ -15,6 +15,7 @@ When editing an existing session without a request to change its content, follow
 - Limit improvements to visual presentation, animation, layout, and the naturalness of the narration.
 - Apply storytelling and narration guidelines only when compatible with the original content. Keep multiple examples if the session uses them.
 - Report potential content improvements separately without applying them.
+- For narration-only edits, change only the speaker notes. Compare each spoken passage with the original at the same slide and click. Verify that everything outside the notes is unchanged and that every click still reveals the same idea at the same point in the explanation.
 
 ## Every Slide Must Earn Its Place
 
@@ -288,6 +289,9 @@ Bold only the word or phrase that carries the contrast. Avoid stacking cues, exa
 
 ### 7. Remove predictable writing patterns
 
+- Review several consecutive clicks as one spoken passage. If every item follows the same question, answer and definition pattern, vary how you explain it. Let the viewer see a result, follow a request or hear the consequence of a choice. Keep questions that invite a prediction, clarify a decision or give the viewer real practice. Avoid a fixed question quota.
+- When a diagram or table already asks a question, use the narration to reason through the example. In a comparison, draw attention to what changed and what stayed the same. A click can fall in the middle of a spoken thought without a fresh introduction or a long pause.
+- Let Alireza’s voice come through in the reasoning. Where the lesson supports a judgment, say what you’d check or choose and under what conditions. Keep alternatives open and preserve uncertainty. Avoid adding first-person filler or inventing a preference to sound conversational.
 - Cut generic hooks, marketing claims, motivational language, and textbook introductions. Replace a stock transition with a specific observation about the example.
 - Watch for “Let’s dive in,” “Let’s break it down,” “Here’s where things get interesting,” “Here’s the thing,” “This is where the magic happens,” “Let’s take a step back,” “Imagine a world where,” “Now, you might be wondering,” “That’s the beauty of,” and “And that changes everything.”
 - Watch for repeated “It’s not X, it’s Y” constructions, perfectly balanced groups of three, dramatic reveals, or a predictable “Sounds simple, right?” before every complication.
@@ -321,13 +325,18 @@ For example, “Now we’ve got servers in different parts of the world. And kee
 - Let the animation show movement. Use the narration to explain why it matters, what improved, and what it cost. Avoid reading labels or describing every arrow.
 - Check that the same explanation works when motion is reduced.
 
-### 10. Carry one conversation across slides
+### 10. Carry one conversation across sentences, clicks and slides
 
-Read the notes in sequence with slide numbers and headings hidden. Preserve the thread of the explanation across every transition, including chapter changes.
+Draft the whole explanation as if you were talking one developer through the example at a whiteboard. For an existing session, first note what each frame establishes and what the next click reveals. Write connected passages across those boundaries, then match the spoken lines to the existing cues. Keep every idea on its original step.
 
+- Treat `[click]` as a visual cue. Only pause when the thought, the visual or a delivery cue calls for it. If a sentence continues through a click, break it at a natural phrase boundary and keep the next line easy to say in the same breath. Leave a prediction and its full pause before the answer.
+- Listen for a repeated stop and restart at each click. Where it helps, let the listener hear what the last decision solved, what still needs attention or how the same action looks to someone else. Use the original example. Avoid giving every step a spoken introduction and a closing remark.
+- After the greeting and topic line, invite the viewer into the example. If the situation is hypothetical, make that clear in the first story sentence. A short phrase such as “Let’s say…” can do this. Vary the wording and skip any extra introduction.
+- Read the last thought before a change together with the first thought after it. Can the listener tell why this comes next? Carry forward a specific detail, consequence or decision from the example. When the viewpoint changes, make it clear whose experience we’re considering and why.
+- If a transition feels abrupt, try rewriting the two adjoining lines before adding a sentence. Check whether the connection still makes sense without “Now,” “So” or “Okay.” Leave natural transitions alone.
 - Let a question, consequence, or observation lead into the next frame. A thought can continue across slides if the transition leaves enough time to follow it.
 - Skip separate introductions and conclusions for individual slides. Avoid announcing navigation or describing the presentation structure.
-- After the two fixed opening lines, vary how the story begins. By the last slide, resolve the question and leave the viewer with a complete answer.
+- By the last slide, resolve the opening question and leave the viewer with a complete answer.
 
 | Frame | Example of continuous narration |
 | --- | --- |
@@ -484,7 +493,8 @@ Complete the following six passes on the requested session before finalizing it.
 
 ### Pass 4 — Continuous narration
 
-- [ ] Read all notes together as one conversation. Check the first two lines exactly, the story’s continuity, and the consistency of Alireza’s voice.
+- [ ] Read the full transcript with headings, slide boundaries and click markers hidden. Verify the two fixed opening lines and read them together with the first story sentence. Check that Alireza’s voice stays consistent across the lesson, including chapter changes.
+- [ ] Flag passages where the cadence alone gives away every click. Restore the markers and read across each one, checking that the sentence still flows and the reveal comes at the right word.
 - [ ] Remove repeated slide introductions and conclusions. Confirm that the opening problem is resolved and each transition follows naturally.
 
 ### Pass 5 — Visual synchronization
